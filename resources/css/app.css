@@ -12,6 +12,20 @@
         Instrument Sans, ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+    --font-display: Lora, Georgia, 'Times New Roman', serif;
+    --font-public:
+        'DM Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol';
+
+    --color-keystone-navy: #071a3d;
+    --color-keystone-ink: #0b1430;
+    --color-keystone-royal: #123fbd;
+    --color-keystone-blue: #2559dc;
+    --color-keystone-orange: #e56524;
+    --color-keystone-gold: #d9a441;
+    --color-keystone-sand: #f2ecdf;
+    --color-keystone-cream: #faf7ef;
+    --color-keystone-slate: #5e6877;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -90,6 +104,12 @@
 }
 
 :root {
+    --public-gutter: clamp(1.25rem, 4vw, 4.5rem);
+    --public-section-space: clamp(5rem, 10vw, 9rem);
+    --public-content-width: 90rem;
+    --public-motion-fast: 180ms;
+    --public-motion-base: 480ms;
+    --public-motion-slow: 800ms;
     --background: hsl(0 0% 100%);
     --foreground: hsl(0 0% 3.9%);
     --card: hsl(0 0% 100%);
@@ -168,5 +188,143 @@
     }
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer components {
+    .public-site {
+        min-height: 100vh;
+        overflow-x: clip;
+        background: var(--color-keystone-cream);
+        color: var(--color-keystone-ink);
+        font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .public-shell {
+        width: min(
+            calc(100% - (var(--public-gutter) * 2)),
+            var(--public-content-width)
+        );
+        margin-inline: auto;
+    }
+
+    .public-section {
+        padding-block: var(--public-section-space);
+    }
+
+    .public-display {
+        font-family: Lora, Georgia, 'Times New Roman', serif;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+    }
+
+    .public-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--color-keystone-orange);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .public-eyebrow::before {
+        width: 2.5rem;
+        height: 1px;
+        background: currentColor;
+        content: '';
+    }
+
+    .public-focus:focus-visible {
+        outline: 3px solid var(--color-keystone-gold);
+        outline-offset: 4px;
+    }
+
+    .public-link-line {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding-bottom: 0.35rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+    }
+
+    .public-link-line::after {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: currentColor;
+        transform: scaleX(0.24);
+        transform-origin: left;
+        transition: transform var(--public-motion-base) ease;
+        content: '';
+    }
+
+    .public-link-line:hover::after,
+    .public-link-line:focus-visible::after {
+        transform: scaleX(1);
+    }
+
+    .public-reveal {
+        opacity: 0;
+        transform: translateY(2rem);
+        transition:
+            opacity var(--public-motion-slow) ease var(--reveal-delay, 0ms),
+            transform var(--public-motion-slow) cubic-bezier(0.2, 0.7, 0, 1)
+                var(--reveal-delay, 0ms);
+    }
+
+    .public-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .public-image-reveal {
+        clip-path: inset(0 0 100% 0);
+        transition: clip-path 1s cubic-bezier(0.6, 0, 0.2, 1)
+            var(--reveal-delay, 0ms);
+    }
+
+    .public-image-reveal.is-visible {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--color-keystone-gold);
+    color: var(--color-keystone-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .public-reveal,
+    .public-image-reveal {
+        opacity: 1;
+        clip-path: none;
+        transform: none;
     }
 }
