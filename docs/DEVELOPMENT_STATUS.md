@@ -33,16 +33,16 @@ Phase status: Complete and verified
 
 ## Recorded verification
 
-| Check | Result |
-| --- | --- |
-| `composer validate --strict` | Passed; `composer.json` is valid. |
-| `composer test` | Passed: Pint, PHPStan with zero errors, and 40 Pest tests / 138 assertions. |
-| `npm run check` | Passed: 68 files formatted correctly; 62 files with no lint warnings or errors. |
-| `npm run types:check` | Passed with no TypeScript errors. |
-| `npm run build` | Passed; production assets generated. |
-| `php artisan migrate:status` | Passed; all five generated migrations report `Ran`. |
-| Herd HTTP `/` | HTTP 200. |
-| Herd HTTP `/login` | HTTP 200. |
+| Check                        | Result                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| `composer validate --strict` | Passed; `composer.json` is valid.                                               |
+| `composer test`              | Passed: Pint, PHPStan with zero errors, and 40 Pest tests / 138 assertions.     |
+| `npm run check`              | Passed: 68 files formatted correctly; 62 files with no lint warnings or errors. |
+| `npm run types:check`        | Passed with no TypeScript errors.                                               |
+| `npm run build`              | Passed; production assets generated.                                            |
+| `php artisan migrate:status` | Passed; all five generated migrations report `Ran`.                             |
+| Herd HTTP `/`                | HTTP 200.                                                                       |
+| Herd HTTP `/login`           | HTTP 200.                                                                       |
 
 ## Current database
 
