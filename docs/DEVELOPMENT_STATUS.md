@@ -37,7 +37,7 @@ Phase status: Complete and verified
 | ---------------------------- | ------------------------------------------------------------------------------- |
 | `composer validate --strict` | Passed; `composer.json` is valid.                                               |
 | `composer test`              | Passed: Pint, PHPStan with zero errors, and 40 Pest tests / 138 assertions.     |
-| `npm run check`              | Passed: 68 files formatted correctly; 62 files with no lint warnings or errors. |
+| `npm run check`              | Passed: 74 files formatted correctly; 62 files with no lint warnings or errors. |
 | `npm run types:check`        | Passed with no TypeScript errors.                                               |
 | `npm run build`              | Passed; production assets generated.                                            |
 | `php artisan migrate:status` | Passed; all five generated migrations report `Ran`.                             |
