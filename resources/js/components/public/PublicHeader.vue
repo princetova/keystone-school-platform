@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { ArrowUpRight, Menu, X } from '@lucide/vue';
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { dashboard, login } from '@/routes';
 
 const navigation = [
@@ -9,6 +9,7 @@ const navigation = [
     { label: 'Learning', href: '#academics' },
     { label: 'Digital Future', href: '#digital-learning' },
     { label: 'Campus', href: '#campus' },
+    { label: 'Fees', href: '#fees' },
     { label: 'Admissions', href: '#admissions' },
 ];
 
@@ -17,6 +18,25 @@ const scrolled = ref(false);
 
 const closeMenu = () => {
     mobileOpen.value = false;
+};
+
+const navigateFromMenu = async (href: string) => {
+    closeMenu();
+    await nextTick();
+
+    const target = document.querySelector<HTMLElement>(href);
+
+    if (!target) {
+        return;
+    }
+
+    window.history.pushState(null, '', href);
+    target.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+        block: 'start',
+    });
 };
 
 const updateScrolledState = () => {
@@ -136,7 +156,7 @@ onBeforeUnmount(() => {
                         :key="item.href"
                         :href="item.href"
                         class="public-focus public-display flex items-center justify-between border-b border-white/15 py-5 text-2xl"
-                        @click="closeMenu"
+                        @click.prevent="navigateFromMenu(item.href)"
                     >
                         <span>{{ item.label }}</span>
                         <span

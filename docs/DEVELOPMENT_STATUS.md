@@ -26,6 +26,8 @@ Phase status: Homepage iteration complete and ready for architectural and visual
 - Rebuilt the homepage as a premium, editorial, photo-led experience covering the school promise, learning, the planned digital ecosystem, student life, campus, and an admissions preview.
 - Used only the supplied campus photography. The crest is explicitly described in code and copy as a temporary reference.
 - Added a still-image hero component that can accept an approved video source later without fabricating footage now.
+- Added a responsive, three-column fee-disclosure section adapted from a public 21st pricing-table pattern. It keeps all amounts and terms explicitly pending until the school supplies approved figures.
+- Added a Fees navigation item and corrected mobile-menu section navigation so the target scroll happens after the overlay releases the page.
 - Added restrained scroll reveals, a passive visibility fallback, and full reduced-motion support.
 - Kept future portal and assessment capabilities clearly labelled as planned rather than operational.
 - Preserved the generated authentication implementation and confirmed that the public portal link reaches `/login`.
@@ -54,7 +56,7 @@ The source repack directory and ZIP remain untracked user-supplied material and 
 | `npm run build`              | Passed; production assets generated with Lora and DM Sans.                                   |
 | `php artisan migrate:status` | Passed; all five generated migrations report `Ran`.                                          |
 | Browser desktop QA           | Passed at 1440 × 900; no horizontal overflow, correct fonts, navigation and images verified. |
-| Browser mobile QA            | Passed at 390 × 844; no horizontal overflow, menu and anchor navigation verified.            |
+| Browser mobile QA            | Passed at 390 × 844; fee columns stack, no overflow, and menu navigation reaches `#fees`.    |
 | Authentication regression    | Passed; the homepage portal link opens the existing `/login` page.                           |
 
 ## Current database
@@ -74,6 +76,7 @@ The source repack directory and ZIP remain untracked user-supplied material and 
 
 - final production crest, approved school video, or student photography;
 - live admissions application, dates, fees, requirements, contact details, or social links;
+- approved fee amounts, payment terms, discounts, availability, or an online payment flow;
 - student, parent, teacher, administrative, alumni, library, quiz, or CBT portals;
 - school business-domain database tables;
 - final identity and authorization model;

@@ -9,6 +9,7 @@ import {
     PenTool,
 } from '@lucide/vue';
 import HeroMedia from '@/components/public/HeroMedia.vue';
+import PublicPricingTable from '@/components/public/PublicPricingTable.vue';
 import RevealOnScroll from '@/components/public/RevealOnScroll.vue';
 
 const learningPrinciples = [
@@ -443,6 +444,45 @@ const digitalPlans = [
                     </div>
                 </RevealOnScroll>
             </div>
+        </div>
+    </section>
+
+    <section
+        id="fees"
+        class="public-section scroll-mt-24 bg-white"
+        aria-labelledby="fees-title"
+    >
+        <div class="public-shell">
+            <div class="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:items-end">
+                <RevealOnScroll>
+                    <p class="public-eyebrow">Fee transparency</p>
+                    <p
+                        class="mt-6 max-w-sm text-sm leading-7 text-keystone-slate"
+                    >
+                        A 21st-inspired comparison structure prepared for
+                        verified school figures. It is not a published fee
+                        schedule or an offer.
+                    </p>
+                </RevealOnScroll>
+                <RevealOnScroll :delay="90">
+                    <h2
+                        id="fees-title"
+                        class="public-display text-[clamp(2.8rem,6vw,6.4rem)] leading-[0.94] text-keystone-navy"
+                    >
+                        A clear view of school costs.
+                    </h2>
+                </RevealOnScroll>
+            </div>
+
+            <RevealOnScroll :delay="140" class="mt-14 lg:mt-20">
+                <PublicPricingTable />
+            </RevealOnScroll>
+
+            <p class="mt-6 max-w-4xl text-xs leading-6 text-keystone-slate">
+                The categories above are disclosure placeholders only. Actual
+                categories, amounts, inclusions, payment terms and availability
+                will be published only after formal school approval.
+            </p>
         </div>
     </section>
 
