@@ -12,7 +12,9 @@ Local URL: `http://keystone-school-platform.test`
 
 The official Laravel 13 Vue starter kit is installed and verified with temporary SQLite storage. Required Phase 00 documentation and agent guardrails have been added. No school business feature or schema has been implemented.
 
-The Phase 00 implementation commit will be recorded here immediately after the verified working tree is committed.
+Latest verified implementation commit: `9991fc208039bb9ca0e4a6526d09453b2f9aec4b` (`Initialize Keystone school platform`).
+
+This handoff-only update is committed after that implementation checkpoint so the document can reference an immutable commit accurately.
 
 ## Verification evidence
 
