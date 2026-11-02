@@ -38,6 +38,8 @@ An offline click must never be represented as a completed submission until an au
 
 ## Current phase
 
-Phase 00 initializes and verifies the official development repository only. It does not approve landing-page implementation, school business schemas, placeholder portals, or CBT feature development.
+Phase 00 initialized and verified the official development repository. Phase 01A subsequently produced a technically verified public homepage and public-site foundation.
 
-The next approved planning and design phase is the Keystone Public Website design system and landing page.
+The Phase 01A visual direction was later rejected. Its implementation remains in Git as historical, technically verified work but is not the approved visual baseline for the replacement homepage.
+
+The current approved work is architecture-governance and documentation alignment. The next proposed product activity is a content and user-experience specification for the replacement public homepage. No homepage redesign, portal, school business schema, or CBT implementation is authorized by the documentation milestone.

@@ -1,8 +1,10 @@
 # Keystone School Platform — Architecture
 
-## Status language
+## Status language and current state
 
-This document separates accepted Phase 00 decisions from proposals. A proposal is not permission to implement it.
+This document separates accepted decisions, implemented history, superseded requirements, and proposals. A proposal is not permission to implement it.
+
+Phase 00 established the framework baseline. Phase 01A later implemented and technically verified a public homepage. Its visual direction was subsequently rejected, so the implementation is retained as historical work rather than an approved visual baseline.
 
 ## Accepted Phase 00 baseline
 
@@ -38,6 +40,8 @@ Important generated areas remain in their standard locations:
 
 ## Architectural guardrails
 
+- Preserve the approved Laravel 13, Vue 3, TypeScript, Inertia 3, and Tailwind CSS 4 foundation.
+- Do not introduce microservices, replace the framework, or reorganize the application into a different architecture without an accepted decision.
 - Do not add school-domain migrations until the relevant module and ownership rules are approved.
 - Apply role- and resource-level authorization; a role name alone must not expose unrelated student or family data.
 - Keep public, authenticated, and administrative content boundaries explicit.
@@ -47,7 +51,13 @@ Important generated areas remain in their standard locations:
 
 ## Frontend direction
 
-The eventual public experience is intended to be editorial, cinematic, interactive, accessible, responsive, and distinctive. Approved typography is Lora Bold for headings and DM Sans for body/interface text. Phase 00 records that direction but does not redesign the starter kit or install additional visual/animation libraries.
+The replacement public experience is intended to be premium, editorial, sophisticated, interactive, educational, accessible, responsive, and distinctive. Approved typography is Lora Bold for headings and DM Sans for body and interface text.
+
+The user and ChatGPT control UI/UX direction, composition, design-system approval, frontend component design, motion, typography, colours, and user-experience requirements. Codex may integrate approved frontend work but must not independently redesign it. Installed design skills are advisory only.
+
+Previously uploaded school photographs must not determine the replacement homepage's content, composition, or design direction and must not be reused without explicit authorization. Asset selection or creation follows an approved design concept; generic stock photography is not an automatic substitute.
+
+The existing Phase 01A homepage remains implemented and technically verified. It must not be treated as the approved visual baseline or removed before a separately approved replacement task.
 
 ## Database position
 

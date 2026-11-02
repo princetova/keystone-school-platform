@@ -2,9 +2,9 @@
 
 Last verified: 2026-11-02
 
-Current phase: Phase 01A — Public Website Design System and Homepage
+Current phase: Architecture governance alignment after Phase 01A
 
-Phase status: Homepage iteration complete and ready for architectural and visual review
+Phase status: Documentation update approved; Phase 01A remains technically verified historical work, but its visual direction is rejected
 
 ## Installed baseline
 
@@ -16,7 +16,15 @@ Phase status: Homepage iteration complete and ready for architectural and visual
 - Pest 5
 - Node.js 26.7.0 and npm 11.19.0
 
-## Completed Phase 01A work
+## Status distinction
+
+- **Implemented functionality:** The Phase 01A homepage and public-site foundation remain in the repository.
+- **Verified technical functionality:** The implementation checks recorded below apply to implementation commit `37d33e78f94313fdebaa593721aed27eeec6594b`.
+- **Approved visual design:** None for the replacement homepage. The Phase 01A visual direction was rejected after implementation.
+- **Superseded requirement:** KSP-009's requirement to build from the previously supplied school photography is superseded by KSP-011.
+- **Replacement homepage:** Not designed, approved, or implemented.
+
+## Historical Phase 01A implementation
 
 - Verified the approved asset repack without deleting or replacing Laravel's existing `public` directory.
 - Copied the six approved files into `public/media/keystone/` and verified that every image decodes successfully.
@@ -24,7 +32,7 @@ Phase status: Homepage iteration complete and ready for architectural and visual
 - Applied Lora Bold to editorial headings and DM Sans to public body and interface text.
 - Added a dedicated public layout with a skip link, responsive navigation, mobile menu, portal-login link, and footer.
 - Rebuilt the homepage as a premium, editorial, photo-led experience covering the school promise, learning, the planned digital ecosystem, student life, campus, and an admissions preview.
-- Used only the supplied campus photography. The crest is explicitly described in code and copy as a temporary reference.
+- Used the supplied campus photography under the now-superseded KSP-009. The crest was explicitly described in code and copy as a temporary reference.
 - Added a still-image hero component that can accept an approved video source later without fabricating footage now.
 - Added a responsive, three-column fee-disclosure section adapted from a public 21st pricing-table pattern. It keeps all amounts and terms explicitly pending until the school supplies approved figures.
 - Added a Fees navigation item and corrected mobile-menu section navigation so the target scroll happens after the overlay releases the page.
@@ -33,7 +41,18 @@ Phase status: Homepage iteration complete and ready for architectural and visual
 - Preserved the generated authentication implementation and confirmed that the public portal link reaches `/login`.
 - Added homepage feature coverage for the Inertia page, login route, and all six media files.
 
-## Approved public assets
+The items above describe implemented and technically verified history. They do not indicate approval of the former visual direction.
+
+## Completed architecture-governance work
+
+- Adopted the permanent development contract through KSP-010.
+- Superseded KSP-009 and recorded the new frontend asset policy in KSP-011.
+- Recorded frontend design authority and the advisory status of installed design skills in KSP-012.
+- Expanded `AGENTS.md` with mandatory review, change-control, verification, continuity, and conflict-handling rules.
+- Added planning-only roadmap, portal, database, security, and offline-architecture documents.
+- Corrected stale Phase 00 and Phase 01A status language without deleting implementation history.
+
+## Historical Phase 01A assets
 
 - `campus-courtyard-portrait.webp`
 - `campus-facade-landscape.webp`
@@ -42,9 +61,11 @@ Phase status: Homepage iteration complete and ready for architectural and visual
 - `campus-night-original.webp`
 - `crest-extracted-reference.png` — temporary reference only, not the final production crest
 
-The source repack directory and ZIP remain untracked user-supplied material and were not modified or committed.
+The files remain part of the historical implementation. They are not approved for reuse in the replacement homepage without explicit authorization. The source repack directory and ZIP remain untracked user-supplied material and were not modified or committed.
 
-## Recorded verification
+## Recorded application verification
+
+These results belong to the verified Phase 01A implementation commit `37d33e78f94313fdebaa593721aed27eeec6594b`. They must not be attributed to later documentation-only commits as newly executed application checks.
 
 | Check                        | Result                                                                                       |
 | ---------------------------- | -------------------------------------------------------------------------------------------- |
@@ -59,6 +80,13 @@ The source repack directory and ZIP remain untracked user-supplied material and 
 | Browser mobile QA            | Passed at 390 × 844; fee columns stack, no overflow, and menu navigation reaches `#fees`.    |
 | Authentication regression    | Passed; the homepage portal link opens the existing `/login` page.                           |
 
+## Documentation milestone verification
+
+- Scope inspection confirms that only `AGENTS.md` and files under `docs/` are changed.
+- `npm run check` passed after formatting the decision-log table: all 87 files were correctly formatted and 68 source files had no warnings or lint errors.
+- `git diff --check` passed.
+- Application tests, type checks, builds, and browser tests were not rerun because this milestone changes documentation only. The application results above remain historical evidence for implementation commit `37d33e78f94313fdebaa593721aed27eeec6594b`, not evidence for the documentation commit.
+
 ## Current database
 
 - Driver: SQLite
@@ -68,13 +96,14 @@ The source repack directory and ZIP remain untracked user-supplied material and 
 
 ## Known environment notes
 
-- The machine-wide shell finds XAMPP PHP 8.2 before Herd. Project commands must prepend Herd's PHP 8.5 path as documented in `AGENTS.md`.
+- The machine-wide shell finds XAMPP PHP 8.2 before Herd. The verified Herd executable is `C:\Users\HP\.config\herd\bin\php85\php.exe`; use it directly when `herd php` or `php` does not resolve to PHP 8.5.
 - The build reports a non-blocking notice that optimized font fallbacks can use the optional `fontaine` package. The bundled Lora and DM Sans files build and render correctly without it.
 - The Herd host became unresponsive during the final browser pass. The complete homepage and login flow were therefore re-verified through a temporary `php artisan serve` instance at `http://127.0.0.1:8010`; the canonical Herd URL remains configured as `http://keystone-school-platform.test`.
 
 ## Explicitly not implemented
 
 - final production crest, approved school video, or student photography;
+- approved replacement-homepage content, user-experience specification, design concept, components, motion, or visual assets;
 - live admissions application, dates, fees, requirements, contact details, or social links;
 - approved fee amounts, payment terms, discounts, availability, or an online payment flow;
 - student, parent, teacher, administrative, alumni, library, quiz, or CBT portals;
@@ -84,4 +113,4 @@ The source repack directory and ZIP remain untracked user-supplied material and 
 
 ## Next approved task
 
-Stop for architectural and visual review of this homepage iteration. Do not begin a portal, business schema, live admissions flow, or a second public page until a new scope is approved.
+Stop after the architecture-governance documentation milestone. Do not begin the replacement homepage redesign, remove the historical homepage, reuse the previous photographs, implement a portal, create a business schema, or start an offline-examination engine until a separate scope is approved.
