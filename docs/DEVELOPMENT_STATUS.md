@@ -2,34 +2,39 @@
 
 Last verified: 2026-11-03
 
-Current phase: Phase 01B approved public UI integration
+Current phase: Phase 01L.4 final homepage integration
 
-Phase status: Keystone UI Revision 02 navigation and hero integrated and technically verified; awaiting visual review
+Phase status: Complete approved homepage frontend integrated and technically verified; awaiting final visual review
 
-## Current Phase 01B implementation
+## Current Phase 01L.4 implementation
 
-- Integrated the approved `Welcome.vue`, `PublicHeader.vue`, `PublicFooter.vue`, `PublicLayout.vue`, and isolated `keystone-public.css` files without changing routes, authentication, dependencies, shared UI primitives, or backend code.
-- Preserved Lora Bold and DM Sans, the approved navigation labels, targeted glassmorphism, keyboard-operable mobile navigation, reduced-motion rules, and solid fallbacks for browsers without `backdrop-filter`.
-- Implemented the approved responsive modes: horizontal navigation on large desktop, organized two-row navigation on medium desktop, and expandable navigation on tablet/mobile.
-- The new hero uses typographic and inline-vector composition only. It does not reuse the former school photographs, introduce stock photography, or claim that temporary section anchors are completed pages.
-- The former Phase 01A implementation remains in Git history. Keystone UI Revision 02 is now the implemented public navigation/hero baseline under KSP-013; additional homepage sections remain outside this assignment.
+- Retained the verified Phase 01B header, hero, navigation, mobile focus management, `/` route, Inertia layout mapping, and `/login` integration.
+- Added the approved homepage sections in order: Our School, Academics, Digital Learning, Student Life, Campus, News & Events, Admissions, and Alumni.
+- Replaced placeholder chapter blocks with the complete approved sections while keeping truthful planned-feature language and empty public news/event states.
+- Installed the official 311 × 328 RGBA crest at `public/media/branding/keystone-crest.png` without alteration. Its SHA-256 is `E3FCE95E11A6E568EF5ACEAC3A8D49D1EC559DA7C97FB6771873B32ABA4FC53C`.
+- Replaced standalone brand-placeholder K marks in the header, hero, Digital Learning reader, News illustration, Admissions illustration, and footer with the official crest.
+- Replaced the historical oversized footer with the supplied compact, sharp-edged frosted-glass footer. It renders once through `PublicLayout` and preserves the motto, copyright, in-page navigation, `/login`, and back-to-top link.
+- Added exactly one 34-second News & Events marquee with two-sided fade, hover/focus pause, reduced-motion stop, accessible one-time description, hidden duplicate groups, and an opaque fallback.
+- Added no campus/student photographs, stock images, routes, dependencies, backend code, authentication changes, migrations, or database schemas.
 
-## Phase 01B verification
+## Phase 01L.4 verification
 
-| Check                             | Result                                                                                                                                  |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Targeted Vite+ formatting/lint    | Passed for all five integrated public files; no warnings or lint errors.                                                                |
-| `npm run types:check`             | Passed with no TypeScript errors.                                                                                                       |
-| `npm run build`                   | Passed; 3,586 modules transformed and production assets generated in 9.38 seconds. The optional `fontaine` notice remains non-blocking. |
-| `PublicHomepageTest`              | Passed: 3 tests / 21 assertions.                                                                                                        |
-| 1440 × 900 browser QA             | Passed: horizontal navigation, two-column hero, glass treatment, Lora/DM Sans, no overflow.                                             |
-| 1200 × 900 browser QA             | Passed: intended two-row navigation and no overflow.                                                                                    |
-| 768 × 900 browser QA              | Passed: expandable glass menu, focus trap, Escape close/focus return, anchor navigation, no overflow.                                   |
-| 390 × 844 browser QA              | Passed: single-column hero, menu mode, interactive learning-state update, no overflow.                                                  |
-| Reduced motion and glass fallback | Verified in CSS; live browser confirmed the supported glass path. Runtime reduced-motion emulation was not available.                   |
-| Authentication regression         | Passed: `/login` loads the existing email/password, remember-me, passkey, reset-password, and registration controls.                    |
+| Check                             | Result                                                                                                                                         |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Package integrity                 | Passed: every supplied file matched `SHA256SUMS.txt`; the copied crest hash matches the package exactly.                                       |
+| Targeted Vite+ formatting/lint    | Passed for all 22 integrated Vue/CSS files; no warnings or lint errors.                                                                        |
+| `npm run types:check`             | Passed with no TypeScript errors.                                                                                                              |
+| `npm run build`                   | Passed: 3,609 modules transformed and production assets generated in 7.80 seconds. The optional `fontaine` notice remains non-blocking.        |
+| `composer test` with Herd PHP 8.5 | Passed: Pint, PHPStan with zero errors, and 44 Pest tests / 163 assertions.                                                                    |
+| 1440 × 900 browser QA             | Passed: complete section order, official crest, single marquee, compact 384px footer, sharp glass shell, interactions, fonts, and no overflow. |
+| 1200 × 900 browser QA             | Passed: intended two-row navigation, complete content, sharp footer, and no overflow.                                                          |
+| 768 × 900 browser QA              | Passed: expandable glass menu, focus trap, Escape close/focus return, anchor navigation, and no overflow.                                      |
+| 390 × 844 browser QA              | Passed: hero, Academics, reader, marquee, full section stack, compact 604px footer, official crest, and no overflow.                           |
+| 320 × 800 browser QA              | Passed: no horizontal overflow, no duplicate IDs, correct section order, and readable responsive footer/navigation.                            |
+| Motion/glass fallbacks            | Passed: reduced-motion rules, marquee hover/focus pause, two-sided mask, and no-`backdrop-filter` fallbacks verified.                          |
+| Authentication regression         | Passed: `/login` loaded the existing email/password, remember-me, passkey, reset-password, and registration controls with no console errors.   |
 
-Repository-wide `npm run check` is not recorded as passed for this assignment because it also scans the untracked, user-supplied extracted integration reference folder, whose source copies are not project-formatted. The targeted check of the five integrated project files passed; the source ZIP and extracted reference folder were preserved unchanged and remain untracked.
+Repository-wide `npm run check` is not recorded as passed because Vite+ also scans the untracked user-supplied extracted integration packages. It stopped on malformed preview-only HTML in `Keystone_Phase01L4_Final_Frontend_For_Codex/preview/Keystone_Homepage_FINAL_01L4.html` (`</br>`). The 22 integrated application files passed the targeted formatter/linter; the untracked package source was preserved unchanged.
 
 ## Installed baseline
 
@@ -43,11 +48,11 @@ Repository-wide `npm run check` is not recorded as passed for this assignment be
 
 ## Status distinction
 
-- **Implemented functionality:** The Phase 01A homepage and public-site foundation remain in the repository.
-- **Verified technical functionality:** The implementation checks recorded below apply to implementation commit `37d33e78f94313fdebaa593721aed27eeec6594b`.
-- **Approved visual design:** None for the replacement homepage. The Phase 01A visual direction was rejected after implementation.
+- **Implemented functionality:** The Phase 01L.4 complete public homepage is integrated; Phase 01A remains preserved in Git history.
+- **Verified technical functionality:** Phase 01L.4 verification is recorded above; the implementation commit is recorded in `CODEX_HANDOFF.md` after commit creation.
+- **Approved visual design:** Phase 01L.4 is the approved homepage integration baseline under KSP-014.
 - **Superseded requirement:** KSP-009's requirement to build from the previously supplied school photography is superseded by KSP-011.
-- **Replacement homepage:** Not designed, approved, or implemented.
+- **Replacement homepage:** Integrated and technically verified, pending final visual review rather than production-readiness approval.
 
 ## Historical Phase 01A implementation
 
@@ -127,9 +132,10 @@ These results belong to the verified Phase 01A implementation commit `37d33e78f9
 
 ## Explicitly not implemented
 
-- final production crest, approved school video, or student photography;
-- approved replacement-homepage content, user-experience specification, design concept, components, motion, or visual assets;
+- a higher-resolution replacement for the supplied official crest, approved school video, or approved campus/student photography;
+- additional public pages beyond the homepage;
 - live admissions application, dates, fees, requirements, contact details, or social links;
+- published school news, event records, alumni profiles, testimonials, or verified facilities claims;
 - approved fee amounts, payment terms, discounts, availability, or an online payment flow;
 - student, parent, teacher, administrative, alumni, library, quiz, or CBT portals;
 - school business-domain database tables;
@@ -138,4 +144,4 @@ These results belong to the verified Phase 01A implementation commit `37d33e78f9
 
 ## Next approved task
 
-Stop after the Phase 01B navigation-and-hero integration for architectural and visual review. Do not implement additional homepage sections, public pages, backend modules, portals, business schemas, or the offline-examination engine until a separate scope is approved.
+Stop after the Phase 01L.4 homepage integration for final visual review. Do not implement additional public pages, backend modules, portals, business schemas, or the offline-examination engine until a separate scope is approved.

@@ -88,9 +88,14 @@ onBeforeUnmount(() => {
                 aria-label="Keystone British Schools — home"
                 @click="closeMenu"
             >
-                <span class="kp-brand__symbol" aria-hidden="true"
-                    >K<span class="kp-brand__period">.</span></span
-                >
+                <span class="kp-brand__symbol" aria-hidden="true">
+                    <img
+                        src="/media/branding/keystone-crest.png"
+                        alt=""
+                        width="311"
+                        height="328"
+                    />
+                </span>
                 <span class="kp-brand__type"
                     ><strong>Keystone</strong><span>BRITISH SCHOOLS</span></span
                 >

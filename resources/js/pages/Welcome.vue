@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
+import AcademicsSection from '@/components/public/AcademicsSection.vue';
+import AdmissionsJourneySection from '@/components/public/AdmissionsJourneySection.vue';
+import AlumniLegacySection from '@/components/public/AlumniLegacySection.vue';
+import CampusSpacesSection from '@/components/public/CampusSpacesSection.vue';
+import DigitalLearningSection from '@/components/public/DigitalLearningSection.vue';
+import NewsEventsSection from '@/components/public/NewsEventsSection.vue';
+import OurSchoolSection from '@/components/public/OurSchoolSection.vue';
+import StudentLifeSection from '@/components/public/StudentLifeSection.vue';
 
 const ideas = [
     {
@@ -42,44 +50,6 @@ function moveField(event: MouseEvent) {
 function resetField() {
     pointer.value = { x: 0, y: 0 };
 }
-const chapters = [
-    {
-        id: 'the-school',
-        index: '01',
-        label: 'The School',
-        note: 'A foundation built around purpose.',
-    },
-    {
-        id: 'academics',
-        index: '02',
-        label: 'Academics',
-        note: 'Learning that encourages discovery.',
-    },
-    {
-        id: 'student-life',
-        index: '03',
-        label: 'Student Life',
-        note: 'More than a classroom experience.',
-    },
-    {
-        id: 'admissions',
-        index: '04',
-        label: 'Admissions',
-        note: 'Where a new chapter begins.',
-    },
-    {
-        id: 'news-events',
-        index: '05',
-        label: 'News & Events',
-        note: 'Stories from our school community.',
-    },
-    {
-        id: 'alumni',
-        index: '06',
-        label: 'Alumni',
-        note: 'A connection beyond graduation.',
-    },
-];
 </script>
 
 <template>
@@ -195,9 +165,14 @@ const chapters = [
                         fill="#F5A56A"
                     />
                 </svg>
-                <span class="kp-field__core" aria-hidden="true"
-                    ><span>k</span><i>✳</i></span
-                >
+                <span class="kp-field__core" aria-hidden="true">
+                    <img
+                        src="/media/branding/keystone-crest.png"
+                        alt=""
+                        width="311"
+                        height="328"
+                    />
+                </span>
                 <button
                     class="kp-field__node kp-field__node--one"
                     type="button"
@@ -263,35 +238,16 @@ const chapters = [
         </div>
     </section>
 
-    <section class="kp-chapters" aria-labelledby="kp-chapters-title">
-        <div class="kp-chapters__heading">
-            <p class="kp-eyebrow">
-                A SCHOOL OF MANY POSSIBILITIES
-                <span class="kp-eyebrow__slash">/</span> 01—06
-            </p>
-            <h2 id="kp-chapters-title">Find your<br /><em>way in.</em></h2>
-            <p>
-                Every journey through Keystone begins somewhere. Choose what
-                matters to you.
-            </p>
-        </div>
-        <div class="kp-chapters__directory">
-            <div
-                v-for="chapter in chapters"
-                :id="chapter.id"
-                :key="chapter.id"
-                class="kp-chapter"
-                tabindex="-1"
-            >
-                <span class="kp-chapter__index">{{ chapter.index }}</span>
-                <div>
-                    <h3>{{ chapter.label }}</h3>
-                    <p>{{ chapter.note }}</p>
-                </div>
-                <span class="kp-chapter__arrow" aria-hidden="true">↗</span>
-            </div>
-        </div>
-    </section>
+    <OurSchoolSection />
+    <AcademicsSection />
+    <DigitalLearningSection />
+    <StudentLifeSection />
+    <CampusSpacesSection />
+    <NewsEventsSection />
+    <AdmissionsJourneySection />
+    <AlumniLegacySection />
 </template>
 
 <style src="../../css/keystone-public.css"></style>
+<style src="../../css/keystone-public-refinements.css"></style>
+<style src="../../css/keystone-brand-refinements.css"></style>

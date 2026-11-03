@@ -19,7 +19,7 @@ class PublicHomepageTest extends TestCase
         $this->get(route('login'))->assertOk();
     }
 
-    public function test_approved_public_media_assets_are_present(): void
+    public function test_historical_public_media_assets_remain_present(): void
     {
         $assets = [
             'campus-courtyard-portrait.webp',
@@ -35,5 +35,17 @@ class PublicHomepageTest extends TestCase
                 public_path("media/keystone/{$asset}"),
             );
         }
+    }
+
+    public function test_official_public_crest_is_present(): void
+    {
+        $crestPath = public_path('media/branding/keystone-crest.png');
+
+        $this->assertFileIsReadable($crestPath);
+
+        [$width, $height, $type] = getimagesize($crestPath);
+
+        $this->assertSame([311, 328], [$width, $height]);
+        $this->assertSame(IMAGETYPE_PNG, $type);
     }
 }

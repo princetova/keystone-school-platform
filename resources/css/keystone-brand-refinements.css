@@ -1,0 +1,39 @@
+/* Phase 01L.4 — official Keystone crest; PUBLIC SITE ONLY.
+   Import after keystone-public.css in the existing public layout/component.
+   Replace the K markup in PublicHeader.vue and Welcome.vue as documented.
+   Preserve native original file: public/media/branding/keystone-crest.png. */
+.kp-site .kp-brand__symbol {
+    background: transparent;
+    padding: 0;
+    width: 52px;
+    height: 54px;
+    flex: none;
+}
+.kp-site .kp-brand__symbol img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.kp-site .kp-field__core {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.kp-site .kp-field__core > img {
+    display: block;
+    object-fit: contain;
+    width: 73%;
+    height: 78%;
+    filter: drop-shadow(0 8px 15px #00112655);
+}
+@media (max-width: 600px) {
+    .kp-site .kp-brand__symbol {
+        width: 44px;
+        height: 47px;
+    }
+    .kp-site .kp-field__core > img {
+        width: 69%;
+        height: 73%;
+    }
+}
