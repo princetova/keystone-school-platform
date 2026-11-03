@@ -1,10 +1,35 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-11-02
+Last verified: 2026-11-03
 
-Current phase: Architecture governance alignment after Phase 01A
+Current phase: Phase 01B approved public UI integration
 
-Phase status: Documentation update approved; Phase 01A remains technically verified historical work, but its visual direction is rejected
+Phase status: Keystone UI Revision 02 navigation and hero integrated and technically verified; awaiting visual review
+
+## Current Phase 01B implementation
+
+- Integrated the approved `Welcome.vue`, `PublicHeader.vue`, `PublicFooter.vue`, `PublicLayout.vue`, and isolated `keystone-public.css` files without changing routes, authentication, dependencies, shared UI primitives, or backend code.
+- Preserved Lora Bold and DM Sans, the approved navigation labels, targeted glassmorphism, keyboard-operable mobile navigation, reduced-motion rules, and solid fallbacks for browsers without `backdrop-filter`.
+- Implemented the approved responsive modes: horizontal navigation on large desktop, organized two-row navigation on medium desktop, and expandable navigation on tablet/mobile.
+- The new hero uses typographic and inline-vector composition only. It does not reuse the former school photographs, introduce stock photography, or claim that temporary section anchors are completed pages.
+- The former Phase 01A implementation remains in Git history. Keystone UI Revision 02 is now the implemented public navigation/hero baseline under KSP-013; additional homepage sections remain outside this assignment.
+
+## Phase 01B verification
+
+| Check                             | Result                                                                                                                                  |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Targeted Vite+ formatting/lint    | Passed for all five integrated public files; no warnings or lint errors.                                                                |
+| `npm run types:check`             | Passed with no TypeScript errors.                                                                                                       |
+| `npm run build`                   | Passed; 3,586 modules transformed and production assets generated in 9.38 seconds. The optional `fontaine` notice remains non-blocking. |
+| `PublicHomepageTest`              | Passed: 3 tests / 21 assertions.                                                                                                        |
+| 1440 × 900 browser QA             | Passed: horizontal navigation, two-column hero, glass treatment, Lora/DM Sans, no overflow.                                             |
+| 1200 × 900 browser QA             | Passed: intended two-row navigation and no overflow.                                                                                    |
+| 768 × 900 browser QA              | Passed: expandable glass menu, focus trap, Escape close/focus return, anchor navigation, no overflow.                                   |
+| 390 × 844 browser QA              | Passed: single-column hero, menu mode, interactive learning-state update, no overflow.                                                  |
+| Reduced motion and glass fallback | Verified in CSS; live browser confirmed the supported glass path. Runtime reduced-motion emulation was not available.                   |
+| Authentication regression         | Passed: `/login` loads the existing email/password, remember-me, passkey, reset-password, and registration controls.                    |
+
+Repository-wide `npm run check` is not recorded as passed for this assignment because it also scans the untracked, user-supplied extracted integration reference folder, whose source copies are not project-formatted. The targeted check of the five integrated project files passed; the source ZIP and extracted reference folder were preserved unchanged and remain untracked.
 
 ## Installed baseline
 
@@ -113,4 +138,4 @@ These results belong to the verified Phase 01A implementation commit `37d33e78f9
 
 ## Next approved task
 
-Stop after the architecture-governance documentation milestone. Do not begin the replacement homepage redesign, remove the historical homepage, reuse the previous photographs, implement a portal, create a business schema, or start an offline-examination engine until a separate scope is approved.
+Stop after the Phase 01B navigation-and-hero integration for architectural and visual review. Do not implement additional homepage sections, public pages, backend modules, portals, business schemas, or the offline-examination engine until a separate scope is approved.
