@@ -8,13 +8,41 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `860cf9e622ffc2bb46b535294192bcd06b2045f2`.
+Repository HEAD inspected at assignment start: `56791aa848a7c1320ae1eda28798e5aebc011e44` (`Update Phase 01B integration handoff`).
 
-Latest verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58` (`Integrate approved Phase 01B public UI`).
+Latest verified implementation commit: `1134e02c3ca66cc919f061956418b7ad7c8a65f4` (`Integrate final Phase 01L.4 homepage`).
 
 Latest architecture-documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 01L.4 final homepage integration
+
+Verified implementation commit: `1134e02c3ca66cc919f061956418b7ad7c8a65f4`.
+
+- Integrated the complete approved homepage after preserving the Phase 01B header, hero, navigation, mobile focus management, `/` route, `PublicLayout`, and `/login` behavior.
+- Added Our School, Academics, Digital Learning, Student Life, Campus, News & Events, Admissions, and Alumni in the approved order.
+- Installed the official user-supplied crest at `public/media/branding/keystone-crest.png`. It remains byte-identical to the package: 311 × 328 RGBA PNG, SHA-256 `E3FCE95E11A6E568EF5ACEAC3A8D49D1EC559DA7C97FB6771873B32ABA4FC53C`.
+- Replaced standalone K brand placeholders with the crest while preserving normal text labels such as `K / 06`.
+- Replaced the oversized historical footer with one compact, sharp-edged frosted-glass footer containing the official crest, motto, grouped section links, `/login`, copyright, and back-to-top control.
+- Added exactly one News & Events marquee with a 34-second cycle, gradual fades at both ends, hover/focus pause, reduced-motion stop, screen-reader-safe duplicated content, and an opaque fallback.
+- Preserved truthful empty states for public news/events and planned-feature language. No school photographs, stock photography, routes, dependencies, backend systems, authentication, database schema, or unrelated component changed.
+
+### Phase 01L.4 verification
+
+- Package `SHA256SUMS.txt` passed before integration.
+- Targeted Vite+ format/lint passed for 22 integrated Vue/CSS files with no warnings or lint errors.
+- `npm run types:check` passed.
+- `npm run build` passed: 3,609 modules transformed in 7.80 seconds; the optional `fontaine` notice remains non-blocking.
+- Full `composer test` under Herd PHP 8.5 passed Pint, PHPStan with zero errors, and 44 Pest tests / 163 assertions.
+- Browser QA passed at 1440, 1200, 768, 390, and 320 CSS px with no horizontal overflow or duplicate IDs.
+- Header desktop/two-row/mobile modes, mobile focus trapping and Escape return, all header section anchors, hero state controls, Academics selector/graph control, Digital Learning pagination, truthful empty states, and `/login` passed.
+- Six crest placements resolved to the supplied 311 × 328 source without distortion; no former campus/student image was referenced.
+- Desktop footer measured 384px high and mobile footer 604px, with one render, `border-radius: 0`, live `blur(21px) saturate(1.25)` glass, and the approved compact content.
+- One marquee rendered with a 34-second track and a `0–10% / 90–100%` two-sided fade mask. Hover/focus pause, reduced-motion stop, and solid fallback rules are present.
+- Browser console inspection recorded no application warnings or errors. `/` and `/login` returned operational pages.
+- Before/after desktop and mobile captures were recorded during browser QA for visual comparison.
+- Repository-wide `npm run check` is not claimed as passed: it scans untracked extracted package source and stopped on the package's malformed preview-only `</br>` tag. Integrated project files pass the targeted formatter/linter; the source package remains unmodified.
 
 ## Phase 01B approved UI integration
 
@@ -91,28 +119,28 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 
 ## Outstanding issues and cautions
 
-- Keystone UI Revision 02 is approved and integrated for the public navigation and hero only. Remaining homepage sections and public pages are not yet approved or implemented.
+- Phase 01L.4 is integrated for the complete homepage and awaits final visual approval. Additional public pages are not approved or implemented.
 - The former Phase 01A visual direction is rejected even though its implementation remains technically functional and preserved in Git.
 - Previously supplied school photographs must not be reused for the replacement design without explicit authorization; do not substitute generic stock photography automatically.
-- The extracted crest is a low-resolution temporary reference, not the final production logo.
-- No approved school video, student photography, admissions details, contact details, or social links have been supplied.
+- The official supplied crest is approved and integrated at 311 × 328 pixels. Replace it later only with a school-approved higher-resolution source.
+- No approved school video, campus/student photography, admissions details, contact details, or social links have been supplied.
 - The build's optional `fontaine` notice is non-blocking.
+- Repository-wide `npm run check` continues to scan untracked extracted package folders and currently stops on the Phase 01L.4 preview-only malformed `</br>` tag. Do not edit the user-supplied package merely to satisfy the repository-wide scan.
 - The generated starter authentication is not the final school access model.
-- The 21st MCP is configured but `API_KEY_21ST` is not available in this environment. The fee section is an original Vue adaptation of the public [Scalable Pricing Table](https://docs.21st.dev/%40shadcnspace/components/pricing-02) pattern, not MCP-generated code.
-- The fee section is a disclosure structure only. No fee amounts, payment terms, discounts, availability, or payment workflow are approved or implemented.
+- No fee amounts, payment terms, discounts, availability, or payment workflow are approved or implemented. The historical Phase 01A fee work is not rendered by the Phase 01L.4 homepage.
 - Final production database, identity/authorization architecture, module boundaries, and offline-exam implementation remain undecided.
-- The user-supplied asset repack and Phase 01B integration ZIP/extracted folder remain untracked and must not be deleted or committed without explicit instruction.
+- The user-supplied asset repack, Phase 01B package, Phase 01L.1 review ZIP, Phase 01L.4 ZIP/extracted folder, and unrelated `BATCH-removebg-preview.png` files remain untracked and must not be deleted or committed without explicit instruction.
 
 ## Next approved task
 
-Stop after the Phase 01B navigation-and-hero integration for architectural and visual review. Do not implement additional homepage sections, public pages, portals, school business schemas, or the offline-examination engine without a new approved scope.
+Stop after the Phase 01L.4 homepage integration for final visual review. Do not implement additional public pages, portals, school business schemas, or the offline-examination engine without a new approved scope.
 
 ## Startup checklist for the next session
 
 1. Read `AGENTS.md` and `docs/DEVELOPMENT_CONTRACT.md` first, followed by the remaining files in `docs/`.
-2. Inspect the current Git HEAD and compare it with verified implementation commit `37d33e78f94313fdebaa593721aed27eeec6594b` and architecture-documentation milestone `5245ef1`.
-3. Ignore and preserve `KEYSTONE_Phase01_Approved_Assets_REPACK/` and its ZIP unless the user explicitly changes their status.
+2. Inspect the current Git HEAD and compare it with the latest verified Phase 01L.4 implementation commit recorded near the top of this handoff.
+3. Ignore and preserve all user-supplied ZIPs, extracted package folders, and unrelated untracked branding files unless the user explicitly changes their status.
 4. Use `C:\Users\HP\.config\herd\bin\php85\php.exe` when PHP 8.5 is not otherwise resolved.
 5. Recheck the canonical Herd host before starting a preview; use `php artisan serve` only as a temporary fallback.
 6. Treat the planning documents as non-authoritative until their decisions are separately accepted.
-7. Wait for a separately approved task before changing the historical Phase 01A implementation or starting the replacement homepage.
+7. Wait for final Phase 01L.4 visual review and a separately approved task before implementing another public page or portal.
