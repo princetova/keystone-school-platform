@@ -1,6 +1,6 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-11-02
+Handoff prepared: 2026-11-03
 
 Current branch: `main`
 
@@ -8,11 +8,34 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `777e0f8dfc3329c76a5c74eee372e0e7fcf99c77` (`Update pricing table handoff`).
+Repository HEAD inspected at assignment start: `860cf9e622ffc2bb46b535294192bcd06b2045f2`.
 
-Latest verified implementation commit: `37d33e78f94313fdebaa593721aed27eeec6594b` (`Add public fee transparency table`).
+Latest verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58` (`Integrate approved Phase 01B public UI`).
 
 Latest architecture-documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
+
+Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 01B approved UI integration
+
+- Replaced only the approved public-facing Vue files and added the isolated public stylesheet: `Welcome.vue`, `PublicHeader.vue`, `PublicFooter.vue`, `PublicLayout.vue`, and `keystone-public.css`.
+- Preserved the `/` Inertia route, `/login`, starter authentication, dependencies, shared UI primitives, backend code, and the historical assets.
+- Preserved Lora Bold, DM Sans, targeted glassmorphism with opaque fallbacks, responsive navigation modes, keyboard focus management, reduced-motion CSS, and the approved navigation labels.
+- No former school photograph or generic stock photograph is referenced by the integrated files.
+- The public section anchors are temporary destinations only. No additional public pages or homepage sections were implemented.
+
+### Phase 01B verification
+
+- Targeted Vite+ formatting and lint passed for all five integrated project files.
+- `npm run types:check` passed.
+- `npm run build` passed: 3,586 modules transformed in 9.38 seconds; the optional `fontaine` notice remains non-blocking.
+- `PublicHomepageTest` passed: 3 tests / 21 assertions.
+- Browser QA passed at 1440 × 900, 1200 × 900, 768 × 900, and 390 × 844 with no horizontal overflow.
+- Large desktop horizontal navigation, medium desktop two-row navigation, and tablet/mobile expandable navigation behaved as specified.
+- Mobile keyboard focus trapping, Escape close/focus return, anchor navigation, and the interactive learning-state control passed.
+- Live glassmorphism was confirmed in the review browser; reduced-motion and no-`backdrop-filter` fallback rules were verified in CSS. Runtime reduced-motion emulation was unavailable.
+- `/login` loaded the existing authentication controls successfully.
+- Repository-wide `npm run check` also scans the untracked extracted reference package, so it is not claimed as passing. The targeted check of the five integrated project files passed, and the untracked source copy was not modified.
 
 ## Verified implementation state
 
@@ -68,7 +91,7 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 
 ## Outstanding issues and cautions
 
-- The replacement homepage does not yet have an approved content and user-experience specification, visual concept, component design, motion specification, or asset plan.
+- Keystone UI Revision 02 is approved and integrated for the public navigation and hero only. Remaining homepage sections and public pages are not yet approved or implemented.
 - The former Phase 01A visual direction is rejected even though its implementation remains technically functional and preserved in Git.
 - Previously supplied school photographs must not be reused for the replacement design without explicit authorization; do not substitute generic stock photography automatically.
 - The extracted crest is a low-resolution temporary reference, not the final production logo.
@@ -78,11 +101,11 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 - The 21st MCP is configured but `API_KEY_21ST` is not available in this environment. The fee section is an original Vue adaptation of the public [Scalable Pricing Table](https://docs.21st.dev/%40shadcnspace/components/pricing-02) pattern, not MCP-generated code.
 - The fee section is a disclosure structure only. No fee amounts, payment terms, discounts, availability, or payment workflow are approved or implemented.
 - Final production database, identity/authorization architecture, module boundaries, and offline-exam implementation remain undecided.
-- The user-supplied repack folder and ZIP remain untracked and must not be deleted or committed without explicit instruction.
+- The user-supplied asset repack and Phase 01B integration ZIP/extracted folder remain untracked and must not be deleted or committed without explicit instruction.
 
 ## Next approved task
 
-Stop after the documentation milestone. Do not begin the replacement homepage redesign, remove the historical homepage, reuse the previous photographs, implement another public page or portal, create a school business schema, or begin the offline-examination engine without a new approved scope.
+Stop after the Phase 01B navigation-and-hero integration for architectural and visual review. Do not implement additional homepage sections, public pages, portals, school business schemas, or the offline-examination engine without a new approved scope.
 
 ## Startup checklist for the next session
 
