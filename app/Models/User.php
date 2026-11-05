@@ -23,6 +23,8 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string $password
  * @property bool $can_issue_student_activations
  * @property bool $can_manage_academic_enrollment
+ * @property bool $can_provision_teacher_accounts
+ * @property bool $can_manage_teaching_assignments
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
  * @property CarbonInterface|null $two_factor_confirmed_at
@@ -49,6 +51,12 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->hasOne(GuardianRecord::class);
     }
 
+    /** @return HasOne<TeacherRecord, $this> */
+    public function teacherRecord(): HasOne
+    {
+        return $this->hasOne(TeacherRecord::class);
+    }
+
     /**
      * Get the attributes that should be cast.
      *
@@ -60,6 +68,8 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'email_verified_at' => 'datetime',
             'can_issue_student_activations' => 'boolean',
             'can_manage_academic_enrollment' => 'boolean',
+            'can_provision_teacher_accounts' => 'boolean',
+            'can_manage_teaching_assignments' => 'boolean',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];

@@ -6,6 +6,10 @@ use App\Http\Controllers\Admissions\ApplicantAccountController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
+use App\Http\Controllers\Teacher\TeacherActivationController;
+use App\Http\Controllers\Teacher\TeacherAdministrationController;
+use App\Http\Controllers\Teacher\TeacherWorkspaceController;
+use App\Http\Controllers\Teacher\TeachingAssignmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -15,6 +19,10 @@ Route::middleware('guest')->group(function () {
         ->name('student.activation.show');
     Route::post('/student/activate/{token}', [StudentActivationController::class, 'activate'])
         ->name('student.activation.activate');
+    Route::get('/teacher/activate/{token}', [TeacherActivationController::class, 'show'])
+        ->name('teacher.activation.show');
+    Route::post('/teacher/activate/{token}', [TeacherActivationController::class, 'activate'])
+        ->name('teacher.activation.activate');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -34,6 +42,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/staff/student-activations', [StudentActivationAdministrationController::class, 'store'])
         ->name('staff.student-activations.store');
 
+    Route::get('/staff/teachers', [TeacherAdministrationController::class, 'index'])
+        ->middleware('can:access-teacher-administration')
+        ->name('staff.teachers.index');
+    Route::post('/staff/teachers', [TeacherAdministrationController::class, 'store'])
+        ->middleware('can:provision-teacher-accounts')
+        ->name('staff.teachers.store');
+    Route::post('/staff/teaching-assignments', [TeachingAssignmentController::class, 'store'])
+        ->middleware('can:manage-teaching-assignments')
+        ->name('staff.teaching-assignments.store');
+    Route::put('/staff/teaching-assignments/{teachingAssignment}', [TeachingAssignmentController::class, 'correct'])
+        ->middleware('can:manage-teaching-assignments')
+        ->name('staff.teaching-assignments.correct');
+    Route::delete('/staff/teaching-assignments/{teachingAssignment}', [TeachingAssignmentController::class, 'revoke'])
+        ->middleware('can:manage-teaching-assignments')
+        ->name('staff.teaching-assignments.revoke');
+
     Route::prefix('/staff/academics')
         ->name('staff.academics.')
         ->middleware('can:manage-academic-enrollment')
@@ -52,6 +76,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/student', StudentWorkspaceController::class)
         ->name('student.portal');
+    Route::get('/teacher', TeacherWorkspaceController::class)
+        ->name('teacher.portal');
 });
 
 require __DIR__.'/settings.php';

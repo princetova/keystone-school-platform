@@ -4,9 +4,13 @@ namespace App\Providers;
 
 use App\Models\GuardianRecord;
 use App\Models\StudentRecord;
+use App\Models\TeacherRecord;
+use App\Models\TeachingAssignment;
 use App\Models\User;
 use App\Policies\GuardianRecordPolicy;
 use App\Policies\StudentRecordPolicy;
+use App\Policies\TeacherRecordPolicy;
+use App\Policies\TeachingAssignmentPolicy;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -31,9 +35,24 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(GuardianRecord::class, GuardianRecordPolicy::class);
         Gate::policy(StudentRecord::class, StudentRecordPolicy::class);
+        Gate::policy(TeacherRecord::class, TeacherRecordPolicy::class);
+        Gate::policy(TeachingAssignment::class, TeachingAssignmentPolicy::class);
         Gate::define(
             'manage-academic-enrollment',
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_academic_enrollment,
+        );
+        Gate::define(
+            'provision-teacher-accounts',
+            fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_provision_teacher_accounts,
+        );
+        Gate::define(
+            'manage-teaching-assignments',
+            fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_teaching_assignments,
+        );
+        Gate::define(
+            'access-teacher-administration',
+            fn (User $user): bool => $user->hasVerifiedEmail()
+                && ($user->can_provision_teacher_accounts || $user->can_manage_teaching_assignments),
         );
         $this->configureDefaults();
     }
