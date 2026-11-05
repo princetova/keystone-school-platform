@@ -1,6 +1,6 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-11-04
+Handoff prepared: 2026-11-05
 
 Current branch: `main`
 
@@ -10,11 +10,37 @@ Local URL: `http://keystone-school-platform.test`
 
 Repository HEAD inspected at assignment start: `6b20189c4aab44114e178d4bba9a7648ecac8eb2` (`Update Phase 01L.4 handoff`).
 
-Latest verified implementation commit: `1134e02c3ca66cc919f061956418b7ad7c8a65f4` (`Integrate final Phase 01L.4 homepage`).
+Latest verified implementation commit: `1ff34adc64016b73c1eb7bb6bf65ca58cbe572bc` (`Build Phase 03B.1 student dashboard foundation`).
 
 Latest architecture-documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 03B.1 Student Dashboard foundation — verified and committed
+
+Phase 03B.1 is implemented, technically verified and committed at `1ff34adc64016b73c1eb7bb6bf65ca58cbe572bc`. Its verified prerequisite milestone is `571fe813cb1879b8f276ad772a7a1479c6070fab`, which records the previously uncommitted Phase 02D through Phase 03A.1 implementation after the complete baseline gate passed.
+
+- `/student` now renders `student/Dashboard` for only the authenticated, verified account linked to the selected owner-scoped `StudentRecord`. The existing policy check remains in force.
+- The page receives only first name, last name, full name, registration number, admission section/year, typed academic-context availability, typed overview availability and an optional status message. Email and parent phone are not exposed.
+- The dashboard shows real identity plus explicit `not_assigned`, `not_available` and `not_connected` states. It does not infer grade or session and does not fabricate subjects, assignments, activities, examinations, results, books, questions or progress.
+- Navigation includes the approved Student Portal areas. Missing pages are not linked; planned items are labelled, while examinations, library and practice point only to truthful same-page status sections.
+- Existing profile, logout, Fortify login, applicant registration, activation, registration-number login, passkeys, MFA and recovery remain intact.
+- The responsive UI uses the official crest, Lora headings, DM Sans interface text, sharp edges, selective glass, visible focus, accessible mobile drawer behavior, restrained reveals and reduced-motion final states.
+- No route, migration, schema, dependency, homepage or authentication architecture was changed. The former `PortalEntry.vue` is preserved in Git history and replaced by `Dashboard.vue`.
+
+### Phase 03B.1 verification
+
+- Focused dashboard authorization: 5 Pest tests / 75 assertions passed.
+- Focused activation plus dashboard: 15 Pest tests / 277 assertions passed.
+- Complete `composer test`: Pint passed, PHPStan reported zero errors, and 97 Pest tests / 603 assertions passed.
+- Targeted Vite+ check passed; `npm run types:check` passed.
+- Production build passed with 3,625 modules transformed in 16.94 seconds; optional `fontaine` notice only.
+- `/student` retains `web`, `auth` and `verified` middleware; all existing migrations report `Ran`; no Phase 03B.1 migration exists.
+- Authenticated browser QA passed at 320, 375, 390, 768 and 1440 CSS pixels with no horizontal overflow or duplicate IDs, complete reveal states, glass, correct dashboard fonts, drawer open/Escape/focus return and reduced-motion final state.
+- The temporary QA account and linked record were removed and verified absent. Captures and machine-readable results are under `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\phase03b1-qa\captures`.
+- Repository-wide `npm run check` remains blocked by the preserved untracked malformed Phase 01L.4 preview. The scoped Phase 03B.1 check passes; no package source was edited.
+
+Full evidence and exact file boundaries are in `docs/PHASE_03B1_STUDENT_DASHBOARD_RESULT.md`.
 
 ## Phase 03A.1 student identity refinement — verified working tree
 

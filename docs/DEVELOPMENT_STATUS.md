@@ -2,9 +2,36 @@
 
 Last verified: 2026-11-05
 
-Current phase: Phase 03A.1 student registration numbers and identity refinement
+Current phase: Phase 03B.1 Student Dashboard foundation
 
-Phase status: Integrated and technically verified in the working tree; not committed
+Phase status: Integrated, technically verified and committed at `1ff34adc64016b73c1eb7bb6bf65ca58cbe572bc`
+
+## Phase 03B.1 Student Dashboard foundation
+
+- Replaced the minimal Student Portal entry with a functioning, policy-protected dashboard at `/student` while preserving the existing route, Fortify authentication and `StudentRecordPolicy` boundary.
+- Added responsive desktop navigation and an accessible mobile/tablet drawer for Dashboard, My Academics, Examinations, Assignments, Keystone Library, Practice Centre, My Results and My Profile.
+- Rendered only the signed-in student's authorized identity. Grade, academic session, subjects, assignments and activity use explicit unavailable/not-connected states because no approved data source exists.
+- Added honest future-entry sections for examinations, library and practice without creating routes, fake academic data, a CBT engine, books, questions or progress.
+- Preserved profile, logout, passkeys, MFA, recovery, admissions, activation, the public homepage and the existing technology stack.
+- Added Lora/DM Sans, the official crest, sharp editorial layouts, selective glass, visible focus, restrained scroll reveals and a reduced-motion final-state fallback.
+- No migration or database schema change was introduced.
+
+### Phase 03B.1 verification
+
+| Check                        | Result                                                                                                                                                                                                                |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Verified prerequisite commit | `571fe813cb1879b8f276ad772a7a1479c6070fab` records the reverified Phase 02D through Phase 03A.1 baseline.                                                                                                             |
+| Implementation commit        | `1ff34adc64016b73c1eb7bb6bf65ca58cbe572bc` (`Build Phase 03B.1 student dashboard foundation`).                                                                                                                        |
+| Focused Pest                 | Passed: dashboard authorization 5 tests / 75 assertions; activation plus dashboard 15 tests / 277 assertions.                                                                                                         |
+| Complete `composer test`     | Passed under Herd PHP 8.5: Pint passed, PHPStan reported zero errors, and 97 Pest tests / 603 assertions passed.                                                                                                      |
+| Targeted Vite+ check         | Passed: both Phase 03B.1 frontend files are formatted; the Vue source has no warnings or lint errors.                                                                                                                 |
+| `npm run types:check`        | Passed with no Vue/TypeScript errors.                                                                                                                                                                                 |
+| `npm run build`              | Passed: 3,625 modules transformed in 16.94 seconds; optional `fontaine` notice only.                                                                                                                                  |
+| Route/migrations             | `/student` retains `web`, `auth`, `verified`; all existing migrations report `Ran`; no Phase 03B.1 migration was added.                                                                                               |
+| Responsive QA                | Passed at 320, 375, 390, 768 and 1440 CSS pixels with no horizontal overflow or duplicate IDs, complete reveal states, visible glass, Lora/DM Sans, mobile drawer/Escape/focus return and reduced-motion final state. |
+| QA cleanup                   | Passed: the uniquely named temporary QA user and linked student record were removed and verified absent.                                                                                                              |
+
+Full evidence is in `docs/PHASE_03B1_STUDENT_DASHBOARD_RESULT.md`.
 
 ## Phase 03A.1 student identity refinement
 
@@ -17,18 +44,18 @@ Phase status: Integrated and technically verified in the working tree; not commi
 
 ### Phase 03A.1 verification
 
-| Check | Result |
-| --- | --- |
-| Baseline/worktrees | Passed: the uncommitted Phase 02D/03A implementation was present in the intended `main` worktree at repository HEAD `6b20189c4aab44114e178d4bba9a7648ecac8eb2`; the secondary download worktree was not used. |
-| Migration review | Passed: `migrate --pretend` showed only the registration sequence table, nullable identity columns for legacy-record preservation, unique indexes, guardian records, and revocable guardian links. |
-| Local migration | Passed: both Phase 03A.1 migrations ran as SQLite batch 4 and report `Ran`. The local database contained zero student records before migration, so no legacy backfill was required. |
-| Targeted Pest | Passed: 35 tests / 292 assertions, including a real two-process SQLite allocation producing distinct `0001` and `0002` numbers. |
-| Complete `composer test` | Passed under the verified PHP 8.5.12 runtime: Pint passed, PHPStan reported zero errors, and 96 Pest tests / 559 assertions passed. |
-| Targeted Vite+ check | Passed after repository formatting was applied to the six changed Vue/CSS files; no warnings or lint errors in the five analyzed frontend source files. |
-| `npm run types:check` | Passed with no Vue/TypeScript errors. |
-| `npm run build` | Passed: 3,625 modules transformed in 19.59 seconds; the existing optional `fontaine` notice remains non-blocking. |
-| Responsive browser QA | Passed at 375, 768, 844 × 390 landscape, and 1440 CSS pixels using the live PHP 8.5 server. Staff issuance, first-time activation, Student Portal entry, and registration-number login completed without page-level horizontal overflow; the official crest and expected identity text were present. |
-| QA cleanup | Passed: the disposable Phase 03A.1 issuer and student users, record, credential, events, and sequence were removed. One unrelated pre-existing local user was preserved. |
+| Check                    | Result                                                                                                                                                                                                                                                                                               |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Baseline/worktrees       | Passed: the uncommitted Phase 02D/03A implementation was present in the intended `main` worktree at repository HEAD `6b20189c4aab44114e178d4bba9a7648ecac8eb2`; the secondary download worktree was not used.                                                                                        |
+| Migration review         | Passed: `migrate --pretend` showed only the registration sequence table, nullable identity columns for legacy-record preservation, unique indexes, guardian records, and revocable guardian links.                                                                                                   |
+| Local migration          | Passed: both Phase 03A.1 migrations ran as SQLite batch 4 and report `Ran`. The local database contained zero student records before migration, so no legacy backfill was required.                                                                                                                  |
+| Targeted Pest            | Passed: 35 tests / 292 assertions, including a real two-process SQLite allocation producing distinct `0001` and `0002` numbers.                                                                                                                                                                      |
+| Complete `composer test` | Passed under the verified PHP 8.5.12 runtime: Pint passed, PHPStan reported zero errors, and 96 Pest tests / 559 assertions passed.                                                                                                                                                                  |
+| Targeted Vite+ check     | Passed after repository formatting was applied to the six changed Vue/CSS files; no warnings or lint errors in the five analyzed frontend source files.                                                                                                                                              |
+| `npm run types:check`    | Passed with no Vue/TypeScript errors.                                                                                                                                                                                                                                                                |
+| `npm run build`          | Passed: 3,625 modules transformed in 19.59 seconds; the existing optional `fontaine` notice remains non-blocking.                                                                                                                                                                                    |
+| Responsive browser QA    | Passed at 375, 768, 844 × 390 landscape, and 1440 CSS pixels using the live PHP 8.5 server. Staff issuance, first-time activation, Student Portal entry, and registration-number login completed without page-level horizontal overflow; the official crest and expected identity text were present. |
+| QA cleanup               | Passed: the disposable Phase 03A.1 issuer and student users, record, credential, events, and sequence were removed. One unrelated pre-existing local user was preserved.                                                                                                                             |
 
 Repository-wide `npm run check` still stops before analysis on the preserved malformed `</br>` in the untracked Phase 01L.4 preview package. The changed Phase 03A.1 frontend files pass their targeted Vite+ check.
 
