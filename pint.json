@@ -1,3 +1,6 @@
 {
-    "preset": "laravel"
+    "preset": "laravel",
+    "exclude": [
+        "Keystone_Phase02D_Integrated_Workbench"
+    ]
 }

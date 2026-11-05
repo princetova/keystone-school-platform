@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\AdmissionsApplicantProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
@@ -29,11 +30,16 @@ class RegistrationTest extends TestCase
         $response = $this->post(route('register.store'), [
             'name' => 'Test User',
             'email' => 'test@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
+            'password' => 'A-secure-applicant-password-2026!',
+            'password_confirmation' => 'A-secure-applicant-password-2026!',
+            'registration_intent' => 'admissions',
+            'applicant_account_acknowledged' => true,
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect(route('admissions.account'));
+        $this->assertDatabaseHas(AdmissionsApplicantProfile::class, [
+            'user_id' => auth()->id(),
+        ]);
     }
 }

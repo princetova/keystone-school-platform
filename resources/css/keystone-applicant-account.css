@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+/* Scoped exclusively to the admissions account page. No homepage/global overrides. */
+.kaa {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(140deg, #f7f5ee 0%, #f2f4f6 55%, #e5edf8 100%);
+    color: #11294d;
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+.kaa * {
+    box-sizing: border-box;
+}
+.kaa__glow {
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    top: 6rem;
+    right: -15rem;
+    width: 43rem;
+    height: 43rem;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(40, 106, 199, 0.27),
+        rgba(57, 112, 200, 0.08) 50%,
+        transparent 73%
+    );
+}
+.kaa__shell {
+    width: min(1160px, calc(100% - 72px));
+    margin-inline: auto;
+}
+.kaa__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 24px;
+    border-bottom: 1px solid rgba(18, 53, 93, 0.16);
+}
+.kaa__nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+}
+.kaa__identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #122b51;
+    text-decoration: none;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    font-size: 13px;
+}
+.kaa__identity img {
+    width: 43px;
+    height: auto;
+    object-fit: contain;
+}
+.kaa__identity small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 0.31em;
+    margin-top: 5px;
+}
+.kaa__home {
+    color: #1b4c89;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+.kaa__home:hover,
+.kaa__home:focus-visible {
+    text-decoration: underline;
+}
+.kaa__logout {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(17, 41, 77, 0.35);
+    border-radius: 0;
+    background: transparent;
+    color: #11294d;
+    font:
+        700 12px 'DM Sans',
+        sans-serif;
+    cursor: pointer;
+}
+.kaa__logout:hover,
+.kaa__logout:focus-visible {
+    background: #11294d;
+    color: #fff;
+}
+.kaa__intro {
+    padding: clamp(48px, 7vw, 82px) 0 clamp(28px, 4vw, 43px);
+    max-width: 790px;
+}
+.kaa__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #1d518f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+}
+.kaa__dot {
+    height: 7px;
+    width: 7px;
+    background: #bc7427;
+    display: inline-block;
+}
+.kaa__intro h1 {
+    font-family: Lora, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(31px, 4.2vw, 52px);
+    line-height: 1.2;
+    letter-spacing: -0.055em;
+    margin: 24px 0 16px;
+}
+.kaa__intro h1 em {
+    font-weight: 500;
+    color: #2863a9;
+}
+.kaa__intro > p:last-child {
+    max-width: 650px;
+    color: #435873;
+    line-height: 1.8;
+    font-size: 15px;
+}
+.kaa__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding-bottom: 72px;
+}
+.kaa__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 350px;
+    padding: clamp(24px, 3vw, 40px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.48);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    backdrop-filter: blur(22px) saturate(135%);
+    box-shadow:
+        0 18px 45px rgba(26, 67, 119, 0.08),
+        inset 0 1px rgba(255, 255, 255, 0.75);
+}
+.kaa__card--primary {
+    background: linear-gradient(
+        140deg,
+        rgba(231, 241, 255, 0.79),
+        rgba(255, 255, 255, 0.55)
+    );
+    border-color: rgba(132, 181, 240, 0.5);
+}
+.kaa__card--secondary {
+    background: rgba(255, 255, 255, 0.4);
+}
+.kaa__card-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: #376390;
+}
+.kaa__badge {
+    display: inline-block;
+    padding: 8px 11px;
+    color: #285c92;
+    background: rgba(111, 162, 219, 0.16);
+    font-size: 9px;
+    white-space: nowrap;
+}
+.kaa__badge[data-status='submitted'] {
+    background: rgba(45, 131, 97, 0.12);
+    color: #225f49;
+}
+.kaa__muted {
+    color: #77849a;
+    font-size: 9px;
+}
+.kaa__card h2 {
+    max-width: 500px;
+    font-family: Lora, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(24px, 2.6vw, 31px);
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+    margin: 0 0 14px;
+}
+.kaa__card > p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #4c617c;
+    max-width: 480px;
+    margin: 0 0 20px;
+}
+.kaa__card .kaa__programme {
+    font-size: 12px;
+    color: #184e8b;
+    font-weight: 600;
+}
+.kaa__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 23px;
+    padding: 17px 19px;
+    background: #163d75;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: auto;
+    transition: background-color 0.2s ease;
+}
+.kaa__action:hover,
+.kaa__action:focus-visible {
+    background: #245c9f;
+}
+.kaa__note {
+    padding-left: 13px;
+    border-left: 2px solid #c18c4e;
+}
+.kaa__disabled {
+    margin-top: auto;
+    color: #8490a0;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(74, 101, 134, 0.25);
+    padding: 14px 16px;
+}
+.kaa__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 22px 0 27px;
+    border-top: 1px solid rgba(22, 54, 91, 0.17);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    color: #59708b;
+}
+@media (max-width: 760px) {
+    .kaa__shell {
+        width: min(100% - 36px, 560px);
+    }
+    .kaa__grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding-bottom: 35px;
+    }
+    .kaa__card {
+        min-height: 300px;
+    }
+    .kaa__intro {
+        padding-top: 48px;
+    }
+    .kaa__header {
+        padding-block: 18px;
+    }
+    .kaa__intro h1 {
+        letter-spacing: -0.035em;
+    }
+    .kaa__card-top {
+        margin-bottom: 22px;
+    }
+}
+@media (max-width: 520px) {
+    .kaa__header {
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .kaa__nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .kaa__logout {
+        min-height: 44px;
+    }
+    .kaa__shell {
+        width: calc(100% - 28px);
+    }
+    .kaa__identity {
+        gap: 7px;
+        font-size: 11px;
+    }
+    .kaa__identity img {
+        width: 33px;
+    }
+    .kaa__identity small {
+        font-size: 7px;
+    }
+    .kaa__home {
+        font-size: 10px;
+    }
+    .kaa__card {
+        padding: 19px;
+    }
+    .kaa__card-top {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .kaa__footer {
+        font-size: 9px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kaa__action {
+        transition: none;
+    }
+}

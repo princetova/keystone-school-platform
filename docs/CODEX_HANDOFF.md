@@ -1,6 +1,6 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-11-03
+Handoff prepared: 2026-11-04
 
 Current branch: `main`
 
@@ -8,13 +8,115 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `56791aa848a7c1320ae1eda28798e5aebc011e44` (`Update Phase 01B integration handoff`).
+Repository HEAD inspected at assignment start: `6b20189c4aab44114e178d4bba9a7648ecac8eb2` (`Update Phase 01L.4 handoff`).
 
 Latest verified implementation commit: `1134e02c3ca66cc919f061956418b7ad7c8a65f4` (`Integrate final Phase 01L.4 homepage`).
 
 Latest architecture-documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 03A.1 student identity refinement — verified working tree
+
+The user explicitly approved Phase 03A.1 as a frontend/backend refinement of the existing student activation slice. It is technically verified in the working tree but has not been committed, so the latest verified implementation commit remains `1134e02c3ca66cc919f061956418b7ad7c8a65f4`.
+
+- Junior numbers use `KS/KJ/YY/NNNN`; senior numbers use `KS/KS/YY/NNNN`. `YY` is derived from the separately stored full admission year, and `NNNN` is allocated from 0001 to 9999 by an atomic database increment scoped to admission section and year.
+- Unique indexes protect the formatted number and section/year/sequence tuple. Issued registration identity fields are application-immutable, and reissuing an invitation retains the same permanent registration number.
+- Staff issuance captures first name, last name, admission section, full admission year, exactly 11 digits for the parent's Nigerian local-format registered phone, and account email. Existing authorized capability and policy checks remain in force.
+- First-time activation matches first name, last name, registration number, parent phone and email to the school-authorized record. Those details are identity evidence only: the hashed, expiring, single-use invitation plus a new private password still control activation.
+- Fortify email login remains available to every account. Activated students may additionally use a normalized registration number plus their password. Passkeys, MFA, password recovery, applicant registration, verification, and destination logic remain intact.
+- The minimal Student Portal entry exposes only the student's actual first name and authorized admission identity; no academic records were invented.
+- `guardian_records` and `guardian_student_links` provide a verified, revocable many-to-many relationship foundation. A linked guardian policy requires an authenticated verified guardian record and an active authorized link. No public guardian registration, onboarding route, or parent portal was added.
+
+### Phase 03A.1 verification
+
+- Migration preview passed, then both migrations were applied to local SQLite as batch 4; all migrations report `Ran`.
+- Targeted student/authentication suite: 35 tests / 292 assertions passed, including true two-process allocation against one SQLite database.
+- Complete `composer test` under PHP 8.5.12: Pint passed, PHPStan reported zero errors, and 96 Pest tests / 559 assertions passed.
+- Targeted Vite+ check passed for the six changed Vue/CSS files; `npm run types:check` passed.
+- Production build passed with 3,625 modules transformed in 19.59 seconds; the optional `fontaine` notice remains non-blocking.
+- Live browser QA passed at 375, 768, 844 × 390 landscape and 1440 pixels for unified login, staff issuance, activation, registration-number login and the Student Portal entry. No audited page had page-level horizontal overflow; the official crest loaded throughout.
+- Disposable QA users and domain records were removed. One unrelated pre-existing local user remains untouched.
+- Repository-wide `npm run check` remains blocked before analysis by the preserved malformed `</br>` in the untracked Phase 01L.4 preview HTML. The files changed for Phase 03A.1 pass their targeted check.
+
+Detailed evidence and the exact Phase 03A.1 file list are in `docs/PHASE_03A1_STUDENT_IDENTITY_RESULT.md`.
+
+## Phase 03A student account activation — verified working tree
+
+The user explicitly approved Phase 03A as an integrated frontend/backend implementation task. It is technically verified in the working tree but has not been committed, so the latest verified implementation commit remains `1134e02c3ca66cc919f061956418b7ad7c8a65f4`.
+
+- The baseline gate passed: Phase 02D is in the intended `main` worktree and port 8010 serves that repository through the isolated PHP 8.5.12 runtime. The secondary download worktree remains at the pre-02D commit and was not used.
+- A default-false `can_issue_student_activations` capability plus `StudentRecordPolicy` restricts issuance to explicitly authorized, email-verified accounts. Public applicant registration ignores attacker-supplied capability fields.
+- Staff issuance creates or reuses only a matching verified student record, revokes an earlier unused invitation, stores only the SHA-256 token hash, applies a configurable 24-hour development default, and sends the raw one-time link only through the notification channel.
+- Activation requires the opaque credential, exact record email and a new 12-character-or-longer password. The credential is consumed atomically; successful activation creates one verified Fortify user, links one record, signs the student in and routes to `/student`.
+- Invalid, expired, revoked, reused, identity-mismatched, duplicate-account and concurrent-use paths are rejected. Important issue/reissue, delivery, blocked-attempt and activation events are auditable.
+- `/student` is a deliberately minimal policy-protected entry page. No academic records, subjects, assignments, results, examinations, complete dashboard or guardian/staff role hierarchy was added.
+- Password and passkey login responses now recognize activated students while retaining existing applicant and generic destinations.
+- The official crest, Lora headings, DM Sans interface text, sharp layouts, visible selective glass, accessible error summaries, password-manager support, reduced-motion rules and responsive behavior are preserved.
+
+### Phase 03A verification
+
+- Four migrations were reviewed with `migrate --pretend`, then applied to local SQLite as batch 3; all report `Ran`.
+- Five Phase 03A routes are registered for activation display/submit, staff issuance display/submit, and Student Portal entry.
+- The first targeted run exposed an audit-event rollback bug; it was corrected by committing blocked-attempt events before returning validation. Final targeted result: 42 Pest tests / 327 assertions.
+- Complete `composer test`: Pint passed, PHPStan passed with zero errors, and 87 Pest tests / 494 assertions passed.
+- Targeted Vite+ check: all five Phase 03A Vue/CSS files are formatted; all three Vue files have no warnings or lint errors.
+- `npm run types:check`: passed.
+- `npm run build`: passed with 3,625 modules transformed in 7.21 seconds. The optional `fontaine` notice remains non-blocking.
+- Hidden headless-browser QA passed at 375, 390, 768, 844 × 390 landscape and 1440 pixels for the staff desk, student activation and portal entry, with no horizontal overflow, correct crest/fonts, visible glass and focusable controls.
+- Disposable QA users/records were removed and verified at zero; hidden Chrome processes and temporary profiles were removed.
+- Repository-wide `npm run check` remains blocked by the preserved malformed `</br>` in the untracked Phase 01L.4 preview HTML. Targeted Phase 03A checks pass; the package was not modified.
+
+Full evidence and the exact changed-file list are in `docs/PHASE_03A_STUDENT_ACTIVATION_RESULT.md`.
+
+## Phase 02D authentication and admissions — verified working tree
+
+The user explicitly approved Phase 02D as an implementation task. It is integrated and verified in the working tree but has not been committed, so the latest verified implementation commit remains `1134e02c3ca66cc919f061956418b7ad7c8a65f4` until a later authorized commit records both the homepage refurbishment and Phase 02D.
+
+- Public Fortify registration now creates only a `User` and one `AdmissionsApplicantProfile` in a transaction. Role-like request fields cannot grant privileges.
+- `User` continues to implement `MustVerifyEmail`; both applicant routes are protected by `auth` and `verified` middleware.
+- Applicant-aware Fortify login, verification, registration, and passkey responses route applicant accounts to `/admissions/account` while preserving existing destinations for unrelated accounts.
+- `/admissions/account` shows only the authenticated applicant's own preliminary interest summary.
+- `/admissions/interest` supports one owner-scoped record, draft updates, idempotent valid submission, and server-enforced immutability after submission.
+- The UI uses the official crest, Lora and DM Sans, sharp layouts, selective glass, visible focus treatment, reduced-motion fallbacks, responsive navigation, and explicit sign-out controls. Existing passkey, password recovery, MFA, sessions, and the approved homepage remain intact.
+- The feature is not a formal admissions application and contains no child records, medical information, documents, school requirements, decision workflow, or administrative access.
+
+### Phase 02D verification
+
+- Candidate integrity: all 22 workbench files matched `manifest.json` SHA-256 values.
+- `php artisan migrate --pretend`: passed before application; only the two reviewed applicant tables were emitted.
+- `php artisan migrate`: passed; both migrations are batch 2 and report `Ran`.
+- Targeted Phase 02D suite: 29 Pest tests / 135 assertions passed.
+- Complete `composer test`: Pint passed, PHPStan passed with zero errors, and 74 Pest tests / 302 assertions passed.
+- Targeted Vite+ check: all 10 integrated Phase 02D Vue/CSS files formatted correctly; six analyzable source files had no warnings or lint errors.
+- `npm run types:check`: passed.
+- `npm run build`: passed with 3,617 modules transformed. The optional `fontaine` notice remains non-blocking.
+- HTTP: `/`, `/login`, and `/register` returned 200; guest requests to both admissions pages redirected to `/login`.
+- Headless browser QA passed at 320, 390, 768, 1200, and 1440 targets for all four Phase 02D screens with no horizontal overflow, official crest use, Lora/DM Sans, visible glass, and reduced-motion active.
+- Live integration: a temporary verified applicant signed in, reached `/admissions/account`, and saved a draft through the Vue/Inertia form. That user and cascade-owned draft were deleted after verification.
+- Repository-wide `npm run check` is not claimed as passed because it stops on the pre-existing malformed `</br>` inside an untracked Phase 01L.4 preview package. Targeted Phase 02D checks pass and no supplied package was modified.
+
+Full evidence, changed-file groups, database details, rollback notes, and deferred decisions are recorded in `docs/PHASE_02D_INTEGRATION_RESULT.md`.
+
+## Approved homepage refurbishment — verified working tree
+
+The user approved the isolated refurbishment for integration and specifically requested a quieter navigation indicator. This milestone is implemented and technically verified in the working tree but is not yet represented by a new commit. The latest verified implementation commit therefore remains `1134e02c3ca66cc919f061956418b7ad7c8a65f4` until the refurbishment is committed.
+
+- Added `resources/css/keystone-refurbishment.css` as a final public-homepage treatment layer after the established Phase 01L.4 styles.
+- Added `resources/js/composables/useHomepageReveal.ts` to provide progressive, one-time scroll reveals through `IntersectionObserver` with a final-state reduced-motion fallback.
+- Updated `Welcome.vue` only to activate the reveal controller and load the approved refurbishment stylesheet.
+- Updated `PublicHeader.vue` with requestAnimationFrame-throttled active-section tracking, `aria-current="location"`, and a quiet one-pixel single-colour underline. The reviewed orange-to-blue indicator was not integrated.
+- Recorded the visual approval as KSP-015 and updated continuity documentation.
+- Preserved all content, section order, official crest, responsive navigation modes, `/`, `/login`, authentication, routes, backend code, data, dependencies, and untracked user-supplied packages.
+
+### Refurbishment verification
+
+- Targeted Vite+ format/lint passed for all seven refurbishment Vue, TypeScript, CSS, and documentation files with no warnings or lint errors.
+- `npm run types:check` passed.
+- The first build attempt selected XAMPP PHP 8.2 for Wayfinder and failed the documented platform check. The rerun with Herd PHP 8.5 first on `PATH` passed: 3,611 modules transformed in 7.86 seconds. The optional `fontaine` notice remains non-blocking.
+- The first Composer test attempt likewise allowed a Pint child process to select XAMPP PHP 8.2. The rerun with Herd PHP 8.5 first on `PATH` passed Pint, PHPStan with zero errors, and 44 Pest tests / 163 assertions.
+- HTTP smoke checks passed: `/` and `/login` returned HTTP 200 at `http://127.0.0.1:8010`.
+- Browser visual QA was deliberately not rerun after integration because the user asked Codex not to control the laptop/browser. The isolated side study had already passed responsive overflow checks at 1440, 1200, 768, 390, and 320 CSS pixels. The integrated working tree awaits user visual inspection.
 
 ## Phase 01L.4 final homepage integration
 
@@ -71,7 +173,7 @@ Phase 01A produced a technically verified public homepage and reusable public-si
 
 The existing homepage remains implemented as historical work. It is not the approved visual baseline for the replacement homepage and must not be removed or redesigned without a separately approved task. The previous photographs must not direct or be reused in the replacement design without explicit authorization.
 
-The generated authentication flow remains intact. No portal, business schema, live admissions workflow, or school-domain data model has been added.
+The generated authentication flow remains intact and now includes the approved, limited Phase 02D admissions-applicant slice. No student, parent, teacher, staff, alumni, administrator, formal-application, decision, or broader school-domain model has been added.
 
 ## Accepted governance changes
 
@@ -110,37 +212,41 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 
 ## Environment and database
 
-- Herd PHP 8.5.12 must be used; the machine-wide shell may otherwise select incompatible XAMPP PHP 8.2.12. The verified executable is `C:\Users\HP\.config\herd\bin\php85\php.exe`.
+- PHP 8.5.12 must be used; the machine-wide shell otherwise selects incompatible XAMPP PHP 8.2.12. The previously documented Herd executable `C:\Users\HP\.config\herd\bin\php85\php.exe` was missing during Phase 02D. Verification used a hash-checked official PHP 8.5.12 NTS archive isolated under the external verification workspace, with its directory placed first on `PATH` for child tools.
 - SQLite is the temporary development database at `database/database.sqlite`.
 - `.env` exists locally and is ignored by Git.
 - Canonical configured URL: `http://keystone-school-platform.test`.
-- Working review URL for this handoff: `http://127.0.0.1:8010` from a temporary `php artisan serve` process.
+- Working review URL for this handoff: `http://127.0.0.1:8010` from a temporary `php artisan serve` process. Restart it with a verified PHP 8.5 runtime if it is no longer active in a later session.
 - `herd status` reports NGINX and PHP 8.5 active, but the canonical port 80 host refused connections after restart during final QA. Treat this as a local Herd environment issue; the application itself passed through the temporary server.
 
 ## Outstanding issues and cautions
 
-- Phase 01L.4 is integrated for the complete homepage and awaits final visual approval. Additional public pages are not approved or implemented.
+- The approved refurbishment is integrated over Phase 01L.4 and awaits the user's visual inspection. Additional public pages are not approved or implemented.
 - The former Phase 01A visual direction is rejected even though its implementation remains technically functional and preserved in Git.
 - Previously supplied school photographs must not be reused for the replacement design without explicit authorization; do not substitute generic stock photography automatically.
 - The official supplied crest is approved and integrated at 311 × 328 pixels. Replace it later only with a school-approved higher-resolution source.
 - No approved school video, campus/student photography, admissions details, contact details, or social links have been supplied.
 - The build's optional `fontaine` notice is non-blocking.
 - Repository-wide `npm run check` continues to scan untracked extracted package folders and currently stops on the Phase 01L.4 preview-only malformed `</br>` tag. Do not edit the user-supplied package merely to satisfy the repository-wide scan.
-- The generated starter authentication is not the final school access model.
+- Phase 02D applicant identity and Phase 03A/03A.1 student activation remain limited slices and do not define the final school access model. Phase 03A.1 adds only the guardian relationship data/policy foundation; guardian onboarding, broader staff roles, alumni, privileged administration, delegation, recovery and wider account-linking remain deferred.
+- Phase 03A.1 currently accepts full admission years from 2000 through 2099 so the two-digit registration-year segment is unambiguous. Confirm a century/import policy before supporting historical pre-2000 student records.
+- Phase 03A.1 leaves the original `student_reference` column populated alongside the permanent registration number for compatibility. The new identity columns are nullable only to preserve any previously created Phase 03A records; a deployed database with such records would need an approved remediation/backfill before those accounts use the refined workspace.
+- The production database remains undecided. Re-verify transactions, locking, indexes, mail delivery, and migration behavior against the eventual production database before deployment.
+- No staff admissions review, email notification on draft/submission, formal application, document upload, requirements catalogue, decision workflow, retention policy, or privacy notice has been approved or implemented.
 - No fee amounts, payment terms, discounts, availability, or payment workflow are approved or implemented. The historical Phase 01A fee work is not rendered by the Phase 01L.4 homepage.
 - Final production database, identity/authorization architecture, module boundaries, and offline-exam implementation remain undecided.
 - The user-supplied asset repack, Phase 01B package, Phase 01L.1 review ZIP, Phase 01L.4 ZIP/extracted folder, and unrelated `BATCH-removebg-preview.png` files remain untracked and must not be deleted or committed without explicit instruction.
 
 ## Next approved task
 
-Stop after the Phase 01L.4 homepage integration for final visual review. Do not implement additional public pages, portals, school business schemas, or the offline-examination engine without a new approved scope.
+Phase 03A.1 is ready for user review. No guardian onboarding, complete Student Dashboard, academic data, broader identity model, additional portal, production database, or offline-examination work is authorized by this handoff.
 
 ## Startup checklist for the next session
 
 1. Read `AGENTS.md` and `docs/DEVELOPMENT_CONTRACT.md` first, followed by the remaining files in `docs/`.
 2. Inspect the current Git HEAD and compare it with the latest verified Phase 01L.4 implementation commit recorded near the top of this handoff.
 3. Ignore and preserve all user-supplied ZIPs, extracted package folders, and unrelated untracked branding files unless the user explicitly changes their status.
-4. Use `C:\Users\HP\.config\herd\bin\php85\php.exe` when PHP 8.5 is not otherwise resolved.
+4. Verify a PHP 8.5 runtime before running project commands. The formerly documented Herd path was missing during Phase 02D; do not fall back to the incompatible XAMPP PHP 8.2 executable.
 5. Recheck the canonical Herd host before starting a preview; use `php artisan serve` only as a temporary fallback.
 6. Treat the planning documents as non-authoritative until their decisions are separately accepted.
-7. Wait for final Phase 01L.4 visual review and a separately approved task before implementing another public page or portal.
+7. Phase 03A.1 is ready for user review. Wait for a separately approved task before expanding the Student Portal, implementing guardian onboarding, admissions, public pages, identity architecture, or another portal.

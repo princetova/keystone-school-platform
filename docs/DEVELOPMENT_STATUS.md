@@ -1,10 +1,116 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-11-03
+Last verified: 2026-11-05
 
-Current phase: Phase 01L.4 final homepage integration
+Current phase: Phase 03A.1 student registration numbers and identity refinement
 
-Phase status: Complete approved homepage frontend integrated and technically verified; awaiting final visual review
+Phase status: Integrated and technically verified in the working tree; not committed
+
+## Phase 03A.1 student identity refinement
+
+- Added permanent `KS/KJ/YY/NNNN` and `KS/KS/YY/NNNN` registration numbers. A database sequence scoped to admission section and full admission year is incremented atomically, while unique constraints protect both the formatted number and its section/year/sequence identity.
+- The full admission year and admission section at issuance are stored separately. Issued registration identity fields are application-immutable and are not recalculated when a student advances.
+- Extended staff issuance and first-time activation with separate first and last names, the permanent registration number, and an exactly 11-digit Nigerian local-format parent phone. These details must match the school-authorized record, but the private hashed, expiring, one-use invitation remains the activation credential.
+- Extended the unified Fortify login so activated students may use either their registration number plus password or their existing email plus password. Applicant email login, passkeys, MFA, recovery, verification, and routing remain intact.
+- The minimal Student Portal entry now displays the student's actual first name, registration number, admission section, and full admission year without inventing academic records.
+- Added verified guardian records and revocable guardian-to-student links supporting one guardian to many students and multiple guardians per student. Policies deny access from a registration number, phone match, or unlinked guardian account; no public parent registration or onboarding route was added.
+
+### Phase 03A.1 verification
+
+| Check | Result |
+| --- | --- |
+| Baseline/worktrees | Passed: the uncommitted Phase 02D/03A implementation was present in the intended `main` worktree at repository HEAD `6b20189c4aab44114e178d4bba9a7648ecac8eb2`; the secondary download worktree was not used. |
+| Migration review | Passed: `migrate --pretend` showed only the registration sequence table, nullable identity columns for legacy-record preservation, unique indexes, guardian records, and revocable guardian links. |
+| Local migration | Passed: both Phase 03A.1 migrations ran as SQLite batch 4 and report `Ran`. The local database contained zero student records before migration, so no legacy backfill was required. |
+| Targeted Pest | Passed: 35 tests / 292 assertions, including a real two-process SQLite allocation producing distinct `0001` and `0002` numbers. |
+| Complete `composer test` | Passed under the verified PHP 8.5.12 runtime: Pint passed, PHPStan reported zero errors, and 96 Pest tests / 559 assertions passed. |
+| Targeted Vite+ check | Passed after repository formatting was applied to the six changed Vue/CSS files; no warnings or lint errors in the five analyzed frontend source files. |
+| `npm run types:check` | Passed with no Vue/TypeScript errors. |
+| `npm run build` | Passed: 3,625 modules transformed in 19.59 seconds; the existing optional `fontaine` notice remains non-blocking. |
+| Responsive browser QA | Passed at 375, 768, 844 × 390 landscape, and 1440 CSS pixels using the live PHP 8.5 server. Staff issuance, first-time activation, Student Portal entry, and registration-number login completed without page-level horizontal overflow; the official crest and expected identity text were present. |
+| QA cleanup | Passed: the disposable Phase 03A.1 issuer and student users, record, credential, events, and sequence were removed. One unrelated pre-existing local user was preserved. |
+
+Repository-wide `npm run check` still stops before analysis on the preserved malformed `</br>` in the untracked Phase 01L.4 preview package. The changed Phase 03A.1 frontend files pass their targeted Vite+ check.
+
+## Phase 03A student account activation
+
+- Added a narrowly scoped, default-deny `can_issue_student_activations` user capability enforced by `StudentRecordPolicy`; public Fortify registration cannot set it.
+- Added staff-verified student records, hashed one-time activation credentials, configurable expiry, automatic revocation on reissue, and immutable activation/security events.
+- Activation invitations are delivered to the student record's approved email. The raw token is never stored, the record email must match, and successful use atomically consumes the credential, creates the Fortify user, links the record, verifies the invitation email, signs the student in, and redirects to `/student`.
+- Added explicit invalid, expired and already-used invitation states plus a staff issuance desk and minimal authorized Student Portal entry. No academic data, dashboard modules, results, subjects, assignments, examinations or guardian relationships were invented.
+- Extended password and passkey login destinations for activated students while preserving applicant, recovery, MFA, session, logout and generic dashboard behavior.
+- Recorded invitation issue/reissue/delivery failure, blocked activation and successful activation events without storing passwords or raw activation tokens.
+- Preserved all Phase 02D work and the approved homepage without modifying homepage files.
+
+### Phase 03A verification
+
+| Check                    | Result                                                                                                                                                                                                                           |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Baseline/worktrees       | Passed: Phase 02D is present in `main` at `C:\Users\HP\Herd\keystone-school-platform`; the secondary download worktree remains at the pre-02D commit and was not used.                                                           |
+| Port 8010 identity       | Passed: the listener uses the isolated PHP 8.5.12 runtime and this repository's Laravel server; `/`, `/login`, `/register`, and the admissions redirect matched Phase 02D.                                                       |
+| Migration review         | Passed: four Phase 03A migrations were inspected and `migrate --pretend` emitted only the issuer capability, student records, hashed credentials, audit events, indexes, and owner foreign keys.                                 |
+| Local migration          | Passed: all four Phase 03A migrations ran as SQLite batch 3 and report `Ran`.                                                                                                                                                    |
+| Student routes           | Passed: five routes exist for public activation, authorized issuance, and the protected student entry.                                                                                                                           |
+| Initial targeted Pest    | Exposed and corrected an audit-transaction rollback bug; 39 of 42 tests passed before the fix.                                                                                                                                   |
+| Final targeted Pest      | Passed: 42 tests / 327 assertions.                                                                                                                                                                                               |
+| Complete `composer test` | Passed: Pint, PHPStan with zero errors, and 87 Pest tests / 494 assertions.                                                                                                                                                      |
+| Targeted Vite+ check     | Passed: all five new Vue/CSS files formatted correctly; all three Vue files had no warnings or lint errors.                                                                                                                      |
+| `npm run types:check`    | Passed with no TypeScript errors.                                                                                                                                                                                                |
+| `npm run build`          | Passed: 3,625 modules transformed in 7.21 seconds; optional `fontaine` notice only.                                                                                                                                              |
+| Responsive browser QA    | Passed at 375, 390, 768, 844 × 390 landscape and 1440 CSS pixels for activation, issuance and portal entry: no horizontal overflow, official crest, Lora headings, DM Sans interface text, visible glass and focusable controls. |
+| QA cleanup               | Passed: disposable users and student records were deleted; verified counts are zero. Hidden Chrome processes and temporary profiles were also removed.                                                                           |
+
+Repository-wide `npm run check` remains blocked before analysis by the pre-existing malformed `</br>` in the untouched, untracked Phase 01L.4 preview package. The five Phase 03A frontend files pass their targeted check.
+
+## Phase 02D authentication and admissions
+
+- Integrated one Fortify-based Keystone sign-in surface while retaining password recovery, passkeys, two-factor authentication, session handling, and the existing non-applicant dashboard destination.
+- Restricted every public registration to a limited admissions applicant account. Submitted role-like fields are ignored and cannot create student, parent, staff, alumni, teacher, or administrator privileges.
+- Enforced email verification before an applicant can access `/admissions/account` or `/admissions/interest`.
+- Added applicant-aware Fortify login, verification, registration, and passkey responses. Verified applicant accounts are directed to their private admissions dashboard; unrelated accounts retain existing behavior.
+- Added an applicant dashboard plus one preliminary admissions-interest workspace with database-backed draft saving, submission, immutable submitted records, and server-side owner scoping.
+- Added explicit sign-out controls, inline errors, a focusable registration error summary, password-manager-compatible fields, reduced-motion rules, sharp layouts, official crest use, Lora headings, DM Sans interface text, and selective glass surfaces.
+- Kept the feature explicitly below the boundary of a formal application: no child birthdates, medical information, documents, admission requirements, acceptance decisions, or staff review workflow were introduced.
+- Preserved the approved homepage and its uncommitted refurbishment changes.
+
+### Phase 02D verification
+
+| Check                    | Result                                                                                                                                                                                                                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workbench integrity      | Passed: all 22 supplied candidate files matched `manifest.json` SHA-256 values before integration.                                                                                                                                                                                  |
+| Migration review         | Passed: `migrate --pretend` produced only the two reviewed one-to-one applicant tables and their owner foreign keys.                                                                                                                                                                |
+| Local migration          | Passed: both Phase 02D migrations ran as batch 2 on SQLite.                                                                                                                                                                                                                         |
+| Admissions routes        | Passed: four `auth` + `verified` routes exist for the account, workspace, draft, and submit actions.                                                                                                                                                                                |
+| Targeted Phase 02D Pest  | Passed after rebuilding the initially stale Vite manifest: 29 tests / 135 assertions.                                                                                                                                                                                               |
+| Complete `composer test` | Passed with PHP 8.5 first on `PATH`: Pint, PHPStan with zero errors, and 74 Pest tests / 302 assertions.                                                                                                                                                                            |
+| Targeted Vite+ check     | Passed for all 10 integrated Phase 02D Vue/CSS files; no warnings or lint errors.                                                                                                                                                                                                   |
+| `npm run types:check`    | Passed with no TypeScript errors.                                                                                                                                                                                                                                                   |
+| `npm run build`          | Passed: 3,617 modules transformed; the optional `fontaine` notice remains non-blocking.                                                                                                                                                                                             |
+| HTTP boundaries          | Passed: `/`, `/login`, and `/register` returned 200; guest admissions requests redirected to `/login`.                                                                                                                                                                              |
+| Browser interaction      | Passed: a verified temporary applicant signed in, reached only their admissions account, and saved a database-backed draft; the temporary account and draft were deleted afterward.                                                                                                 |
+| Responsive/browser QA    | Passed at 320, 390, 768, 1200, and 1440 CSS-pixel targets for login, registration, applicant dashboard, and interest workspace with no horizontal overflow. Official crest, Lora/DM Sans, visible glass, keyboard-focusable controls, and reduced-motion media state were verified. |
+
+Repository-wide `npm run check` still scans untracked user-supplied preview packages and stops on the pre-existing malformed `</br>` in the Phase 01L.4 preview HTML. The integrated Phase 02D files pass the targeted check, and the supplied packages remain unmodified.
+
+## Approved homepage refurbishment
+
+- Adopted the user-approved side-study refurbishment as the current public-homepage visual treatment without changing the Phase 01L.4 content, section order, official crest, routes, authentication, or backend architecture.
+- Added a cohesive editorial palette layer, stronger section-to-section continuity, stable glass surfaces, overflow guards, balanced headings, improved focus treatment, and minimum interactive target sizes.
+- Replaced the reviewed orange-to-blue active-navigation underline with a quiet one-pixel single-colour indicator. The active section also uses font weight and `aria-current="location"`, so its state is not communicated by colour alone.
+- Added active-section navigation tracking throttled through `requestAnimationFrame`.
+- Added restrained scroll-reveal motion for two meaningful content groups per homepage chapter. The effect uses `IntersectionObserver`, animates only opacity and transform, reveals once, leaves content readable if JavaScript is unavailable, and shows the final static state for `prefers-reduced-motion: reduce`.
+- Added no dependencies, photographs, routes, portal work, backend logic, migrations, database schemas, or authentication changes.
+
+### Refurbishment verification
+
+| Check                                             | Result                                                                                                                                                                                                                                            |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Targeted Vite+ format/lint                        | Passed for all seven refurbishment Vue, TypeScript, CSS, and documentation files; no warnings or lint errors.                                                                                                                                     |
+| `npm run types:check`                             | Passed with no TypeScript errors.                                                                                                                                                                                                                 |
+| `npm run build` with Herd PHP 8.5 first on `PATH` | Passed: 3,611 modules transformed and production assets generated in 7.86 seconds. The optional `fontaine` notice remains non-blocking.                                                                                                           |
+| `composer test` with Herd PHP 8.5 first on `PATH` | Passed: Pint, PHPStan with zero errors, and 44 Pest tests / 163 assertions.                                                                                                                                                                       |
+| HTTP smoke check                                  | Passed: `/` and `/login` returned HTTP 200 at `http://127.0.0.1:8010`.                                                                                                                                                                            |
+| Browser visual QA                                 | Not rerun after integration at the user's request not to control the browser/laptop. The isolated study had previously passed 1440, 1200, 768, 390, and 320 CSS-pixel overflow checks; the integrated result awaits the user's visual inspection. |
 
 ## Current Phase 01L.4 implementation
 
@@ -50,9 +156,9 @@ Repository-wide `npm run check` is not recorded as passed because Vite+ also sca
 
 - **Implemented functionality:** The Phase 01L.4 complete public homepage is integrated; Phase 01A remains preserved in Git history.
 - **Verified technical functionality:** Phase 01L.4 verification is recorded above; the implementation commit is recorded in `CODEX_HANDOFF.md` after commit creation.
-- **Approved visual design:** Phase 01L.4 is the approved homepage integration baseline under KSP-014.
+- **Approved visual design:** Phase 01L.4 remains the approved homepage integration baseline under KSP-014, with the approved refurbishment treatment recorded by KSP-015.
 - **Superseded requirement:** KSP-009's requirement to build from the previously supplied school photography is superseded by KSP-011.
-- **Replacement homepage:** Integrated and technically verified, pending final visual review rather than production-readiness approval.
+- **Replacement homepage:** Refurbishment integrated and technically verified in the working tree, pending user visual inspection rather than production-readiness approval.
 
 ## Historical Phase 01A implementation
 
@@ -137,11 +243,11 @@ These results belong to the verified Phase 01A implementation commit `37d33e78f9
 - live admissions application, dates, fees, requirements, contact details, or social links;
 - published school news, event records, alumni profiles, testimonials, or verified facilities claims;
 - approved fee amounts, payment terms, discounts, availability, or an online payment flow;
-- student, parent, teacher, administrative, alumni, library, quiz, or CBT portals;
-- school business-domain database tables;
+- complete student dashboard, parent, teacher, administrative, alumni, library, quiz, or CBT portals beyond the approved minimal Phase 03A entry;
+- school business-domain database tables beyond the approved Phase 02D applicant and Phase 03A activation slices;
 - final identity and authorization model;
 - production database, hosting, deployment, or offline-exam implementation.
 
 ## Next approved task
 
-Stop after the Phase 01L.4 homepage integration for final visual review. Do not implement additional public pages, backend modules, portals, business schemas, or the offline-examination engine until a separate scope is approved.
+Phase 03A.1 is ready for user review at `http://127.0.0.1:8010`. The 2000–2099 admission-year validation used to keep the two-digit year mapping unambiguous should be confirmed before any historical pre-2000 import. Do not expand the Student Portal, implement guardian onboarding, add academic data, introduce the final staff-role model, or start another module until a separate scope is approved.
