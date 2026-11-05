@@ -1,6 +1,6 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-11-05
+Handoff prepared: 2026-11-06
 
 Current branch: `main`
 
@@ -8,13 +8,40 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `52a02607fbe52899681213b1ee0b69a030ef6048` (`Document Phase 03B.2 verification handoff`).
+Repository HEAD inspected at assignment start: `8b9cfbd67282ac1683342c35e30bf836048765b7` (`Document Phase 03B.3 verification handoff`).
 
-Latest verified implementation commit: `62c8ff29d8d3565b93d54c5bf88c710bca35c940` (`Build Phase 03B.3 teacher portal foundation`).
+Latest verified implementation commit: `4b8152e` (`Build Phase 03B.3A staff attendance foundation`).
 
 Permanent-contract documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 03B.3A Smart Staff Attendance — verified and committed
+
+Phase 03B.3A is implemented, technically verified and committed at `4b8152e`. Repository HEAD at assignment start was `8b9cfbd67282ac1683342c35e30bf836048765b7`.
+
+- `/teacher/attendance` is owner-scoped to an active school-authorized teacher and uses an explicitly scheduled workday. A successful check-in requires a short-lived, one-use Laravel challenge plus an Ed25519 response from an active verifier at the approved reporting point.
+- Client-supplied SSID, IP, GPS and success claims are not evidence. The verifier private key remains outside Laravel; only the public key and fingerprint are stored. Dates, official timestamps and late status are server controlled with Africa/Lagos reporting.
+- `/staff/attendance` requires the separate default-false `can_manage_staff_attendance` capability. Public applicant registration cannot grant it.
+- Reporting points have draft, pilot and active states. Strict enforcement defaults off. An active state requires the explicit deployment flag, an approved point, recorded coverage test/notes, an HTTPS verifier URL and an active verifier.
+- Workdays name the scheduled teachers. Before cutoff, missing check-ins are pending; after cutoff, only scheduled teachers without a record or approved exception are absent.
+- The dashboard supports date/staff/late filters, history, late status, approved leave, authorized absence, off-campus duty, network-outage exceptions and audited corrections. Corrections preserve the original captured timestamp.
+- Application commit `4b8152e` contains only the scoped attendance implementation and tests. Existing homepage edits and user-supplied packages remain uncommitted and untouched.
+
+### Phase 03B.3A verification
+
+- Migration preview passed; migrations `000009`–`000011` ran as local SQLite batch 7 and report `Ran`.
+- Targeted result: 9 Pest tests / 90 assertions.
+- Complete Composer result: Pint passed, PHPStan zero errors, 124 Pest tests / 1,050 assertions.
+- TypeScript passed. Production build passed with 3,642 modules; optional `fontaine` notice only.
+- Scoped Vite+ formatting and lint passed. Repository-wide `npm run check` remains blocked only by the preserved untracked Phase 01L.4 preview's invalid `</br>`.
+- Hidden authenticated Chrome passed teacher/admin pages at 1440, 768, 390 and 320 CSS pixels without horizontal overflow. QA fixtures, processes, profile and port listener were removed.
+
+### Infrastructure gate and next action
+
+Do not set `ATTENDANCE_ENFORCEMENT_APPROVED=true` yet. The school must select the reporting point, provide either an isolated attendance-only network/verifier or a managed attendance station, protect and rotate its private key, and physically test coverage from the point, teachers' lodge, nearby buildings and compound edges. If the network reaches an unauthorized area, use or relocate the managed station. Approve the exception/outage procedure before live use.
+
+Full evidence and exact file/database details are in `docs/PHASE_03B3A_STAFF_ATTENDANCE_RESULT.md`.
 
 ## Phase 03B.3 Teacher Portal foundation and authorized teaching assignments — verified and committed
 

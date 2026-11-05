@@ -1,10 +1,35 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-11-05
+Last verified: 2026-11-06
 
-Current phase: Phase 03B.3 Teacher Portal foundation and authorized teaching assignments
+Current phase: Phase 03B.3A Smart Staff Attendance
 
-Phase status: Integrated, technically verified and committed at `62c8ff29d8d3565b93d54c5bf88c710bca35c940`
+Phase status: Integrated, technically verified and committed at `4b8152e`
+
+## Phase 03B.3A Smart Staff Attendance
+
+- Added teacher attendance at `/teacher/attendance` and capability-protected administration at `/staff/attendance` without changing Fortify, the homepage, or unrelated portals.
+- Added draft/pilot/active reporting points, Ed25519 verifier public keys, explicitly scheduled workdays, one-use expiring challenges, one attendance record per teacher/workday, approved exceptions, immutable corrections and attendance events.
+- The application accepts only a valid signed onsite-verifier response. SSID, IP, GPS and browser flags cannot create attendance. Captured timestamps and Africa/Lagos reporting dates are server controlled.
+- Strict location enforcement defaults off. Activation requires the deployment flag, an approved point, a coverage test record, an HTTPS verifier URL and an active verifier. The actual school network, reporting point and lodge-exclusion coverage have not been supplied or tested.
+- The protected register shows scheduled, present, late, pending/absent and authorized-exception states. Missing staff remain pending until cutoff; only explicitly scheduled, unaccounted teachers become absent after cutoff.
+- Teachers cannot edit timestamps. Authorized corrections retain the original capture and append an immutable correction/event. Leave, authorized absence, off-campus duty and network outage have an explicit audited exception path.
+
+### Phase 03B.3A verification
+
+| Check                            | Result                                                                                                                                                                                                                                                            |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Migration review and application | `migrate --pretend` passed before application. Three migrations ran as SQLite batch 7 and report `Ran`.                                                                                                                                                           |
+| Targeted attendance suite        | Passed: 9 Pest tests / 90 assertions.                                                                                                                                                                                                                             |
+| Complete `composer test`         | Passed under PHP 8.5.12: Pint passed, PHPStan reported zero errors, 124 Pest tests / 1,050 assertions passed.                                                                                                                                                     |
+| Frontend                         | `npm run types:check` passed. Scoped Vite+ format and lint passed for the attendance CSS/Vue files and modified teacher dashboard.                                                                                                                                |
+| Production build                 | Passed: 3,642 modules transformed; optional `fontaine` notice only.                                                                                                                                                                                               |
+| Responsive browser QA            | Hidden authenticated Chrome passed teacher and administrator interfaces at 1440, 768, 390 and 320 CSS pixels with no horizontal overflow or server-error state. Crest, Lora headings and visible glass rendered; inactive enforcement kept registration disabled. |
+| Cleanup                          | Disposable users, teacher, point, workday, server, hidden Chrome profile and port-8010 listener were removed and verified absent.                                                                                                                                 |
+
+Repository-wide `npm run check` remains blocked before analysis by the preserved malformed `</br>` in the untracked Phase 01L.4 preview. Scoped attendance checks pass and that package remains untouched.
+
+Full evidence and limitations are in `docs/PHASE_03B3A_STAFF_ATTENDANCE_RESULT.md`.
 
 ## Phase 03B.3 Teacher Portal foundation and authorized teaching assignments
 
