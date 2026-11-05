@@ -34,6 +34,50 @@ it('prevents applicants and unrelated accounts from entering the student workspa
     $this->actingAs($unrelated)->get('/student')->assertForbidden();
 });
 
+it('renders only the authenticated students verified identity and honest availability states', function () {
+    $student = User::factory()->create();
+    StudentRecord::create([
+        'student_reference' => 'KS/KS/26/0042',
+        'first_name' => 'Adaeze',
+        'last_name' => 'Okafor',
+        'registration_number' => 'KS/KS/26/0042',
+        'admission_section' => 'senior',
+        'admission_year' => 2026,
+        'registration_sequence' => 42,
+        'parent_registered_phone' => '08012345678',
+        'name' => $student->name,
+        'email' => $student->email,
+        'verified_at' => now(),
+        'user_id' => $student->id,
+        'activated_at' => now(),
+    ]);
+
+    $this->actingAs($student)->get('/student')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('student/Dashboard')
+            ->where('student.first_name', 'Adaeze')
+            ->where('student.last_name', 'Okafor')
+            ->where('student.full_name', 'Adaeze Okafor')
+            ->where('student.registration_number', 'KS/KS/26/0042')
+            ->where('student.admission_section', 'senior')
+            ->where('student.admission_year', 2026)
+            ->where('academic_context.grade.status', 'not_assigned')
+            ->where('academic_context.grade.label', null)
+            ->where('academic_context.session.status', 'not_available')
+            ->where('academic_context.session.label', null)
+            ->where('academic_overview.subjects.status', 'not_connected')
+            ->where('academic_overview.subjects.count', null)
+            ->where('academic_overview.assignments.status', 'not_connected')
+            ->where('academic_overview.assignments.count', null)
+            ->where('academic_overview.activities.status', 'not_connected')
+            ->where('academic_overview.activities.count', null)
+            ->missing('student.email')
+            ->missing('student.parent_registered_phone'));
+
+    $this->actingAs($student)->get('/settings/profile')->assertOk();
+});
+
 it('enforces student record isolation through the policy and workspace query', function () {
     $firstUser = User::factory()->create();
     $secondUser = User::factory()->create();
@@ -74,6 +118,7 @@ it('enforces student record isolation through the policy and workspace query', f
     $this->actingAs($firstUser)->get('/student')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
+            ->component('student/Dashboard')
             ->where('student.registration_number', 'KS/KJ/26/0001')
             ->missing('student.email'));
 });

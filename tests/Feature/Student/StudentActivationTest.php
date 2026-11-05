@@ -147,7 +147,7 @@ it('activates the identity-matched record once and enters the student workspace'
 
     $this->assertAuthenticatedAs($user);
     $this->get('/student')->assertOk()->assertInertia(fn (Assert $page) => $page
-        ->component('student/PortalEntry')
+        ->component('student/Dashboard')
         ->where('student.first_name', 'Example')
         ->where('student.registration_number', 'KS/KJ/26/0001')
         ->where('student.admission_section', 'junior')
