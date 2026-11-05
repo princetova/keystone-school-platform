@@ -54,6 +54,10 @@ class AppServiceProvider extends ServiceProvider
             fn (User $user): bool => $user->hasVerifiedEmail()
                 && ($user->can_provision_teacher_accounts || $user->can_manage_teaching_assignments),
         );
+        Gate::define(
+            'manage-staff-attendance',
+            fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_staff_attendance,
+        );
         $this->configureDefaults();
     }
 

@@ -5,6 +5,7 @@ namespace App\Models;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -65,6 +66,18 @@ class TeacherRecord extends Model
     public function assignmentEvents(): HasMany
     {
         return $this->hasMany(TeachingAssignmentEvent::class);
+    }
+
+    /** @return BelongsToMany<AttendanceWorkday, $this> */
+    public function attendanceWorkdays(): BelongsToMany
+    {
+        return $this->belongsToMany(AttendanceWorkday::class, 'attendance_workday_teachers')->withTimestamps();
+    }
+
+    /** @return HasMany<StaffAttendanceRecord, $this> */
+    public function attendanceRecords(): HasMany
+    {
+        return $this->hasMany(StaffAttendanceRecord::class);
     }
 
     /** @return array<string, string> */

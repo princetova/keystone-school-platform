@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import {
     BookOpen,
     CheckCircle2,
+    Clock3,
     ChevronRight,
     FileText,
     GraduationCap,
@@ -143,6 +144,8 @@ onUnmounted(() => {
                     ><BookOpen :size="18" aria-hidden="true" /> My Subjects</a
                 ><a href="#examinations" @click="closeDrawer()"
                     ><FileText :size="18" aria-hidden="true" /> Examinations</a
+                ><Link href="/teacher/attendance" @click="closeDrawer()"
+                    ><Clock3 :size="18" aria-hidden="true" /> Attendance</Link
                 ><Link href="/settings/profile" @click="closeDrawer()"
                     ><UserRound :size="18" aria-hidden="true" /> My
                     Profile</Link

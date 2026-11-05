@@ -3,9 +3,11 @@
 use App\Http\Controllers\Academics\AcademicManagementController;
 use App\Http\Controllers\Admissions\AdmissionsInterestController;
 use App\Http\Controllers\Admissions\ApplicantAccountController;
+use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
+use App\Http\Controllers\Teacher\StaffAttendanceController;
 use App\Http\Controllers\Teacher\TeacherActivationController;
 use App\Http\Controllers\Teacher\TeacherAdministrationController;
 use App\Http\Controllers\Teacher\TeacherWorkspaceController;
@@ -78,6 +80,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('student.portal');
     Route::get('/teacher', TeacherWorkspaceController::class)
         ->name('teacher.portal');
+    Route::get('/teacher/attendance', [StaffAttendanceController::class, 'index'])->name('teacher.attendance.index');
+    Route::post('/teacher/attendance/challenge', [StaffAttendanceController::class, 'challenge'])->name('teacher.attendance.challenge');
+    Route::post('/teacher/attendance/check-in', [StaffAttendanceController::class, 'checkIn'])->name('teacher.attendance.check-in');
+
+    Route::prefix('/staff/attendance')->name('staff.attendance.')->middleware('can:manage-staff-attendance')->group(function () {
+        Route::get('/', [AttendanceAdministrationController::class, 'index'])->name('index');
+        Route::post('/reporting-points', [AttendanceAdministrationController::class, 'storePoint'])->name('points.store');
+        Route::put('/reporting-points/{point}/activate', [AttendanceAdministrationController::class, 'activatePoint'])->name('points.activate');
+        Route::post('/verifiers', [AttendanceAdministrationController::class, 'storeVerifier'])->name('verifiers.store');
+        Route::post('/workdays', [AttendanceAdministrationController::class, 'storeWorkday'])->name('workdays.store');
+        Route::post('/exceptions', [AttendanceAdministrationController::class, 'storeException'])->name('exceptions.store');
+        Route::put('/records/{record}/corrections', [AttendanceAdministrationController::class, 'correct'])->name('records.correct');
+    });
 });
 
 require __DIR__.'/settings.php';
