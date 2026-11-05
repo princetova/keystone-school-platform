@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\GuardianRecord;
 use App\Models\StudentRecord;
+use App\Models\User;
 use App\Policies\GuardianRecordPolicy;
 use App\Policies\StudentRecordPolicy;
 use Carbon\CarbonImmutable;
@@ -30,6 +31,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(GuardianRecord::class, GuardianRecordPolicy::class);
         Gate::policy(StudentRecord::class, StudentRecordPolicy::class);
+        Gate::define(
+            'manage-academic-enrollment',
+            fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_academic_enrollment,
+        );
         $this->configureDefaults();
     }
 

@@ -88,6 +88,18 @@ class StudentRecord extends Model
         return $this->hasMany(GuardianStudentLink::class);
     }
 
+    /** @return HasMany<StudentEnrollment, $this> */
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(StudentEnrollment::class);
+    }
+
+    /** @return HasMany<AcademicEnrollmentEvent, $this> */
+    public function academicEnrollmentEvents(): HasMany
+    {
+        return $this->hasMany(AcademicEnrollmentEvent::class);
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {

@@ -1,0 +1,682 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+    --kam-navy: #0d2745;
+    --kam-blue: #235f9d;
+    --kam-gold: #b8772f;
+    --kam-ink: #172c45;
+    --kam-muted: #617286;
+    --kam-paper: #f5f2e9;
+    --kam-line: rgba(18, 52, 87, 0.17);
+}
+body {
+    margin: 0;
+}
+.kam,
+.kam * {
+    box-sizing: border-box;
+}
+.kam {
+    min-height: 100vh;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.72), transparent 48%),
+        linear-gradient(155deg, #f8f5ed, #e8f0f6);
+    color: var(--kam-ink);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+.kam__skip-link {
+    position: fixed;
+    z-index: 100;
+    top: 10px;
+    left: 10px;
+    transform: translateY(-160%);
+    padding: 11px 14px;
+    background: white;
+    color: var(--kam-navy);
+}
+.kam__skip-link:focus {
+    transform: none;
+}
+.kam__header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 78px;
+    padding: 12px clamp(18px, 4vw, 64px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.52);
+    background: rgba(238, 244, 247, 0.76);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    backdrop-filter: blur(22px) saturate(145%);
+}
+.kam__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--kam-navy);
+    text-decoration: none;
+}
+.kam__brand img {
+    width: 42px;
+    height: auto;
+}
+.kam__brand span {
+    display: grid;
+}
+.kam__brand strong {
+    font:
+        700 15px Lora,
+        Georgia,
+        serif;
+    letter-spacing: 0.16em;
+}
+.kam__brand small {
+    margin-top: 3px;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+.kam__header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.kam__header nav a {
+    color: var(--kam-navy);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.kam__site-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.kam__logout,
+.kam button {
+    border: 1px solid rgba(13, 39, 69, 0.22);
+    border-radius: 0;
+    background: transparent;
+    color: var(--kam-navy);
+    font:
+        700 10px 'DM Sans',
+        Arial,
+        sans-serif;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.kam__logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 13px;
+}
+.kam button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+.kam button:focus-visible,
+.kam a:focus-visible,
+.kam input:focus-visible,
+.kam select:focus-visible,
+.kam textarea:focus-visible {
+    outline: 3px solid rgba(35, 95, 157, 0.3);
+    outline-offset: 2px;
+}
+.kam__main {
+    width: min(1460px, 100%);
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 74px) clamp(16px, 4vw, 62px) 80px;
+}
+.kam__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+    align-items: end;
+    gap: clamp(30px, 7vw, 100px);
+}
+.kam__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--kam-blue);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+.kam h1 {
+    max-width: 850px;
+    margin: 15px 0 18px;
+    color: var(--kam-navy);
+    font:
+        600 clamp(38px, 5.4vw, 72px)/1.03 Lora,
+        Georgia,
+        serif;
+    letter-spacing: -0.055em;
+}
+.kam h1 em {
+    color: var(--kam-blue);
+    font-weight: 500;
+}
+.kam__intro > div > p:last-child {
+    max-width: 760px;
+    margin: 0;
+    color: var(--kam-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+.kam__intro dl {
+    margin: 0;
+    border-block: 1px solid var(--kam-line);
+}
+.kam__intro dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 15px 2px;
+}
+.kam__intro dl div + div {
+    border-top: 1px solid var(--kam-line);
+}
+.kam__intro dt {
+    color: var(--kam-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.kam__intro dd {
+    margin: 0;
+    color: var(--kam-navy);
+    font:
+        600 14px Lora,
+        Georgia,
+        serif;
+    text-align: right;
+}
+.kam__status,
+.kam__errors {
+    margin: 28px 0 0;
+    padding: 14px 17px;
+    border-left: 3px solid #2f8060;
+    background: rgba(255, 255, 255, 0.54);
+}
+.kam__status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #245f49;
+    font-size: 12px;
+}
+.kam__errors {
+    border-left-color: #a34040;
+    color: #7a2e2e;
+}
+.kam__errors p {
+    margin: 5px 0 0;
+    font-size: 11px;
+}
+.kam__section {
+    margin-top: clamp(52px, 8vw, 100px);
+}
+.kam__section--blue {
+    margin-inline: calc(clamp(16px, 4vw, 62px) * -1);
+    padding: clamp(38px, 5vw, 66px) clamp(16px, 4vw, 62px);
+    background:
+        linear-gradient(125deg, rgba(51, 119, 183, 0.18), transparent 60%),
+        var(--kam-navy);
+    color: white;
+}
+.kam__section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--kam-line);
+}
+.kam__section--blue .kam__section-heading {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+.kam__section-heading h2,
+.kam__boundary h2 {
+    margin: 8px 0 0;
+    color: var(--kam-navy);
+    font:
+        600 clamp(27px, 3.5vw, 43px)/1.15 Lora,
+        Georgia,
+        serif;
+    letter-spacing: -0.04em;
+}
+.kam__section--blue .kam__section-heading h2 {
+    color: white;
+}
+.kam__section-heading > svg {
+    color: var(--kam-gold);
+}
+.kam__catalogue-grid,
+.kam__operations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 26px;
+    background: var(--kam-line);
+}
+.kam__operations-grid {
+    background: rgba(255, 255, 255, 0.15);
+}
+.kam__panel {
+    min-width: 0;
+    padding: clamp(21px, 3vw, 34px);
+    background: rgba(250, 251, 249, 0.82);
+}
+.kam__panel--glass {
+    background: rgba(255, 255, 255, 0.085);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+}
+.kam__panel-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-height: 66px;
+    color: var(--kam-blue);
+}
+.kam__panel-heading > span {
+    color: var(--kam-gold);
+    font:
+        600 18px Lora,
+        Georgia,
+        serif;
+}
+.kam__panel-heading h3 {
+    margin: 0;
+    color: var(--kam-navy);
+    font:
+        600 18px Lora,
+        Georgia,
+        serif;
+}
+.kam__panel-heading p {
+    margin: 5px 0 0;
+    color: var(--kam-muted);
+    font-size: 10px;
+}
+.kam__panel--glass .kam__panel-heading,
+.kam__panel--glass .kam__panel-heading h3 {
+    color: white;
+}
+.kam__panel--glass .kam__panel-heading p {
+    color: #b7c9d9;
+}
+.kam label {
+    display: grid;
+    gap: 7px;
+    margin-top: 15px;
+    color: var(--kam-ink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+.kam label small {
+    color: var(--kam-muted);
+    font-weight: 500;
+}
+.kam__panel--glass label {
+    color: #dce8f2;
+}
+.kam input,
+.kam select,
+.kam textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid rgba(18, 52, 87, 0.22);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--kam-ink);
+    font:
+        500 12px 'DM Sans',
+        Arial,
+        sans-serif;
+}
+.kam textarea {
+    resize: vertical;
+}
+.kam__panel--glass input,
+.kam__panel--glass select,
+.kam__panel--glass textarea {
+    border-color: rgba(255, 255, 255, 0.21);
+    background: rgba(255, 255, 255, 0.92);
+}
+.kam__field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.kam__check {
+    display: flex !important;
+    grid-template-columns: none;
+    align-items: center;
+    gap: 9px !important;
+}
+.kam__check input {
+    width: 17px;
+    min-height: 17px;
+    margin: 0;
+    accent-color: var(--kam-blue);
+}
+.kam__field-error {
+    margin: 6px 0 0;
+    color: #a83f3f;
+    font-size: 10px;
+    line-height: 1.45;
+}
+.kam__panel--glass .kam__field-error {
+    color: #ffd2d2;
+}
+.kam__panel > button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 20px;
+    padding: 11px;
+    border-color: var(--kam-navy);
+    background: var(--kam-navy);
+    color: white;
+}
+.kam__panel--glass > button {
+    border-color: #d19b54;
+    background: #c0843e;
+    color: #102a4b;
+}
+.kam__session-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 28px;
+    border-block: 1px solid var(--kam-line);
+}
+.kam__session-strip article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+    padding: 20px;
+}
+.kam__session-strip article:nth-child(odd) {
+    border-right: 1px solid var(--kam-line);
+}
+.kam__session-strip article:nth-child(n + 3) {
+    border-top: 1px solid var(--kam-line);
+}
+.kam__session-strip article.is-current {
+    box-shadow: inset 4px 0 var(--kam-gold);
+    background: rgba(255, 255, 255, 0.4);
+}
+.kam__session-strip span,
+.kam__record-state {
+    color: var(--kam-blue);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+.kam__session-strip h3 {
+    margin: 5px 0;
+    color: var(--kam-navy);
+    font:
+        600 16px Lora,
+        Georgia,
+        serif;
+}
+.kam__session-strip p {
+    margin: 0;
+    color: var(--kam-muted);
+    font-size: 9px;
+}
+.kam__session-strip button {
+    flex: 0 0 auto;
+    padding: 10px 12px;
+}
+.kam__filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 24px 0 14px;
+}
+.kam__filters > label:first-child {
+    position: relative;
+    width: min(520px, 100%);
+    margin: 0;
+}
+.kam__filters svg {
+    position: absolute;
+    z-index: 1;
+    top: 14px;
+    left: 13px;
+    color: var(--kam-muted);
+}
+.kam__filters input[type='search'] {
+    padding-left: 40px;
+    background: rgba(255, 255, 255, 0.55);
+}
+.kam__filters .kam__check {
+    margin: 0;
+    white-space: nowrap;
+}
+.kam__table-wrap {
+    overflow-x: auto;
+    border-top: 1px solid var(--kam-line);
+}
+.kam table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+.kam th {
+    padding: 14px 16px;
+    color: var(--kam-muted);
+    font-size: 8px;
+    letter-spacing: 0.13em;
+    text-align: left;
+    text-transform: uppercase;
+}
+.kam td {
+    padding: 17px 16px;
+    border-top: 1px solid var(--kam-line);
+    color: var(--kam-ink);
+    font-size: 11px;
+    vertical-align: top;
+}
+.kam td strong,
+.kam td small {
+    display: block;
+}
+.kam td small {
+    margin-top: 5px;
+    color: var(--kam-muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+.kam__record-state {
+    color: #7d5360;
+}
+.kam__record-state.is-current {
+    color: #287353;
+}
+.kam__empty {
+    padding: 24px !important;
+    color: var(--kam-muted);
+    font-size: 11px;
+    text-align: center;
+}
+.kam__boundary {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-top: 60px;
+    padding: 28px;
+    border: 1px solid var(--kam-line);
+    background: rgba(255, 255, 255, 0.38);
+    color: var(--kam-gold);
+}
+.kam__boundary h2 {
+    margin: 0;
+    font-size: 22px;
+}
+.kam__boundary p {
+    max-width: 850px;
+    margin: 8px 0 0;
+    color: var(--kam-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+@supports not (
+    (-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))
+) {
+    .kam__header {
+        background: #edf3f6;
+    }
+    .kam__panel--glass {
+        background: #153553;
+    }
+}
+@media (max-width: 1050px) {
+    .kam__catalogue-grid,
+    .kam__operations-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .kam__operations-grid .kam__panel:last-child {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 760px) {
+    .kam__header {
+        position: static;
+        align-items: flex-start;
+    }
+    .kam__header nav {
+        align-items: flex-end;
+        flex-direction: column;
+        gap: 9px;
+    }
+    .kam__site-link {
+        display: none !important;
+    }
+    .kam__intro {
+        grid-template-columns: 1fr;
+    }
+    .kam__catalogue-grid,
+    .kam__operations-grid {
+        grid-template-columns: 1fr;
+    }
+    .kam__operations-grid .kam__panel:last-child {
+        grid-column: auto;
+    }
+    .kam__session-strip {
+        grid-template-columns: 1fr;
+    }
+    .kam__session-strip article:nth-child(odd) {
+        border-right: 0;
+    }
+    .kam__session-strip article + article {
+        border-top: 1px solid var(--kam-line);
+    }
+    .kam__filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+@media (max-width: 560px) {
+    .kam__brand small {
+        display: none;
+    }
+    .kam__header nav > a:first-child {
+        display: none;
+    }
+    .kam__main {
+        padding-inline: 13px;
+    }
+    .kam__field-row {
+        grid-template-columns: 1fr;
+    }
+    .kam__section--blue {
+        margin-inline: -13px;
+        padding-inline: 13px;
+    }
+    .kam__section-heading {
+        align-items: flex-start;
+    }
+    .kam__session-strip article {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .kam__session-strip button {
+        width: 100%;
+    }
+    .kam__table-wrap {
+        overflow: visible;
+        border: 0;
+    }
+    .kam table {
+        min-width: 0;
+    }
+    .kam thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+    .kam tbody,
+    .kam tr,
+    .kam td {
+        display: block;
+    }
+    .kam tr {
+        margin-bottom: 14px;
+        border: 1px solid var(--kam-line);
+        background: rgba(255, 255, 255, 0.42);
+    }
+    .kam td {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+    }
+    .kam td::before {
+        content: attr(data-label);
+        color: var(--kam-muted);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+    }
+    .kam td.kam__empty {
+        display: block;
+    }
+    .kam__boundary {
+        padding: 21px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kam *,
+    .kam *::before,
+    .kam *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

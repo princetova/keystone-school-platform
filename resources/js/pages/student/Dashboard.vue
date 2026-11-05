@@ -24,8 +24,8 @@ import '../../../css/keystone-student-portal.css';
 
 defineOptions({ layout: [] });
 
-type AvailabilityStatus = 'not_assigned' | 'not_available';
-type OverviewStatus = 'not_connected';
+type AvailabilityStatus = 'not_assigned' | 'not_available' | 'verified';
+type OverviewStatus = 'not_connected' | 'available';
 
 interface StudentIdentity {
     first_name: string;
@@ -44,6 +44,12 @@ interface AcademicContextItem {
 interface AcademicOverviewItem {
     status: OverviewStatus;
     count: number | null;
+}
+
+interface SubjectSummary {
+    id: number;
+    name: string;
+    code: string | null;
 }
 
 interface NavigationItem {
@@ -65,6 +71,7 @@ defineProps<{
         assignments: AcademicOverviewItem;
         activities: AcademicOverviewItem;
     };
+    subjects: SubjectSummary[];
     status: string | null;
 }>();
 
@@ -76,7 +83,12 @@ const navigationItems: NavigationItem[] = [
         target: '#dashboard',
         current: true,
     },
-    { label: 'My Academics', icon: GraduationCap, kind: 'planned' },
+    {
+        label: 'My Academics',
+        icon: GraduationCap,
+        kind: 'anchor',
+        target: '#my-academics',
+    },
     {
         label: 'Examinations',
         icon: FileText,
@@ -422,7 +434,12 @@ onUnmounted(() => {
                                 {{ academic_context.grade.label }}
                             </dd>
                             <dd v-else>Not yet assigned</dd>
-                            <small>Awaiting a verified school record</small>
+                            <small v-if="academic_context.grade.label"
+                                >Verified school enrollment</small
+                            >
+                            <small v-else
+                                >Awaiting a verified school record</small
+                            >
                         </div>
                         <div>
                             <dt>Academic session</dt>
@@ -430,7 +447,12 @@ onUnmounted(() => {
                                 {{ academic_context.session.label }}
                             </dd>
                             <dd v-else>Not available</dd>
-                            <small>No approved session record connected</small>
+                            <small v-if="academic_context.session.label"
+                                >Verified current academic session</small
+                            >
+                            <small v-else
+                                >No approved session record connected</small
+                            >
                         </div>
                         <div>
                             <dt>Admission record</dt>
@@ -469,8 +491,13 @@ onUnmounted(() => {
                             </strong>
                             <strong v-else>Not connected</strong>
                             <small
-                                >Subject records will appear after academic
-                                integration.</small
+                                v-if="academic_overview.subjects.count !== null"
+                                >Verified for your grade and current
+                                session.</small
+                            >
+                            <small v-else
+                                >No approved subject offerings are
+                                connected.</small
                             >
                         </article>
                         <article>
@@ -505,6 +532,54 @@ onUnmounted(() => {
                                 portal events.</small
                             >
                         </article>
+                    </div>
+                </section>
+
+                <section
+                    id="my-academics"
+                    class="ksd__academics"
+                    aria-labelledby="academics-title"
+                    data-dashboard-reveal
+                >
+                    <div class="ksd__section-heading">
+                        <div>
+                            <p class="ksd__eyebrow">MY ACADEMICS</p>
+                            <h2 id="academics-title">
+                                Your verified subject offering.
+                            </h2>
+                        </div>
+                        <span v-if="subjects.length > 0"
+                            >{{ subjects.length }}
+                            {{
+                                subjects.length === 1 ? 'SUBJECT' : 'SUBJECTS'
+                            }}</span
+                        >
+                    </div>
+
+                    <ul v-if="subjects.length > 0" class="ksd__subject-list">
+                        <li v-for="subject in subjects" :key="subject.id">
+                            <span aria-hidden="true"></span>
+                            <div>
+                                <strong>{{ subject.name }}</strong>
+                                <small v-if="subject.code">{{
+                                    subject.code
+                                }}</small>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div v-else class="ksd__academic-empty" role="status">
+                        <BookOpen :size="23" aria-hidden="true" />
+                        <div>
+                            <strong
+                                >No verified subjects are available yet.</strong
+                            >
+                            <p>
+                                Subjects appear only after the school connects
+                                an approved offering to your current grade and
+                                academic session.
+                            </p>
+                        </div>
                     </div>
                 </section>
 

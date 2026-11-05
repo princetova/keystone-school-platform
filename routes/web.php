@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Academics\AcademicManagementController;
 use App\Http\Controllers\Admissions\AdmissionsInterestController;
 use App\Http\Controllers\Admissions\ApplicantAccountController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
@@ -32,6 +33,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('staff.student-activations.index');
     Route::post('/staff/student-activations', [StudentActivationAdministrationController::class, 'store'])
         ->name('staff.student-activations.store');
+
+    Route::prefix('/staff/academics')
+        ->name('staff.academics.')
+        ->middleware('can:manage-academic-enrollment')
+        ->group(function () {
+            Route::get('/', [AcademicManagementController::class, 'index'])->name('index');
+            Route::post('/sessions', [AcademicManagementController::class, 'storeSession'])->name('sessions.store');
+            Route::put('/sessions/{academicSession}/current', [AcademicManagementController::class, 'setCurrentSession'])
+                ->name('sessions.current');
+            Route::post('/grades', [AcademicManagementController::class, 'storeGrade'])->name('grades.store');
+            Route::post('/subjects', [AcademicManagementController::class, 'storeSubject'])->name('subjects.store');
+            Route::post('/offerings', [AcademicManagementController::class, 'storeOffering'])->name('offerings.store');
+            Route::post('/enrollments', [AcademicManagementController::class, 'storeEnrollment'])->name('enrollments.store');
+            Route::put('/enrollments/{studentEnrollment}', [AcademicManagementController::class, 'correctEnrollment'])
+                ->name('enrollments.correct');
+        });
 
     Route::get('/student', StudentWorkspaceController::class)
         ->name('student.portal');
