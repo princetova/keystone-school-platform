@@ -8,13 +8,39 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `6b20189c4aab44114e178d4bba9a7648ecac8eb2` (`Update Phase 01L.4 handoff`).
+Repository HEAD inspected at assignment start: `51ffb6094cce770fe2c6e1614aaf21168b93158c` (`Document Phase 03B.1 verification handoff`).
 
-Latest verified implementation commit: `1ff34adc64016b73c1eb7bb6bf65ca58cbe572bc` (`Build Phase 03B.1 student dashboard foundation`).
+Latest verified implementation commit: `90e34ccb1315d6e3a99fa989f866e28338ecd449` (`Build Phase 03B.2 academic enrollment foundation`).
 
 Latest architecture-documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 03B.2 academic sessions, classes and student enrollment — verified and committed
+
+Phase 03B.2 is implemented, technically verified and committed at `90e34ccb1315d6e3a99fa989f866e28338ecd449`. Repository HEAD at the start of the assignment was `51ffb6094cce770fe2c6e1614aaf21168b93158c`; the implementation commit is the application-verified state, while the following handoff update is documentation-only.
+
+- Academic sessions use a nullable unique current marker, allowing many historical sessions and at most one explicitly current session without inventing dates.
+- Grades and subjects are approved catalogue records. `academic_offerings` connects one session, grade and subject; no teacher assignment, class subdivision or invented subject list was added.
+- `student_enrollments` records verified placement per student/session. A composite uniqueness constraint and transactional service prevent competing current rows. Grade corrections supersede the prior row and create an immutable audit event; later-session promotion is a new enrollment.
+- Permanent registration identity remains on `StudentRecord` and cannot be changed by enrollment or grade movement. Admission-year/section data is never treated as a current-grade source.
+- `/staff/academics` is protected by `auth`, `verified` and `can:manage-academic-enrollment`. The new capability defaults false, is absent from `User::$fillable`, and cannot be acquired through public applicant registration. It is a narrow interim capability, not the final staff role architecture.
+- `/student` owner-scopes the student record and reads only its current enrollment in the explicitly current academic session. It exposes the verified grade/session and active subject offerings for that exact session/grade. Other students' enrollment data is not returned; missing records stay unavailable.
+- The enrollment and offering relationships can support a future policy check for CBT eligibility, but Phase 03B.2 does not grant exam eligibility, add an exam engine or let students modify academic records.
+- The staff UI uses the official crest, Lora/DM Sans, navy/blue/gold, sharp editorial panels, selective glass, accessible labels/errors/focus and responsive table-to-record behavior. The Student Portal retains its approved design and now includes a verified My Academics subject section.
+
+### Phase 03B.2 verification
+
+- `migrate --pretend` passed before application; the three reviewed migrations ran as SQLite batch 5 and all migrations report `Ran`.
+- Targeted Phase 03B.2 suite passed: 8 Pest tests / 98 assertions.
+- Complete `composer test` passed under PHP 8.5.12: Pint passed, PHPStan reported zero errors, and 105 Pest tests / 701 assertions passed.
+- `npm run types:check` passed. Scoped Vite+ formatting and type-aware lint passed for the four changed Vue/CSS files.
+- Production build passed with 3,628 modules transformed in 9.71 seconds; the optional `fontaine` notice remains non-blocking.
+- Authenticated browser QA passed at 1440, 1024, 768, 390 and 320 CSS pixels for staff and at 1440, 768, 390 and 320 for students. The official crest and verified session/grade/subject content rendered; no audited viewport had page-level horizontal overflow.
+- Disposable QA data, the hidden Chrome process and its temporary profile were removed. Captures are under `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\verification\phase03b2`.
+- Repository-wide `npm run check` remains blocked by the preserved malformed `</br>` inside the untracked Phase 01L.4 preview. The scoped Phase 03B.2 check passes and that package remains untouched.
+
+Full evidence, database notes, changed files and deferred boundaries are in `docs/PHASE_03B2_ACADEMIC_ENROLLMENT_RESULT.md`.
 
 ## Phase 03B.1 Student Dashboard foundation — verified and committed
 

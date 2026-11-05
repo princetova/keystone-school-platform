@@ -2,9 +2,36 @@
 
 Last verified: 2026-11-05
 
-Current phase: Phase 03B.1 Student Dashboard foundation
+Current phase: Phase 03B.2 Academic sessions, classes and student enrollment
 
-Phase status: Integrated, technically verified and committed at `1ff34adc64016b73c1eb7bb6bf65ca58cbe572bc`
+Phase status: Integrated, technically verified and committed at `90e34ccb1315d6e3a99fa989f866e28338ecd449`
+
+## Phase 03B.2 Academic sessions, classes and student enrollment
+
+- Added normalized academic sessions, school grades, subjects, session-grade-subject offerings, historical student enrollments and immutable enrollment events.
+- Added database constraints for one current session and one current enrollment per student/session, plus transactional enrollment and correction services. Corrections create a replacement row and preserve the superseded row; promotions are explicit enrollments in a later session.
+- Preserved permanent registration numbers and admission identity. Neither a registration number segment nor the student's admission section is used to infer the current grade.
+- Added `/staff/academics`, protected by `auth`, `verified` and the default-false `can_manage_academic_enrollment` capability. Public applicant registration cannot set this capability.
+- Added an authorized staff interface for sessions, grades, subjects, subject offerings, enrollment, history-aware corrections and a searchable responsive enrollment register.
+- Connected `/student` to the signed-in student's verified enrollment in the explicitly current session. The dashboard shows the real grade, session and approved subject offerings; missing data remains honestly unavailable.
+- Prepared the enrollment/subject-offering relationship for later policy-controlled CBT eligibility without adding examinations, exam eligibility, teacher assignment, class subdivisions, automatic promotion rules or a student self-correction workflow.
+- The approved homepage, authentication architecture, applicant features, activation workflow, passkeys, MFA and recovery were not changed.
+
+### Phase 03B.2 verification
+
+| Check                     | Result                                                                                                                                                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Migration review          | Passed: `migrate --pretend` emitted only the capability column, academic catalogue tables, enrollment history and audit-event tables with reviewed foreign keys, unique constraints and indexes.                                                                         |
+| Local migration           | Passed: all three Phase 03B.2 migrations ran as SQLite batch 5 and report `Ran`.                                                                                                                                                                                         |
+| Targeted Phase 03B.2 Pest | Passed: 8 tests / 98 assertions covering default-deny access, public privilege rejection, catalogue creation, duplicate prevention, database uniqueness, immutable events, history-preserving correction, session transition, student isolation and honest empty states. |
+| Complete `composer test`  | Passed under PHP 8.5.12: Pint passed, PHPStan reported zero errors, and 105 Pest tests / 701 assertions passed.                                                                                                                                                          |
+| Frontend checks           | `npm run types:check` passed. Scoped Vite+ formatting and type-aware linting passed for the four changed Vue/CSS files.                                                                                                                                                  |
+| Production build          | Passed: 3,628 modules transformed in 9.71 seconds; the optional `fontaine` notice remains non-blocking.                                                                                                                                                                  |
+| Routes                    | Passed: eight `/staff/academics` routes carry `auth`, `verified` and `can:manage-academic-enrollment`; `/student` retains `auth` and `verified`.                                                                                                                         |
+| Responsive browser QA     | Passed through authenticated headless Chrome at 1440, 1024, 768, 390 and 320 CSS pixels for staff, and 1440, 768, 390 and 320 for students. The crest and verified session/grade/subject content loaded, and no audited viewport had page-level horizontal overflow.     |
+| QA cleanup                | Passed: the disposable users, student record, session, grade, subject, offering and enrollment were removed; the headless browser and temporary profile were removed.                                                                                                    |
+
+Repository-wide `npm run check` remains blocked before analysis by the preserved malformed `</br>` in the untracked Phase 01L.4 preview HTML. The scoped Phase 03B.2 formatter and linter pass, and the preview package was not modified.
 
 ## Phase 03B.1 Student Dashboard foundation
 
