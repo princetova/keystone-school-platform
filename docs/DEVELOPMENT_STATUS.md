@@ -2,9 +2,39 @@
 
 Last verified: 2026-11-05
 
-Current phase: Phase 03B.2 Academic sessions, classes and student enrollment
+Current phase: Phase 03B.3 Teacher Portal foundation and authorized teaching assignments
 
-Phase status: Integrated, technically verified and committed at `90e34ccb1315d6e3a99fa989f866e28338ecd449`
+Phase status: Integrated, technically verified and committed at `62c8ff29d8d3565b93d54c5bf88c710bca35c940`
+
+## Phase 03B.3 Teacher Portal foundation and authorized teaching assignments
+
+- Added school-authorized teacher records, hashed one-time activation credentials, configurable expiry, automatic unused-credential revocation on reissue and append-only security events.
+- Added separate default-false capabilities for teacher provisioning and teaching-assignment administration. Neither capability is mass assignable or available through public applicant registration, and neither grants academic-enrollment management.
+- Added transactional teaching assignments that point only to existing Phase 03B.2 academic offerings. Duplicate active teacher/offering assignments are blocked by service validation and a database unique constraint.
+- Corrections supersede the prior assignment row; revocations clear its current marker. Both operations preserve history and create immutable assignment events with actor and reason.
+- Added `/staff/teachers` for authorized provisioning and assignment management, `/teacher/activate/{token}` for first-time identity matching and secure credential setup, and `/teacher` for the authenticated teacher workspace.
+- The teacher workspace shows the real teacher identity, current academic session, active assigned offerings and only student enrollments matching the assigned session and grade. Revoked, historical and unrelated offerings cannot expose roster data.
+- Added an honest examination placeholder without creating question authoring, Word import, approval, attempt, marking, timetable or class-arm functionality.
+- Preserved existing Fortify password/passkey destinations, applicant and student authentication, MFA, recovery, the approved homepage and all unrelated uncommitted homepage work.
+
+### Phase 03B.3 verification
+
+| Check                       | Result                                                                                                                                                                                                                                                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Migration review            | Passed: `migrate --pretend` emitted only two default-false capability columns, teacher identity/credential/security tables, teaching-assignment history and audit-event tables with reviewed constraints and indexes.                                                                               |
+| Local migrations            | Passed: all three Phase 03B.3 migrations ran as SQLite batch 6 and report `Ran`.                                                                                                                                                                                                                    |
+| Targeted Phase 03B.3 Pest   | Passed: 10 tests / 259 assertions covering default-deny access, public privilege rejection, one-time activation, invalid/expired/reused/mismatched credentials, login routing, capability separation, duplicate prevention, correction/revocation history, event immutability and roster isolation. |
+| Complete `composer test`    | Passed under PHP 8.5.12: Pint passed, PHPStan reported zero errors, and 115 Pest tests / 960 assertions passed.                                                                                                                                                                                     |
+| Frontend checks             | `npm run types:check` passed. Scoped Vite+ formatting and lint passed for all six Phase 03B.3 Vue/CSS files with no warnings.                                                                                                                                                                       |
+| Production build            | Passed: 3,637 modules transformed in 7.62 seconds; the optional `fontaine` notice remains non-blocking.                                                                                                                                                                                             |
+| Routes                      | Passed: teacher administration requires `auth`, `verified` and the matching capability; activation is guest-only; `/teacher` requires `auth` and `verified` and enforces an active owner record in the controller/policy.                                                                           |
+| Responsive browser QA       | Passed in hidden authenticated Chrome for activation at 1440, 390 and 320 CSS pixels, administration at 1440, 768, 390 and 320, and the teacher dashboard at 1440, 768, 390, 375 and 320. Expected roots/headings rendered and no audited viewport had page-level horizontal overflow.              |
+| Visual/accessibility review | Representative desktop/mobile captures were reviewed. Official crest, Lora/DM Sans, sharp editorial surfaces, selective glass, labels, visible focus, mobile drawer focus management and reduced-motion rules are present.                                                                          |
+| QA cleanup                  | Passed: disposable QA users, records, credential, assignment, enrollment and catalogue data were removed; the hidden Chrome process and three verified temporary profiles were removed.                                                                                                             |
+
+Repository-wide `npm run check` remains blocked before analysis by the preserved malformed `</br>` in the untracked Phase 01L.4 preview HTML. All six Phase 03B.3 frontend files pass the scoped check, and the historical preview package was not modified.
+
+Full evidence is in `docs/PHASE_03B3_TEACHER_PORTAL_RESULT.md`.
 
 ## Phase 03B.2 Academic sessions, classes and student enrollment
 

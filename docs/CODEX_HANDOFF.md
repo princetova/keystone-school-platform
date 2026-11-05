@@ -8,13 +8,41 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `51ffb6094cce770fe2c6e1614aaf21168b93158c` (`Document Phase 03B.1 verification handoff`).
+Repository HEAD inspected at assignment start: `52a02607fbe52899681213b1ee0b69a030ef6048` (`Document Phase 03B.2 verification handoff`).
 
-Latest verified implementation commit: `90e34ccb1315d6e3a99fa989f866e28338ecd449` (`Build Phase 03B.2 academic enrollment foundation`).
+Latest verified implementation commit: `62c8ff29d8d3565b93d54c5bf88c710bca35c940` (`Build Phase 03B.3 teacher portal foundation`).
 
-Latest architecture-documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
+Permanent-contract documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 03B.3 Teacher Portal foundation and authorized teaching assignments — verified and committed
+
+Phase 03B.3 is implemented, technically verified and committed at `62c8ff29d8d3565b93d54c5bf88c710bca35c940`. Repository HEAD at assignment start was `52a02607fbe52899681213b1ee0b69a030ef6048`; the implementation commit is the latest application-verified state, while this handoff update is documentation-only.
+
+- Teacher accounts are not publicly registrable. A verified user needs the separate default-false `can_provision_teacher_accounts` capability to create a school-authorized teacher record and send a hashed, one-time, expiring invitation.
+- First-time activation matches first name, last name and approved email, atomically consumes the invitation, creates an already-verified Fortify user and links it to the teacher record. The resulting teacher account receives no student-activation, academic-management, teacher-provisioning or assignment-management capability.
+- A second separate default-false `can_manage_teaching_assignments` capability controls assignment creation, correction and revocation. It does not grant teacher provisioning or Phase 03B.2 academic-enrollment authority.
+- Assignments reference existing `academic_offerings`; no parallel session, grade or subject structure was introduced. Database uniqueness plus transactions/row locks prevent duplicate active teacher/offering assignments.
+- Corrections supersede rather than overwrite the prior row. Revocations remove current access without deleting history. Immutable events retain the teacher, offering transition, actor, reason and context.
+- `/teacher` requires an authenticated, verified, active school-authorized teacher record. It reads only active assignments in the explicitly current session and builds class rosters only from matching current student enrollments. Other grades, sessions and revoked/unassigned offerings are excluded.
+- The workspace provides real identity, current session, assigned subjects, authorized classes/rosters, profile/logout navigation and a truthful examination placeholder. It does not implement class arms, timetable, question authoring, Word import, exam approval, attempts or marking.
+- The three new interfaces use the official crest, Lora/DM Sans, sharp editorial composition, selective visible glass, responsive table-to-record behavior, visible focus, reduced-motion rules and an accessible mobile teacher drawer.
+
+### Phase 03B.3 verification
+
+- `migrate --pretend` passed before application; the three reviewed migrations ran as SQLite batch 6 and all migrations report `Ran`.
+- Targeted Phase 03B.3 suite passed: 10 Pest tests / 259 assertions.
+- Complete `composer test` passed under PHP 8.5.12: Pint passed, PHPStan reported zero errors, and 115 Pest tests / 960 assertions passed.
+- `npm run types:check` passed. Scoped Vite+ formatting/lint passed for all six Phase 03B.3 frontend files with no warnings.
+- Production build passed with 3,637 modules transformed in 7.62 seconds; the optional `fontaine` notice remains non-blocking.
+- Route review confirmed guest-only activation, capability-protected administration and verified-auth teacher entry. Existing Fortify login and passkey responses route an active teacher record to `/teacher`.
+- Hidden-browser QA passed for activation at 1440, 390 and 320 CSS pixels; administration at 1440, 768, 390 and 320; and dashboard at 1440, 768, 390, 375 and 320. Expected content rendered with no page-level horizontal overflow.
+- Representative desktop/mobile captures were visually reviewed under `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\verification\phase03b3`.
+- Disposable QA users/domain data, hidden Chrome and three verified temporary profiles were removed.
+- Repository-wide `npm run check` remains blocked by the preserved malformed `</br>` in the untracked Phase 01L.4 preview. The scoped Phase 03B.3 check passes, and that package remains untouched.
+
+Full evidence, changed files, database notes and deferred boundaries are in `docs/PHASE_03B3_TEACHER_PORTAL_RESULT.md`.
 
 ## Phase 03B.2 academic sessions, classes and student enrollment — verified and committed
 
@@ -281,6 +309,9 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 - The build's optional `fontaine` notice is non-blocking.
 - Repository-wide `npm run check` continues to scan untracked extracted package folders and currently stops on the Phase 01L.4 preview-only malformed `</br>` tag. Do not edit the user-supplied package merely to satisfy the repository-wide scan.
 - Phase 02D applicant identity and Phase 03A/03A.1 student activation remain limited slices and do not define the final school access model. Phase 03A.1 adds only the guardian relationship data/policy foundation; guardian onboarding, broader staff roles, alumni, privileged administration, delegation, recovery and wider account-linking remain deferred.
+- Phase 03B.3 adds two provisional default-false capabilities, not a final role/permission administration system. No supported UI for granting those capabilities, teacher deactivation workflow or existing-account/multi-role teacher linking flow has been approved.
+- Real outbound teacher-invitation mail was not sent during verification; notification content/routing was tested with Laravel's notification fake. Revalidate mail transport, delivery failure handling and expiry configuration in the deployment environment.
+- Teacher rosters are grade/session scoped because approved class subdivisions/arms do not yet exist. Timetables, attendance, lesson notes, assignments, examination authoring, Word import, approvals, attempts and marking remain unimplemented.
 - Phase 03A.1 currently accepts full admission years from 2000 through 2099 so the two-digit registration-year segment is unambiguous. Confirm a century/import policy before supporting historical pre-2000 student records.
 - Phase 03A.1 leaves the original `student_reference` column populated alongside the permanent registration number for compatibility. The new identity columns are nullable only to preserve any previously created Phase 03A records; a deployed database with such records would need an approved remediation/backfill before those accounts use the refined workspace.
 - The production database remains undecided. Re-verify transactions, locking, indexes, mail delivery, and migration behavior against the eventual production database before deployment.
@@ -291,14 +322,14 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 
 ## Next approved task
 
-Phase 03A.1 is ready for user review. No guardian onboarding, complete Student Dashboard, academic data, broader identity model, additional portal, production database, or offline-examination work is authorized by this handoff.
+Phase 03B.3 is ready for user review. No further Teacher Portal modules, class subdivisions, timetable, attendance, examination workflow, parent portal, production database or deployment work is authorized by this handoff.
 
 ## Startup checklist for the next session
 
 1. Read `AGENTS.md` and `docs/DEVELOPMENT_CONTRACT.md` first, followed by the remaining files in `docs/`.
-2. Inspect the current Git HEAD and compare it with the latest verified Phase 01L.4 implementation commit recorded near the top of this handoff.
+2. Inspect the current Git HEAD and compare it with the latest verified Phase 03B.3 implementation commit recorded near the top of this handoff.
 3. Ignore and preserve all user-supplied ZIPs, extracted package folders, and unrelated untracked branding files unless the user explicitly changes their status.
 4. Verify a PHP 8.5 runtime before running project commands. The formerly documented Herd path was missing during Phase 02D; do not fall back to the incompatible XAMPP PHP 8.2 executable.
 5. Recheck the canonical Herd host before starting a preview; use `php artisan serve` only as a temporary fallback.
 6. Treat the planning documents as non-authoritative until their decisions are separately accepted.
-7. Phase 03A.1 is ready for user review. Wait for a separately approved task before expanding the Student Portal, implementing guardian onboarding, admissions, public pages, identity architecture, or another portal.
+7. Phase 03B.3 is ready for user review. Wait for a separately approved task before expanding the Teacher Portal, adding class arms/timetable/examinations, implementing guardian onboarding, changing identity architecture or starting another portal.
