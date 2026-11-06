@@ -7,6 +7,8 @@ use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
+use App\Http\Controllers\Teacher\ExaminationController;
+use App\Http\Controllers\Teacher\ExaminationImportController;
 use App\Http\Controllers\Teacher\StaffAttendanceController;
 use App\Http\Controllers\Teacher\TeacherActivationController;
 use App\Http\Controllers\Teacher\TeacherAdministrationController;
@@ -80,6 +82,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('student.portal');
     Route::get('/teacher', TeacherWorkspaceController::class)
         ->name('teacher.portal');
+    Route::prefix('/teacher/examinations')->name('teacher.examinations.')->group(function () {
+        Route::get('/', [ExaminationController::class, 'index'])->name('index');
+        Route::post('/', [ExaminationController::class, 'store'])->name('store');
+        Route::get('/{examination}/edit', [ExaminationController::class, 'edit'])->name('edit');
+        Route::put('/{examination}', [ExaminationController::class, 'update'])->name('update');
+        Route::post('/{examination}/questions', [ExaminationController::class, 'storeQuestion'])->name('questions.store');
+        Route::put('/{examination}/questions/{question}', [ExaminationController::class, 'updateQuestion'])->name('questions.update');
+        Route::delete('/{examination}/questions/{question}', [ExaminationController::class, 'destroyQuestion'])->name('questions.destroy');
+        Route::put('/{examination}/question-order', [ExaminationController::class, 'reorder'])->name('questions.reorder');
+        Route::post('/{examination}/imports', [ExaminationImportController::class, 'store'])->name('imports.store');
+        Route::post('/{examination}/imports/{importJob}/confirm', [ExaminationImportController::class, 'confirm'])->name('imports.confirm');
+        Route::post('/{examination}/validate', [ExaminationController::class, 'validateDraft'])->name('validate');
+        Route::post('/{examination}/submit', [ExaminationController::class, 'submit'])->name('submit');
+    });
     Route::get('/teacher/attendance', [StaffAttendanceController::class, 'index'])->name('teacher.attendance.index');
     Route::post('/teacher/attendance/challenge', [StaffAttendanceController::class, 'challenge'])->name('teacher.attendance.challenge');
     Route::post('/teacher/attendance/check-in', [StaffAttendanceController::class, 'checkIn'])->name('teacher.attendance.check-in');

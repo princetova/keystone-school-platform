@@ -142,8 +142,9 @@ onUnmounted(() => {
                     ><UsersRound :size="18" aria-hidden="true" /> My Classes</a
                 ><a href="#subjects" @click="closeDrawer()"
                     ><BookOpen :size="18" aria-hidden="true" /> My Subjects</a
-                ><a href="#examinations" @click="closeDrawer()"
-                    ><FileText :size="18" aria-hidden="true" /> Examinations</a
+                ><Link href="/teacher/examinations" @click="closeDrawer()"
+                    ><FileText :size="18" aria-hidden="true" />
+                    Examinations</Link
                 ><Link href="/teacher/attendance" @click="closeDrawer()"
                     ><Clock3 :size="18" aria-hidden="true" /> Attendance</Link
                 ><Link href="/settings/profile" @click="closeDrawer()"
@@ -383,19 +384,18 @@ onUnmounted(() => {
                     <div>
                         <p class="ktp__eyebrow">EXAMINATIONS</p>
                         <h2 id="exams-title">
-                            Prepared for the next approved workflow.
+                            Build a structured examination draft.
                         </h2>
                         <p>
-                            Question creation, Word import, examination
-                            approval, student attempts and marking are not
-                            implemented in this phase. Future access must verify
-                            an active assignment for the exact session, grade
-                            and subject.
+                            Create objective and theory questions manually or
+                            extract them from the approved Word template. Every
+                            draft remains private and must be reviewed before it
+                            can be submitted for future administrative approval.
                         </p>
                     </div>
-                    <span
-                        ><ShieldCheck :size="15" aria-hidden="true" /> NOT YET
-                        IMPLEMENTED</span
+                    <Link href="/teacher/examinations"
+                        ><ShieldCheck :size="15" aria-hidden="true" /> OPEN
+                        EXAMINATION BUILDER</Link
                     >
                 </section>
                 <section class="ktp__profile-panel">

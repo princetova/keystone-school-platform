@@ -503,7 +503,8 @@ body {
     font-size: 11px;
     line-height: 1.75;
 }
-.ktp__exams > span {
+.ktp__exams > span,
+.ktp__exams > a {
     display: flex;
     align-items: center;
     gap: 7px;
@@ -512,6 +513,7 @@ body {
     color: #ebc78f;
     font-size: 8px;
     font-weight: 700;
+    text-decoration: none;
     white-space: nowrap;
 }
 .ktp__profile-panel {
@@ -666,7 +668,8 @@ body {
     .ktp__exams {
         grid-template-columns: 1fr;
     }
-    .ktp__exams > span {
+    .ktp__exams > span,
+    .ktp__exams > a {
         white-space: normal;
     }
     .ktp__profile-panel {

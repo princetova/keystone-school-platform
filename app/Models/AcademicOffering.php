@@ -47,4 +47,10 @@ class AcademicOffering extends Model
     {
         return $this->hasMany(TeachingAssignment::class);
     }
+
+    /** @return HasMany<ExaminationDraft, $this> */
+    public function examinationDrafts(): HasMany
+    {
+        return $this->hasMany(ExaminationDraft::class);
+    }
 }

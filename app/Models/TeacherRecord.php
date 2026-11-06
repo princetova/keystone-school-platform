@@ -80,6 +80,12 @@ class TeacherRecord extends Model
         return $this->hasMany(StaffAttendanceRecord::class);
     }
 
+    /** @return HasMany<ExaminationDraft, $this> */
+    public function examinationDrafts(): HasMany
+    {
+        return $this->hasMany(ExaminationDraft::class);
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {
