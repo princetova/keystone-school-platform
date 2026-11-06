@@ -34,6 +34,18 @@ class ExaminationDraft extends Model
 
     public const STATE_SUBMITTED = 'submitted_for_approval';
 
+    public const STATE_RETURNED = 'returned_for_corrections';
+
+    public const STATE_REJECTED = 'rejected';
+
+    public const STATE_APPROVED = 'approved';
+
+    public const STATE_SCHEDULED = 'scheduled';
+
+    public const STATE_AVAILABLE = 'available';
+
+    public const STATE_CLOSED = 'closed';
+
     protected $fillable = ['teacher_record_id', 'academic_offering_id', 'examination_type', 'title', 'duration_minutes', 'expected_objective_count', 'expected_theory_count', 'expected_total_marks', 'state', 'revision_number', 'import_reviewed_at', 'ready_for_review_at', 'submitted_at'];
 
     /** @return BelongsTo<TeacherRecord, $this> */

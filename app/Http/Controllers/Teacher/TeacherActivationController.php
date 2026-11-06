@@ -146,6 +146,7 @@ final class TeacherActivationController extends Controller
             $user->can_manage_academic_enrollment = false;
             $user->can_provision_teacher_accounts = false;
             $user->can_manage_teaching_assignments = false;
+            $user->can_approve_examinations = false;
             $user->save();
 
             $record->user_id = $user->id;

@@ -52,6 +52,16 @@ interface SubjectSummary {
     code: string | null;
 }
 
+interface UpcomingExamination {
+    id: number;
+    subject: string;
+    title: string;
+    opens_at: string;
+    closes_at: string;
+    duration_minutes: number;
+    status: 'scheduled' | 'available' | 'closed';
+}
+
 interface NavigationItem {
     label: string;
     icon: LucideIcon;
@@ -72,6 +82,7 @@ defineProps<{
         activities: AcademicOverviewItem;
     };
     subjects: SubjectSummary[];
+    upcoming_examinations: UpcomingExamination[];
     status: string | null;
 }>();
 
@@ -595,17 +606,43 @@ onUnmounted(() => {
                     <div>
                         <p class="ksd__eyebrow">EXAMINATIONS</p>
                         <h2 id="examinations-title">
-                            A protected entry point for future assessments.
+                            Your scheduled examinations.
                         </h2>
-                        <p>
-                            This space is reserved for the approved CBT and
-                            examination experience. No examination, timetable,
-                            attempt or result data is active in this phase.
+                        <p v-if="upcoming_examinations.length === 0">
+                            No approved examination is currently scheduled for
+                            your verified session and grade.
                         </p>
+                        <ul v-else class="ksd__exam-list">
+                            <li
+                                v-for="exam in upcoming_examinations"
+                                :key="exam.id"
+                            >
+                                <div>
+                                    <strong
+                                        >{{ exam.subject }} ·
+                                        {{ exam.title }}</strong
+                                    ><small
+                                        >{{
+                                            new Date(
+                                                exam.opens_at,
+                                            ).toLocaleString('en-NG', {
+                                                timeZone: 'Africa/Lagos',
+                                                dateStyle: 'medium',
+                                                timeStyle: 'short',
+                                            })
+                                        }}
+                                        ·
+                                        {{ exam.duration_minutes }}
+                                        minutes</small
+                                    >
+                                </div>
+                                <span>{{ exam.status }}</span>
+                            </li>
+                        </ul>
                     </div>
                     <span class="ksd__phase-tag">
                         <ShieldCheck :size="15" aria-hidden="true" />
-                        NOT YET IMPLEMENTED
+                        METADATA ONLY
                     </span>
                 </section>
 

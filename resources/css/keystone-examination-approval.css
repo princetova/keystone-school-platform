@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap');
+:root {
+    --kea-navy: #071b36;
+    --kea-blue: #174ea6;
+    --kea-gold: #c99a3d;
+    --kea-ink: #17233a;
+    --kea-line: #cbd5e1;
+    --kea-paper: #f5f7fb;
+}
+.kea {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #eef3fa, #fff 52%, #e8eef8);
+    color: var(--kea-ink);
+    font-family: 'DM Sans', sans-serif;
+}
+.kea * {
+    box-sizing: border-box;
+}
+.kea__skip {
+    position: fixed;
+    left: 1rem;
+    top: -5rem;
+    z-index: 20;
+    background: #fff;
+    padding: 0.75rem;
+}
+.kea__skip:focus {
+    top: 1rem;
+}
+.kea__header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem clamp(1rem, 4vw, 4.5rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+    background: rgba(7, 27, 54, 0.9);
+    color: #fff;
+    backdrop-filter: blur(18px) saturate(1.25);
+}
+.kea__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+}
+.kea__brand img {
+    object-fit: contain;
+}
+.kea__brand span {
+    display: grid;
+}
+.kea__brand strong {
+    letter-spacing: 0.12em;
+}
+.kea__brand small {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+}
+.kea__header nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.kea__header a,
+.kea__header button {
+    color: #fff;
+    background: none;
+    border: 0;
+    font: inherit;
+    display: flex;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+.kea__main {
+    width: min(1180px, calc(100% - 2rem));
+    margin: auto;
+    padding: clamp(2rem, 5vw, 5rem) 0;
+}
+.kea__intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    border-left: 4px solid var(--kea-gold);
+    padding-left: 1.4rem;
+    margin-bottom: 2rem;
+}
+.kea__intro p {
+    grid-column: 1/-1;
+    color: var(--kea-blue);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+}
+.kea h1,
+.kea h2,
+.kea h3 {
+    font-family: Lora, serif;
+}
+.kea__intro h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin: 0.35rem 0;
+}
+.kea__intro span,
+.kea__status {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+}
+.kea__status {
+    padding: 1rem;
+    border-left: 4px solid #16805c;
+    background: #e8f7f1;
+}
+.kea__list {
+    display: grid;
+    gap: 1.25rem;
+}
+.kea__paper {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.55);
+    box-shadow: 0 20px 60px rgba(15, 35, 70, 0.09);
+    backdrop-filter: blur(14px);
+    padding: clamp(1rem, 3vw, 2rem);
+}
+.kea__paper > header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--kea-line);
+    padding-bottom: 1rem;
+}
+.kea__paper > header p {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--kea-blue);
+    font-weight: 700;
+}
+.kea__paper > header h2 {
+    margin: 0.25rem 0;
+}
+.kea__paper > header > strong {
+    text-transform: uppercase;
+    color: var(--kea-blue);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+.kea details {
+    margin-top: 1rem;
+}
+.kea summary {
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    font-weight: 700;
+}
+.kea__questions {
+    display: grid;
+    gap: 1rem;
+    padding-left: 1.4rem;
+}
+.kea__questions > li {
+    border-top: 1px solid var(--kea-line);
+    padding-top: 1rem;
+}
+.kea__questions em {
+    float: right;
+}
+.kea__questions ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.3rem;
+}
+.kea__questions .is-answer {
+    color: #0b6b4f;
+    font-weight: 700;
+}
+.kea__actions,
+.kea__schedule {
+    margin-top: 1.25rem;
+    border-top: 2px solid var(--kea-navy);
+    padding-top: 1.25rem;
+    display: grid;
+    gap: 0.8rem;
+}
+.kea label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+}
+.kea input,
+.kea textarea {
+    width: 100%;
+    border: 1px solid #9aa8ba;
+    background: #fff;
+    padding: 0.75rem;
+    font: inherit;
+    border-radius: 0;
+}
+.kea__actions > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.kea button {
+    border: 1px solid var(--kea-navy);
+    background: #fff;
+    color: var(--kea-navy);
+    padding: 0.72rem 1rem;
+    font: inherit;
+    font-weight: 700;
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+.kea button:focus-visible,
+.kea a:focus-visible,
+.kea input:focus-visible,
+.kea textarea:focus-visible,
+.kea summary:focus-visible {
+    outline: 3px solid #f0b84d;
+    outline-offset: 3px;
+}
+.kea button:disabled {
+    opacity: 0.55;
+}
+.kea .kea__approve,
+.kea__schedule > button {
+    background: var(--kea-blue);
+    color: #fff;
+    border-color: var(--kea-blue);
+}
+.kea .kea__reject {
+    border-color: #a52b35;
+    color: #8b1f29;
+}
+.kea__schedule {
+    grid-template-columns: repeat(3, 1fr);
+}
+.kea__schedule h3,
+.kea__schedule label:last-of-type,
+.kea__schedule p {
+    grid-column: 1/-1;
+}
+.kea__schedule h3 {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+.kea__empty {
+    border: 1px solid var(--kea-line);
+    background: rgba(255, 255, 255, 0.7);
+    padding: 3rem;
+    text-align: center;
+}
+@media (max-width: 760px) {
+    .kea__header {
+        align-items: flex-start;
+    }
+    .kea__header nav > a {
+        display: none;
+    }
+    .kea__intro {
+        grid-template-columns: 1fr;
+    }
+    .kea__intro span {
+        margin-top: 1rem;
+    }
+    .kea__paper > header {
+        display: grid;
+    }
+    .kea__schedule {
+        grid-template-columns: 1fr;
+    }
+    .kea__schedule > * {
+        grid-column: 1 !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kea * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+@supports not (backdrop-filter: blur(1px)) {
+    .kea__header {
+        background: #071b36;
+    }
+    .kea__paper {
+        background: #fff;
+    }
+}

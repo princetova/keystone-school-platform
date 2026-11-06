@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\AcademicOffering;
+use App\Models\ExaminationSchedule;
 use App\Models\StudentEnrollment;
 use App\Models\StudentRecord;
+use App\Services\ExaminationApprovalService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
@@ -64,6 +66,36 @@ final class StudentWorkspaceController extends Controller
                     'code' => $offering->subject->code,
                 ]);
 
+        $upcomingExaminations = collect();
+        if ($currentEnrollment !== null) {
+            $scheduleService = app(ExaminationApprovalService::class);
+            $schedules = ExaminationSchedule::query()
+                ->with(['approvedVersion:id,examination_draft_id,snapshot', 'academicOffering.subject:id,name'])
+                ->whereHas('academicOffering', fn ($query) => $query
+                    ->where('academic_session_id', $currentEnrollment->academic_session_id)
+                    ->where('school_grade_id', $currentEnrollment->school_grade_id))
+                ->where('closes_at', '>', now())->orderBy('opens_at')->get();
+            foreach ($schedules as $schedule) {
+                if (now()->lt($schedule->opens_at)) {
+                    $scheduleService->refreshEligibility($schedule);
+                }
+                if (! $schedule->eligibilities()->where('student_record_id', $record->id)->where('status', 'eligible')->exists()) {
+                    continue;
+                }
+                $state = $scheduleService->synchronizeState($schedule);
+                $metadata = $schedule->approvedVersion->snapshot['metadata'];
+                $upcomingExaminations->push([
+                    'id' => $schedule->id,
+                    'subject' => $schedule->academicOffering->subject->name,
+                    'title' => $metadata['title'],
+                    'opens_at' => $schedule->opens_at->timezone('Africa/Lagos')->toIso8601String(),
+                    'closes_at' => $schedule->closes_at->timezone('Africa/Lagos')->toIso8601String(),
+                    'duration_minutes' => $schedule->duration_minutes,
+                    'status' => $state,
+                ]);
+            }
+        }
+
         return Inertia::render('student/Dashboard', [
             'student' => [
                 'first_name' => $record->first_name,
@@ -98,6 +130,7 @@ final class StudentWorkspaceController extends Controller
                 ],
             ],
             'subjects' => $subjects,
+            'upcoming_examinations' => $upcomingExaminations,
             'status' => $request->session()->get('status'),
         ]);
     }

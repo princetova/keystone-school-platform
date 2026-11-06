@@ -159,6 +159,7 @@ final class StudentActivationController extends Controller
             // The one-time link was delivered to the staff-verified address.
             $user->email_verified_at = now();
             $user->can_issue_student_activations = false;
+            $user->can_approve_examinations = false;
             $user->save();
 
             $record->user_id = $user->id;

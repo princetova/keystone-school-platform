@@ -76,6 +76,12 @@ const props = defineProps<{
     imports: ImportJob[];
     validation_errors: string[];
     revisions: Array<{ number: number; reason: string; created_at: string }>;
+    review_events: Array<{
+        action: string;
+        reason: string | null;
+        to_state: string;
+        created_at: string;
+    }>;
 }>();
 
 const metadata = useForm({
@@ -967,7 +973,12 @@ function submitDraft(): void {
                             />Counts, answer keys and marks are valid.
                         </p>
                         <button
-                            v-if="can_edit && draft.state === 'draft'"
+                            v-if="
+                                can_edit &&
+                                ['draft', 'returned_for_corrections'].includes(
+                                    draft.state,
+                                )
+                            "
                             class="kex__secondary"
                             @click="validateDraft"
                         >
@@ -987,6 +998,27 @@ function submitDraft(): void {
                             Submission does not approve, publish or schedule
                             this paper.
                         </p>
+                    </section>
+                    <section class="kex__panel">
+                        <p class="kex__eyebrow">ADMINISTRATIVE REVIEW</p>
+                        <h2>Approval decisions</h2>
+                        <p v-if="review_events.length === 0" class="kex__fine">
+                            No administrative decision has been recorded.
+                        </p>
+                        <ol v-else class="kex__revisions">
+                            <li
+                                v-for="item in review_events"
+                                :key="item.created_at"
+                            >
+                                <strong>{{
+                                    item.action.replaceAll('_', ' ')
+                                }}</strong>
+                                <span>{{
+                                    item.reason ||
+                                    item.to_state.replaceAll('_', ' ')
+                                }}</span>
+                            </li>
+                        </ol>
                     </section>
                     <section class="kex__panel">
                         <p class="kex__eyebrow">REVISION HISTORY</p>

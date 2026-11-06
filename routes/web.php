@@ -4,6 +4,7 @@ use App\Http\Controllers\Academics\AcademicManagementController;
 use App\Http\Controllers\Admissions\AdmissionsInterestController;
 use App\Http\Controllers\Admissions\ApplicantAccountController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
+use App\Http\Controllers\Staff\ExaminationApprovalController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
@@ -108,6 +109,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/workdays', [AttendanceAdministrationController::class, 'storeWorkday'])->name('workdays.store');
         Route::post('/exceptions', [AttendanceAdministrationController::class, 'storeException'])->name('exceptions.store');
         Route::put('/records/{record}/corrections', [AttendanceAdministrationController::class, 'correct'])->name('records.correct');
+    });
+
+    Route::prefix('/staff/examinations')->name('staff.examinations.')->middleware('can:approve-examinations')->group(function () {
+        Route::get('/', [ExaminationApprovalController::class, 'index'])->name('index');
+        Route::post('/{examination}/decision', [ExaminationApprovalController::class, 'decide'])->name('decision');
+        Route::post('/{examination}/schedule', [ExaminationApprovalController::class, 'schedule'])->name('schedule');
     });
 });
 

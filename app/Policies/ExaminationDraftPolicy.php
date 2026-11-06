@@ -16,7 +16,8 @@ class ExaminationDraftPolicy
 
     public function update(User $user, ExaminationDraft $draft): bool
     {
-        return $draft->state !== ExaminationDraft::STATE_SUBMITTED && $this->ownsActiveAssignment($user, $draft);
+        return in_array($draft->state, [ExaminationDraft::STATE_DRAFT, ExaminationDraft::STATE_READY, ExaminationDraft::STATE_RETURNED], true)
+            && $this->ownsActiveAssignment($user, $draft);
     }
 
     public function submit(User $user, ExaminationDraft $draft): bool

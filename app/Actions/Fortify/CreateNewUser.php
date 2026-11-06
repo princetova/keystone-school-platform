@@ -52,6 +52,8 @@ class CreateNewUser implements CreatesNewUsers
                 'password' => Hash::make($input['password']),
             ]);
 
+            $user->forceFill(['can_approve_examinations' => false])->save();
+
             AdmissionsApplicantProfile::create(['user_id' => $user->id]);
 
             return $user;

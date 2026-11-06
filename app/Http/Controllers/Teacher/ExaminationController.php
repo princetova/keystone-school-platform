@@ -9,6 +9,7 @@ use App\Models\ExaminationImportAsset;
 use App\Models\ExaminationImportJob;
 use App\Models\ExaminationQuestion;
 use App\Models\ExaminationQuestionOption;
+use App\Models\ExaminationReviewEvent;
 use App\Services\ExaminationDraftService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -57,6 +58,7 @@ final class ExaminationController extends Controller
             'imports' => $examination->importJobs->map(fn (ExaminationImportJob $job) => ['id' => $job->id, 'filename' => $job->original_filename, 'status' => $job->status, 'warnings' => $job->warnings ?? [], 'errors' => $job->errors ?? [], 'parsed_questions' => is_array($job->parsed_payload) && is_array($job->parsed_payload['questions'] ?? null) ? $job->parsed_payload['questions'] : [], 'assets' => $job->assets->map(fn (ExaminationImportAsset $asset) => ['name' => $asset->original_name, 'type' => $asset->media_type, 'warning' => $asset->warning ?? 'Review this embedded asset manually.']), 'confirmed_at' => $job->confirmed_at?->toIso8601String()])->values(),
             'validation_errors' => $validation,
             'revisions' => $examination->revisions->take(20)->map(fn (ExaminationDraftRevision $revision) => ['number' => $revision->revision_number, 'reason' => $revision->reason, 'created_at' => $revision->created_at->toIso8601String()])->values(),
+            'review_events' => ExaminationReviewEvent::query()->where('examination_draft_id', $examination->id)->latest('created_at')->get()->map(fn (ExaminationReviewEvent $event) => ['action' => $event->action, 'reason' => $event->reason, 'to_state' => $event->to_state, 'created_at' => $event->created_at->toIso8601String()])->values(),
         ]);
     }
 
