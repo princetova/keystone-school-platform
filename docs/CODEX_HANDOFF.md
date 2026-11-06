@@ -8,13 +8,29 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `079bfac83cd71ea401899275b5ef445d3cf9cb44` (`Document Phase 03B.3A verification handoff`).
+Repository HEAD inspected at assignment start: `ca8c49629e57968b5004c18314dc5d744433b686` (`Document Phase 03B.4 verification handoff`).
 
-Latest verified implementation commit: `5523ed2a3d93149dc9226429a5f13f0df3150ee6` (`Build Phase 03B.4 examination authoring`).
+Latest verified implementation commit: `aaf47fd261159eb7360a4e01a913f782f18dcd69` (`Build Phase 03B.5 exam approval scheduling`).
 
 Permanent-contract documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 03B.5 Admin Examination Approval and Scheduling — verified and committed
+
+Phase 03B.5 is implemented, technically verified and committed at `aaf47fd261159eb7360a4e01a913f782f18dcd69`. Repository HEAD at assignment start was `ca8c49629e57968b5004c18314dc5d744433b686`.
+
+- `/staff/examinations` requires existing `auth` + `verified` middleware and the separate default-false `can_approve_examinations` capability. Public applicant registration and student/teacher activation explicitly deny that capability.
+- Authorized staff can review the complete submitted paper, approve the exact revision, return it for corrections or reject it with a required reason. Teachers see review feedback; only returned papers become editable again.
+- Approval creates a fingerprinted immutable version; review events are append-only. Scheduling references only that approved version and applies transactional duplicate/overlap checks.
+- Schedule input uses Africa/Lagos, persists through the UTC application boundary, requires the complete approved duration to fit inside the opening window, and derives scheduled/available/closed from server time.
+- Eligibility comes from the student's verified current enrollment for the schedule's session and grade. Current eligibility is materialized uniquely and every evaluation is appended to an audit table.
+- `/student` receives only eligible schedule metadata. No question, option, answer key, marks, review note, attempt, start control, submission or result was added.
+- Verification passed: targeted 10 tests / 75 assertions; complete 140 tests / 1,193 assertions; PHPStan 0 errors; TypeScript; scoped Pint and Vite+; production build with 3,650 modules; hidden responsive browser QA at 320, 390, 768, 1024 and 1440 CSS pixels without overflow/server errors.
+- Migrations `000014` and `000015` report `Ran` locally. Disposable browser-QA user/process/profile were removed and confirmed absent.
+- The implementation commit contains 24 scoped files. Existing homepage modifications and user-supplied packages remain uncommitted and untouched.
+
+Full evidence, database details, security boundaries and deferred decisions are in `docs/PHASE_03B5_EXAM_APPROVAL_SCHEDULING_RESULT.md`.
 
 ## Phase 03B.4 Teacher Examination Builder and Word-to-CBT Import — verified and committed
 

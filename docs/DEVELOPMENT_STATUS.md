@@ -2,9 +2,32 @@
 
 Last verified: 2026-11-06
 
-Current phase: Phase 03B.4 Teacher Examination Builder and Word-to-CBT Import
+Current phase: Phase 03B.5 Admin Examination Approval and Scheduling
 
-Phase status: Integrated, technically verified and committed at `5523ed2`
+Phase status: Integrated, technically verified and committed at `aaf47fd`
+
+## Phase 03B.5 Admin Examination Approval and Scheduling
+
+- Added `/staff/examinations`, protected by verified authentication and a separate default-false `can_approve_examinations` capability. Teacher status, teaching assignments and public registration do not grant approval power.
+- Authorized staff can preview submitted papers, approve an exact revision, request corrections, reject with a reason and schedule an approved version. Review events retain actor/action/time/reason/revision.
+- Approval creates a SHA-256 fingerprinted immutable snapshot. Scheduling references that version rather than the mutable teacher draft and rejects invalid windows, insufficient duration windows, duplicates and same-offering overlaps.
+- Added Africa/Lagos scheduling, server-derived scheduled/available/closed states, current enrollment-derived eligibility, materialized eligibility and append-only eligibility evaluation events.
+- Students see only eligible schedule metadata. No questions, options, answers, marks, private review notes, fake start action or attempt functionality is exposed.
+- Teacher correction reasons appear in the existing editor; returned drafts can be corrected and resubmitted while approved/rejected/scheduled papers remain teacher read-only.
+
+### Phase 03B.5 verification
+
+| Check                              | Result                                                                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Migrations                         | `migrate --pretend` passed; migrations `000014` and `000015` report `Ran` in local batches 9 and 10.                           |
+| Targeted approval/scheduling suite | Passed: 10 Pest tests / 75 assertions.                                                                                         |
+| Complete Laravel suite             | Passed: 140 Pest tests / 1,193 assertions.                                                                                     |
+| Static/frontend                    | PHPStan 0 errors; scoped Pint passed; TypeScript passed; scoped Vite+ formatting/lint passed.                                  |
+| Production build                   | Passed: 3,650 modules transformed in 8.71 seconds; optional `fontaine` notice only.                                            |
+| Responsive browser QA              | Protected approval centre passed at 320, 390, 768, 1024 and 1440 CSS pixels with no horizontal overflow or server-error state. |
+| Cleanup/scope                      | Disposable QA user/process/profile removed. Commit contains 24 Phase 03B.5 files and excludes unrelated homepage edits/assets. |
+
+Full evidence and deferred boundaries are in `docs/PHASE_03B5_EXAM_APPROVAL_SCHEDULING_RESULT.md`.
 
 ## Phase 03B.4 Teacher Examination Builder and Word-to-CBT Import
 
