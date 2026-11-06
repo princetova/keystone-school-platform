@@ -8,13 +8,36 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `8b9cfbd67282ac1683342c35e30bf836048765b7` (`Document Phase 03B.3 verification handoff`).
+Repository HEAD inspected at assignment start: `079bfac83cd71ea401899275b5ef445d3cf9cb44` (`Document Phase 03B.3A verification handoff`).
 
-Latest verified implementation commit: `4b8152e` (`Build Phase 03B.3A staff attendance foundation`).
+Latest verified implementation commit: `5523ed2a3d93149dc9226429a5f13f0df3150ee6` (`Build Phase 03B.4 examination authoring`).
 
 Permanent-contract documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 03B.4 Teacher Examination Builder and Word-to-CBT Import — verified and committed
+
+Phase 03B.4 is implemented, technically verified and committed at `5523ed2a3d93149dc9226429a5f13f0df3150ee6`. Repository HEAD at assignment start was `079bfac83cd71ea401899275b5ef445d3cf9cb44`.
+
+- `/teacher/examinations` and its editor require existing `auth` + `verified` middleware, an active school-authorized teacher record and an active teaching assignment for the exact academic offering.
+- Drafts support objective questions/options/answer keys, theory questions/subquestions, marks, ordering, preview, validation and immutable revision snapshots.
+- The only states implemented are `draft`, `ready_for_review` and `submitted_for_approval`. Submission makes the teacher draft read-only; no approval, publishing, scheduling, student delivery, attempts or marking exists.
+- Private DOCX import is template-driven and uses the native PHP ZIP/XML stack. It applies explicit upload/archive limits, blocks unsafe archive paths and macros, parses XML with `LIBXML_NONET`, never fetches external relationships, retains supported embedded assets privately and warns about images/equations/manual review.
+- An import does not alter questions until the teacher explicitly confirms it. Failed imports and reused confirmations are rejected. The authoring contract is documented at `docs/KEYSTONE_EXAMINATION_WORD_TEMPLATE.md`.
+- The application commit contains only the scoped examination implementation, migrations, teacher-portal integration, template and tests. Existing homepage modifications and user-supplied packages remain uncommitted and untouched.
+
+### Phase 03B.4 verification
+
+- Migration preview passed; migrations `000012` and `000013` ran locally as SQLite batch 8 and report `Ran`.
+- Targeted result: 6 Pest tests / 68 assertions.
+- Complete Composer result: Pint passed, PHPStan reported zero errors, and 130 Pest tests / 1,118 assertions passed.
+- TypeScript passed. The production build passed with 3,647 modules in 17.98 seconds; the optional `fontaine` notice remains non-blocking.
+- Scoped Vite+ formatting/lint passed with no warnings. Repository-wide `npm run check` remains blocked only by the preserved untracked Phase 01L.4 preview's invalid `</br>`.
+- Authenticated hidden-Chrome QA passed the real editor at 1440, 768, 390 and 320 CSS pixels with the official crest, expected controls and no horizontal overflow.
+- Disposable QA data, the temporary server, hidden Chrome processes/profile and ports 8040/9444 were removed; the QA user count returned zero.
+
+Full evidence, exact file/database details and deferred boundaries are in `docs/PHASE_03B4_EXAMINATION_BUILDER_RESULT.md`.
 
 ## Phase 03B.3A Smart Staff Attendance — verified and committed
 
@@ -338,7 +361,7 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 - Phase 02D applicant identity and Phase 03A/03A.1 student activation remain limited slices and do not define the final school access model. Phase 03A.1 adds only the guardian relationship data/policy foundation; guardian onboarding, broader staff roles, alumni, privileged administration, delegation, recovery and wider account-linking remain deferred.
 - Phase 03B.3 adds two provisional default-false capabilities, not a final role/permission administration system. No supported UI for granting those capabilities, teacher deactivation workflow or existing-account/multi-role teacher linking flow has been approved.
 - Real outbound teacher-invitation mail was not sent during verification; notification content/routing was tested with Laravel's notification fake. Revalidate mail transport, delivery failure handling and expiry configuration in the deployment environment.
-- Teacher rosters are grade/session scoped because approved class subdivisions/arms do not yet exist. Timetables, attendance, lesson notes, assignments, examination authoring, Word import, approvals, attempts and marking remain unimplemented.
+- Teacher rosters are grade/session scoped because approved class subdivisions/arms do not yet exist. Timetables, lesson notes, assignments, examination approval/publication/scheduling, student attempts and marking remain unimplemented. Phase 03B.3A attendance and Phase 03B.4 draft authoring/Word import are limited implemented slices described above.
 - Phase 03A.1 currently accepts full admission years from 2000 through 2099 so the two-digit registration-year segment is unambiguous. Confirm a century/import policy before supporting historical pre-2000 student records.
 - Phase 03A.1 leaves the original `student_reference` column populated alongside the permanent registration number for compatibility. The new identity columns are nullable only to preserve any previously created Phase 03A records; a deployed database with such records would need an approved remediation/backfill before those accounts use the refined workspace.
 - The production database remains undecided. Re-verify transactions, locking, indexes, mail delivery, and migration behavior against the eventual production database before deployment.
@@ -349,7 +372,7 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 
 ## Next approved task
 
-Phase 03B.3 is ready for user review. No further Teacher Portal modules, class subdivisions, timetable, attendance, examination workflow, parent portal, production database or deployment work is authorized by this handoff.
+Phase 03B.4 is ready for user review. No administrative approval, publication, scheduling, student CBT delivery, attempts, marking, additional portal, production-database or deployment work is authorized by this handoff.
 
 ## Startup checklist for the next session
 
@@ -359,4 +382,4 @@ Phase 03B.3 is ready for user review. No further Teacher Portal modules, class s
 4. Verify a PHP 8.5 runtime before running project commands. The formerly documented Herd path was missing during Phase 02D; do not fall back to the incompatible XAMPP PHP 8.2 executable.
 5. Recheck the canonical Herd host before starting a preview; use `php artisan serve` only as a temporary fallback.
 6. Treat the planning documents as non-authoritative until their decisions are separately accepted.
-7. Phase 03B.3 is ready for user review. Wait for a separately approved task before expanding the Teacher Portal, adding class arms/timetable/examinations, implementing guardian onboarding, changing identity architecture or starting another portal.
+7. Phase 03B.4 is ready for user review. Wait for a separately approved task before adding examination approval/publication, student CBT delivery, attempts/marking, class arms/timetable, guardian onboarding, identity-architecture changes or another portal.

@@ -2,9 +2,33 @@
 
 Last verified: 2026-11-06
 
-Current phase: Phase 03B.3A Smart Staff Attendance
+Current phase: Phase 03B.4 Teacher Examination Builder and Word-to-CBT Import
 
-Phase status: Integrated, technically verified and committed at `4b8152e`
+Phase status: Integrated, technically verified and committed at `5523ed2`
+
+## Phase 03B.4 Teacher Examination Builder and Word-to-CBT Import
+
+- Added owner-scoped examination drafts at `/teacher/examinations` for active teachers with an active assignment to the exact academic offering. Revoking the assignment immediately blocks edits and submission.
+- Added structured objective questions, answer options and correct keys; theory questions and nested subquestions; marks; keyboard-operable ordering controls; preview; draft metadata; immutable revision snapshots; validation; and the approved `draft` → `ready_for_review` → `submitted_for_approval` workflow.
+- Submission makes the paper read-only. It does not approve, publish, schedule or expose an examination to students. No student attempt or marking workflow was added.
+- Added template-driven private DOCX import without a new dependency. The parser limits upload/archive size and entry count, rejects unsafe paths and macros, uses network-disabled XML parsing, never fetches external relationships, preserves embedded assets privately and flags images/equations for teacher review.
+- Import never silently changes the draft: extracted content remains in a review job until the teacher explicitly confirms replacement. Failed imports cannot be confirmed and every confirmed import creates a revision snapshot.
+- Added the documented `KEYSTONE EXAMINATION TEMPLATE V1` contract at `docs/KEYSTONE_EXAMINATION_WORD_TEMPLATE.md`.
+
+### Phase 03B.4 verification
+
+| Check                        | Result                                                                                                                                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Migration review/application | `migrate --pretend` passed. Two reviewed migrations ran as local SQLite batch 8 and report `Ran`.                                                                                            |
+| Targeted examination suite   | Passed: 6 Pest tests / 68 assertions.                                                                                                                                                        |
+| Complete `composer test`     | Passed under PHP 8.5.12: Pint passed, PHPStan reported zero errors, and 130 Pest tests / 1,118 assertions passed.                                                                            |
+| Frontend                     | `npm run types:check` passed. Scoped Vite+ formatting/lint passed with no warnings for the Phase 03B.4 Vue/CSS files.                                                                        |
+| Production build             | Passed: 3,647 modules transformed in 17.98 seconds; optional `fontaine` notice only.                                                                                                         |
+| Routes                       | All 12 teacher-examination routes are inside existing `auth` + `verified` middleware; policy/resource checks remain server-side.                                                             |
+| Responsive browser QA        | Hidden authenticated Chrome passed the real editor at 1440, 768, 390 and 320 CSS pixels. Crest, authoring controls, private import and validation gate rendered with no horizontal overflow. |
+| Cleanup                      | Disposable QA account/domain data, server, Chrome processes/profile and temporary ports were removed; the QA user count returned zero.                                                       |
+
+Repository-wide `npm run check` still stops before analysis on the preserved malformed `</br>` inside the untracked Phase 01L.4 preview. The scoped Phase 03B.4 check passes; that historical package remains untouched.
 
 ## Phase 03B.3A Smart Staff Attendance
 
@@ -352,11 +376,11 @@ These results belong to the verified Phase 01A implementation commit `37d33e78f9
 - live admissions application, dates, fees, requirements, contact details, or social links;
 - published school news, event records, alumni profiles, testimonials, or verified facilities claims;
 - approved fee amounts, payment terms, discounts, availability, or an online payment flow;
-- complete student dashboard, parent, teacher, administrative, alumni, library, quiz, or CBT portals beyond the approved minimal Phase 03A entry;
-- school business-domain database tables beyond the approved Phase 02D applicant and Phase 03A activation slices;
+- complete student, parent, teacher, administrative, alumni, library, quiz or CBT portals beyond the approved Phase 03B.4 vertical slices;
+- school business-domain schemas beyond the approved applicant, activation, academic-enrollment, teacher-assignment, attendance and examination-authoring foundations;
 - final identity and authorization model;
 - production database, hosting, deployment, or offline-exam implementation.
 
 ## Next approved task
 
-Phase 03A.1 is ready for user review at `http://127.0.0.1:8010`. The 2000–2099 admission-year validation used to keep the two-digit year mapping unambiguous should be confirmed before any historical pre-2000 import. Do not expand the Student Portal, implement guardian onboarding, add academic data, introduce the final staff-role model, or start another module until a separate scope is approved.
+Phase 03B.4 is ready for user review. Do not add administrative approval, publication, scheduling, student CBT delivery, attempts, marking, guardian onboarding, a final staff-role model or another module until a separate scope is approved.
