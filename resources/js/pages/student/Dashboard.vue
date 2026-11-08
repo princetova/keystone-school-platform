@@ -103,8 +103,8 @@ const navigationItems: NavigationItem[] = [
     {
         label: 'Examinations',
         icon: FileText,
-        kind: 'anchor',
-        target: '#examinations',
+        kind: 'route',
+        target: '/student/examinations',
     },
     { label: 'Assignments', icon: ClipboardList, kind: 'planned' },
     {
@@ -642,8 +642,15 @@ onUnmounted(() => {
                     </div>
                     <span class="ksd__phase-tag">
                         <ShieldCheck :size="15" aria-hidden="true" />
-                        METADATA ONLY
+                        SECURE CBT WORKSPACE
                     </span>
+                    <Link
+                        href="/student/examinations"
+                        class="ksd__primary-link"
+                    >
+                        Open examinations
+                        <ArrowUpRight :size="17" aria-hidden="true" />
+                    </Link>
                 </section>
 
                 <section

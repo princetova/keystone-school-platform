@@ -5,6 +5,8 @@ use App\Http\Controllers\Admissions\AdmissionsInterestController;
 use App\Http\Controllers\Admissions\ApplicantAccountController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
+use App\Http\Controllers\Student\ExaminationAttemptController;
+use App\Http\Controllers\Student\ExaminationWorkspaceController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
@@ -81,6 +83,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/student', StudentWorkspaceController::class)
         ->name('student.portal');
+    Route::get('/student/examinations', ExaminationWorkspaceController::class)->name('student.examinations.index');
+    Route::post('/student/examinations/{schedule}/start', [ExaminationAttemptController::class, 'start'])->name('student.examinations.start');
+    Route::get('/student/examinations/attempts/{attempt}', [ExaminationAttemptController::class, 'show'])->name('student.examinations.attempts.show');
+    Route::put('/student/examinations/attempts/{attempt}/answers/{questionIndex}', [ExaminationAttemptController::class, 'saveAnswer'])->whereNumber('questionIndex')->name('student.examinations.answers.save');
+    Route::put('/student/examinations/attempts/{attempt}/review/{questionIndex}', [ExaminationAttemptController::class, 'markForReview'])->whereNumber('questionIndex')->name('student.examinations.review.save');
+    Route::post('/student/examinations/attempts/{attempt}/reports/{questionIndex}', [ExaminationAttemptController::class, 'reportProblem'])->whereNumber('questionIndex')->name('student.examinations.reports.store');
+    Route::post('/student/examinations/attempts/{attempt}/submit', [ExaminationAttemptController::class, 'submit'])->name('student.examinations.submit');
     Route::get('/teacher', TeacherWorkspaceController::class)
         ->name('teacher.portal');
     Route::prefix('/teacher/examinations')->name('teacher.examinations.')->group(function () {

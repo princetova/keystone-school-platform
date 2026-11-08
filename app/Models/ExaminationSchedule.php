@@ -46,6 +46,12 @@ class ExaminationSchedule extends Model
         return $this->hasMany(ExaminationScheduleEligibility::class);
     }
 
+    /** @return HasMany<ExaminationAttempt, $this> */
+    public function attempts(): HasMany
+    {
+        return $this->hasMany(ExaminationAttempt::class);
+    }
+
     protected function casts(): array
     {
         return ['opens_at' => 'immutable_datetime', 'closes_at' => 'immutable_datetime', 'duration_minutes' => 'integer'];

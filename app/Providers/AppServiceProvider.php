@@ -2,12 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\ExaminationAttempt;
 use App\Models\ExaminationDraft;
 use App\Models\GuardianRecord;
 use App\Models\StudentRecord;
 use App\Models\TeacherRecord;
 use App\Models\TeachingAssignment;
 use App\Models\User;
+use App\Policies\ExaminationAttemptPolicy;
 use App\Policies\ExaminationDraftPolicy;
 use App\Policies\GuardianRecordPolicy;
 use App\Policies\StudentRecordPolicy;
@@ -37,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(GuardianRecord::class, GuardianRecordPolicy::class);
         Gate::policy(ExaminationDraft::class, ExaminationDraftPolicy::class);
+        Gate::policy(ExaminationAttempt::class, ExaminationAttemptPolicy::class);
         Gate::policy(StudentRecord::class, StudentRecordPolicy::class);
         Gate::policy(TeacherRecord::class, TeacherRecordPolicy::class);
         Gate::policy(TeachingAssignment::class, TeachingAssignmentPolicy::class);

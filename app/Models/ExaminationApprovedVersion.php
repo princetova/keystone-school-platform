@@ -5,6 +5,7 @@ namespace App\Models;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use LogicException;
 
@@ -41,6 +42,12 @@ class ExaminationApprovedVersion extends Model
     public function schedule(): HasOne
     {
         return $this->hasOne(ExaminationSchedule::class);
+    }
+
+    /** @return HasMany<ExaminationAttempt, $this> */
+    public function attempts(): HasMany
+    {
+        return $this->hasMany(ExaminationAttempt::class);
     }
 
     protected function casts(): array

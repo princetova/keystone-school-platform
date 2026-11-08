@@ -1,6 +1,6 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-11-06
+Handoff prepared: 2026-11-08
 
 Current branch: `main`
 
@@ -8,13 +8,29 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `ca8c49629e57968b5004c18314dc5d744433b686` (`Document Phase 03B.4 verification handoff`).
+Repository HEAD inspected at assignment start: `45d53d063714b4e6be5bf29dc854d271097a6c25` (`Document Phase 03B.5 verification handoff`).
 
 Latest verified implementation commit: `aaf47fd261159eb7360a4e01a913f782f18dcd69` (`Build Phase 03B.5 exam approval scheduling`).
 
 Permanent-contract documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 03B.6 Student CBT Examination Interface and Attempt Engine — verified working tree
+
+Phase 03B.6 is implemented and technically verified. A scoped application commit is created after this initial report is integrated; the follow-up continuity commit replaces this sentence with its exact hash while preserving the assignment-start HEAD above.
+
+- Students see only examinations derived from verified eligibility, grouped as Upcoming, Available, In Progress and Submitted / History.
+- Start authorization rechecks the activated authenticated student, eligibility, schedule window and approved-version fingerprint in a transaction. Attempts are unique per schedule/student and permanently reference the exact approved version.
+- The immutable deadline is the earlier of duration expiry and schedule closing. Request-time checks and the minutely scheduled finalizer freeze the last server-acknowledged answers and issue an idempotent receipt.
+- Objective, typed theory and Pointer Events handwriting answers persist independently. Monotonic sequences reject stale saves; refresh restores acknowledged work; submitted attempts cannot be edited.
+- Review bookmarks and categorized problem reports are separate records. Manual submission flushes pending saves and pauses on any failed acknowledgement.
+- Student-facing data excludes correct keys, marks and the full approved snapshot. Owner policy prevents cross-attempt access.
+- Verification passed: targeted 11 tests / 91 assertions; complete 151 tests / 1,284 assertions; Pint; PHPStan 0 errors; TypeScript; scoped Vite+; production build with 3,657 modules; authenticated browser QA at 320, 390, 768, 1024 and 1440 pixels including network-failure/retry and receipt.
+- Migration `000016` reports `Ran` locally as SQLite batch 11. The temporary QA server/config cache were removed; isolated external QA evidence was not committed.
+- Existing homepage edits and user-supplied package files remain uncommitted, untouched and excluded from Phase 03B.6 staging.
+
+Full evidence, database details and deferred boundaries are in `docs/PHASE_03B6_STUDENT_CBT_RESULT.md`.
 
 ## Phase 03B.5 Admin Examination Approval and Scheduling — verified and committed
 
@@ -377,7 +393,7 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 - Phase 02D applicant identity and Phase 03A/03A.1 student activation remain limited slices and do not define the final school access model. Phase 03A.1 adds only the guardian relationship data/policy foundation; guardian onboarding, broader staff roles, alumni, privileged administration, delegation, recovery and wider account-linking remain deferred.
 - Phase 03B.3 adds two provisional default-false capabilities, not a final role/permission administration system. No supported UI for granting those capabilities, teacher deactivation workflow or existing-account/multi-role teacher linking flow has been approved.
 - Real outbound teacher-invitation mail was not sent during verification; notification content/routing was tested with Laravel's notification fake. Revalidate mail transport, delivery failure handling and expiry configuration in the deployment environment.
-- Teacher rosters are grade/session scoped because approved class subdivisions/arms do not yet exist. Timetables, lesson notes, assignments, examination approval/publication/scheduling, student attempts and marking remain unimplemented. Phase 03B.3A attendance and Phase 03B.4 draft authoring/Word import are limited implemented slices described above.
+- Teacher rosters are grade/session scoped because approved class subdivisions/arms do not yet exist. Timetables, lesson notes, assignments, examination marking/results, full offline synchronization and monitoring remain unimplemented. Phase 03B.3A attendance, Phase 03B.4 authoring/import, Phase 03B.5 approval/scheduling and Phase 03B.6 student attempts are limited implemented slices described above.
 - Phase 03A.1 currently accepts full admission years from 2000 through 2099 so the two-digit registration-year segment is unambiguous. Confirm a century/import policy before supporting historical pre-2000 student records.
 - Phase 03A.1 leaves the original `student_reference` column populated alongside the permanent registration number for compatibility. The new identity columns are nullable only to preserve any previously created Phase 03A records; a deployed database with such records would need an approved remediation/backfill before those accounts use the refined workspace.
 - The production database remains undecided. Re-verify transactions, locking, indexes, mail delivery, and migration behavior against the eventual production database before deployment.
@@ -388,7 +404,7 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 
 ## Next approved task
 
-Phase 03B.4 is ready for user review. No administrative approval, publication, scheduling, student CBT delivery, attempts, marking, additional portal, production-database or deployment work is authorized by this handoff.
+Phase 03B.6 is ready for user review. No offline examination synchronization, marking/results, monitoring/proctoring, additional portal, production-database or deployment work is authorized by this handoff.
 
 ## Startup checklist for the next session
 
@@ -398,4 +414,4 @@ Phase 03B.4 is ready for user review. No administrative approval, publication, s
 4. Verify a PHP 8.5 runtime before running project commands. The formerly documented Herd path was missing during Phase 02D; do not fall back to the incompatible XAMPP PHP 8.2 executable.
 5. Recheck the canonical Herd host before starting a preview; use `php artisan serve` only as a temporary fallback.
 6. Treat the planning documents as non-authoritative until their decisions are separately accepted.
-7. Phase 03B.4 is ready for user review. Wait for a separately approved task before adding examination approval/publication, student CBT delivery, attempts/marking, class arms/timetable, guardian onboarding, identity-architecture changes or another portal.
+7. Phase 03B.6 is ready for user review. Wait for a separately approved task before adding offline examination synchronization, marking/results, monitoring/proctoring, class arms/timetable, guardian onboarding, identity-architecture changes or another portal.

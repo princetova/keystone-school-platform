@@ -1,10 +1,34 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-11-06
+Last verified: 2026-11-08
 
-Current phase: Phase 03B.5 Admin Examination Approval and Scheduling
+Current phase: Phase 03B.6 Student CBT Examination Interface and Attempt Engine
 
-Phase status: Integrated, technically verified and committed at `aaf47fd`
+Phase status: Integrated and technically verified; scoped implementation commit pending at documentation authoring
+
+## Phase 03B.6 Student CBT Examination Interface and Attempt Engine
+
+- Added an eligibility-filtered Student Portal examination workspace with Upcoming, Available, In Progress and Submitted / History groups.
+- Added server-authorized starts bound to the exact fingerprint-verified approved version, transaction/row-lock protection, a unique schedule/student attempt and concurrent duplicate-start recovery.
+- Added an immutable effective deadline, request-time enforcement, minutely scheduled finalization, last-server-saved answer protection and idempotent server-confirmed receipts.
+- Added objective, typed theory and normalized Pointer Events handwriting persistence with monotonic sequences that reject stale/out-of-order overwrites.
+- Added distinct review bookmarks and categorized problem reports. Manual submission flushes pending saves and stops rather than submitting when the server has not acknowledged an answer.
+- Student props never include correct keys, marks or the full approved snapshot. Attempt policies isolate records by the activated authenticated student.
+- Added the official-crest CBT listing, attempt and receipt interfaces with Lora/DM Sans, sharp responsive surfaces, visible save states, keyboard focus and reduced-motion support.
+
+### Phase 03B.6 verification
+
+| Check                    | Result                                                                                                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Migration                | `migrate --pretend` passed; migration `000016` reports `Ran` as local SQLite batch 11.                                                                         |
+| Targeted CBT suite       | Passed: 11 Pest tests / 91 assertions.                                                                                                                         |
+| Complete Laravel suite   | Passed: 151 Pest tests / 1,284 assertions.                                                                                                                     |
+| Static/frontend          | Pint passed; PHPStan 0 errors; TypeScript passed; scoped Vite+ check passed with no warnings/errors.                                                           |
+| Production build         | Passed: 3,657 modules transformed in 8.41 seconds; optional `fontaine` notice only.                                                                            |
+| Authenticated browser QA | Passed start, save, refresh recovery, simulated failed save, retry, submit and receipt at 320, 390, 768, 1024 and 1440 CSS pixels with no horizontal overflow. |
+| Scope                    | Homepage/authentication architecture/dependencies unchanged; unrelated homepage edits and asset packages excluded.                                             |
+
+Full evidence and deferred boundaries are in `docs/PHASE_03B6_STUDENT_CBT_RESULT.md`.
 
 ## Phase 03B.5 Admin Examination Approval and Scheduling
 
@@ -399,11 +423,11 @@ These results belong to the verified Phase 01A implementation commit `37d33e78f9
 - live admissions application, dates, fees, requirements, contact details, or social links;
 - published school news, event records, alumni profiles, testimonials, or verified facilities claims;
 - approved fee amounts, payment terms, discounts, availability, or an online payment flow;
-- complete student, parent, teacher, administrative, alumni, library, quiz or CBT portals beyond the approved Phase 03B.4 vertical slices;
+- complete student, parent, teacher, administrative, alumni, library or quiz portals beyond the approved vertical slices; the Phase 03B.6 CBT attempt slice does not include offline synchronization, marking, results or monitoring;
 - school business-domain schemas beyond the approved applicant, activation, academic-enrollment, teacher-assignment, attendance and examination-authoring foundations;
 - final identity and authorization model;
 - production database, hosting, deployment, or offline-exam implementation.
 
 ## Next approved task
 
-Phase 03B.4 is ready for user review. Do not add administrative approval, publication, scheduling, student CBT delivery, attempts, marking, guardian onboarding, a final staff-role model or another module until a separate scope is approved.
+Phase 03B.6 is ready for user review. Do not add offline examination synchronization, marking/results, monitoring/proctoring, guardian onboarding, a final staff-role model or another module until a separate scope is approved.
