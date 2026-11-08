@@ -10,15 +10,15 @@ Local URL: `http://keystone-school-platform.test`
 
 Repository HEAD inspected at assignment start: `45d53d063714b4e6be5bf29dc854d271097a6c25` (`Document Phase 03B.5 verification handoff`).
 
-Latest verified implementation commit: `aaf47fd261159eb7360a4e01a913f782f18dcd69` (`Build Phase 03B.5 exam approval scheduling`).
+Latest verified implementation commit: `0051717f574181727eab8916c15056e4d757f472` (`Build Phase 03B.6 student CBT attempt engine`).
 
 Permanent-contract documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
 
-## Phase 03B.6 Student CBT Examination Interface and Attempt Engine — verified working tree
+## Phase 03B.6 Student CBT Examination Interface and Attempt Engine — verified and committed
 
-Phase 03B.6 is implemented and technically verified. A scoped application commit is created after this initial report is integrated; the follow-up continuity commit replaces this sentence with its exact hash while preserving the assignment-start HEAD above.
+Phase 03B.6 is implemented, technically verified and committed at `0051717f574181727eab8916c15056e4d757f472`. Repository HEAD at assignment start was `45d53d063714b4e6be5bf29dc854d271097a6c25`.
 
 - Students see only examinations derived from verified eligibility, grouped as Upcoming, Available, In Progress and Submitted / History.
 - Start authorization rechecks the activated authenticated student, eligibility, schedule window and approved-version fingerprint in a transaction. Attempts are unique per schedule/student and permanently reference the exact approved version.
@@ -28,7 +28,7 @@ Phase 03B.6 is implemented and technically verified. A scoped application commit
 - Student-facing data excludes correct keys, marks and the full approved snapshot. Owner policy prevents cross-attempt access.
 - Verification passed: targeted 11 tests / 91 assertions; complete 151 tests / 1,284 assertions; Pint; PHPStan 0 errors; TypeScript; scoped Vite+; production build with 3,657 modules; authenticated browser QA at 320, 390, 768, 1024 and 1440 pixels including network-failure/retry and receipt.
 - Migration `000016` reports `Ran` locally as SQLite batch 11. The temporary QA server/config cache were removed; isolated external QA evidence was not committed.
-- Existing homepage edits and user-supplied package files remain uncommitted, untouched and excluded from Phase 03B.6 staging.
+- Application commit `0051717f574181727eab8916c15056e4d757f472` contains 25 scoped Phase 03B.6 implementation, test and result/status/handoff files. Existing homepage edits and user-supplied package files remain uncommitted, untouched and excluded.
 
 Full evidence, database details and deferred boundaries are in `docs/PHASE_03B6_STUDENT_CBT_RESULT.md`.
 

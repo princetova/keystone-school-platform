@@ -2,7 +2,7 @@
 
 Date verified: 2026-11-08
 
-Status: Implemented and technically verified. The scoped implementation commit is created after this report is integrated; `docs/CODEX_HANDOFF.md` records that commit in the follow-up continuity update.
+Status: Implemented, technically verified and committed at `0051717f574181727eab8916c15056e4d757f472`.
 
 ## Implemented functionality
 
