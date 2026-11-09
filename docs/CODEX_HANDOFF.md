@@ -1,6 +1,6 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-11-08
+Handoff prepared: 2026-11-09
 
 Current branch: `main`
 
@@ -8,13 +8,30 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Repository HEAD inspected at assignment start: `45d53d063714b4e6be5bf29dc854d271097a6c25` (`Document Phase 03B.5 verification handoff`).
+Repository HEAD inspected at Phase 01M assignment start: `6600f746d7c4c0a11c92dadf913fa984c2169cec`.
 
-Latest verified implementation commit: `0051717f574181727eab8916c15056e4d757f472` (`Build Phase 03B.6 student CBT attempt engine`).
+Latest verified implementation commit: `e58a1001bc73d4c0d9586cb80d4f4bf113b68b77` (`Build Phase 01M public publishing foundation`).
 
 Permanent-contract documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
 Phase 01B verified implementation commit: `4649602b17df8ec9f41fee5287c5c7ef4ea7dc58`. It integrates the user-approved Keystone UI Revision 02 public navigation and hero.
+
+## Phase 01M Public Website Functionality and Content Management Foundation — verified and committed
+
+Phase 01M is implemented, technically verified and committed at `e58a1001bc73d4c0d9586cb80d4f4bf113b68b77`. Repository HEAD at assignment start was `6600f746d7c4c0a11c92dadf913fa984c2169cec`.
+
+- `/school-life` is a real database-backed, paginated public listing with category filters and an honest empty state. `/school-life/{slug}` exposes only currently published School Life records through a permanent slug.
+- `/staff/website` requires existing `auth` + `verified` middleware and the separate default-false `can_manage_website_content` capability. `WebsiteContentPolicy` repeats the default-deny checks.
+- Authorized staff can create/edit drafts, preview, publish, unpublish, archive, create categories and manage featured/gallery images. Content/media lifecycle events retain actor, time and status transitions.
+- Editorial bodies render as escaped plain text. JPG/PNG/WebP uploads are size/dimension/alt-text validated, stored privately and streamed only through publication-aware or staff-authorized responses.
+- Shared content types prepare the data foundation for News and Events, but no News/Events page, event schedule, homepage database feed or fabricated record is claimed.
+- Root-relative homepage anchors now work from deep public pages. School Life is the only new public page. Contact remains absent until verified details exist; Portal Login remains `/login` and mobile login remains inside the keyboard-accessible menu.
+- Migration `000017` passed pretend review, ran as local SQLite batch 12 and adds the default-false capability plus category/content/media/audit tables and indexes.
+- Verification passed: targeted 10 tests / 69 assertions; complete 161 tests / 1,353 assertions; repository-wide Pint; PHPStan 0 errors; TypeScript; scoped Vite+; production build with 3,669 modules; HTTP 200 for `/`, `/school-life`, `/login`, `/register`; public QA at 1440/768/390 and authenticated editor QA at 1440/390 without overflow.
+- The exact temporary browser-QA account was deleted and its remaining count verified as zero. No School Life production content was inserted.
+- Repository-wide `npm run check` still stops on the preserved invalid `</br>` inside the untracked Phase 01L.4 preview package. Scoped Phase 01M files pass; the package remains untouched.
+
+Full file lists, navigation audit, test evidence, screenshots and deferred boundaries are in `docs/PHASE_01M_PUBLIC_WEBSITE_RESULT.md`.
 
 ## Phase 03B.6 Student CBT Examination Interface and Attempt Engine — verified and committed
 
@@ -402,9 +419,9 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 - Final production database, identity/authorization architecture, module boundaries, and offline-exam implementation remain undecided.
 - The user-supplied asset repack, Phase 01B package, Phase 01L.1 review ZIP, Phase 01L.4 ZIP/extracted folder, and unrelated `BATCH-removebg-preview.png` files remain untracked and must not be deleted or committed without explicit instruction.
 
-## Next approved task
+## Next task boundary
 
-Phase 03B.6 is ready for user review. No offline examination synchronization, marking/results, monitoring/proctoring, additional portal, production-database or deployment work is authorized by this handoff.
+Phase 01M is ready for user review. The smallest recommended next public milestone is News & Events publishing on the shared foundation: approve event-specific fields, add protected authoring and real public listing/detail routes, then connect the existing homepage section to published records. This is a recommendation, not authorization. No offline examination synchronization, marking/results, monitoring/proctoring, additional portal, production-database or deployment work is authorized by this handoff.
 
 ## Startup checklist for the next session
 
@@ -414,4 +431,4 @@ Phase 03B.6 is ready for user review. No offline examination synchronization, ma
 4. Verify a PHP 8.5 runtime before running project commands. The formerly documented Herd path was missing during Phase 02D; do not fall back to the incompatible XAMPP PHP 8.2 executable.
 5. Recheck the canonical Herd host before starting a preview; use `php artisan serve` only as a temporary fallback.
 6. Treat the planning documents as non-authoritative until their decisions are separately accepted.
-7. Phase 03B.6 is ready for user review. Wait for a separately approved task before adding offline examination synchronization, marking/results, monitoring/proctoring, class arms/timetable, guardian onboarding, identity-architecture changes or another portal.
+7. Phase 01M is ready for user review. Wait for a separately approved task before adding News & Events, Contact, other public modules, offline examination synchronization, marking/results, monitoring/proctoring, class arms/timetable, guardian onboarding, identity-architecture changes or another portal.

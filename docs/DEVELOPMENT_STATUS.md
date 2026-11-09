@@ -1,10 +1,35 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-11-08
+Last verified: 2026-11-09
 
-Current phase: Phase 03B.6 Student CBT Examination Interface and Attempt Engine
+Current phase: Phase 01M Public Website Functionality and Content Management Foundation
 
-Phase status: Integrated, technically verified and committed at `0051717`
+Phase status: Integrated, technically verified and committed at `e58a100`
+
+## Phase 01M Public Website Functionality and Content Management Foundation
+
+- Added a real database-backed School Life listing and permanent detail URLs with categories, pagination, featured/gallery media and an honest empty state.
+- Added protected Website Management for verified, explicitly authorized staff: draft creation/editing, preview, publish, unpublish, archive, media management and audit history.
+- Added a shared content-type/category/media/audit foundation for later News and Events work without claiming those modules are complete.
+- Preserved the approved homepage composition, existing Fortify applicant/student/teacher authentication, all portals and the Phase 03B.6 CBT implementation.
+- Corrected deep-page navigation to use root anchors and a genuine `/school-life` route. Contact remains absent because verified contact details have not been supplied.
+- Stored uploaded editorial media privately and exposed it only through publication-aware or staff-authorized responses.
+
+### Phase 01M verification
+
+| Check                     | Result                                                                                                                                        |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Migration                 | `migrate --pretend` passed; migration `000017` reports `Ran` as local SQLite batch 12.                                                        |
+| Targeted publishing suite | Passed: 10 Pest tests / 69 assertions.                                                                                                        |
+| Complete Laravel suite    | Passed: 161 Pest tests / 1,353 assertions.                                                                                                    |
+| Static/frontend           | Repository-wide Pint passed; PHPStan 0 errors; TypeScript passed; scoped Vite+ passed with no warnings/errors.                                |
+| Production build          | Passed: 3,669 modules transformed in 13.18 seconds; optional `fontaine` notice only.                                                          |
+| Browser QA                | Public School Life passed at 1440/768/390; protected editor passed at 1440/390; no horizontal overflow and mobile keyboard navigation passed. |
+| Cleanup/scope             | Temporary QA account deleted and verified absent; no production content invented; CBT/homepage design/auth architecture preserved.            |
+
+Repository-wide `npm run check` remains blocked before analysis by the preserved malformed `</br>` in the untracked Phase 01L.4 preview. The nine scoped Phase 01M frontend files pass.
+
+Full evidence, navigation audit and deferred boundaries are in `docs/PHASE_01M_PUBLIC_WEBSITE_RESULT.md`.
 
 ## Phase 03B.6 Student CBT Examination Interface and Attempt Engine
 
