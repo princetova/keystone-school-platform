@@ -9,6 +9,9 @@ import DigitalLearningSection from '@/components/public/DigitalLearningSection.v
 import NewsEventsSection from '@/components/public/NewsEventsSection.vue';
 import OurSchoolSection from '@/components/public/OurSchoolSection.vue';
 import StudentLifeSection from '@/components/public/StudentLifeSection.vue';
+import { useHomepageReveal } from '@/composables/useHomepageReveal';
+
+useHomepageReveal();
 
 const ideas = [
     {
@@ -251,3 +254,4 @@ function resetField() {
 <style src="../../css/keystone-public.css"></style>
 <style src="../../css/keystone-public-refinements.css"></style>
 <style src="../../css/keystone-brand-refinements.css"></style>
+<style src="../../css/keystone-refurbishment.css"></style>

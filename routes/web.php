@@ -3,8 +3,10 @@
 use App\Http\Controllers\Academics\AcademicManagementController;
 use App\Http\Controllers\Admissions\AdmissionsInterestController;
 use App\Http\Controllers\Admissions\ApplicantAccountController;
+use App\Http\Controllers\PublicSchoolLifeController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
+use App\Http\Controllers\Staff\WebsiteContentController;
 use App\Http\Controllers\Student\ExaminationAttemptController;
 use App\Http\Controllers\Student\ExaminationWorkspaceController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
@@ -20,6 +22,9 @@ use App\Http\Controllers\Teacher\TeachingAssignmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
+Route::get('/school-life', [PublicSchoolLifeController::class, 'index'])->name('school-life.index');
+Route::get('/school-life/media/{media}', [PublicSchoolLifeController::class, 'media'])->name('school-life.media');
+Route::get('/school-life/{slug}', [PublicSchoolLifeController::class, 'show'])->name('school-life.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/student/activate/{token}', [StudentActivationController::class, 'show'])
@@ -124,6 +129,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/', [ExaminationApprovalController::class, 'index'])->name('index');
         Route::post('/{examination}/decision', [ExaminationApprovalController::class, 'decide'])->name('decision');
         Route::post('/{examination}/schedule', [ExaminationApprovalController::class, 'schedule'])->name('schedule');
+    });
+
+    Route::prefix('/staff/website')->name('staff.website.')->middleware('can:manage-website-content')->group(function () {
+        Route::get('/', [WebsiteContentController::class, 'index'])->name('index');
+        Route::get('/create', [WebsiteContentController::class, 'create'])->name('create');
+        Route::post('/categories', [WebsiteContentController::class, 'storeCategory'])->name('categories.store');
+        Route::post('/entries', [WebsiteContentController::class, 'store'])->name('store');
+        Route::get('/entries/{content}/edit', [WebsiteContentController::class, 'edit'])->name('edit');
+        Route::put('/entries/{content}', [WebsiteContentController::class, 'update'])->name('update');
+        Route::get('/entries/{content}/preview', [WebsiteContentController::class, 'preview'])->name('preview');
+        Route::post('/entries/{content}/publish', [WebsiteContentController::class, 'publish'])->name('publish');
+        Route::post('/entries/{content}/unpublish', [WebsiteContentController::class, 'unpublish'])->name('unpublish');
+        Route::post('/entries/{content}/archive', [WebsiteContentController::class, 'archive'])->name('archive');
+        Route::post('/entries/{content}/media', [WebsiteContentController::class, 'storeMedia'])->name('media.store');
+        Route::get('/media/{media}', [WebsiteContentController::class, 'showMedia'])->name('media.show');
+        Route::delete('/entries/{content}/media/{media}', [WebsiteContentController::class, 'destroyMedia'])->name('media.destroy');
     });
 });
 

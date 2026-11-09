@@ -2,22 +2,97 @@
 import { Link } from '@inertiajs/vue3';
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-const navigation = [
-    { label: 'The School', href: '#the-school', number: '01' },
-    { label: 'Academics', href: '#academics', number: '02' },
-    { label: 'Student Life', href: '#student-life', number: '03' },
-    { label: 'Admissions', href: '#admissions', number: '04' },
-    { label: 'News & Events', href: '#news-events', number: '05' },
-    { label: 'Alumni', href: '#alumni', number: '06' },
+type PublicNavigationItem = {
+    label: string;
+    href: string;
+    number: string;
+    section?: string;
+    route?: string;
+    inertia?: boolean;
+};
+
+const navigation: PublicNavigationItem[] = [
+    {
+        label: 'The School',
+        href: '/#the-school',
+        section: '#the-school',
+        number: '01',
+    },
+    {
+        label: 'Academics',
+        href: '/#academics',
+        section: '#academics',
+        number: '02',
+    },
+    {
+        label: 'School Life',
+        href: '/school-life',
+        route: '/school-life',
+        inertia: true,
+        number: '03',
+    },
+    {
+        label: 'Admissions',
+        href: '/#admissions',
+        section: '#admissions',
+        number: '04',
+    },
+    {
+        label: 'News & Events',
+        href: '/#news-events',
+        section: '#news-events',
+        number: '05',
+    },
+    {
+        label: 'Alumni',
+        href: '/#alumni',
+        section: '#alumni',
+        number: '06',
+    },
 ];
 const menuOpen = ref(false);
 const hasScrolled = ref(false);
+const currentSection = ref('');
 const menuButton = ref<HTMLButtonElement | null>(null);
 const menuPanel = ref<HTMLElement | null>(null);
 let priorOverflow = '';
+let scrollFrame: number | null = null;
 
-function updateScrollState() {
+function synchronizeHeaderState() {
     hasScrolled.value = window.scrollY > 18;
+
+    if (window.location.pathname !== '/') {
+        currentSection.value = window.location.pathname.startsWith(
+            '/school-life',
+        )
+            ? '/school-life'
+            : '';
+        return;
+    }
+
+    const activationLine = Math.min(window.innerHeight * 0.32, 260);
+    const activeItem = navigation.find((item) => {
+        if (!item.section) return false;
+        const section = document.querySelector<HTMLElement>(item.section);
+
+        if (!section) return false;
+
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= activationLine && bounds.bottom > activationLine;
+    });
+
+    currentSection.value = activeItem?.section ?? '';
+}
+function isCurrent(item: PublicNavigationItem) {
+    return currentSection.value === (item.route ?? item.section);
+}
+function updateScrollState() {
+    if (scrollFrame !== null) return;
+
+    scrollFrame = window.requestAnimationFrame(() => {
+        synchronizeHeaderState();
+        scrollFrame = null;
+    });
 }
 function closeMenu() {
     menuOpen.value = false;
@@ -49,6 +124,10 @@ function onKeydown(event: KeyboardEvent) {
 function onResize() {
     if (window.innerWidth >= 1024) closeMenu();
 }
+function onViewportChange() {
+    onResize();
+    updateScrollState();
+}
 watch(menuOpen, async (isOpen) => {
     if (isOpen) {
         priorOverflow = document.body.style.overflow;
@@ -60,15 +139,16 @@ watch(menuOpen, async (isOpen) => {
     }
 });
 onMounted(() => {
-    updateScrollState();
+    synchronizeHeaderState();
     window.addEventListener('scroll', updateScrollState, { passive: true });
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', onViewportChange);
     document.addEventListener('keydown', onKeydown);
 });
 onBeforeUnmount(() => {
     document.body.style.overflow = priorOverflow;
+    if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
     window.removeEventListener('scroll', updateScrollState);
-    window.removeEventListener('resize', onResize);
+    window.removeEventListener('resize', onViewportChange);
     document.removeEventListener('keydown', onKeydown);
 });
 </script>
@@ -101,11 +181,14 @@ onBeforeUnmount(() => {
                 >
             </Link>
             <nav class="kp-header__nav" aria-label="Primary navigation">
-                <a
+                <component
+                    :is="item.inertia ? Link : 'a'"
                     v-for="item in navigation"
                     :key="item.href"
                     :href="item.href"
-                    >{{ item.label }}</a
+                    :class="{ 'is-current': isCurrent(item) }"
+                    :aria-current="isCurrent(item) ? 'page' : undefined"
+                    >{{ item.label }}</component
                 >
             </nav>
             <div class="kp-header__actions">
@@ -151,10 +234,13 @@ onBeforeUnmount(() => {
                 class="kp-mobile-menu__nav"
                 aria-label="Mobile primary navigation"
             >
-                <a
+                <component
+                    :is="item.inertia ? Link : 'a'"
                     v-for="item in navigation"
                     :key="item.href"
                     :href="item.href"
+                    :class="{ 'is-current': isCurrent(item) }"
+                    :aria-current="isCurrent(item) ? 'page' : undefined"
                     @click="closeMenu"
                 >
                     <span class="kp-mobile-menu__number">{{
@@ -164,7 +250,7 @@ onBeforeUnmount(() => {
                     <span class="kp-mobile-menu__arrow" aria-hidden="true"
                         >↗</span
                     >
-                </a>
+                </component>
             </nav>
             <div class="kp-mobile-menu__bottom">
                 <p>A place for curiosity, character and purpose.</p>

@@ -1,0 +1,378 @@
+/* Approved homepage refurbishment — public homepage only.
+   This layer preserves the Phase 01L.4 composition and adds a more cohesive
+   palette, sturdier responsive guards, restrained scroll reveals, and a
+   deliberately quiet single-colour active-navigation treatment. */
+
+.kp-site {
+    --kp-study-ink: #13233d;
+    --kp-study-midnight: #0b2344;
+    --kp-study-navy: #123563;
+    --kp-study-blue: #2d59d0;
+    --kp-study-coral: #d96f48;
+    --kp-study-peach: #efb995;
+    --kp-study-paper: #f7f4ed;
+    --kp-study-ice: #dfe9f2;
+    --kp-study-line: rgba(19, 35, 61, 0.2);
+    --kp-study-focus: #ffad72;
+    --kp-study-shadow: 0 20px 60px rgba(9, 30, 58, 0.14);
+    --kp-study-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --kp-ink: var(--kp-study-ink);
+    --kp-midnight: var(--kp-study-midnight);
+    --kp-blue: var(--kp-study-blue);
+    --kp-orange: var(--kp-study-coral);
+    --kp-ivory: var(--kp-study-paper);
+    --kp-parchment: var(--kp-study-ice);
+    --kp-muted: #536377;
+    --kp-line: var(--kp-study-line);
+    overflow-x: clip;
+    background:
+        radial-gradient(
+            circle at 8% 2%,
+            rgba(226, 236, 248, 0.82),
+            transparent 25rem
+        ),
+        var(--kp-study-paper);
+}
+
+.kp-site :is(img, svg) {
+    max-width: 100%;
+}
+
+.kp-site
+    :is(
+        .kp-hero__copy,
+        .kp-hero__field,
+        .kp-school__story,
+        .kp-school__canvas,
+        .kp-acad__intro,
+        .kp-acad__lab,
+        .kp-digital__copy,
+        .kp-digital__stage,
+        .kp-life__intro,
+        .kp-life__gallery,
+        .kp-campus__intro,
+        .kp-campus__map,
+        .kp-news__heading,
+        .kp-news__editorial,
+        .kp-admit__intro,
+        .kp-admit__stage,
+        .kp-alumni__editorial,
+        .kp-end__grid
+    ) {
+    min-width: 0;
+}
+
+.kp-site :is(h1, h2, h3) {
+    text-wrap: balance;
+}
+
+.kp-site :is(section[id], footer[id]) {
+    scroll-margin-top: 108px;
+}
+
+.kp-site :is(a, button):focus-visible {
+    outline: 3px solid var(--kp-study-focus);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 2px var(--kp-study-midnight);
+}
+
+.kp-site :is(button, .kp-button-primary, .kp-portal-link) {
+    min-height: 44px;
+}
+
+/* Stable glass navigation with an intentionally understated active state. */
+.kp-site .kp-header {
+    border-color: rgba(255, 255, 255, 0.74);
+    background: linear-gradient(
+        115deg,
+        rgba(250, 252, 255, 0.80),
+        rgba(223, 236, 250, 0.61) 62%,
+        rgba(249, 251, 254, 0.76)
+    );
+    box-shadow:
+        0 12px 38px rgba(9, 29, 57, 0.09),
+        inset 0 1px rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+}
+
+.kp-site .kp-header__nav a::after {
+    right: 100%;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+}
+
+.kp-site .kp-header__nav a.is-current::after,
+.kp-site .kp-header__nav a:hover::after,
+.kp-site .kp-header__nav a:focus-visible::after {
+    right: 0;
+}
+
+.kp-site .kp-header__nav a.is-current {
+    color: var(--kp-study-midnight);
+    font-weight: 700;
+}
+
+.kp-site .kp-mobile-menu__nav a.is-current {
+    color: var(--kp-study-midnight);
+    font-weight: 700;
+}
+
+.kp-site .kp-portal-link,
+.kp-site .kp-button-primary {
+    background: linear-gradient(115deg, var(--kp-study-blue), #244aa9);
+    box-shadow: 0 11px 24px rgba(30, 73, 172, 0.18);
+}
+
+.kp-site .kp-portal-link:hover,
+.kp-site .kp-button-primary:hover {
+    background: var(--kp-study-midnight);
+}
+
+/* Preserve the hero composition while improving depth and hierarchy. */
+.kp-site .kp-hero {
+    isolation: isolate;
+}
+
+.kp-site .kp-hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 44% 0 0;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 16% 24%,
+            rgba(72, 112, 214, 0.1),
+            transparent 22rem
+        ),
+        radial-gradient(
+            circle at 45% 82%,
+            rgba(224, 118, 76, 0.09),
+            transparent 19rem
+        );
+    content: '';
+}
+
+.kp-site .kp-hero__description {
+    color: #4b5d72;
+}
+
+.kp-site .kp-hero__field {
+    border: 1px solid rgba(166, 195, 229, 0.32);
+    box-shadow:
+        0 28px 70px rgba(6, 24, 51, 0.18),
+        inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.kp-site .kp-field__node {
+    min-width: 112px;
+    min-height: 50px;
+    transition:
+        transform 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+    background: linear-gradient(
+        145deg,
+        rgba(147, 186, 240, 0.23),
+        rgba(32, 68, 128, 0.21)
+    );
+    border: 1px solid rgba(225, 239, 255, 0.55);
+    -webkit-backdrop-filter: blur(15px) saturate(150%);
+    backdrop-filter: blur(15px) saturate(150%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 9px 22px rgba(3, 18, 43, 0.14);
+}
+
+.kp-site .kp-field__node:hover,
+.kp-site .kp-field__node:focus-visible {
+    transform: translateY(-2px);
+}
+
+.kp-site .kp-field__core img {
+    filter: drop-shadow(0 12px 22px rgba(2, 13, 31, 0.34));
+}
+
+/* Give inactive choices a visible response without animating backdrop blur. */
+.kp-site .kp-field__node:not(.is-active):is(:hover, :focus-visible) {
+    background: linear-gradient(
+        145deg,
+        rgba(174, 207, 247, 0.31),
+        rgba(50, 91, 154, 0.28)
+    );
+    border-color: rgba(234, 246, 255, 0.74);
+}
+
+/* Selected idea remains a warm, clear focus state rather than becoming
+   a low-contrast transparent chip. */
+.kp-site .kp-field__node.is-active {
+    background: linear-gradient(
+        135deg,
+        rgba(252, 240, 221, 0.94),
+        rgba(246, 221, 188, 0.88)
+    );
+    color: #14243d;
+    border-color: rgba(255, 255, 255, 0.83);
+}
+
+/* Consistent editorial seams reduce abrupt palette jumps between chapters. */
+.kp-site
+    :is(
+        .kp-school,
+        .kp-acad,
+        .kp-digital,
+        .kp-life,
+        .kp-campus,
+        .kp-news,
+        .kp-admit,
+        .kp-alumni,
+        .kp-end
+    ) {
+    position: relative;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.34);
+}
+
+.kp-site :is(.kp-school, .kp-digital, .kp-news) {
+    background-color: var(--kp-study-paper);
+}
+
+.kp-site :is(.kp-life, .kp-alumni) {
+    background-color: #ebb493;
+}
+
+.kp-site :is(.kp-acad, .kp-campus, .kp-admit) {
+    background-color: var(--kp-study-midnight);
+}
+
+/* Keep each section's intentionally distinct, approved glass material. */
+
+.kp-site :is(.kp-news__ticker-stage, .kp-news__ticker) {
+    border-radius: 0;
+}
+
+.kp-site .kp-news__ticker {
+    border-color: rgba(122, 151, 184, 0.42);
+    background: linear-gradient(
+        105deg,
+        rgba(242, 247, 252, 0.66),
+        rgba(255, 243, 232, 0.58)
+    );
+    box-shadow:
+        0 14px 42px rgba(21, 49, 79, 0.1),
+        inset 0 1px rgba(255, 255, 255, 0.76);
+}
+
+.kp-site .kp-news__ticker-group i {
+    color: var(--kp-study-coral);
+}
+
+.kp-site .kp-end {
+    background:
+        radial-gradient(
+            circle at 7% 35%,
+            rgba(56, 99, 164, 0.34),
+            transparent 28rem
+        ),
+        #071b36;
+}
+
+/* Preserve the 01L.4 compact sharp-edge footer glass gradient. */
+
+/* Progressive enhancement: content remains visible unless JS enables motion. */
+.kp-site.kp-motion-ready .kp-home-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 560ms var(--kp-study-ease),
+        transform 560ms var(--kp-study-ease);
+}
+
+.kp-site.kp-motion-ready .kp-home-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+    .kp-site .kp-header {
+        background: #f1f4f5;
+    }
+
+    .kp-site .kp-end__shell {
+        background: #12375f;
+    }
+}
+
+@media (max-width: 1023px) {
+    .kp-site .kp-menu-button {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .kp-site .kp-mobile-menu {
+        background: linear-gradient(
+            145deg,
+            rgba(249, 248, 244, 0.95),
+            rgba(224, 235, 247, 0.92)
+        );
+        -webkit-backdrop-filter: blur(24px) saturate(145%);
+        backdrop-filter: blur(24px) saturate(145%);
+    }
+}
+
+@media (max-width: 680px) {
+    .kp-site .kp-hero::before {
+        inset: 0;
+    }
+
+    .kp-site .kp-field__node {
+        min-width: 88px;
+        min-height: 44px;
+    }
+
+    .kp-site
+        :is(
+            .kp-school__wrap,
+            .kp-acad__shell,
+            .kp-digital__shell,
+            .kp-life__wrap,
+            .kp-campus__wrap,
+            .kp-news__container,
+            .kp-admit__container,
+            .kp-alumni__wrap
+        ) {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kp-site.kp-motion-ready .kp-home-reveal,
+    .kp-site.kp-motion-ready .kp-home-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .kp-site *,
+    .kp-site *::before,
+    .kp-site *::after {
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    .kp-site {
+        --kp-muted: #34465c;
+        --kp-line: rgba(13, 30, 57, 0.48);
+    }
+
+    .kp-site :is(.kp-header, .kp-end__shell) {
+        border-width: 2px;
+    }
+}

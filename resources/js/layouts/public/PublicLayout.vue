@@ -11,3 +11,16 @@ import PublicFooter from '@/components/public/PublicFooter.vue';
         <PublicFooter />
     </div>
 </template>
+
+<style src="../../../css/keystone-public.css"></style>
+<style src="../../../css/keystone-public-refinements.css"></style>
+<style src="../../../css/keystone-brand-refinements.css"></style>
+<style src="../../../css/keystone-refurbishment.css"></style>
+
+<style>
+@media (max-width: 480px) {
+    .kp-site .kp-header__actions > .kp-portal-link {
+        display: none;
+    }
+}
+</style>

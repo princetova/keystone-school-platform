@@ -9,12 +9,14 @@ use App\Models\StudentRecord;
 use App\Models\TeacherRecord;
 use App\Models\TeachingAssignment;
 use App\Models\User;
+use App\Models\WebsiteContent;
 use App\Policies\ExaminationAttemptPolicy;
 use App\Policies\ExaminationDraftPolicy;
 use App\Policies\GuardianRecordPolicy;
 use App\Policies\StudentRecordPolicy;
 use App\Policies\TeacherRecordPolicy;
 use App\Policies\TeachingAssignmentPolicy;
+use App\Policies\WebsiteContentPolicy;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -43,6 +45,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(StudentRecord::class, StudentRecordPolicy::class);
         Gate::policy(TeacherRecord::class, TeacherRecordPolicy::class);
         Gate::policy(TeachingAssignment::class, TeachingAssignmentPolicy::class);
+        Gate::policy(WebsiteContent::class, WebsiteContentPolicy::class);
         Gate::define(
             'manage-academic-enrollment',
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_academic_enrollment,
@@ -67,6 +70,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define(
             'approve-examinations',
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_approve_examinations,
+        );
+        Gate::define(
+            'manage-website-content',
+            fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_website_content,
         );
         $this->configureDefaults();
     }
