@@ -886,3 +886,33 @@
         width: min(50%, 143px);
     }
 }
+
+/* Phase 01N: newsroom links retain the approved editorial layout. */
+.kp-news__more {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin: 1.5rem 0;
+}
+.kp-news__more a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid currentColor;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+}
+.kp-news__more a:hover,
+.kp-news__published-item h3 a:hover,
+.kp-news__event a:hover {
+    text-decoration: underline;
+}
+.kp-news__more a:focus-visible,
+.kp-news__event a:focus-visible,
+.kp-news__published-item a:focus-visible {
+    outline: 3px solid #e5ae66;
+    outline-offset: 3px;
+}

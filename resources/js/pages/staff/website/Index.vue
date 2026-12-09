@@ -5,6 +5,7 @@ type Entry = {
     id: number;
     title: string;
     slug: string;
+    content_type: 'school_life' | 'news' | 'event';
     status: 'draft' | 'published' | 'archived';
     category: string | null;
     published_at: string | null;
@@ -14,10 +15,16 @@ type PaginationLink = { url: string | null; label: string; active: boolean };
 
 defineProps<{
     contents: { data: Entry[]; links: PaginationLink[]; total: number };
+    active_type: 'school_life' | 'news' | 'event';
     active_status: string | null;
     status: string | null;
 }>();
 
+const types = [
+    { id: 'school_life', label: 'School Life' },
+    { id: 'news', label: 'News' },
+    { id: 'event', label: 'Events' },
+];
 function label(value: string): string {
     return value.replace('&laquo;', '').replace('&raquo;', '').trim();
 }
@@ -29,32 +36,44 @@ function label(value: string): string {
         <header class="kwm-heading">
             <div>
                 <p>Authorized staff / Website publishing</p>
-                <h1>School Life content</h1>
+                <h1>Website publishing</h1>
                 <span
-                    >Draft, review and publish verified stories for the public
-                    website.</span
+                    >Draft, review and publish School Life stories, news and
+                    school events.</span
                 >
             </div>
-            <Link href="/staff/website/create" class="kwm-primary"
+            <Link
+                :href="`/staff/website/create?type=${active_type}`"
+                class="kwm-primary"
                 >Create a draft</Link
             >
         </header>
 
         <p v-if="status" class="kwm-notice" role="status">{{ status }}</p>
 
+        <nav class="kwm-filters" aria-label="Editorial section">
+            <Link
+                v-for="type in types"
+                :key="type.id"
+                :href="`/staff/website?type=${type.id}`"
+                :class="{ active: active_type === type.id }"
+                >{{ type.label }}</Link
+            >
+        </nav>
+
         <nav
             class="kwm-filters"
             aria-label="Filter content by publication status"
         >
             <Link
-                href="/staff/website"
+                :href="`/staff/website?type=${active_type}`"
                 :class="{ active: active_status === null }"
                 >All</Link
             >
             <Link
                 v-for="value in ['draft', 'published', 'archived']"
                 :key="value"
-                :href="`/staff/website?status=${value}`"
+                :href="`/staff/website?type=${active_type}&status=${value}`"
                 :class="{ active: active_status === value }"
             >
                 {{ value }}
@@ -80,7 +99,15 @@ function label(value: string): string {
                             <span>{{ entry.category ?? 'Uncategorized' }}</span>
                         </div>
                         <h3>{{ entry.title }}</h3>
-                        <code>/school-life/{{ entry.slug }}</code>
+                        <code
+                            >/{{
+                                entry.content_type === 'school_life'
+                                    ? 'school-life'
+                                    : entry.content_type === 'event'
+                                      ? 'events'
+                                      : 'news'
+                            }}/{{ entry.slug }}</code
+                        >
                     </div>
                     <Link :href="`/staff/website/entries/${entry.id}/edit`"
                         >Open editor <span aria-hidden="true">→</span></Link
@@ -90,7 +117,7 @@ function label(value: string): string {
             <div v-else class="kwm-empty">
                 <h3>No matching entries</h3>
                 <p>
-                    Create the first verified School Life draft or change the
+                    Create a verified draft in this section or change the
                     current filter.
                 </p>
             </div>

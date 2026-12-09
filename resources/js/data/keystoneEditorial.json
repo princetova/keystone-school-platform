@@ -1,0 +1,500 @@
+{
+    "discover": {
+        "key": "discover",
+        "title": "The Keystone Story",
+        "accent": "What makes a school memorable?",
+        "kicker": "WELCOME / DISCOVER",
+        "subtitle": "A school is more than its classrooms. It is the people, the possibilities, and the values young people carry into the world.",
+        "lead": "Keystone British Schools brings the pursuit of knowledge together with character, creativity and purpose. Explore the school through its learning, its community and its daily life.",
+        "hero": "/media/editorial/campus-wide.webp",
+        "heroAlt": "Exterior view of the Keystone school building",
+        "introTitle": "A wider definition of learning.",
+        "introBody": "Our ambition is to nurture confident learners who can think independently, use technology thoughtfully and contribute meaningfully to the communities around them. The school’s motto guides that direction.",
+        "stats": [
+            {
+                "value": "Junior",
+                "label": "A foundation for curiosity"
+            },
+            {
+                "value": "Senior",
+                "label": "Building academic direction"
+            },
+            {
+                "value": "Digital",
+                "label": "Skills for a changing world"
+            }
+        ],
+        "chapters": [
+            {
+                "eyebrow": "01 / OUR LEARNING",
+                "title": "Strong foundations, wider horizons",
+                "body": "From foundational concepts to focused senior-level study, education should build understanding—not just prepare learners to repeat facts.",
+                "image": "/media/editorial/students-digital.webp",
+                "alt": "Keystone students holding laptop computers",
+                "points": [
+                    "Structured classroom learning",
+                    "Practical problem-solving",
+                    "Thoughtful preparation for the next stage"
+                ]
+            },
+            {
+                "eyebrow": "02 / LIFE TOGETHER",
+                "title": "Character grows in community",
+                "body": "The experiences between lessons—collaboration, responsibility, creative work and school activities—are also part of becoming.",
+                "image": "/media/editorial/campus-entry.webp",
+                "alt": "Campus entrance details",
+                "points": [
+                    "Curiosity and initiative",
+                    "Respect and responsibility",
+                    "Working and creating together"
+                ]
+            },
+            {
+                "eyebrow": "03 / OUR DIRECTION",
+                "title": "A school that keeps learning",
+                "body": "The Keystone digital platform is being developed to make academic work, resources and school information easier to access while preserving careful oversight.",
+                "image": "/media/editorial/classroom-still.webp",
+                "alt": "Learning space at Keystone",
+                "points": [
+                    "Technology with a purpose",
+                    "A coherent school community",
+                    "Progress built with care"
+                ]
+            }
+        ],
+        "faq": [
+            {
+                "question": "Where is Keystone British Schools located?",
+                "answer": "Keystone British Schools is in Owerri, Imo State, Nigeria. A precise visitor address and arrival instructions will be published after school confirmation."
+            },
+            {
+                "question": "Can I learn about admissions?",
+                "answer": "Yes. Use our admissions information or the applicant account to begin an enquiry; enquiries are not the same as completed applications."
+            },
+            {
+                "question": "Can I visit the school?",
+                "answer": "Our visit page explains how to request a visit. Available times and visitor procedures must be confirmed by the school."
+            }
+        ],
+        "related": ["learning", "life", "boarding", "visit"],
+        "ctaTitle": "Your next chapter starts with a conversation.",
+        "ctaBody": "Discover what matters to your family and contact the school about the next steps.",
+        "flags": [],
+        "url": "/discover-keystone"
+    },
+    "learning": {
+        "key": "learning",
+        "title": "Learning with direction",
+        "accent": "Explore our academic life",
+        "kicker": "ACADEMICS / LEARNING",
+        "subtitle": "A considered education helps students connect what they study to how they think, create and grow.",
+        "lead": "Explore the junior and senior learning journey, the importance of subject knowledge, and the place of digital literacy in modern education.",
+        "hero": "/media/editorial/campus-courtyard.webp",
+        "heroAlt": "Courtyard and school facade at Keystone",
+        "introTitle": "Knowledge, skills and a sense of purpose.",
+        "introBody": "We believe a strong academic experience should help learners ask better questions, practise carefully and communicate clearly. The details of current programmes, options and subject offerings will be maintained from verified school records.",
+        "stats": [
+            {
+                "value": "Grades 7–9",
+                "label": "Junior secondary learning"
+            },
+            {
+                "value": "Grades 10–12",
+                "label": "Senior secondary learning"
+            },
+            {
+                "value": "Technology",
+                "label": "Digital skills & creativity"
+            }
+        ],
+        "chapters": [
+            {
+                "eyebrow": "01 / JUNIOR LEARNING",
+                "title": "The foundations that make progress possible",
+                "body": "In the junior years, students develop fluency in core subjects while building habits of inquiry, explanation, collaboration and independent work.",
+                "image": "/media/editorial/students-ict.webp",
+                "alt": "Students working with laptops at a classroom table",
+                "points": [
+                    "Languages and communication",
+                    "Mathematical and scientific thinking",
+                    "Creative and civic learning"
+                ]
+            },
+            {
+                "eyebrow": "02 / SENIOR LEARNING",
+                "title": "From broad ability to deeper understanding",
+                "body": "The senior years provide opportunities to develop subject confidence, make informed decisions and prepare for future academic and career pathways.",
+                "image": "/media/editorial/campus-wide.webp",
+                "alt": "Exterior school building",
+                "points": [
+                    "Subject depth and revision",
+                    "Independent research and reasoning",
+                    "Preparation for the next educational step"
+                ]
+            },
+            {
+                "eyebrow": "03 / DIGITAL LEARNING",
+                "title": "Learning to work with a digital world",
+                "body": "Digital technology can enrich how students investigate, present and solve problems. Keystone’s ongoing digital platform supports this direction.",
+                "image": "/media/editorial/students-digital.webp",
+                "alt": "Keystone students displaying laptop computers",
+                "points": [
+                    "Computer literacy",
+                    "Creative digital work",
+                    "Secure online learning and assessment"
+                ]
+            }
+        ],
+        "faq": [
+            {
+                "question": "Which subjects are offered?",
+                "answer": "The full current subject list and subject combinations will be published when approved by the academic office. Offerings may differ by grade and session."
+            },
+            {
+                "question": "Is there a student online portal?",
+                "answer": "The school platform includes authorized student workspaces. Individual features are released as they are verified and approved."
+            },
+            {
+                "question": "How are students assessed?",
+                "answer": "School assessment arrangements and schedules are managed by authorized staff. Public examination schedules or results will not be invented on this page."
+            }
+        ],
+        "related": ["discover", "life", "visit"],
+        "ctaTitle": "Find the right learning environment.",
+        "ctaBody": "Ask the school about subject availability, class placement and the admissions process.",
+        "flags": [],
+        "url": "/academics/learning-journey"
+    },
+    "boarding": {
+        "key": "boarding",
+        "title": "A place to belong",
+        "accent": "Life beyond the school day",
+        "kicker": "SCHOOL LIFE / BOARDING",
+        "subtitle": "For families considering boarding, belonging is as important as learning.",
+        "lead": "Boarding choices deserve careful consideration. This page introduces the questions families should explore and points to the school for verified practical arrangements.",
+        "hero": "/media/editorial/campus-entry.webp",
+        "heroAlt": "Keystone building entrance",
+        "introTitle": "Community makes the everyday meaningful.",
+        "introBody": "Shared routines can build confidence, friendship and responsibility. Before families make decisions, the school will provide verified details of boarding facilities, supervision, meals, weekend arrangements and communication with guardians.",
+        "stats": [
+            {
+                "value": "Community",
+                "label": "Friendship and belonging"
+            },
+            {
+                "value": "Routine",
+                "label": "Space for study and rest"
+            },
+            {
+                "value": "Care",
+                "label": "Clear family communication"
+            }
+        ],
+        "chapters": [
+            {
+                "eyebrow": "01 / THE EXPERIENCE",
+                "title": "The rhythms of shared life",
+                "body": "A meaningful boarding environment makes time for learning, individual reflection, appropriate recreation and rest. Families should understand how each part of the day is organized.",
+                "image": "/media/editorial/campus-courtyard.webp",
+                "alt": "Keystone buildings",
+                "points": [
+                    "Study and homework time",
+                    "Recreation and community life",
+                    "Rest and personal responsibility"
+                ]
+            },
+            {
+                "eyebrow": "02 / PARENT PARTNERSHIP",
+                "title": "Keeping families connected",
+                "body": "Guardian communication should be a planned part of school life. Confirm contact arrangements, visiting rules and how families receive updates directly with the school.",
+                "image": "/media/editorial/campus-wide.webp",
+                "alt": "Keystone school exterior",
+                "points": [
+                    "Family visits and contact rules",
+                    "Term and holiday arrangements",
+                    "Responsible communication"
+                ]
+            },
+            {
+                "eyebrow": "03 / WELFARE",
+                "title": "Care that can be clearly explained",
+                "body": "Parents should be able to ask about school oversight, wellbeing support, reporting channels and what happens if a student needs assistance.",
+                "image": "/media/editorial/campus-entry.webp",
+                "alt": "Keystone campus entry",
+                "points": [
+                    "Residential supervision details — to be confirmed",
+                    "Health and emergency arrangements — to be confirmed",
+                    "Written boarding handbook — requested"
+                ]
+            }
+        ],
+        "faq": [
+            {
+                "question": "Does Keystone offer boarding?",
+                "answer": "The school serves boarding students. Please confirm current spaces, eligibility and arrangements directly with the school."
+            },
+            {
+                "question": "What are the boarding fees and supplies?",
+                "answer": "Current approved fees, schedules and required supplies have not yet been supplied for publication."
+            },
+            {
+                "question": "What are the visiting and weekend rules?",
+                "answer": "School-approved visiting times, guardian contact and weekend arrangements must be confirmed before they are published."
+            }
+        ],
+        "related": ["discover", "life", "safety", "visit"],
+        "ctaTitle": "See the environment for yourself.",
+        "ctaBody": "Request a visit and ask the school for the latest boarding handbook and available arrangements.",
+        "flags": ["boarding-information-pending"],
+        "url": "/boarding"
+    },
+    "life": {
+        "key": "life",
+        "title": "Beyond the lesson",
+        "accent": "Where experiences become memories",
+        "kicker": "SCHOOL LIFE / EXPERIENCE",
+        "subtitle": "Learning does not end when the lesson does. Community, creativity and shared experiences bring it to life.",
+        "lead": "A look at the kinds of opportunities that enrich school life: sport, creative expression, teamwork, digital projects and occasions worth remembering.",
+        "hero": "/media/editorial/campus-wide.webp",
+        "heroAlt": "Keystone campus exterior",
+        "introTitle": "Every student has more to discover.",
+        "introBody": "The best school stories grow from genuine student experiences. School Life news, activities and achievements should be published by authorized staff with appropriate media permissions—not fabricated to fill a page.",
+        "stats": [
+            {
+                "value": "Create",
+                "label": "Arts and digital expression"
+            },
+            {
+                "value": "Move",
+                "label": "Sport and active learning"
+            },
+            {
+                "value": "Connect",
+                "label": "School events and community"
+            }
+        ],
+        "chapters": [
+            {
+                "eyebrow": "01 / EXPRESSION",
+                "title": "A space to try, make and share",
+                "body": "Creative activities give students a different language for their ideas. Design, performance and presentations become opportunities to practise and share.",
+                "image": "/media/editorial/students-ict.webp",
+                "alt": "Students exploring digital learning with laptops",
+                "points": [
+                    "Creative and digital projects",
+                    "Drama and presentations",
+                    "Collaboration and expression"
+                ]
+            },
+            {
+                "eyebrow": "02 / TEAMWORK",
+                "title": "The lesson of showing up together",
+                "body": "Sporting and community activities can teach discipline, resilience, fair play and mutual support beyond the classroom.",
+                "image": "/media/editorial/school-assembly.webp",
+                "alt": "Students lined up together during a school activity",
+                "points": [
+                    "Participation and respect",
+                    "Teamwork and leadership",
+                    "Shared school experiences"
+                ]
+            },
+            {
+                "eyebrow": "03 / DOCUMENTING LIFE",
+                "title": "Real moments, carefully told",
+                "body": "New stories and approved photos appear in Keystone’s School Life publishing area, where the website content team can review and release them.",
+                "image": "/media/editorial/school-celebration.webp",
+                "alt": "Group of students dressed for a school occasion",
+                "points": [
+                    "Real events and achievements",
+                    "Approved photo galleries",
+                    "Published school updates"
+                ]
+            }
+        ],
+        "faq": [
+            {
+                "question": "Where can I find the latest school activities?",
+                "answer": "Visit the School Life stories page for content published by authorized school staff."
+            },
+            {
+                "question": "Can families share photographs?",
+                "answer": "The school should approve and verify ownership, consent and appropriate use before public publication."
+            },
+            {
+                "question": "How are school events announced?",
+                "answer": "Approved school news and event announcements will be published through the website’s content management workflow."
+            }
+        ],
+        "related": ["discover", "learning", "visit"],
+        "ctaTitle": "The story is still being written.",
+        "ctaBody": "Explore published school-life updates and return for news, activities and authentic student stories.",
+        "flags": [],
+        "url": "/life-at-keystone"
+    },
+    "safety": {
+        "key": "safety",
+        "title": "Wellbeing matters",
+        "accent": "Confidence starts with clear information",
+        "kicker": "COMMUNITY / HEALTH & SAFETY",
+        "subtitle": "Families deserve straightforward information about how a school approaches wellbeing, care and safeguarding.",
+        "lead": "This page is a transparent starting point—not a claim that unverified procedures or facilities exist. The school will supply its approved operational policies for publication.",
+        "hero": "/media/editorial/campus-courtyard.webp",
+        "heroAlt": "Keystone school courtyard",
+        "introTitle": "Trust should be built on specifics.",
+        "introBody": "Our public website should explain who families can contact, how concerns are raised, and what procedures govern health, welfare and visitor access. Those details must be approved and current before publication.",
+        "stats": [
+            {
+                "value": "People",
+                "label": "Know the right contact"
+            },
+            {
+                "value": "Processes",
+                "label": "Understand the response"
+            },
+            {
+                "value": "Clarity",
+                "label": "Policies families can read"
+            }
+        ],
+        "chapters": [
+            {
+                "eyebrow": "01 / STUDENT WELFARE",
+                "title": "Supporting every learner",
+                "body": "The public safety section should communicate how students seek help, how families are involved and what the school expects of everyone.",
+                "image": "/media/editorial/classroom-still.webp",
+                "alt": "Classroom environment",
+                "points": [
+                    "Student support contacts — pending",
+                    "Safeguarding guidance — pending",
+                    "Family reporting procedures — pending"
+                ]
+            },
+            {
+                "eyebrow": "02 / HEALTH",
+                "title": "Preparedness without guesswork",
+                "body": "Health-related information must be precise. We will not claim to employ specific medical staff, provide particular treatments or operate facilities without confirmation.",
+                "image": "/media/editorial/campus-entry.webp",
+                "alt": "Campus entrance",
+                "points": [
+                    "Medical and first-aid arrangements — pending",
+                    "Health incident reporting — pending",
+                    "Emergency family contact protocol — pending"
+                ]
+            },
+            {
+                "eyebrow": "03 / CAMPUS SAFETY",
+                "title": "Responsible access and supervision",
+                "body": "Visitor arrangements, security instructions and escalation responsibilities will be published from the school’s actual approved policies.",
+                "image": "/media/editorial/campus-wide.webp",
+                "alt": "Keystone school building",
+                "points": [
+                    "Visitor check-in procedure — pending",
+                    "Campus access arrangements — pending",
+                    "Emergency response summary — pending"
+                ]
+            }
+        ],
+        "faq": [
+            {
+                "question": "Who should I contact about a safety concern?",
+                "answer": "The school-designated contact and reporting channels will be displayed here once provided and verified."
+            },
+            {
+                "question": "Are medical services available on campus?",
+                "answer": "We have not been given verified details of medical staffing or facilities. Please confirm directly with school management."
+            },
+            {
+                "question": "How are visitors admitted?",
+                "answer": "The current approved visitor process must be supplied by the school before it can be stated publicly."
+            }
+        ],
+        "related": ["discover", "boarding", "visit"],
+        "ctaTitle": "Real assurance begins with a conversation.",
+        "ctaBody": "Ask the school for its latest health, safeguarding and visitor procedures.",
+        "flags": ["requires-school-policy"],
+        "url": "/health-and-safety"
+    },
+    "visit": {
+        "key": "visit",
+        "title": "Come and see",
+        "accent": "Experience Keystone in person",
+        "kicker": "ADMISSIONS / VISITING",
+        "subtitle": "A school becomes easier to understand when you see the spaces, ask questions and imagine your child’s everyday experience.",
+        "lead": "Arrange an informed conversation about Keystone. This guide helps families prepare for a visit without suggesting a tour booking has already been confirmed.",
+        "hero": "/media/editorial/campus-wide.webp",
+        "heroAlt": "Keystone British Schools exterior",
+        "introTitle": "Get to know the school at your own pace.",
+        "introBody": "You may want to explore learning areas, ask about boarding, understand academic expectations and discuss the admissions journey. Tours depend on the school’s available times and visitor arrangements.",
+        "stats": [
+            {
+                "value": "01",
+                "label": "Make an enquiry"
+            },
+            {
+                "value": "02",
+                "label": "Confirm arrangements"
+            },
+            {
+                "value": "03",
+                "label": "Explore the campus"
+            }
+        ],
+        "chapters": [
+            {
+                "eyebrow": "01 / BEFORE YOU COME",
+                "title": "Tell us what matters to your family",
+                "body": "Start an admissions enquiry with the child’s intended grade and any questions about learning, boarding or school life. A preliminary enquiry is not a completed application.",
+                "image": "/media/editorial/campus-entry.webp",
+                "alt": "Campus approach",
+                "points": [
+                    "Intended grade and session",
+                    "Academic or boarding questions",
+                    "Preferred contact details"
+                ]
+            },
+            {
+                "eyebrow": "02 / THE VISIT",
+                "title": "Discover the everyday experience",
+                "body": "The school can confirm which spaces may be viewed and who is available to speak with visiting families. Do not assume an online request creates a confirmed booking.",
+                "image": "/media/editorial/campus-courtyard.webp",
+                "alt": "School courtyard",
+                "points": [
+                    "Arrival and check-in instructions",
+                    "School presentation and questions",
+                    "Tour scope confirmed by the school"
+                ]
+            },
+            {
+                "eyebrow": "03 / AFTERWARDS",
+                "title": "Make a considered next move",
+                "body": "After a conversation, families can request the current admissions requirements, necessary documents and next steps directly from school staff.",
+                "image": "/media/editorial/classroom-still.webp",
+                "alt": "Classroom",
+                "points": [
+                    "Admissions guidance",
+                    "Grade-specific information",
+                    "Follow-up through verified school channels"
+                ]
+            }
+        ],
+        "faq": [
+            {
+                "question": "Can I book a visit through this website?",
+                "answer": "At this stage, the page provides an enquiry pathway. Tours are not automatically confirmed online."
+            },
+            {
+                "question": "Where should I go when I arrive?",
+                "answer": "The precise visitor address, parking and check-in instructions must be confirmed by the school and will be added here."
+            },
+            {
+                "question": "Can I discuss boarding and academics during a visit?",
+                "answer": "Yes, those are useful questions to raise when contacting the school. Staff availability and tour coverage must be confirmed."
+            }
+        ],
+        "related": ["discover", "learning", "boarding"],
+        "ctaTitle": "Your visit begins with a question.",
+        "ctaBody": "Use the admissions enquiry pathway to introduce your family and request verified visiting arrangements.",
+        "flags": ["no-booking-system"],
+        "url": "/admissions/plan-your-visit"
+    }
+}

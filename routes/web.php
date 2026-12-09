@@ -3,6 +3,7 @@
 use App\Http\Controllers\Academics\AcademicManagementController;
 use App\Http\Controllers\Admissions\AdmissionsInterestController;
 use App\Http\Controllers\Admissions\ApplicantAccountController;
+use App\Http\Controllers\PublicNewsEventsController;
 use App\Http\Controllers\PublicSchoolLifeController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
@@ -21,7 +22,25 @@ use App\Http\Controllers\Teacher\TeacherWorkspaceController;
 use App\Http\Controllers\Teacher\TeachingAssignmentController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Welcome')->name('home');
+Route::get('/', [PublicNewsEventsController::class, 'home'])->name('home');
+Route::inertia('/the-school', 'public/TheSchool')->name('public.school');
+Route::inertia('/academics', 'public/Academics')->name('public.academics');
+Route::inertia('/admissions', 'public/Admissions')->name('public.admissions');
+Route::inertia('/alumni', 'public/Alumni')->name('public.alumni');
+
+// KEYSTONE PUBLIC EDITORIAL PAGES — PHASE 01O (start)
+Route::get('/discover-keystone', [PublicNewsEventsController::class, 'home'])->name('public.discover');
+Route::inertia('/academics/learning-journey', 'public/EditorialPage', ['page' => 'learning'])->name('public.learning');
+Route::inertia('/boarding', 'public/EditorialPage', ['page' => 'boarding'])->name('public.boarding');
+Route::inertia('/life-at-keystone', 'public/EditorialPage', ['page' => 'life'])->name('public.life');
+Route::inertia('/health-and-safety', 'public/EditorialPage', ['page' => 'safety'])->name('public.safety');
+Route::inertia('/admissions/plan-your-visit', 'public/EditorialPage', ['page' => 'visit'])->name('public.visit');
+// KEYSTONE PUBLIC EDITORIAL PAGES — PHASE 01O (end)
+Route::get('/news', [PublicNewsEventsController::class, 'news'])->name('news.index');
+Route::get('/news-events/media/{media}', [PublicNewsEventsController::class, 'media'])->name('news-events.media');
+Route::get('/news/{slug}', [PublicNewsEventsController::class, 'showNews'])->name('news.show');
+Route::get('/events', [PublicNewsEventsController::class, 'events'])->name('events.index');
+Route::get('/events/{slug}', [PublicNewsEventsController::class, 'showEvent'])->name('events.show');
 Route::get('/school-life', [PublicSchoolLifeController::class, 'index'])->name('school-life.index');
 Route::get('/school-life/media/{media}', [PublicSchoolLifeController::class, 'media'])->name('school-life.media');
 Route::get('/school-life/{slug}', [PublicSchoolLifeController::class, 'show'])->name('school-life.show');

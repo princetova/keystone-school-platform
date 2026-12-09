@@ -19,6 +19,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property string|null $excerpt
  * @property string $body
  * @property string $status
+ * @property CarbonInterface|null $event_starts_at
+ * @property CarbonInterface|null $event_ends_at
+ * @property string|null $event_location
  * @property CarbonInterface|null $published_at
  * @property CarbonInterface|null $archived_at
  * @property int|null $created_by
@@ -26,7 +29,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property CarbonInterface|null $created_at
  * @property CarbonInterface|null $updated_at
  */
-#[Fillable(['content_type', 'category_id', 'title', 'slug', 'excerpt', 'body', 'status', 'published_at', 'archived_at', 'created_by', 'updated_by'])]
+#[Fillable(['content_type', 'category_id', 'title', 'slug', 'excerpt', 'body', 'status', 'published_at', 'archived_at', 'created_by', 'updated_by', 'event_starts_at', 'event_ends_at', 'event_location'])]
 class WebsiteContent extends Model
 {
     public const TYPE_SCHOOL_LIFE = 'school_life';
@@ -78,6 +81,8 @@ class WebsiteContent extends Model
     {
         return [
             'published_at' => 'immutable_datetime',
+            'event_starts_at' => 'immutable_datetime',
+            'event_ends_at' => 'immutable_datetime',
             'archived_at' => 'immutable_datetime',
         ];
     }

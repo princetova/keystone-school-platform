@@ -1,0 +1,52 @@
+/* Keystone Cinematic Blur Reveal — globally consistent, progressive, and accessible.
+   Keep existing graphics, videos, horizontal journeys, ticker, portraits and navigation untouched. */
+@media (prefers-reduced-motion: no-preference) {
+  .ks-blur-reveal {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translate3d(0, 43px, 0) scale(.992);
+    transition:
+      opacity 980ms cubic-bezier(.2,.75,.2,1),
+      filter 1050ms cubic-bezier(.2,.75,.2,1),
+      transform 1200ms cubic-bezier(.16,1,.3,1);
+    transition-delay: var(--ks-reveal-delay, 0ms);
+    will-change: opacity, filter, transform;
+  }
+  .ks-blur-reveal.ks-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0,0,0) scale(1);
+    will-change: auto;
+  }
+  /* Academics and Student Life already had scroll reveals: add the shared focus effect
+     while retaining their existing observers and staggered movement. */
+  .ka-page .ka-reveal {
+    transition-property: opacity, transform, filter;
+    transition-duration: .95s, 1s, 1s;
+    transition-timing-function: cubic-bezier(.22,1,.36,1);
+  }
+  .ka-page .ka-reveal:not(.is-visible) { filter: blur(5px); }
+  .ka-page .ka-reveal.is-visible { filter: blur(0); }
+  .sl-js .sl-page .sl-reveal {
+    transition-property: opacity, transform, filter;
+    transition-duration: .85s, .85s, 1s;
+    transition-timing-function: cubic-bezier(.2,.7,.2,1);
+  }
+  .sl-js .sl-page .sl-reveal:not(.is-visible) { filter: blur(5px); }
+  .sl-js .sl-page .sl-reveal.is-visible { filter: blur(0); }
+  /* Discovery's own horizontal-panel reveal uses scroll-progress variables.
+     Blur tracks that same scroll progress instead of fighting its transform. */
+  html.js-motion .panel .reveal {
+    filter: blur(calc((1 - var(--reveal-a, 1)) * 5px));
+  }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .ks-blur-reveal { transform: translate3d(0, 29px, 0) scale(.995); filter: blur(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ks-blur-reveal, .ks-blur-reveal.ks-visible,
+  .ka-page .ka-reveal, .sl-page .sl-reveal, .ad-page .ad-reveal {
+    filter: none !important; transform: none !important;
+    opacity: 1 !important; transition: none !important;
+  }
+}

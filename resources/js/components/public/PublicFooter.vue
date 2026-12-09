@@ -2,18 +2,19 @@
 import { Link } from '@inertiajs/vue3';
 
 const year = new Date().getFullYear();
-type FooterLink = { label: string; href: string; inertia?: boolean };
+type FooterLink = { label: string; href: string };
 const schoolLinks: FooterLink[] = [
-    { label: 'The School', href: '/#the-school' },
-    { label: 'Academics', href: '/#academics' },
-    { label: 'School Life', href: '/school-life', inertia: true },
-    { label: 'Campus', href: '/#campus' },
+    { label: 'Discover Keystone', href: '/discover-keystone' },
+    { label: 'The School', href: '/the-school' },
+    { label: 'Academics', href: '/academics' },
+    { label: 'Student Life', href: '/school-life' },
+    { label: 'Boarding', href: '/boarding' },
 ];
 const communityLinks: FooterLink[] = [
-    { label: 'News & Events', href: '/#news-events' },
-    { label: 'Admissions', href: '/#admissions' },
-    { label: 'Alumni', href: '/#alumni' },
-    { label: 'Digital Learning', href: '/#digital-learning' },
+    { label: 'Admissions', href: '/admissions' },
+    { label: 'Plan Your Visit', href: '/admissions/plan-your-visit' },
+    { label: 'News & Events', href: '/news' },
+    { label: 'Alumni', href: '/alumni' },
 ];
 </script>
 
@@ -48,22 +49,20 @@ const communityLinks: FooterLink[] = [
                 <nav class="kp-end__navigation" aria-label="Footer navigation">
                     <div class="kp-end__nav-group">
                         <h2>Explore</h2>
-                        <component
-                            :is="link.inertia ? Link : 'a'"
+                        <Link
                             v-for="link in schoolLinks"
                             :key="link.href"
                             :href="link.href"
-                            >{{ link.label }}</component
+                            >{{ link.label }}</Link
                         >
                     </div>
                     <div class="kp-end__nav-group">
                         <h2>Community</h2>
-                        <component
-                            :is="'a'"
+                        <Link
                             v-for="link in communityLinks"
                             :key="link.href"
                             :href="link.href"
-                            >{{ link.label }}</component
+                            >{{ link.label }}</Link
                         >
                     </div>
                 </nav>

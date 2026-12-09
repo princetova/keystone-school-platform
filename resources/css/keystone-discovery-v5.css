@@ -1,0 +1,2084 @@
+#kp-discovery {
+    --paper: #f0efe9;
+    --ink: #171b28;
+    --blue: #152f72;
+    --royal: #234793;
+    --gold: #efab4d;
+    --display: 'Arial Black', 'DM Sans', Arial, sans-serif;
+    --body: 'DM Sans', Arial, sans-serif;
+    --serif: Lora, Georgia, serif;
+    --h: 100svh;
+}
+#kp-discovery * {
+    box-sizing: border-box;
+}
+#kp-discovery {
+    scroll-behavior: auto;
+}
+#kp-discovery {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    overflow-x: clip;
+}
+#kp-discovery button,
+#kp-discovery a {
+    -webkit-tap-highlight-color: transparent;
+}
+#kp-discovery a {
+    color: inherit;
+    text-decoration: none;
+}
+#kp-discovery button {
+    font: inherit;
+    cursor: pointer;
+}
+#kp-discovery button:focus-visible,
+#kp-discovery a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+}
+#kp-discovery img {
+    display: block;
+    max-width: 100%;
+}
+#kp-discovery h1,
+#kp-discovery h2,
+#kp-discovery h3,
+#kp-discovery p {
+    margin: 0;
+}
+#kp-discovery h1,
+#kp-discovery h2,
+#kp-discovery .display {
+    font-family: var(--display);
+    font-weight: 950;
+    letter-spacing: -0.065em;
+    line-height: 0.92;
+    text-transform: uppercase;
+}
+#kp-discovery p {
+    font-size: clamp(15px, 1.12vw, 19px);
+    line-height: 1.65;
+}
+#kp-discovery small,
+#kp-discovery .eyebrow {
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+#kp-discovery .eyebrow {
+    color: var(--blue);
+    margin-bottom: 20px;
+}
+#kp-discovery .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 13px 23px;
+    background: var(--blue);
+    color: white;
+    border: 1px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 11px;
+    font-weight: 800;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+#kp-discovery .btn:hover {
+    background: var(--gold);
+    color: var(--ink);
+}
+#kp-discovery .btn.light {
+    background: #fff;
+    color: var(--blue);
+}
+#kp-discovery .btn.glass {
+    background: #ffffff22;
+    color: white;
+    border: 1px solid #ffffff83;
+    backdrop-filter: blur(18px);
+}
+#kp-discovery .btn.glass:hover {
+    background: #fff;
+    color: var(--blue);
+}
+#kp-discovery .journey {
+    position: relative;
+}
+#kp-discovery .viewport {
+    height: var(--h);
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+#kp-discovery .track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+}
+#kp-discovery .panel {
+    height: 100%;
+    flex: none;
+    position: relative;
+    overflow: hidden;
+}
+#kp-discovery .hero,
+#kp-discovery .final {
+    width: 100vw;
+    background: #102756;
+    color: white;
+}
+#kp-discovery .hero > img,
+#kp-discovery .final > img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+}
+#kp-discovery .hero:after,
+#kp-discovery .final:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(0deg, #08172de8 0%, #08172d80 22%, transparent 60%),
+        linear-gradient(180deg, #0a182955, transparent 23%);
+    pointer-events: none;
+}
+#kp-discovery .hero-content {
+    position: absolute;
+    z-index: 2;
+    inset: auto 5.7vw 9vh;
+    display: grid;
+    grid-template-columns: 24% 1fr;
+    gap: 4vw;
+    align-items: end;
+}
+#kp-discovery .hero-content p {
+    max-width: 320px;
+    color: #fff;
+    line-height: 1.6;
+    font-size: clamp(13px, 1.08vw, 18px);
+}
+#kp-discovery .hero-content .eyebrow {
+    color: #fff;
+    margin-bottom: 12px;
+}
+#kp-discovery .hero h1 {
+    font-size: clamp(92px, 16.8vw, 270px);
+    letter-spacing: -0.085em;
+    white-space: nowrap;
+    line-height: 0.79;
+    text-align: right;
+}
+#kp-discovery .hero h1 span {
+    color: var(--gold);
+}
+#kp-discovery .hero-caption {
+    position: absolute;
+    z-index: 3;
+    left: 5.7vw;
+    bottom: 3.2vh;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+#kp-discovery .hero-caption .line {
+    width: 46px;
+    height: 1px;
+    background: var(--gold);
+}
+#kp-discovery .header {
+    position: absolute;
+    z-index: 20;
+    top: 24px;
+    left: 4.2vw;
+    right: 4.2vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    min-height: 72px;
+    border: 1px solid #ffffff60;
+    box-shadow:
+        0 6px 30px #14254d16,
+        inset 0 1px 0 #ffffff60;
+    background: #f7f7f0b8;
+    backdrop-filter: blur(22px) saturate(145%);
+    color: var(--blue);
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+#kp-discovery .header.over-photo {
+    background: #0b1e4050;
+    color: white;
+}
+#kp-discovery .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+#kp-discovery .brand img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+#kp-discovery .brand strong {
+    display: block;
+    font-size: 20px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-family: var(--serif);
+}
+#kp-discovery .brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    margin-top: 6px;
+}
+#kp-discovery .nav {
+    display: flex;
+    gap: 27px;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+#kp-discovery .nav a,
+#kp-discovery .nav button {
+    background: none;
+    border: 0;
+    color: inherit;
+    padding: 8px 0;
+}
+#kp-discovery .nav a:hover,
+#kp-discovery .nav button:hover {
+    color: #bd7c23;
+}
+#kp-discovery .menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#kp-discovery .hamb {
+    display: inline-grid;
+    gap: 4px;
+}
+#kp-discovery .hamb i {
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    display: block;
+}
+#kp-discovery .menu {
+    position: absolute;
+    z-index: 30;
+    top: 110px;
+    right: 4.2vw;
+    width: min(380px, 90vw);
+    padding: 24px;
+    background: #f8f7f2f2;
+    color: var(--blue);
+    backdrop-filter: blur(25px);
+    border: 1px solid white;
+    box-shadow: 0 18px 50px #101f4540;
+}
+#kp-discovery .menu[hidden] {
+    display: none;
+}
+#kp-discovery .menu a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #162f7225;
+    font-family: var(--serif);
+    font-size: 19px;
+}
+#kp-discovery .menu a:hover {
+    color: #a76810;
+}
+#kp-discovery .meter {
+    position: absolute;
+    z-index: 21;
+    left: 4.2vw;
+    right: 4.2vw;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 12px;
+    background: #f5f5f1c2;
+    backdrop-filter: blur(17px);
+    border: 1px solid #ffffff85;
+    color: var(--blue);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+#kp-discovery .meter-track {
+    height: 2px;
+    flex: 1;
+    background: #213b732d;
+}
+#kp-discovery .meter-fill {
+    height: 100%;
+    width: 0;
+    background: var(--blue);
+}
+#kp-discovery .meter button {
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 4px;
+    font-size: 11px;
+    font-weight: 800;
+}
+#kp-discovery .meter .count {
+    min-width: 45px;
+    text-align: right;
+}
+#kp-discovery .intro {
+    width: 56vw;
+    min-width: 550px;
+    display: flex;
+    align-items: center;
+    padding: 16vh 5vw 12vh 7vw;
+}
+#kp-discovery .intro h2,
+#kp-discovery .philosophy h2 {
+    font-size: clamp(48px, 5.8vw, 96px);
+    margin-bottom: 24px;
+}
+#kp-discovery .intro p,
+#kp-discovery .philosophy p {
+    max-width: 540px;
+    margin-bottom: 24px;
+}
+#kp-discovery .intro details {
+    max-width: 520px;
+}
+#kp-discovery .intro summary {
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 12px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #162f723b;
+    padding: 17px 0;
+}
+#kp-discovery .intro summary::after {
+    content: '+';
+    font-size: 21px;
+    line-height: 1;
+}
+#kp-discovery .intro details[open] summary::after {
+    content: '−';
+}
+#kp-discovery .intro details p {
+    font-size: 14px;
+    line-height: 1.5;
+    max-height: 18vh;
+    overflow: auto;
+}
+#kp-discovery .portrait-stage {
+    width: 26vw;
+    min-width: 300px;
+    background: linear-gradient(155deg, #172e63, #254b91 75%);
+    overflow: visible;
+}
+#kp-discovery .portrait-stage:before {
+    content: '';
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    height: 21%;
+    bottom: 0;
+    background: linear-gradient(180deg, #3c63a6, #193671);
+    clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+}
+#kp-discovery .portrait-stage img {
+    position: absolute;
+    bottom: 4vh;
+    width: 95%;
+    height: 77%;
+    left: 2.5%;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(8px 10px 12px #0003);
+}
+#kp-discovery .portrait-stage .stage-word {
+    position: absolute;
+    color: #fff3;
+    font-weight: 900;
+    letter-spacing: 0.17em;
+    font-size: 11px;
+    left: 20px;
+    bottom: 6vh;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+#kp-discovery .schools {
+    width: 112vw;
+    min-width: 1150px;
+    padding: 17vh 5vw 12vh 6vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+#kp-discovery .schools h2,
+#kp-discovery .facts h2 {
+    font-size: clamp(42px, 4.4vw, 76px);
+    margin-bottom: 3.6vh;
+}
+#kp-discovery .school-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    align-items: end;
+}
+#kp-discovery .school-card {
+    min-width: 0;
+}
+#kp-discovery .school-card img {
+    height: 40vh;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transition: height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background: #ddd;
+}
+#kp-discovery .school-card:nth-child(2) img {
+    height: 50vh;
+}
+#kp-discovery .school-card:hover img {
+    height: 53vh;
+}
+#kp-discovery .school-card h3 {
+    font-size: clamp(22px, 2.2vw, 37px);
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    margin: 15px 0 10px;
+}
+#kp-discovery .school-card p {
+    font-size: 15px;
+    max-width: 90%;
+    margin-bottom: 13px;
+}
+#kp-discovery .mosaic {
+    width: 59vw;
+    min-width: 700px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0 10px;
+    background: var(--paper);
+    overflow: hidden;
+}
+#kp-discovery .reel {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+#kp-discovery .reel-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: kpd-reel 26s linear infinite;
+    will-change: transform;
+}
+#kp-discovery .reel:nth-child(2) .reel-inner {
+    animation-duration: 32s;
+    animation-direction: reverse;
+    animation-delay: -8s;
+}
+#kp-discovery .reel:nth-child(3) .reel-inner {
+    animation-duration: 29s;
+    animation-delay: -14s;
+}
+#kp-discovery .reel-inner img {
+    width: 100%;
+    height: 39vh;
+    object-fit: cover;
+    object-position: center 40%;
+    flex-shrink: 0;
+}
+#kp-discovery .reel-inner img:nth-child(3n/**/+2) {
+    height: 49vh;
+}
+@keyframes kpd-reel {
+    to {
+        transform: translateY(-50%);
+    }
+}
+#kp-discovery .mosaic-label {
+    position: absolute;
+    z-index: 2;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 13px 20px;
+    white-space: nowrap;
+    background: #172e65ad;
+    backdrop-filter: blur(16px);
+    border: 1px solid #fff8;
+    color: #fff;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 800;
+}
+#kp-discovery .philosophy {
+    width: 51vw;
+    min-width: 525px;
+    display: flex;
+    align-items: center;
+    padding: 14vh 5.6vw 12vh 5.6vw;
+}
+#kp-discovery .philosophy h2 em {
+    font-style: normal;
+    color: var(--blue);
+}
+#kp-discovery .passion {
+    width: 29vw;
+    min-width: 315px;
+    margin-right: 10px;
+    display: flex;
+    background: radial-gradient(ellipse at 60% 53%, #527ab8, #1b3c85 77%);
+    color: white;
+    transition:
+        width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+        background 0.6s;
+    overflow: hidden;
+}
+#kp-discovery .passion.arts {
+    background: radial-gradient(ellipse at 55% 52%, #577393, #1b345a 75%);
+}
+#kp-discovery .passion.sports {
+    background: radial-gradient(ellipse at 55% 52%, #c48742, #815026 80%);
+}
+#kp-discovery .passion.expanded {
+    width: 76vw;
+    background: var(--paper);
+    color: var(--blue);
+}
+#kp-discovery .passion .info {
+    position: absolute;
+    left: 4vw;
+    top: 50%;
+    transform: translate(-45px, -50%);
+    width: 34vw;
+    opacity: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 2.2vw;
+    transition:
+        opacity 0.25s,
+        transform 0.55s;
+    visibility: hidden;
+}
+#kp-discovery .passion.expanded .info {
+    transform: translate(0, -50%);
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0.25s;
+}
+#kp-discovery .vertical-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--display);
+    font-weight: 950;
+    font-size: clamp(35px, 5vw, 80px);
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+#kp-discovery .info-body p {
+    font-size: clamp(14px, 1.12vw, 18px);
+    margin: 12px 0 20px;
+    color: var(--ink);
+}
+#kp-discovery .info-body strong {
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.4;
+}
+#kp-discovery .passion .student {
+    position: absolute;
+    right: 0;
+    bottom: 3vh;
+    height: 76%;
+    width: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    transition:
+        width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+        right 0.7s;
+    filter: drop-shadow(8px 12px 9px #06122c26);
+}
+#kp-discovery .passion.expanded .student {
+    width: 38vw;
+    right: 1vw;
+}
+#kp-discovery .passion.arts .student {
+    height: 71%;
+}
+#kp-discovery .passion.sports .student {
+    height: 74%;
+}
+#kp-discovery .passion .tag {
+    position: absolute;
+    top: 16vh;
+    left: 22px;
+    right: 22px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+}
+#kp-discovery .passion.expanded .tag {
+    opacity: 0;
+}
+#kp-discovery .passion .plus {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 7vh;
+    transform: translateX(-50%);
+    border: 1px solid #fff9;
+    background: #ffffffdc;
+    color: var(--blue);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 31px;
+    font-weight: 300;
+    line-height: 1;
+    box-shadow: 0 5px 20px #0003;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        left 0.7s;
+}
+#kp-discovery .passion .plus:hover {
+    background: var(--gold);
+}
+#kp-discovery .passion.expanded .plus {
+    left: 46%;
+    background: var(--blue);
+    color: white;
+}
+#kp-discovery .concept-label {
+    position: absolute;
+    right: 12px;
+    bottom: 13px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: inherit;
+    opacity: 0.75;
+}
+#kp-discovery .facts {
+    width: 85vw;
+    min-width: 900px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 16vh 5vw 10vh 5vw;
+}
+#kp-discovery .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+#kp-discovery .fact strong {
+    display: block;
+    color: var(--blue);
+    font-weight: 900;
+    font-size: clamp(30px, 4.4vw, 65px);
+    letter-spacing: -0.07em;
+    margin-bottom: 13px;
+}
+#kp-discovery .fact img {
+    width: 100%;
+    height: 38vh;
+    object-fit: cover;
+}
+#kp-discovery .fact h3 {
+    font-size: clamp(18px, 1.8vw, 27px);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 16px;
+    color: var(--blue);
+    letter-spacing: -0.035em;
+}
+#kp-discovery .fact p {
+    font-size: 14px;
+    margin-top: 6px;
+}
+#kp-discovery .final > img {
+    object-position: center 44%;
+}
+#kp-discovery .final:after {
+    background:
+        linear-gradient(90deg, #10234bcc, #10234b40),
+        linear-gradient(0deg, #0c1c35a8, transparent 60%);
+}
+#kp-discovery .final-copy {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12vw 6vw;
+}
+#kp-discovery .final-copy .eyebrow {
+    color: #fff;
+}
+#kp-discovery .final h2 {
+    font-size: clamp(75px, 12vw, 180px);
+    margin-bottom: 25px;
+}
+#kp-discovery .final p {
+    max-width: 580px;
+    margin-bottom: 25px;
+}
+#kp-discovery .the-school {
+    min-height: 90vh;
+    padding: 12vh 8vw 7vh;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 7vw;
+    background: var(--paper);
+}
+#kp-discovery .the-school h2 {
+    font: 700 clamp(45px, 6vw, 90px)/1.05 var(--serif);
+    letter-spacing: -0.05em;
+    text-transform: none;
+    margin-bottom: 25px;
+}
+#kp-discovery .the-school p {
+    max-width: 590px;
+    margin-bottom: 23px;
+}
+#kp-discovery .the-school img {
+    width: 100%;
+    max-height: 65vh;
+    object-fit: cover;
+}
+#kp-discovery .the-school .eyebrow {
+    margin-bottom: 20px;
+}
+#kp-discovery .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px 5vw;
+    background: var(--blue);
+    color: white;
+    font-size: 12px;
+}
+#kp-discovery .foot a {
+    text-decoration: underline;
+}
+#kp-discovery .splash {
+    position: fixed;
+    z-index: 99;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: white;
+    transition:
+        transform 0.75s cubic-bezier(0.76, 0, 0.24, 1),
+        visibility 0.75s;
+    overflow: hidden;
+}
+#kp-discovery .splash.done {
+    transform: translateY(-100%);
+    visibility: hidden;
+    pointer-events: none;
+}
+#kp-discovery .splash-inner {
+    text-align: center;
+}
+#kp-discovery .splash img {
+    width: 104px;
+    height: 104px;
+    object-fit: contain;
+    margin: 0 auto 22px;
+}
+#kp-discovery .splash h2 {
+    font: 700 clamp(28px, 5vw, 64px)/1.15 var(--serif);
+    letter-spacing: -0.04em;
+    text-transform: none;
+}
+#kp-discovery .splash small {
+    display: block;
+    margin-top: 15px;
+    color: #e9c083;
+}
+#kp-discovery .splash .loadline {
+    width: 150px;
+    height: 2px;
+    background: #fff4;
+    margin: 35px auto 0;
+    overflow: hidden;
+}
+#kp-discovery .loadline:before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--gold);
+    animation: kpd-load 1.3s ease forwards;
+    transform-origin: left;
+}
+@keyframes kpd-load {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+#kp-discovery .skip {
+    position: absolute;
+    bottom: 35px;
+    right: 35px;
+    background: none;
+    border: 1px solid #fff7;
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 12px;
+}
+#kp-discovery .paused .reel-inner {
+    animation-play-state: paused;
+}
+#kp-discovery .preview-note {
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+#kp-discovery .reduce .reel-inner {
+    animation: none !important;
+}
+#kp-discovery .reduce .passion {
+    transition: none;
+}
+#kp-discovery .reel img {
+    max-width: none;
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+    #kp-discovery {
+        --h: 100svh;
+    }
+    #kp-discovery .journey {
+        height: auto !important;
+    }
+    #kp-discovery .viewport {
+        position: relative;
+        height: auto;
+        overflow: visible;
+    }
+    #kp-discovery .track {
+        display: block;
+        width: 100%;
+        height: auto;
+        transform: none !important;
+    }
+    #kp-discovery .panel {
+        width: 100% !important;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+    #kp-discovery .header {
+        position: fixed;
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        min-height: 61px;
+        padding: 8px 12px;
+    }
+    #kp-discovery .header .brand img {
+        width: 43px;
+        height: 43px;
+    }
+    #kp-discovery .brand strong {
+        font-size: 17px;
+    }
+    #kp-discovery .brand small {
+        font-size: 8px;
+    }
+    #kp-discovery .nav {
+        gap: 13px;
+    }
+    #kp-discovery .nav > a {
+        display: none;
+    }
+    #kp-discovery .menu {
+        position: fixed;
+        top: 82px;
+        right: 12px;
+    }
+    #kp-discovery .meter {
+        position: fixed;
+        bottom: 8px;
+        left: 12px;
+        right: 12px;
+    }
+    #kp-discovery .hero {
+        height: 100svh;
+        min-height: 620px;
+    }
+    #kp-discovery .hero > img {
+        object-position: 49% 45%;
+    }
+    #kp-discovery .hero-content {
+        display: block;
+        inset: auto 6vw 14vh;
+    }
+    #kp-discovery .hero-content p {
+        font-size: 14px;
+        max-width: 320px;
+        margin-bottom: 24px;
+    }
+    #kp-discovery .hero h1 {
+        font-size: clamp(68px, 19vw, 145px);
+        text-align: left;
+        white-space: normal;
+    }
+    #kp-discovery .hero-caption {
+        bottom: 9vh;
+        left: 6vw;
+    }
+    #kp-discovery .intro,
+    #kp-discovery .philosophy {
+        padding: 85px 7vw 60px;
+    }
+    #kp-discovery .intro h2,
+    #kp-discovery .philosophy h2 {
+        font-size: clamp(45px, 9.5vw, 80px);
+        line-height: 0.95;
+    }
+    #kp-discovery .portrait-stage {
+        min-height: 620px;
+        height: 78svh;
+    }
+    #kp-discovery .portrait-stage img {
+        height: 88%;
+        bottom: 0;
+    }
+    #kp-discovery .portrait-stage:before {
+        left: 0;
+        right: 0;
+    }
+    #kp-discovery .schools,
+    #kp-discovery .facts {
+        padding: 80px 6vw 55px;
+    }
+    #kp-discovery .school-grid,
+    #kp-discovery .facts-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    #kp-discovery .school-card img,
+    #kp-discovery .school-card:nth-child(2) img,
+    #kp-discovery .school-card:hover img,
+    #kp-discovery .fact img {
+        height: clamp(240px, 65vw, 430px);
+    }
+    #kp-discovery .schools h2,
+    #kp-discovery .facts h2 {
+        font-size: clamp(40px, 8vw, 65px);
+        margin-bottom: 25px;
+    }
+    #kp-discovery .mosaic {
+        height: 66svh;
+        min-height: 420px;
+        gap: 6px;
+        padding: 0 6px;
+    }
+    #kp-discovery .reel-inner {
+        gap: 6px;
+    }
+    #kp-discovery .reel-inner img {
+        height: 24vh;
+    }
+    #kp-discovery .reel-inner img:nth-child(3n/**/+2) {
+        height: 29vh;
+    }
+    #kp-discovery .mosaic-label {
+        bottom: 20px;
+        font-size: 9px;
+        padding: 10px 11px;
+    }
+    #kp-discovery .passion {
+        margin: 0 0 8px;
+        min-height: 580px;
+        height: 76svh;
+    }
+    #kp-discovery .passion .student {
+        height: 80%;
+        bottom: 7vh;
+    }
+    #kp-discovery .passion .tag {
+        top: 26px;
+    }
+    #kp-discovery .passion .plus {
+        bottom: 22px;
+    }
+    #kp-discovery .passion.expanded {
+        height: auto;
+        min-height: 0;
+        padding: 35px 7vw 75px;
+        display: flex;
+        flex-direction: column;
+    }
+    #kp-discovery .passion.expanded .info {
+        position: static;
+        transform: none;
+        width: 100%;
+        opacity: 1;
+        visibility: visible;
+        display: flex;
+        align-items: start;
+        gap: 17px;
+    }
+    #kp-discovery .vertical-title {
+        font-size: 41px;
+    }
+    #kp-discovery .passion.expanded .student {
+        position: relative;
+        right: auto;
+        width: 100%;
+        height: 410px;
+        bottom: auto;
+        object-position: center bottom;
+    }
+    #kp-discovery .passion.expanded .plus {
+        left: 50%;
+        bottom: 15px;
+    }
+    #kp-discovery .concept-label {
+        bottom: 7px;
+    }
+    #kp-discovery .final {
+        height: 90svh;
+        min-height: 550px;
+    }
+    #kp-discovery .final h2 {
+        font-size: clamp(67px, 16vw, 125px);
+    }
+    #kp-discovery .final p {
+        font-size: 15px;
+    }
+    #kp-discovery .the-school {
+        display: block;
+        padding: 100px 7vw 75px;
+    }
+    #kp-discovery .the-school img {
+        margin-top: 35px;
+        max-height: none;
+    }
+    #kp-discovery .foot {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 70px;
+    }
+    #kp-discovery .eyebrow {
+        margin-bottom: 14px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #kp-discovery * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    #kp-discovery .splash {
+        display: none;
+    }
+    #kp-discovery .reel-inner {
+        transform: none !important;
+    }
+}
+#kp-discovery {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --expand: cubic-bezier(0.65, 0, 0.22, 1);
+    --paper: #f1f0ea;
+}
+#kp-discovery {
+    overscroll-behavior-x: none;
+}
+#kp-discovery .meter {
+    display: none !important;
+}
+#kp-discovery .header {
+    top: 18px;
+    min-height: 66px;
+    padding: 8px 18px;
+    left: 4.2vw;
+    right: 4.2vw;
+    backdrop-filter: blur(24px) saturate(135%);
+    transition:
+        background 0.55s,
+        color 0.55s,
+        border-color 0.55s;
+}
+#kp-discovery .header.over-photo {
+    background: #0d233e49;
+    border-color: #fff5;
+}
+#kp-discovery .brand img {
+    width: 50px;
+    height: 50px;
+}
+#kp-discovery .hero {
+    isolation: isolate;
+}
+#kp-discovery .hero > img {
+    object-position: 50% 50%;
+    transform: scale(var(--hero-scale, 1.025)) translateX(var(--hero-pan, 0px));
+    will-change: transform;
+    transform-origin: 50% 50%;
+}
+#kp-discovery .hero:after {
+    background:
+        linear-gradient(0deg, #08172de8 0%, #08172d7a 19%, transparent 49%),
+        linear-gradient(180deg, #0a182943, transparent 25%);
+}
+#kp-discovery .hero-content {
+    inset: auto 5vw 8vh;
+    grid-template-columns: 25% 1fr;
+    gap: 3vw;
+    transform: translateY(var(--hero-copy, 0px));
+    opacity: var(--hero-alpha, 1);
+}
+#kp-discovery .hero h1 {
+    font-size: clamp(86px, 15.2vw, 236px);
+    letter-spacing: -0.07em;
+    line-height: 0.86;
+}
+#kp-discovery .hero-caption {
+    bottom: 2.8vh;
+    transition: transform 0.35s;
+    min-height: 32px;
+}
+#kp-discovery .hero-caption:hover {
+    transform: translateY(-4px);
+}
+#kp-discovery .hero-content > div {
+    padding-bottom: 4px;
+}
+#kp-discovery .intro,
+#kp-discovery .philosophy,
+#kp-discovery .vision {
+    padding-top: 14vh;
+    padding-bottom: 10vh;
+}
+#kp-discovery .portrait-stage {
+    overflow: hidden;
+    width: 30vw;
+    min-width: 320px;
+    background: radial-gradient(ellipse at 50% 42%, #3b63ad 0%, #172f67 72%);
+    isolation: isolate;
+}
+#kp-discovery .portrait-stage:before {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 19%;
+    background: linear-gradient(180deg, #5279ba, #24467e);
+    clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+    transform: translateY(var(--floor-shift, 0px));
+    transition: transform 0.13s linear;
+}
+#kp-discovery .portrait-stage:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2%;
+    background: #142a59;
+}
+#kp-discovery .portrait-stage img {
+    height: 80%;
+    bottom: 3%;
+    width: 98%;
+    left: 1%;
+    transform: translate3d(var(--portrait-x, 0px), var(--portrait-y, 0px), 0)
+        scale(var(--portrait-scale, 1));
+    will-change: transform;
+    transform-origin: center bottom;
+    filter: drop-shadow(4px 9px 9px #0005);
+    transition: filter 0.35s;
+}
+#kp-discovery .portrait-stage:hover img {
+    filter: drop-shadow(8px 14px 15px #0006);
+}
+#kp-discovery .stage-word {
+    z-index: 2;
+}
+#kp-discovery .vision-stage {
+    background: radial-gradient(ellipse at 55% 45%, #3b61a8, #152f72 76%);
+}
+#kp-discovery .vision {
+    width: 58vw;
+    min-width: 590px;
+    display: flex;
+    align-items: center;
+    padding: 14vh 7vw 10vh;
+}
+#kp-discovery .vision h2 {
+    font-size: clamp(56px, 6.2vw, 104px);
+    margin-bottom: 26px;
+}
+#kp-discovery .vision p {
+    max-width: 620px;
+    margin-bottom: 30px;
+    font-size: clamp(18px, 1.4vw, 25px);
+    line-height: 1.65;
+}
+#kp-discovery .vision p::first-letter {
+    color: var(--blue);
+}
+#kp-discovery.js-motion .reveal {
+    opacity: var(--reveal-a, 0);
+    transform: translate3d(var(--reveal-x, 30px), var(--reveal-y, 25px), 0);
+    will-change: transform, opacity;
+}
+#kp-discovery .school-grid {
+    align-items: end;
+}
+#kp-discovery .school-card {
+    position: relative;
+}
+#kp-discovery .school-card img {
+    height: 37vh;
+    transition:
+        height 0.85s var(--ease),
+        filter 0.55s;
+    transform-origin: bottom;
+}
+#kp-discovery .school-card:nth-child(2) img {
+    height: 37vh;
+}
+#kp-discovery .school-card:hover img,
+#kp-discovery .school-card:focus-within img {
+    height: 53vh;
+    filter: brightness(1.05);
+}
+#kp-discovery .mosaic {
+    width: 63vw;
+    min-width: 740px;
+    gap: 9px;
+    padding: 0 9px;
+}
+#kp-discovery .reel-inner {
+    animation: none !important;
+    gap: 0;
+    transform: translate3d(0, var(--reel-y, 0px), 0);
+    will-change: transform;
+}
+#kp-discovery .reel-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-bottom: 9px;
+}
+#kp-discovery .reel-group img {
+    height: 38vh !important;
+    flex: none;
+    object-fit: cover;
+    object-position: 50% 44%;
+}
+#kp-discovery .reel-group img:nth-child(3n/**/+2) {
+    height: 47vh !important;
+}
+#kp-discovery .reel:nth-child(2) .reel-group img:nth-child(2n) {
+    height: 34vh !important;
+}
+#kp-discovery .mosaic-label {
+    bottom: 20px;
+    font-size: 10px;
+    cursor: pointer;
+    border: 1px solid #fff9;
+    background: #102756b5;
+}
+#kp-discovery .mosaic-label:hover {
+    background: #102756;
+}
+#kp-discovery .passion {
+    width: 29vw;
+    min-width: 320px;
+    isolation: isolate;
+    margin-right: 12px;
+    transition: width 1.05s var(--expand);
+    background: radial-gradient(ellipse at 54% 54%, #5b82bf, #1c3978 72%);
+}
+#kp-discovery .passion.arts {
+    background: radial-gradient(ellipse at 54% 54%, #56779c, #142e58 74%);
+}
+#kp-discovery .passion.sports {
+    background: radial-gradient(ellipse at 54% 54%, #6c86a8, #203c78 75%);
+}
+#kp-discovery .passion::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    opacity: 0;
+    transition: opacity 0.8s var(--ease);
+    z-index: -1;
+}
+#kp-discovery .passion.expanded {
+    width: 79vw;
+    background: radial-gradient(ellipse at 54% 54%, #5b82bf, #1c3978 72%);
+}
+#kp-discovery .passion.expanded::before {
+    opacity: 1;
+}
+#kp-discovery .passion .student {
+    bottom: 4vh;
+    height: 74%;
+    width: 100%;
+    right: 0;
+    transform: translate3d(var(--student-x, 0px), var(--student-y, 0px), 0)
+        scale(var(--student-scale, 1));
+    transform-origin: center bottom;
+    transition:
+        width 1.05s var(--expand),
+        right 1.05s var(--expand),
+        filter 0.6s var(--ease);
+    will-change: transform;
+    filter: drop-shadow(6px 10px 9px #06122c35);
+}
+#kp-discovery .passion.expanded .student {
+    width: 39vw;
+    right: 2vw;
+}
+#kp-discovery .passion.arts .student {
+    height: 72%;
+}
+#kp-discovery .passion.sports .student {
+    height: 74%;
+}
+#kp-discovery .passion .tag {
+    top: 15vh;
+    transition:
+        opacity 0.4s,
+        transform 0.6s var(--ease);
+}
+#kp-discovery .passion.expanded .tag {
+    transform: translateY(-18px);
+}
+#kp-discovery .passion .info {
+    width: 36vw;
+    left: 4vw;
+    gap: 2vw;
+    transform: translate(-42px, -44%);
+    transition:
+        transform 0.85s var(--ease),
+        opacity 0.45s,
+        visibility 0s 0.45s;
+    visibility: hidden;
+}
+#kp-discovery .passion.expanded .info {
+    visibility: visible;
+    transition:
+        transform 0.9s var(--ease) 0.23s,
+        opacity 0.66s 0.21s,
+        visibility 0s;
+    transform: translate(0, -50%);
+}
+#kp-discovery .info-body strong {
+    display: block;
+}
+#kp-discovery .info-body p {
+    line-height: 1.65;
+}
+#kp-discovery .passion .plus {
+    bottom: 5.5vh;
+    background: #f8f7f1ed;
+    transition:
+        left 1.05s var(--expand),
+        background 0.45s,
+        color 0.45s,
+        box-shadow 0.35s,
+        transform 0.45s var(--ease);
+}
+#kp-discovery .passion .plus:hover,
+#kp-discovery .passion .plus:focus-visible {
+    transform: translateX(-50%) scale(1.12);
+    box-shadow: 0 4px 26px #0004;
+    background: #fff;
+}
+#kp-discovery .passion.expanded .plus {
+    left: 46%;
+    background: var(--blue);
+    color: white;
+}
+#kp-discovery .plus span {
+    display: block;
+    transition: transform 0.65s var(--ease);
+    font-size: 29px;
+    line-height: 1;
+}
+#kp-discovery .passion.expanded .plus span {
+    transform: rotate(45deg);
+}
+#kp-discovery .concept-label {
+    bottom: 8px;
+    opacity: 0.85;
+    font-size: 9px;
+}
+#kp-discovery .facts {
+    width: 98vw;
+    min-width: 1000px;
+    padding: 14vh 5vw 8vh;
+}
+#kp-discovery .facts-grid {
+    align-items: end;
+    gap: 12px;
+}
+#kp-discovery .fact {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    outline: none;
+}
+#kp-discovery .fact strong {
+    font-size: clamp(36px, 4.4vw, 68px);
+    margin-bottom: 12px;
+    transition: transform 0.75s var(--ease);
+}
+#kp-discovery .fact-frame {
+    height: 34vh;
+    position: relative;
+    transition: height 0.85s var(--ease);
+    overflow: hidden;
+}
+#kp-discovery .fact img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 44%;
+    transition:
+        transform 1s var(--ease),
+        filter 0.8s;
+}
+#kp-discovery .fact:hover .fact-frame,
+#kp-discovery .fact:focus-visible .fact-frame {
+    height: 52vh;
+}
+#kp-discovery .fact:hover img,
+#kp-discovery .fact:focus-visible img {
+    transform: scale(1.035);
+}
+#kp-discovery .fact:hover strong,
+#kp-discovery .fact:focus-visible strong {
+    transform: translateY(-3px);
+}
+#kp-discovery .fact h3 {
+    margin-top: 13px;
+}
+#kp-discovery .facts h2 {
+    margin-bottom: 2.1vh;
+}
+#kp-discovery .facts .eyebrow {
+    margin-bottom: 12px;
+}
+#kp-discovery .fact:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+#kp-discovery .final > img {
+    transform: scale(var(--final-scale, 1.06));
+    will-change: transform;
+}
+#kp-discovery .the-school {
+    scroll-margin-top: 76px;
+}
+#kp-discovery .splash .loadline {
+    display: none;
+}
+#kp-discovery .splash-inner img {
+    animation: kpd-splash-crest 1.3s var(--ease) both;
+}
+#kp-discovery .splash-inner h2,
+#kp-discovery .splash-inner small {
+    animation: kpd-splash-type 1s var(--ease) 0.18s both;
+}
+@keyframes kpd-splash-crest {
+    from {
+        transform: scale(0.78) translateY(15px);
+        opacity: 0;
+    }
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+@keyframes kpd-splash-type {
+    from {
+        transform: translateY(15px);
+        opacity: 0;
+    }
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+#kp-discovery .splash.done {
+    transition:
+        transform 0.95s var(--expand),
+        visibility 0.95s;
+}
+#kp-discovery.opening-in .hero-content {
+    animation: kpd-hero-in 1.15s var(--ease) both;
+}
+@keyframes kpd-hero-in {
+    from {
+        opacity: 0;
+        transform: translateY(42px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+    #kp-discovery .header {
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        min-height: 60px;
+        padding: 7px 10px;
+    }
+    #kp-discovery .header .brand img {
+        width: 43px;
+        height: 43px;
+    }
+    #kp-discovery .hero > img {
+        object-position: center;
+        transform: none;
+    }
+    #kp-discovery .hero-content {
+        display: block;
+        inset: auto 6vw 10vh;
+    }
+    #kp-discovery .hero h1 {
+        font-size: clamp(65px, 18vw, 140px);
+        text-align: left;
+        white-space: normal;
+    }
+    #kp-discovery .hero-caption {
+        bottom: 3vh;
+    }
+    #kp-discovery .hero-content p {
+        font-size: 15px;
+        max-width: 290px;
+        margin-bottom: 26px;
+    }
+    #kp-discovery .hero {
+        min-height: 600px;
+    }
+    #kp-discovery .portrait-stage {
+        height: 75svh;
+        min-height: 520px;
+    }
+    #kp-discovery .portrait-stage img {
+        height: 86%;
+        bottom: 3%;
+    }
+    #kp-discovery .vision {
+        padding: 80px 7vw 60px;
+    }
+    #kp-discovery .vision h2 {
+        font-size: clamp(43px, 12vw, 78px);
+    }
+    #kp-discovery .vision p {
+        font-size: 19px;
+    }
+    #kp-discovery .school-card img,
+    #kp-discovery .school-card:nth-child(2) img,
+    #kp-discovery .school-card:hover img,
+    #kp-discovery .school-card:focus-within img {
+        height: clamp(230px, 65vw, 420px);
+    }
+    #kp-discovery .mosaic {
+        min-width: 0;
+        height: 70svh;
+        gap: 6px;
+        padding: 0 6px;
+    }
+    #kp-discovery .reel-group {
+        gap: 6px;
+        padding-bottom: 6px;
+    }
+    #kp-discovery .reel-group img {
+        height: 27vh !important;
+    }
+    #kp-discovery .reel-group img:nth-child(3n/**/+2) {
+        height: 32vh !important;
+    }
+    #kp-discovery .passion {
+        height: 76svh;
+        min-height: 560px;
+        margin: 0 0 8px;
+        transition: none;
+    }
+    #kp-discovery .passion .tag {
+        top: 85px;
+    }
+    #kp-discovery .passion .student {
+        height: 75%;
+        bottom: 5vh;
+    }
+    #kp-discovery .passion.expanded {
+        height: auto;
+        min-height: 0;
+        padding: 100px 7vw 75px;
+    }
+    #kp-discovery .passion.expanded .info {
+        width: 100%;
+        position: static;
+        transform: none;
+        gap: 15px;
+    }
+    #kp-discovery .passion .info {
+        transition: none;
+    }
+    #kp-discovery .passion.expanded .student {
+        right: auto;
+        width: 100%;
+        height: 420px;
+        position: relative;
+        bottom: auto;
+    }
+    #kp-discovery .passion.expanded .plus {
+        left: 50%;
+        bottom: 16px;
+    }
+    #kp-discovery .passion .plus {
+        bottom: 22px;
+    }
+    #kp-discovery .facts {
+        padding: 78px 6vw 55px;
+    }
+    #kp-discovery .fact-frame,
+    #kp-discovery .fact:hover .fact-frame,
+    #kp-discovery .fact:focus-visible .fact-frame {
+        height: clamp(240px, 65vw, 430px);
+    }
+    #kp-discovery .fact h3 {
+        font-size: 23px;
+    }
+    #kp-discovery .fact img {
+        height: 100%;
+    }
+    #kp-discovery .final h2 {
+        font-size: clamp(65px, 16vw, 125px);
+    }
+    #kp-discovery .final-copy {
+        padding: 6vw;
+    }
+    #kp-discovery .foot {
+        padding-bottom: 25px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #kp-discovery .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    #kp-discovery .reel-inner,
+    #kp-discovery .student,
+    #kp-discovery .portrait-stage img,
+    #kp-discovery .hero > img,
+    #kp-discovery .final > img {
+        transform: none !important;
+    }
+    #kp-discovery .splash {
+        display: none !important;
+    }
+}
+@media (max-width: 900px) {
+    #kp-discovery .hero > img {
+        object-position: center;
+        object-fit: cover;
+    }
+    #kp-discovery .hero-content {
+        inset: auto 6vw 8vh;
+    }
+    #kp-discovery .hero-content p {
+        max-width: 100%;
+        font-size: 14px;
+    }
+    #kp-discovery .hero h1 {
+        font-size: clamp(66px, 18vw, 125px);
+    }
+    #kp-discovery .hero:after {
+        background: linear-gradient(
+            0deg,
+            #08172de8 0%,
+            #08172d45 30%,
+            transparent 48%
+        );
+    }
+}
+#kp-discovery .portrait-stage img {
+    bottom: 1.6%;
+    height: 80%;
+}
+#kp-discovery .portrait-stage:after {
+    z-index: 3;
+    bottom: 0;
+    height: 2.2%;
+    background: linear-gradient(#24467e, #172d58);
+}
+#kp-discovery .fact:nth-child(2) img {
+    object-position: 50% 22%;
+}
+#kp-discovery .school-card:nth-child(1) img {
+    object-position: 50% 36%;
+}
+#kp-discovery .reel-group img {
+    object-position: 50% 35%;
+}
+#kp-discovery .reel-group img[alt^='friends '] {
+    object-position: center 20%;
+}
+#kp-discovery .hero > img {
+    object-position: center;
+}
+#kp-discovery .hero h1 {
+    pointer-events: none;
+}
+#kp-discovery .portrait-stage img {
+    filter: drop-shadow(3px 8px 8px #0003);
+}
+#kp-discovery .passion .student {
+    filter: drop-shadow(3px 7px 7px #06122c24);
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+    #kp-discovery {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+    #kp-discovery .track,
+    #kp-discovery .viewport,
+    #kp-discovery .journey,
+    #kp-discovery .panel {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    #kp-discovery .nav {
+        flex-shrink: 0;
+    }
+    #kp-discovery .header .brand {
+        min-width: 0;
+    }
+    #kp-discovery .brand strong {
+        font-size: clamp(13px, 3.8vw, 18px);
+    }
+    #kp-discovery .brand small {
+        font-size: 7px;
+    }
+    #kp-discovery .brand {
+        gap: 8px;
+    }
+    #kp-discovery .nav {
+        gap: 6px;
+    }
+    #kp-discovery .header .brand img {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+    #kp-discovery .menu-toggle {
+        font-size: 10px;
+        gap: 5px;
+    }
+    #kp-discovery .header {
+        left: 10px;
+        right: 10px;
+    }
+    #kp-discovery .portrait-stage img {
+        height: 84%;
+        bottom: 1.6%;
+    }
+    #kp-discovery .hero {
+        min-height: 520px;
+        min-width: 0 !important;
+    }
+    #kp-discovery .hero > img {
+        object-position: 50% 50%;
+    }
+    #kp-discovery .hero-content {
+        inset: auto 6vw 9vh;
+    }
+    #kp-discovery .hero-content p {
+        margin-bottom: 20px;
+    }
+    #kp-discovery .hero-caption {
+        bottom: 3vh;
+    }
+    #kp-discovery .philosophy h2 {
+        font-size: clamp(40px, 10vw, 75px);
+        overflow-wrap: normal;
+    }
+    #kp-discovery .the-school {
+        width: 100%;
+        max-width: 100%;
+    }
+    #kp-discovery .passion.expanded .info-body {
+        min-width: 0;
+    }
+    #kp-discovery .passion.expanded .vertical-title {
+        font-size: clamp(27px, 8vw, 41px);
+    }
+    #kp-discovery .passion.expanded .student {
+        max-width: 100%;
+        height: 390px;
+    }
+    #kp-discovery .passion.expanded .plus {
+        bottom: 17px;
+    }
+    #kp-discovery .fact-frame {
+        height: clamp(230px, 65vw, 410px);
+    }
+    #kp-discovery .fact:hover .fact-frame,
+    #kp-discovery .fact:focus-visible .fact-frame {
+        height: clamp(230px, 65vw, 410px);
+    }
+}
+#kp-discovery .portrait-stage {
+    background: var(--paper) !important;
+    overflow: hidden;
+}
+#kp-discovery .portrait-stage:before,
+#kp-discovery .portrait-stage:after {
+    display: none;
+}
+#kp-discovery .stage-wall,
+#kp-discovery .stage-floor,
+#kp-discovery .stage-base {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+}
+#kp-discovery .stage-wall {
+    top: 0;
+    bottom: 20%;
+    left: 12%;
+    right: 12%;
+    background: radial-gradient(ellipse at 50% 38%, #4265a5, #19346f 76%);
+    transform-origin: bottom;
+    transform: scaleY(var(--stage-reveal, 1));
+    will-change: transform;
+}
+#kp-discovery .stage-floor {
+    height: 18%;
+    bottom: 2%;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, #4c74b5, #203f7d);
+    clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+    transform-origin: 50% 0;
+    transform: scaleY(var(--stage-floor, 1));
+    will-change: transform;
+}
+#kp-discovery .stage-base {
+    z-index: 3;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2.2%;
+    background: #172e61;
+}
+#kp-discovery .portrait-stage .stage-word {
+    left: calc(12% + 12px);
+    bottom: 6vh;
+    color: #fff5;
+}
+#kp-discovery .portrait-stage img {
+    bottom: 1%;
+    height: 79%;
+    z-index: 2;
+    filter: drop-shadow(3px 8px 6px #12213e45);
+}
+#kp-discovery .vision-stage .stage-wall {
+    background: radial-gradient(ellipse at 50% 38%, #527bb7, #173468 76%);
+}
+#kp-discovery .vision-stage .stage-floor {
+    background: linear-gradient(180deg, #577db9, #274b8b);
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+    #kp-discovery .portrait-stage img {
+        height: 85%;
+    }
+    #kp-discovery .stage-wall {
+        left: 10%;
+        right: 10%;
+    }
+    #kp-discovery .stage-floor {
+        clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #kp-discovery .stage-wall,
+    #kp-discovery .stage-floor {
+        transform: none !important;
+    }
+}
+#kp-discovery #galleryPause:not(:focus-visible) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+}
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    #kp-discovery .hero-content {
+        inset: auto 4.6vw 5vh;
+        display: block;
+    }
+    #kp-discovery .hero-content > div {
+        position: absolute;
+        left: 0;
+        bottom: 31vh;
+        max-width: 13vw;
+        text-shadow: 0 2px 10px #00180088;
+    }
+    #kp-discovery .hero-content p {
+        font-size: clamp(14px, 1.1vw, 18px);
+        max-width: 13vw;
+    }
+    #kp-discovery .hero h1 {
+        text-align: left;
+        font-size: clamp(100px, 15vw, 245px);
+        line-height: 0.82;
+        letter-spacing: -0.075em;
+    }
+    #kp-discovery .hero:after {
+        background:
+            linear-gradient(0deg, #08172dba 0%, #08172d20 22%, transparent 42%),
+            linear-gradient(90deg, #06190c70, transparent 24%);
+    }
+    #kp-discovery .hero-caption {
+        bottom: 1.8vh;
+        left: 4.6vw;
+    }
+    #kp-discovery .hero > img {
+        object-position: center center;
+    }
+    #kp-discovery .header.over-photo {
+        background: #10230d52;
+    }
+    #kp-discovery .portrait-stage img {
+        filter: drop-shadow(4px 8px 6px #07163555)
+            drop-shadow(-1px -1px 1px #f0f4fc20);
+    }
+    #kp-discovery .passion.academic .student {
+        filter: drop-shadow(7px 10px 8px #07163544);
+    }
+}
+@media (max-width: 900px) {
+    #kp-discovery .hero > img {
+        object-position: center center;
+    }
+    #kp-discovery .hero-content {
+        inset: auto 6vw 10vh;
+    }
+    #kp-discovery .hero:after {
+        background: linear-gradient(0deg, #08172d80, transparent 50%);
+    }
+}
+/* Only Discovery overlays the existing shared navigation; its established glass styles remain intact. */
+.kp-site.kp-discovery-layout > .kp-header {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    z-index: 70;
+}
+#kp-discovery {
+    position: relative;
+    overflow-x: clip;
+    min-width: 0;
+}
+#kp-discovery :is(h1, h2, h3) {
+    text-wrap: initial;
+}
+#kp-discovery :is(section[id], div[id]) {
+    scroll-margin-top: 0;
+}
+#kp-discovery .splash {
+    z-index: 200;
+}
+#kp-discovery .final > img {
+    object-position: 48% 48%;
+    filter: brightness(1.18) saturate(1.04);
+    transform: scale(var(--final-scale, 1.02));
+}
+#kp-discovery .final:after {
+    background:
+        linear-gradient(90deg, rgba(8, 24, 52, 0.58), rgba(8, 24, 52, 0.25)),
+        linear-gradient(0deg, rgba(8, 21, 43, 0.6), transparent 70%);
+}
+#kp-discovery .final-copy {
+    padding-top: 104px;
+}
+#kp-discovery .final .btn {
+    min-height: 52px;
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+    #kp-discovery .final {
+        height: 100svh;
+        min-height: 550px;
+    }
+    #kp-discovery .final-copy {
+        padding-top: 90px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #kp-discovery .final > img {
+        transform: none !important;
+    }
+}

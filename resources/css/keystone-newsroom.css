@@ -1,0 +1,406 @@
+/* Phase 01N — scoped editorial pages. The approved homepage remains unchanged. */
+.kn-page {
+    --kn-navy: #0d2042;
+    --kn-blue: #1648ac;
+    --kn-border: #d5dde8;
+    background: #f8f7f4;
+    color: var(--kn-navy);
+    min-height: 70vh;
+    font-family: 'DM Sans', sans-serif;
+}
+.kn-page * {
+    box-sizing: border-box;
+}
+.kn-page a {
+    color: inherit;
+}
+.kn-shell {
+    width: min(1200px, calc(100% - 2.5rem));
+    margin-inline: auto;
+}
+.kn-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(128deg, #0e2347 0%, #153a71 100%);
+    color: #fff;
+    padding: clamp(4rem, 8vw, 8rem) 0 4rem;
+}
+.kn-hero:after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    width: 35rem;
+    height: 35rem;
+    right: -15rem;
+    top: -15rem;
+    border: 1px solid #ffffff30;
+    border-radius: 50%;
+}
+.kn-hero__inner {
+    position: relative;
+    z-index: 1;
+}
+.kn-eyebrow {
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #bd8b43;
+}
+.kn-hero .kn-eyebrow {
+    color: #e7bc7e;
+}
+.kn-hero h1,
+.kn-article h1 {
+    font-family: Lora, Georgia, serif;
+    font-size: clamp(2.8rem, 6.4vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.13;
+    letter-spacing: -0.035em;
+    max-width: 18ch;
+    margin: 1.2rem 0;
+}
+.kn-hero em {
+    color: #d8af78;
+    font-weight: 500;
+}
+.kn-hero p:not(.kn-eyebrow) {
+    max-width: 40rem;
+    font-size: 1.07rem;
+    line-height: 1.7;
+    color: #d7e1f2;
+}
+.kn-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.kn-switch a {
+    display: inline-flex;
+    padding: 0.8rem 1.15rem;
+    min-height: 44px;
+    border: 1px solid #ffffff65;
+    color: #fff;
+    text-decoration: none;
+    align-items: center;
+    background: #ffffff13;
+    backdrop-filter: blur(10px);
+    font-weight: 750;
+}
+.kn-switch a[aria-current='page'] {
+    background: #f1d6aa;
+    color: #132b4c;
+    border-color: #f1d6aa;
+}
+.kn-body {
+    padding: clamp(3rem, 6vw, 6rem) 0;
+}
+.kn-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    border-bottom: 1px solid var(--kn-border);
+    padding-bottom: 1.5rem;
+}
+.kn-section-head h2 {
+    margin: 0.3rem 0 0;
+    font:
+        700 clamp(1.8rem, 3vw, 2.7rem) Lora,
+        Georgia,
+        serif;
+}
+.kn-section-head > span {
+    color: #5a687d;
+    font-size: 0.8rem;
+}
+.kn-filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0 2.5rem;
+}
+.kn-filters a {
+    padding: 0.6rem 0.9rem;
+    min-height: 44px;
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    border: 1px solid var(--kn-border);
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 750;
+}
+.kn-filters a[aria-current='page'] {
+    background: var(--kn-navy);
+    border-color: var(--kn-navy);
+    color: #fff;
+}
+.kn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+}
+.kn-card {
+    min-width: 0;
+    border: 1px solid var(--kn-border);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+.kn-card__media {
+    display: block;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    text-decoration: none;
+}
+.kn-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.kn-card__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 2rem;
+    background: linear-gradient(140deg, #122d58, #2b568b);
+    color: #e5bd82;
+}
+.kn-card__placeholder span {
+    font:
+        700 4rem Lora,
+        serif;
+}
+.kn-card__placeholder small {
+    align-self: end;
+    font-size: 0.6rem;
+    letter-spacing: 0.13em;
+}
+.kn-card__copy {
+    padding: 1.4rem;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+.kn-card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    color: #69738a;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+}
+.kn-card h3 {
+    font:
+        700 1.45rem/1.3 Lora,
+        Georgia,
+        serif;
+    margin: 0.8rem 0;
+}
+.kn-card h3 a {
+    text-decoration: none;
+}
+.kn-card__copy > p:not(.kn-card__meta) {
+    color: #48546c;
+    line-height: 1.6;
+}
+.kn-card__location {
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+.kn-read {
+    margin-top: auto;
+    padding-top: 1rem;
+    color: var(--kn-blue) !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.87rem;
+}
+.kn-empty {
+    padding: 4.5rem 2rem;
+    border: 1px solid var(--kn-border);
+    background: #fff;
+}
+.kn-empty h3 {
+    font:
+        700 2rem Lora,
+        Georgia,
+        serif;
+}
+.kn-empty p {
+    max-width: 40rem;
+    line-height: 1.7;
+    color: #526178;
+}
+.kn-empty a {
+    display: inline-flex;
+    padding: 0.85rem 1.2rem;
+    margin-top: 1rem;
+    background: #123fbd;
+    color: #fff;
+    text-decoration: none;
+}
+.kn-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 3rem;
+}
+.kn-pagination a,
+.kn-pagination span {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.7rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--kn-border);
+    text-decoration: none;
+}
+.kn-pagination a[aria-current='page'] {
+    background: var(--kn-navy);
+    color: #fff;
+}
+.kn-preview {
+    padding: 1rem;
+    text-align: center;
+    background: #fff1d4;
+    font-weight: 700;
+}
+.kn-article__header {
+    padding: 5rem 0 3rem;
+    max-width: 1000px;
+}
+.kn-back {
+    font-weight: 750;
+    text-decoration: none;
+    color: var(--kn-blue) !important;
+}
+.kn-article__header .kn-eyebrow {
+    margin-top: 3rem;
+}
+.kn-article h1 {
+    max-width: 25ch;
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+}
+.kn-article__intro {
+    max-width: 49rem;
+    font-size: 1.3rem;
+    color: #4d6079;
+    line-height: 1.6;
+}
+.kn-article__details {
+    margin-top: 2rem;
+    padding: 1rem 1.4rem;
+    border-inline-start: 3px solid #d59d53;
+    background: #eaf0f8;
+}
+.kn-article__details p {
+    margin: 0.5rem 0;
+}
+.kn-article__featured img {
+    display: block;
+    width: 100%;
+    max-height: 580px;
+    object-fit: cover;
+}
+.kn-article__body {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(13rem, 1fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    padding: 3rem 0 4rem;
+}
+.kn-article__copy {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.9;
+    font-size: 1.03rem;
+}
+.kn-article__body aside {
+    align-self: start;
+    border-top: 3px solid #d59d53;
+    padding-top: 1.2rem;
+    color: #54647a;
+}
+.kn-article__body aside span {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    font-weight: 800;
+    color: var(--kn-blue);
+}
+.kn-gallery {
+    padding-bottom: 3rem;
+}
+.kn-gallery h2 {
+    font:
+        700 2rem Lora,
+        serif;
+}
+.kn-gallery > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+.kn-gallery figure {
+    margin: 0;
+}
+.kn-gallery img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+}
+.kn-article__footer {
+    border-top: 1px solid var(--kn-border);
+    padding: 2rem 0 5rem;
+}
+.kn-article__footer a {
+    color: var(--kn-blue);
+    font-weight: 800;
+}
+.kn-page :is(a, button, input):focus-visible {
+    outline: 3px solid #d08a36;
+    outline-offset: 3px;
+}
+@media (max-width: 820px) {
+    .kn-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kn-article__body {
+        grid-template-columns: 1fr;
+    }
+    .kn-gallery > div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 580px) {
+    .kn-shell {
+        width: calc(100% - 2rem);
+    }
+    .kn-grid {
+        grid-template-columns: 1fr;
+    }
+    .kn-section-head {
+        align-items: start;
+        flex-direction: column;
+    }
+    .kn-hero {
+        padding: 4rem 0 3rem;
+    }
+    .kn-gallery > div {
+        grid-template-columns: 1fr;
+    }
+    .kn-article__header {
+        padding: 3rem 0 2rem;
+    }
+    .kn-article__body {
+        padding: 2rem 0;
+    }
+    .kn-empty {
+        padding: 2.5rem 1.3rem;
+    }
+}

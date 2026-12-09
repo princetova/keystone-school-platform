@@ -6,47 +6,50 @@ type PublicNavigationItem = {
     label: string;
     href: string;
     number: string;
-    section?: string;
-    route?: string;
-    inertia?: boolean;
+    route: string;
 };
 
 const navigation: PublicNavigationItem[] = [
     {
+        label: 'Discover',
+        href: '/discover-keystone',
+        route: '/discover-keystone',
+        number: '00',
+    },
+    {
         label: 'The School',
-        href: '/#the-school',
-        section: '#the-school',
+        href: '/the-school',
+        route: '/the-school',
         number: '01',
     },
     {
         label: 'Academics',
-        href: '/#academics',
-        section: '#academics',
+        href: '/academics',
+        route: '/academics',
         number: '02',
     },
     {
-        label: 'School Life',
+        label: 'Student Life',
         href: '/school-life',
         route: '/school-life',
-        inertia: true,
         number: '03',
     },
     {
         label: 'Admissions',
-        href: '/#admissions',
-        section: '#admissions',
+        href: '/admissions',
+        route: '/admissions',
         number: '04',
     },
     {
         label: 'News & Events',
-        href: '/#news-events',
-        section: '#news-events',
+        href: '/news',
+        route: '/news',
         number: '05',
     },
     {
         label: 'Alumni',
-        href: '/#alumni',
-        section: '#alumni',
+        href: '/alumni',
+        route: '/alumni',
         number: '06',
     },
 ];
@@ -61,30 +64,30 @@ let scrollFrame: number | null = null;
 function synchronizeHeaderState() {
     hasScrolled.value = window.scrollY > 18;
 
-    if (window.location.pathname !== '/') {
-        currentSection.value = window.location.pathname.startsWith(
-            '/school-life',
-        )
-            ? '/school-life'
-            : '';
+    if (['/', '/discover-keystone'].includes(window.location.pathname)) {
+        currentSection.value = '/discover-keystone';
+        return;
+    }
+    const path = window.location.pathname;
+    const directMatch = navigation.find((item) => path === item.route);
+
+    if (directMatch) {
+        currentSection.value = directMatch.route;
         return;
     }
 
-    const activationLine = Math.min(window.innerHeight * 0.32, 260);
-    const activeItem = navigation.find((item) => {
-        if (!item.section) return false;
-        const section = document.querySelector<HTMLElement>(item.section);
-
-        if (!section) return false;
-
-        const bounds = section.getBoundingClientRect();
-        return bounds.top <= activationLine && bounds.bottom > activationLine;
-    });
-
-    currentSection.value = activeItem?.section ?? '';
+    currentSection.value = path.startsWith('/school-life')
+        ? '/school-life'
+        : path.startsWith('/news') || path.startsWith('/events')
+          ? '/news'
+          : path.startsWith('/academics')
+            ? '/academics'
+            : path.startsWith('/admissions')
+              ? '/admissions'
+              : '';
 }
 function isCurrent(item: PublicNavigationItem) {
-    return currentSection.value === (item.route ?? item.section);
+    return currentSection.value === item.route;
 }
 function updateScrollState() {
     if (scrollFrame !== null) return;
@@ -182,7 +185,7 @@ onBeforeUnmount(() => {
             </Link>
             <nav class="kp-header__nav" aria-label="Primary navigation">
                 <component
-                    :is="item.inertia ? Link : 'a'"
+                    :is="Link"
                     v-for="item in navigation"
                     :key="item.href"
                     :href="item.href"
@@ -235,7 +238,7 @@ onBeforeUnmount(() => {
                 aria-label="Mobile primary navigation"
             >
                 <component
-                    :is="item.inertia ? Link : 'a'"
+                    :is="Link"
                     v-for="item in navigation"
                     :key="item.href"
                     :href="item.href"

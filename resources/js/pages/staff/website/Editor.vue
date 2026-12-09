@@ -15,6 +15,10 @@ type Entry = {
     id: number;
     title: string;
     slug: string;
+    content_type: 'school_life' | 'news' | 'event';
+    event_starts_at: string | null;
+    event_ends_at: string | null;
+    event_location: string | null;
     excerpt: string | null;
     body: string;
     status: 'draft' | 'published' | 'archived';
@@ -33,19 +37,41 @@ type AuditEvent = {
 
 const props = defineProps<{
     entry: Entry | null;
+    content_type: 'school_life' | 'news' | 'event';
     categories: Category[];
     events: AuditEvent[];
     status: string | null;
 }>();
+const currentType = computed(
+    () => props.entry?.content_type ?? props.content_type,
+);
+const typeLabel = computed(() =>
+    currentType.value === 'event'
+        ? 'Event'
+        : currentType.value === 'news'
+          ? 'News'
+          : 'School Life',
+);
+const publicPath = computed(() =>
+    currentType.value === 'event'
+        ? '/events'
+        : currentType.value === 'news'
+          ? '/news'
+          : '/school-life',
+);
 const isEditing = computed(() => props.entry !== null);
 const locked = computed(() => props.entry?.status === 'archived');
 const form = useForm({
+    content_type: props.entry?.content_type ?? props.content_type,
+    event_starts_at: props.entry?.event_starts_at ?? '',
+    event_ends_at: props.entry?.event_ends_at ?? '',
+    event_location: props.entry?.event_location ?? '',
     title: props.entry?.title ?? '',
     excerpt: props.entry?.excerpt ?? '',
     body: props.entry?.body ?? '',
     category_id: props.entry?.category_id ?? (null as number | null),
 });
-const categoryForm = useForm({ name: '' });
+const categoryForm = useForm({ name: '', content_type: currentType.value });
 const mediaForm = useForm<{
     role: 'featured' | 'gallery';
     alt_text: string;
@@ -104,7 +130,9 @@ function removeMedia(media: Media): void {
 </script>
 
 <template>
-    <Head :title="entry ? `Edit ${entry.title}` : 'Create School Life draft'" />
+    <Head
+        :title="entry ? `Edit ${entry.title}` : `Create ${typeLabel} draft`"
+    />
     <div class="kwe-shell">
         <header class="kwe-heading">
             <div>
@@ -112,13 +140,14 @@ function removeMedia(media: Media): void {
                     ><span aria-hidden="true">←</span> Website management</Link
                 >
                 <p>
-                    School Life publisher / {{ entry?.status ?? 'new draft' }}
+                    {{ typeLabel }} publisher /
+                    {{ entry?.status ?? 'new draft' }}
                 </p>
                 <h1>
                     {{ entry ? 'Edit the story' : 'Create a verified story' }}
                 </h1>
                 <code v-if="entry"
-                    >Permanent URL: /school-life/{{ entry.slug }}</code
+                    >Permanent URL: {{ publicPath }}/{{ entry.slug }}</code
                 >
             </div>
             <div v-if="entry" class="kwe-actions">
@@ -158,6 +187,23 @@ function removeMedia(media: Media): void {
 
         <div class="kwe-grid">
             <main>
+                <nav
+                    v-if="!entry"
+                    class="kwe-side"
+                    aria-label="Choose editorial content type"
+                    style="
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 1rem;
+                        margin-bottom: 1.25rem;
+                    "
+                >
+                    <Link href="/staff/website/create?type=school_life"
+                        >School Life</Link
+                    >
+                    <Link href="/staff/website/create?type=news">News</Link>
+                    <Link href="/staff/website/create?type=event">Event</Link>
+                </nav>
                 <form class="kwe-panel" @submit.prevent="submit">
                     <div class="kwe-panel__head">
                         <span>01</span>
@@ -225,6 +271,45 @@ function removeMedia(media: Media): void {
                         >
                         <InputError :message="form.errors.body" />
                     </div>
+                    <div
+                        v-if="currentType === 'event'"
+                        class="kwe-field"
+                        role="group"
+                        aria-label="Event schedule"
+                    >
+                        <label for="event-start"
+                            >Event begins (Africa/Lagos)</label
+                        >
+                        <input
+                            id="event-start"
+                            v-model="form.event_starts_at"
+                            type="datetime-local"
+                            :disabled="locked"
+                            required
+                        />
+                        <InputError :message="form.errors.event_starts_at" />
+                        <label for="event-end"
+                            >Event ends (optional, Africa/Lagos)</label
+                        >
+                        <input
+                            id="event-end"
+                            v-model="form.event_ends_at"
+                            type="datetime-local"
+                            :disabled="locked"
+                        />
+                        <InputError :message="form.errors.event_ends_at" />
+                        <label for="event-location"
+                            >Venue or location (optional)</label
+                        >
+                        <input
+                            id="event-location"
+                            v-model.trim="form.event_location"
+                            maxlength="160"
+                            :disabled="locked"
+                        />
+                        <InputError :message="form.errors.event_location" />
+                    </div>
+                    <InputError :message="form.errors.content_type" />
                     <button
                         v-if="!locked"
                         class="kwe-primary"

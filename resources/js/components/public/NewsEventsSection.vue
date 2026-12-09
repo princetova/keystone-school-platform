@@ -2,6 +2,7 @@
 /** Display-only public newsroom. Parent must pass approved published records. */
 interface PublicStory {
     id: string;
+    url: string;
     category: string;
     eyebrow: string;
     title: string;
@@ -10,10 +11,11 @@ interface PublicStory {
 }
 interface PublicEvent {
     id: string;
+    url: string;
     dateLabel: string;
     type: string;
     title: string;
-    note?: string;
+    note?: string | null;
 }
 withDefaults(
     defineProps<{ stories?: PublicStory[]; events?: PublicEvent[] }>(),
@@ -149,7 +151,9 @@ withDefaults(
                         <small
                             >{{ story.category }} / {{ story.eyebrow }}</small
                         >
-                        <h3>{{ story.title }}</h3>
+                        <h3>
+                            <a :href="story.url">{{ story.title }}</a>
+                        </h3>
                         <p>{{ story.summary }}</p>
                     </article>
                     <div class="kp-news__index-notice">
@@ -158,8 +162,8 @@ withDefaults(
                         >
                         <p>
                             Only school-approved information should be displayed
-                            here. Links to complete articles can be enabled when
-                            public article routes are implemented.
+                            here. Open any published headline to read its
+                            complete article.
                         </p>
                     </div>
                 </div>
@@ -192,12 +196,21 @@ withDefaults(
                         }}</span>
                         <div>
                             <small>{{ event.type }}</small
-                            ><strong>{{ event.title }}</strong
+                            ><strong
+                                ><a :href="event.url">{{
+                                    event.title
+                                }}</a></strong
                             ><span v-if="event.note">{{ event.note }}</span>
                         </div>
                     </div>
                 </div>
             </div>
+            <nav class="kp-news__more" aria-label="Explore the newsroom">
+                <a href="/news">All news <span aria-hidden="true">↗</span></a>
+                <a href="/events"
+                    >All events <span aria-hidden="true">↗</span></a
+                >
+            </nav>
             <div class="kp-news__bottom">
                 <span>GOOD STORIES KEEP A COMMUNITY CONNECTED.</span
                 ><span>All public content is subject to school approval.</span>

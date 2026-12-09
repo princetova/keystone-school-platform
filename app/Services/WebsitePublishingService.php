@@ -7,6 +7,7 @@ use App\Models\WebsiteContent;
 use App\Models\WebsiteContentCategory;
 use App\Models\WebsiteContentEvent;
 use App\Models\WebsiteContentMedia;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -15,12 +16,15 @@ use RuntimeException;
 
 class WebsitePublishingService
 {
-    /** @param array{title:string,excerpt?:string|null,body:string,category_id?:int|null} $data */
+    /** @param array{title:string,excerpt?:string|null,body:string,category_id?:int|null,content_type?:string,event_starts_at?:string|null,event_ends_at?:string|null,event_location?:string|null} $data */
     public function create(User $actor, array $data): WebsiteContent
     {
         return DB::transaction(function () use ($actor, $data): WebsiteContent {
             $content = WebsiteContent::query()->create([
-                'content_type' => WebsiteContent::TYPE_SCHOOL_LIFE,
+                'content_type' => $data['content_type'] ?? WebsiteContent::TYPE_SCHOOL_LIFE,
+                'event_starts_at' => $this->eventTime($data['event_starts_at'] ?? null),
+                'event_ends_at' => $this->eventTime($data['event_ends_at'] ?? null),
+                'event_location' => $this->nullableTrim($data['event_location'] ?? null),
                 'category_id' => $data['category_id'] ?? null,
                 'title' => trim($data['title']),
                 'slug' => $this->uniqueContentSlug($data['title']),
@@ -36,12 +40,15 @@ class WebsitePublishingService
         });
     }
 
-    /** @param array{title:string,excerpt?:string|null,body:string,category_id?:int|null} $data */
+    /** @param array{title:string,excerpt?:string|null,body:string,category_id?:int|null,content_type?:string,event_starts_at?:string|null,event_ends_at?:string|null,event_location?:string|null} $data */
     public function update(User $actor, WebsiteContent $content, array $data): WebsiteContent
     {
         return DB::transaction(function () use ($actor, $content, $data): WebsiteContent {
             $content->update([
                 'category_id' => $data['category_id'] ?? null,
+                'event_starts_at' => $content->content_type === WebsiteContent::TYPE_EVENT ? $this->eventTime($data['event_starts_at'] ?? null) : null,
+                'event_ends_at' => $content->content_type === WebsiteContent::TYPE_EVENT ? $this->eventTime($data['event_ends_at'] ?? null) : null,
+                'event_location' => $content->content_type === WebsiteContent::TYPE_EVENT ? $this->nullableTrim($data['event_location'] ?? null) : null,
                 'title' => trim($data['title']),
                 'excerpt' => $this->nullableTrim($data['excerpt'] ?? null),
                 'body' => trim($data['body']),
@@ -68,19 +75,19 @@ class WebsitePublishingService
         return $this->transition($actor, $content, WebsiteContent::STATUS_ARCHIVED, 'archived');
     }
 
-    public function createCategory(string $name): WebsiteContentCategory
+    public function createCategory(string $name, string $contentType = WebsiteContent::TYPE_SCHOOL_LIFE): WebsiteContentCategory
     {
-        return DB::transaction(function () use ($name): WebsiteContentCategory {
+        return DB::transaction(function () use ($name, $contentType): WebsiteContentCategory {
             $name = trim($name);
             $base = Str::slug($name) ?: 'category';
             $slug = $base;
             $suffix = 2;
-            while (WebsiteContentCategory::query()->where('content_type', WebsiteContent::TYPE_SCHOOL_LIFE)->where('slug', $slug)->exists()) {
+            while (WebsiteContentCategory::query()->where('content_type', $contentType)->where('slug', $slug)->exists()) {
                 $slug = $base.'-'.$suffix++;
             }
 
             return WebsiteContentCategory::query()->create([
-                'content_type' => WebsiteContent::TYPE_SCHOOL_LIFE,
+                'content_type' => $contentType,
                 'name' => $name,
                 'slug' => $slug,
             ]);
@@ -172,6 +179,13 @@ class WebsitePublishingService
         }
 
         return $slug;
+    }
+
+    private function eventTime(?string $value): ?CarbonImmutable
+    {
+        return $value === null || $value === ''
+            ? null
+            : CarbonImmutable::parse($value, 'Africa/Lagos')->utc();
     }
 
     private function nullableTrim(?string $value): ?string
