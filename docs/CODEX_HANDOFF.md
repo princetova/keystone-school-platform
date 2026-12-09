@@ -1,16 +1,66 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-11-09
+Handoff prepared: 2026-12-09
 
 Current branch: `main`
+
+Git remote/upstream: none configured. `git remote -v` is empty and `main` has no upstream, so the authorized push could not be performed without inventing an unapproved destination.
 
 Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
+Current working local URL: `http://keystone-school-platform.test/` (HTTP 200 on 2026-12-09). The former temporary `http://127.0.0.1:8010/` preview is not running.
+
+Repository HEAD inspected at Phase 01W assignment start: `897229342c47353be5fed45c0d4e3bac7178e881`.
+
+Latest verified implementation commit: `bf6a9c419864cd60f3071b4001c9e906c47ce55b` (`Checkpoint Phase 01W public website integration`).
+
+Phase 01W checkpoint state: locally committed on `main`; not pushed because no remote/upstream exists; not deployed.
+
+## Phase 01W Public Website Laravel Integration — verified and locally committed
+
+- Seven public destinations now run inside the existing Laravel/Inertia application: Discovery (`/` and `/discover-keystone`), The School (`/the-school`), Academics (`/academics`), Student Life (`/school-life`), Admissions (`/admissions`), News & Events (`/news`, `/events`) and Alumni (`/alumni`).
+- Discovery remains the existing approved entry experience. The School, Academics, Admissions and Alumni are dedicated pages. Student Life and News retain the existing database-backed publishing and publication-aware media boundaries.
+- Public navigation/footer use the dedicated routes. Admissions uses the existing Fortify `/register`, `/login` and protected applicant workspace; no second authentication or privilege path exists.
+- The approved package media is isolated under `public/media/phase01w` (133 files). All 130 images passed readability checks. Missing classroom, Micro Tissues and Student Life videos remain explicit unavailable states.
+- Phase 01W adds no migration. Reviewed pre-existing migration `000018` was applied locally as SQLite batch 13 for nullable event start/end/location fields and an event-start index; all migrations report `Ran`.
+- Verification passed: Phase 01W 9 tests / 78 assertions; relevant public/auth 79 / 491; complete Laravel 186 / 1,640; news recheck 17 / 213; PHPStan level 7 with 0 errors; TypeScript; scoped Vite+; targeted Pint; production build with 3,694 modules.
+- HTTP 200 was confirmed for all seven destinations plus `/login` and `/register`. Hidden Chrome covered 1440, 768 and true 390 CSS px. All mobile pages had document/body/main width 390, no runtime errors, no broken above-fold images and no hidden reduced-motion reveals. Menu Escape/focus return and admissions wheel switching passed.
+- The local port-8010 server was started from `C:\Users\HP\Herd\keystone-school-platform` using Herd PHP 8.5.13 and was left running for user review.
+- Scoped application commit `bf6a9c419864cd60f3071b4001c9e906c47ce55b` contains 217 public-site implementation, publishing, test, report and approved-media files. ZIPs, extracted packages, screenshots, helper scripts and unrelated files remain untracked and excluded. No push, merge or deployment occurred.
+
+Full file lists, corrected verification failures, missing media and review boundaries are in `docs/PHASE_01W_PUBLIC_SITE_LARAVEL_INTEGRATION_RESULT.md`.
+
+### Checkpoint verification rerun on 2026-12-09
+
+- Public website suite: 39 tests / 381 assertions passed after formatting.
+- Complete Laravel suite: 186 tests / 1,640 assertions passed.
+- PHPStan: zero errors. TypeScript: passed.
+- Scoped Pint passed. Scoped Vite+ reported all 27 files correctly formatted and zero warnings/errors in 19 analyzable files.
+- Production build passed with 3,694 modules under Herd PHP 8.5.13; optional `fontaine` notice only.
+- All 29 migrations report `Ran`; 87 application routes are registered.
+- 169 integrated images decoded successfully. Staged secret-pattern and `git diff --cached --check` scans passed.
+- Repository-wide `composer test` remains blocked at Pint only by preserved untracked Phase 01N package copies; repository-wide `npm run check` remains blocked by the preserved invalid preview-only `</br>` inside the Phase 01L.4 package. The real application files pass their scoped quality gates.
+
+## Portal implementation audit — 2026-12-09
+
+| Area | Audit classification | Verified implementation boundary |
+| --- | --- | --- |
+| Student Portal | Partial | Activation/identity, registration-number login, owner-scoped dashboard identity/current enrollment and online CBT workspace/attempt/receipt exist. The wider academic and learning modules do not. |
+| Parent Portal | Not started as a portal | Guardian records, revocable student links and default-deny policies/tests exist, but there are no onboarding/activation routes, controllers, Vue pages or parent workspace. |
+| Teacher Portal | Partial | Activation, assignments/rosters, smart attendance and examination authoring/import exist. Timetable, lesson notes, assignments, messaging and marking/results do not. |
+| Administrative Portal | Partial/distributed | Capability-protected staff screens cover student activation, academics/enrollment, teachers/assignments, attendance, exam approval/scheduling and website publishing. There is no unified admin portal or supported permission-administration workflow. |
+| Applicant Portal | Complete for approved limited slice | Applicant registration, email verification, protected account, preliminary-interest draft/submission, immutability and isolation work. It is not a formal admissions application. |
+| CBT | Partial online vertical slice | Authoring/import, approval snapshot, scheduling/eligibility, online answer persistence and server-confirmed submission/receipt work. Marking/results, approved offline sync, monitoring and question-bank integration do not. |
+
+### Recommended next implementation milestone
+
+Recommend **Parent/Guardian Account Activation and Minimal Workspace** as the smallest complete portal vertical slice. Reuse Fortify plus the existing guardian/link/policy foundation; require a staff-authorized, one-time, expiring invitation; keep public parent registration prohibited; and show only actively linked child identity. Do not add results, fees, messages or wider parent features without separate approval.
+
 Repository HEAD inspected at Phase 01M assignment start: `6600f746d7c4c0a11c92dadf913fa984c2169cec`.
 
-Latest verified implementation commit: `e58a1001bc73d4c0d9586cb80d4f4bf113b68b77` (`Build Phase 01M public publishing foundation`).
+Previous verified public-publishing implementation commit: `e58a1001bc73d4c0d9586cb80d4f4bf113b68b77` (`Build Phase 01M public publishing foundation`).
 
 Permanent-contract documentation milestone: `5245ef1` (`Adopt permanent development contract`). This is a documentation-only commit and has not been represented as application-level verification.
 
@@ -391,12 +441,11 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 
 ## Environment and database
 
-- PHP 8.5.12 must be used; the machine-wide shell otherwise selects incompatible XAMPP PHP 8.2.12. The previously documented Herd executable `C:\Users\HP\.config\herd\bin\php85\php.exe` was missing during Phase 02D. Verification used a hash-checked official PHP 8.5.12 NTS archive isolated under the external verification workspace, with its directory placed first on `PATH` for child tools.
+- PHP 8.5 must be used; the machine-wide shell otherwise selects incompatible XAMPP PHP 8.2.12. On 2026-12-09 the verified Herd executable was `C:\Users\HP\.config\herd\bin\php85\php.exe`, reporting PHP 8.5.13. Put `C:\Users\HP\.config\herd\bin\php85` first on `PATH` for child tools.
 - SQLite is the temporary development database at `database/database.sqlite`.
 - `.env` exists locally and is ignored by Git.
 - Canonical configured URL: `http://keystone-school-platform.test`.
-- Working review URL for this handoff: `http://127.0.0.1:8010` from a temporary `php artisan serve` process. Restart it with a verified PHP 8.5 runtime if it is no longer active in a later session.
-- `herd status` reports NGINX and PHP 8.5 active, but the canonical port 80 host refused connections after restart during final QA. Treat this as a local Herd environment issue; the application itself passed through the temporary server.
+- Working review URL for this handoff: `http://keystone-school-platform.test/`; it returned HTTP 200 on 2026-12-09. The temporary port-8010 server is stopped.
 
 ## Outstanding issues and cautions
 
@@ -421,14 +470,14 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 
 ## Next task boundary
 
-Phase 01M is ready for user review. The smallest recommended next public milestone is News & Events publishing on the shared foundation: approve event-specific fields, add protected authoring and real public listing/detail routes, then connect the existing homepage section to published records. This is a recommendation, not authorization. No offline examination synchronization, marking/results, monitoring/proctoring, additional portal, production-database or deployment work is authorized by this handoff.
+Phase 01W is locally checkpointed and the six requested portal areas are audited. The smallest recommended next milestone is Parent/Guardian Account Activation and Minimal Workspace on the existing guardian/link policy foundation. This is a recommendation, not authorization. No parent self-registration, wider portal work, offline examination synchronization, marking/results, production-database change or deployment is authorized by this handoff.
 
 ## Startup checklist for the next session
 
 1. Read `AGENTS.md` and `docs/DEVELOPMENT_CONTRACT.md` first, followed by the remaining files in `docs/`.
-2. Inspect the current Git HEAD and compare it with the latest verified Phase 03B.3 implementation commit recorded near the top of this handoff.
+2. Inspect the current Git HEAD and compare it with Phase 01W implementation commit `bf6a9c419864cd60f3071b4001c9e906c47ce55b` and the later documentation-only audit commit recorded at handoff completion.
 3. Ignore and preserve all user-supplied ZIPs, extracted package folders, and unrelated untracked branding files unless the user explicitly changes their status.
-4. Verify a PHP 8.5 runtime before running project commands. The formerly documented Herd path was missing during Phase 02D; do not fall back to the incompatible XAMPP PHP 8.2 executable.
+4. Verify `C:\Users\HP\.config\herd\bin\php85\php.exe` before running project commands; do not fall back to the incompatible XAMPP PHP 8.2 executable.
 5. Recheck the canonical Herd host before starting a preview; use `php artisan serve` only as a temporary fallback.
 6. Treat the planning documents as non-authoritative until their decisions are separately accepted.
-7. Phase 01M is ready for user review. Wait for a separately approved task before adding News & Events, Contact, other public modules, offline examination synchronization, marking/results, monitoring/proctoring, class arms/timetable, guardian onboarding, identity-architecture changes or another portal.
+7. Wait for a separately approved task before implementing guardian onboarding, any additional portal module, offline examination synchronization, marking/results, monitoring/proctoring, class arms/timetable, identity-architecture changes or deployment.

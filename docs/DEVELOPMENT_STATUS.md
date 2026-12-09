@@ -1,10 +1,55 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-11-09
+Last verified: 2026-12-09
 
-Current phase: Phase 01M Public Website Functionality and Content Management Foundation
+Current phase: Phase 01W checkpoint and portal implementation audit
 
-Phase status: Integrated, technically verified and committed at `e58a100`
+Phase status: Phase 01W is locally committed at `bf6a9c419864cd60f3071b4001c9e906c47ce55b`; the portal audit is complete; push is blocked because no Git remote or upstream is configured; nothing was deployed
+
+## Phase 01W Public Website Laravel Integration — verified and locally committed
+
+- Integrated Discovery, The School, Academics, Student Life, Admissions, News & Events and Alumni into the existing Laravel/Inertia application without creating another frontend or authentication stack.
+- Preserved the existing Discovery experience, public header/footer, official crest, Fortify applicant flow, database-backed Website Management, private media boundaries and all portal/CBT functionality.
+- Added dedicated The School, Academics, Admissions and Alumni routes/pages; upgraded the existing database-backed Student Life page with the approved 81-photo collection; retained News & Events as published database content only.
+- Added progressive Keystone Cinematic Blur Reveal, reduced-motion final states, responsive direct navigation and the four approved admissions contacts.
+- Copied 133 approved package files into isolated `public/media/phase01w`; all 130 image files are readable. Unsupplied school videos remain explicit unavailable states.
+- Phase 01W adds no migration. The reviewed pre-existing event-details migration `000018` was applied locally as SQLite batch 13 and all migrations report `Ran`.
+
+### Phase 01W verification
+
+| Check | Result |
+| --- | --- |
+| Public website suite | Passed after checkpoint formatting: 39 tests / 381 assertions. |
+| Complete Laravel suite | Passed: 186 tests / 1,640 assertions. |
+| Static/frontend | PHPStan level 7: 0 errors; TypeScript passed; 27 scoped frontend files formatted and 19 analyzable files passed with no warnings/errors; targeted Pint passed. |
+| Production build | Passed under Herd PHP 8.5.13: 3,694 modules transformed in 29.22 seconds; optional `fontaine` notice only. |
+| Browser QA | Seven pages passed at 1440/768/true 390 CSS px; no horizontal overflow, browser errors or broken above-fold images; mobile Escape/focus return and reduced motion passed. |
+| HTTP | Ten public/auth endpoints returned HTTP 200 at `http://127.0.0.1:8010/`. |
+| Assets/scope | 169 integrated images decoded successfully; staged secret and whitespace scans passed; packages, ZIPs, screenshots and unrelated files were excluded. |
+| Git | Application checkpoint `bf6a9c419864cd60f3071b4001c9e906c47ce55b` on `main`; no remote/upstream exists, so push was not possible; no deployment. |
+
+Current local application URL: `http://keystone-school-platform.test/` (HTTP 200 on 2026-12-09). The former temporary port-8010 preview is not running.
+
+Full changed-file, database, verification and missing-media details are in `docs/PHASE_01W_PUBLIC_SITE_LARAVEL_INTEGRATION_RESULT.md`.
+
+## Portal implementation audit — 2026-12-09
+
+This classification is based on the actual routes, controllers, models, policies, migrations, Vue pages and feature tests at the Phase 01W checkpoint. “Complete” means complete only for the explicitly approved slice, not for the eventual full portal.
+
+| Area | State | Implemented now | Main outstanding work |
+| --- | --- | --- | --- |
+| Student Portal | Partially implemented | Staff-issued activation, permanent registration identity, registration-number login, owner-scoped dashboard identity, current enrollment context, and the protected online examination workspace/attempt/receipt flow. | Subjects, timetable, lesson notes, assignments, progress, released results, learning hub, messages and broader profile workflows are not implemented. |
+| Parent Portal | Not started as a user-facing portal | Verified guardian records, revocable guardian-to-student links, owner/relationship policies and isolation tests exist as a backend foundation. | No guardian activation/onboarding, routes, controller, Vue workspace, navigation or parent-facing child view exists. Public parent registration remains prohibited. |
+| Teacher Portal | Partially implemented | Staff-authorized activation, active teaching assignments, current-session offering/roster workspace, smart-attendance client, and examination authoring/DOCX import. | Timetable, lesson notes, assignments, messaging, marking/results, teacher lifecycle administration and approved class subdivisions remain outstanding. |
+| Administrative Portal | Partially implemented as protected staff tools | Capability-protected screens exist for student activation, academic catalogue/enrollment, teacher provisioning/assignments, attendance, examination approval/scheduling and website publishing. | There is no unified administrative dashboard or final permission administration model; admissions review, delegation/revocation, finance and broader school operations are not implemented. |
+| Applicant Portal | Complete for the approved preliminary-interest slice | Applicant-only public registration, email verification, protected account, database-backed draft/save/submit, immutable submitted enquiry and owner isolation are working. | Formal applications, documents, requirements, staff review/decisions, payment, notifications and retention/privacy workflows remain outside the approved slice. |
+| CBT examination system | Partially implemented online vertical slice | Assignment-scoped teacher authoring, safe template-driven DOCX import, immutable approval snapshots, scheduling/eligibility, objective/typed-theory/handwriting saves, stale-save protection, submission and receipts. | Marking/scoring, annotations, results publication, approved offline synchronization, monitoring/proctoring, question-bank integration, accommodations and cancellation/rescheduling remain outstanding. |
+
+### Recommended next milestone
+
+The smallest complete frontend-and-backend portal milestone is **Parent/Guardian Account Activation and Minimal Workspace**. It should reuse the existing `GuardianRecord`, `GuardianStudentLink`, Fortify identity and policy foundation; require a school-authorized one-time expiring invitation; prohibit public self-registration; and expose only the authenticated guardian’s actively linked child identity in a minimal workspace. Academic results, fees, messaging and broader parent features should remain outside that milestone until separately approved.
+
+This is a recommendation, not implementation authorization. The final multi-role and privileged-access architecture remains deferred.
 
 ## Phase 01M Public Website Functionality and Content Management Foundation
 
