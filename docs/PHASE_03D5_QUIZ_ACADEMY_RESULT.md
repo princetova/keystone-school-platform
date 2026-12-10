@@ -2,7 +2,7 @@
 
 Date: 2026-12-10  
 Status: implemented and locally verified  
-Application checkpoint: `b5af3ea` (`feat(quiz): add quiz academy`)
+Application checkpoints: `b5af3ea` (`feat(quiz): add quiz academy`) and `25c06bf` (`fix(quiz): finalize expired sessions on resume`)
 
 ## Phase 03D.4 verification gate
 
