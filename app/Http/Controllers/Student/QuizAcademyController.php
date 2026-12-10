@@ -37,6 +37,10 @@ final class QuizAcademyController extends Controller
     {
         $context = $academics->resolve($request->user());
         abort_unless($attempt->student_record_id === $context['record']->id, 403);
+        if ($attempt->status === PracticeAttempt::STATUS_IN_PROGRESS && $attempt->deadline_at !== null && now()->greaterThanOrEqualTo($attempt->deadline_at)) {
+            $quiz->submit($request->user(), $attempt);
+            $attempt->refresh();
+        }
         $attempt->load(['subject:id,name', 'schoolGrade:id,name', 'questions.version.options']);
 
         return Inertia::render('student/QuizSession', [
