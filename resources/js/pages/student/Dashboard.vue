@@ -160,8 +160,13 @@ const formatDate = (value: string): string =>
                     <ClipboardList :size="25" aria-hidden="true" />
                     <span>
                         <small>ASSIGNMENTS</small>
-                        <strong>Check assignment access</strong>
-                        <em>Publishing not yet connected</em>
+                        <strong>Open my assignments</strong>
+                        <em
+                            >{{
+                                academic_overview.assignments.count ?? 0
+                            }}
+                            published</em
+                        >
                     </span>
                     <ArrowRight :size="19" aria-hidden="true" />
                 </Link>

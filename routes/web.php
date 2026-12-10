@@ -11,12 +11,14 @@ use App\Http\Controllers\PublicSchoolLifeController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
 use App\Http\Controllers\Staff\WebsiteContentController;
+use App\Http\Controllers\Student\AssignmentController as StudentAssignmentController;
 use App\Http\Controllers\Student\ExaminationAttemptController;
 use App\Http\Controllers\Student\ExaminationWorkspaceController;
 use App\Http\Controllers\Student\StudentAcademicWorkspaceController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
+use App\Http\Controllers\Teacher\AssignmentController as TeacherAssignmentController;
 use App\Http\Controllers\Teacher\ExaminationController;
 use App\Http\Controllers\Teacher\ExaminationImportController;
 use App\Http\Controllers\Teacher\StaffAttendanceController;
@@ -129,8 +131,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('student.academics.index');
     Route::get('/student/academics/subjects/{offering}', [StudentAcademicWorkspaceController::class, 'subject'])
         ->name('student.academics.subjects.show');
-    Route::get('/student/assignments', [StudentAcademicWorkspaceController::class, 'assignments'])
-        ->name('student.assignments.index');
+    Route::prefix('/student/assignments')->name('student.assignments.')->group(function () {
+        Route::get('/', [StudentAssignmentController::class, 'index'])->name('index');
+        Route::get('/{assignment}', [StudentAssignmentController::class, 'show'])->name('show');
+        Route::put('/{assignment}/draft', [StudentAssignmentController::class, 'saveDraft'])->name('draft.save');
+        Route::post('/{assignment}/attachments', [StudentAssignmentController::class, 'storeAttachment'])->name('attachments.store');
+        Route::delete('/{assignment}/attachments/{attachment}', [StudentAssignmentController::class, 'destroyAttachment'])->name('attachments.destroy');
+        Route::get('/{assignment}/attachments/{attachment}/download', [StudentAssignmentController::class, 'downloadAttachment'])->name('attachments.download');
+        Route::get('/{assignment}/materials/{material}/download', [StudentAssignmentController::class, 'downloadMaterial'])->name('materials.download');
+        Route::post('/{assignment}/submit', [StudentAssignmentController::class, 'submit'])->name('submit');
+    });
     Route::get('/parent', ParentWorkspaceController::class)
         ->name('parent.portal');
     Route::get('/student/examinations', ExaminationWorkspaceController::class)->name('student.examinations.index');
@@ -142,6 +152,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/student/examinations/attempts/{attempt}/submit', [ExaminationAttemptController::class, 'submit'])->name('student.examinations.submit');
     Route::get('/teacher', TeacherWorkspaceController::class)
         ->name('teacher.portal');
+    Route::prefix('/teacher/assignments')->name('teacher.assignments.')->group(function () {
+        Route::get('/', [TeacherAssignmentController::class, 'index'])->name('index');
+        Route::post('/', [TeacherAssignmentController::class, 'store'])->name('store');
+        Route::get('/{assignment}', [TeacherAssignmentController::class, 'show'])->name('show');
+        Route::put('/{assignment}', [TeacherAssignmentController::class, 'update'])->name('update');
+        Route::post('/{assignment}/publish', [TeacherAssignmentController::class, 'publish'])->name('publish');
+        Route::post('/{assignment}/materials', [TeacherAssignmentController::class, 'storeMaterial'])->name('materials.store');
+        Route::delete('/{assignment}/materials/{material}', [TeacherAssignmentController::class, 'destroyMaterial'])->name('materials.destroy');
+        Route::get('/{assignment}/materials/{material}/download', [TeacherAssignmentController::class, 'downloadMaterial'])->name('materials.download');
+        Route::get('/{assignment}/submissions/{submission}', [TeacherAssignmentController::class, 'submission'])->name('submissions.show');
+        Route::put('/{assignment}/submissions/{submission}/review', [TeacherAssignmentController::class, 'review'])->name('submissions.review');
+        Route::post('/{assignment}/submissions/{submission}/release', [TeacherAssignmentController::class, 'release'])->name('submissions.release');
+        Route::get('/{assignment}/submissions/{submission}/attachments/{attachment}/download', [TeacherAssignmentController::class, 'downloadSubmissionAttachment'])->name('submissions.attachments.download');
+    });
     Route::prefix('/teacher/examinations')->name('teacher.examinations.')->group(function () {
         Route::get('/', [ExaminationController::class, 'index'])->name('index');
         Route::post('/', [ExaminationController::class, 'store'])->name('store');

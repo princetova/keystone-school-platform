@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-12-10T13:51:37.376Z",
+  "teacherRedirect": "http://127.0.0.1:8010/teacher",
+  "studentRedirect": "http://127.0.0.1:8010/student",
+  "results": [
+    {
+      "role": "teacher",
+      "label": "1440",
+      "width": 1440,
+      "height": 1000,
+      "mobile": false,
+      "metrics": {
+        "url": "http://127.0.0.1:8010/teacher/assignments/1",
+        "title": "Reading for meaning: editorial response | Keystone Assignments - Keystone School Platform",
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "horizontalOverflow": false,
+        "mainVisible": true,
+        "crestLoaded": true,
+        "reducedMotion": true,
+        "headings": [
+          "Reading for meaning: editorial response",
+          "Published instructions",
+          "Learning materials",
+          "Submission register"
+        ],
+        "forms": 0,
+        "links": 11,
+        "runtimeErrors": []
+      }
+    },
+    {
+      "role": "teacher",
+      "label": "768",
+      "width": 768,
+      "height": 1024,
+      "mobile": false,
+      "metrics": {
+        "url": "http://127.0.0.1:8010/teacher/assignments/1",
+        "title": "Reading for meaning: editorial response | Keystone Assignments - Keystone School Platform",
+        "viewportWidth": 768,
+        "documentWidth": 768,
+        "bodyWidth": 768,
+        "horizontalOverflow": false,
+        "mainVisible": true,
+        "crestLoaded": true,
+        "reducedMotion": true,
+        "headings": [
+          "Reading for meaning: editorial response",
+          "Published instructions",
+          "Learning materials",
+          "Submission register"
+        ],
+        "forms": 0,
+        "links": 11,
+        "runtimeErrors": []
+      }
+    },
+    {
+      "role": "teacher",
+      "label": "390",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "metrics": {
+        "url": "http://127.0.0.1:8010/teacher/assignments/1",
+        "title": "Reading for meaning: editorial response | Keystone Assignments - Keystone School Platform",
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "horizontalOverflow": false,
+        "mainVisible": true,
+        "crestLoaded": true,
+        "reducedMotion": true,
+        "headings": [
+          "Reading for meaning: editorial response",
+          "Published instructions",
+          "Learning materials",
+          "Submission register"
+        ],
+        "forms": 0,
+        "links": 11,
+        "mobileNavigation": {
+          "menuAvailable": true,
+          "expanded": true,
+          "closedWithEscape": true,
+          "focusReturned": true
+        },
+        "runtimeErrors": []
+      }
+    },
+    {
+      "role": "student",
+      "label": "1440",
+      "width": 1440,
+      "height": 1000,
+      "mobile": false,
+      "metrics": {
+        "url": "http://127.0.0.1:8010/student/assignments/1",
+        "title": "Reading for meaning: editorial response | Keystone Assignments - Keystone School Platform",
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "horizontalOverflow": false,
+        "mainVisible": true,
+        "crestLoaded": true,
+        "reducedMotion": true,
+        "headings": [
+          "Reading for meaning: editorial response",
+          "Instructions",
+          "Private submission draft"
+        ],
+        "forms": 2,
+        "links": 13,
+        "runtimeErrors": []
+      }
+    },
+    {
+      "role": "student",
+      "label": "768",
+      "width": 768,
+      "height": 1024,
+      "mobile": false,
+      "metrics": {
+        "url": "http://127.0.0.1:8010/student/assignments/1",
+        "title": "Reading for meaning: editorial response | Keystone Assignments - Keystone School Platform",
+        "viewportWidth": 768,
+        "documentWidth": 768,
+        "bodyWidth": 768,
+        "horizontalOverflow": false,
+        "mainVisible": true,
+        "crestLoaded": true,
+        "reducedMotion": true,
+        "headings": [
+          "Reading for meaning: editorial response",
+          "Instructions",
+          "Private submission draft"
+        ],
+        "forms": 2,
+        "links": 13,
+        "runtimeErrors": []
+      }
+    },
+    {
+      "role": "student",
+      "label": "390",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "metrics": {
+        "url": "http://127.0.0.1:8010/student/assignments/1",
+        "title": "Reading for meaning: editorial response | Keystone Assignments - Keystone School Platform",
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "horizontalOverflow": false,
+        "mainVisible": true,
+        "crestLoaded": true,
+        "reducedMotion": true,
+        "headings": [
+          "Reading for meaning: editorial response",
+          "Instructions",
+          "Private submission draft"
+        ],
+        "forms": 2,
+        "links": 13,
+        "mobileNavigation": {
+          "menuAvailable": true,
+          "expanded": true,
+          "closedWithEscape": true,
+          "focusReturned": true
+        },
+        "runtimeErrors": []
+      }
+    }
+  ]
+}

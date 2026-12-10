@@ -208,15 +208,14 @@ it('isolates academic subject lists between students in different grades', funct
             ->missing('subjects.1'));
 });
 
-it('keeps student homework unavailable until a dedicated publishing workflow exists', function () {
+it('shows an empty assignment register until a teacher publishes eligible work', function () {
     $fixture = phase03d1AcademicFixture();
 
     $this->actingAs($fixture['student_user'])->get('/student/assignments')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('student/Assignments')
-            ->where('assignments.status', 'not_available')
-            ->where('assignments.items', [])
+            ->where('assignments', [])
             ->where('academic_context.grade.label', 'Junior Secondary One'));
 });
 
@@ -229,7 +228,8 @@ it('enriches the dashboard from authorized enrollment without changing examinati
             ->component('student/Dashboard')
             ->where('academic_overview.subjects.status', 'available')
             ->where('academic_overview.subjects.count', 2)
-            ->where('academic_overview.assignments.status', 'not_available')
+            ->where('academic_overview.assignments.status', 'available')
+            ->where('academic_overview.assignments.count', 0)
             ->where('subjects.0.offering_id', $fixture['own_offering']->id)
             ->where('subjects.0.teachers.0.name', 'Chidi Nwosu')
             ->where('upcoming_examinations', []));

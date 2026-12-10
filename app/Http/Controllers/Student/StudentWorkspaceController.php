@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Models\Assignment;
+use App\Models\AssignmentEligibility;
 use App\Models\ExaminationSchedule;
 use App\Services\ExaminationApprovalService;
 use App\Services\StudentAcademicWorkspaceService;
@@ -18,6 +20,10 @@ final class StudentWorkspaceController extends Controller
         $record = $context['record'];
         $currentEnrollment = $context['enrollment'];
         $subjects = $workspace->subjectSummaries($workspace->offerings($currentEnrollment));
+        $assignmentCount = $currentEnrollment === null ? null : AssignmentEligibility::query()
+            ->where('student_record_id', $record->id)
+            ->whereHas('assignment', fn ($query) => $query->where('state', Assignment::STATE_PUBLISHED))
+            ->count();
 
         $upcomingExaminations = collect();
         if ($currentEnrollment !== null) {
@@ -58,8 +64,8 @@ final class StudentWorkspaceController extends Controller
                     'count' => $subjects->isEmpty() ? null : $subjects->count(),
                 ],
                 'assignments' => [
-                    'status' => $currentEnrollment === null ? 'not_connected' : 'not_available',
-                    'count' => null,
+                    'status' => $currentEnrollment === null ? 'not_connected' : 'available',
+                    'count' => $assignmentCount,
                 ],
                 'activities' => [
                     'status' => 'not_connected',

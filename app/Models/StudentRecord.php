@@ -100,6 +100,18 @@ class StudentRecord extends Model
         return $this->hasMany(AcademicEnrollmentEvent::class);
     }
 
+    /** @return HasMany<AssignmentEligibility, $this> */
+    public function assignmentEligibilities(): HasMany
+    {
+        return $this->hasMany(AssignmentEligibility::class);
+    }
+
+    /** @return HasMany<AssignmentSubmission, $this> */
+    public function assignmentSubmissions(): HasMany
+    {
+        return $this->hasMany(AssignmentSubmission::class);
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {
