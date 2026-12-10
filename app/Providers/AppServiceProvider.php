@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\ExaminationAttempt;
 use App\Models\ExaminationDraft;
 use App\Models\GuardianRecord;
+use App\Models\LibraryBook;
 use App\Models\StudentRecord;
 use App\Models\TeacherRecord;
 use App\Models\TeachingAssignment;
@@ -13,6 +14,7 @@ use App\Models\WebsiteContent;
 use App\Policies\ExaminationAttemptPolicy;
 use App\Policies\ExaminationDraftPolicy;
 use App\Policies\GuardianRecordPolicy;
+use App\Policies\LibraryBookPolicy;
 use App\Policies\StudentRecordPolicy;
 use App\Policies\TeacherRecordPolicy;
 use App\Policies\TeachingAssignmentPolicy;
@@ -46,6 +48,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(TeacherRecord::class, TeacherRecordPolicy::class);
         Gate::policy(TeachingAssignment::class, TeachingAssignmentPolicy::class);
         Gate::policy(WebsiteContent::class, WebsiteContentPolicy::class);
+        Gate::policy(LibraryBook::class, LibraryBookPolicy::class);
         Gate::define(
             'manage-academic-enrollment',
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_academic_enrollment,
@@ -74,6 +77,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define(
             'manage-website-content',
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_website_content,
+        );
+        Gate::define(
+            'manage-learning-library',
+            fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_learning_library,
         );
         Gate::define(
             'provision-guardian-accounts',

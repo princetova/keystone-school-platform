@@ -30,6 +30,7 @@ type StudentArea =
     | 'academics'
     | 'assignments'
     | 'examinations'
+    | 'learning-hub'
     | 'profile';
 
 interface NavigationItem {
@@ -88,7 +89,12 @@ const learningNavigation: NavigationItem[] = [
         icon: BookOpenCheck,
         area: 'academics',
     },
-    { label: 'Keystone Learning Hub', icon: Library, status: 'planned' },
+    {
+        label: 'Keystone Learning Hub',
+        href: '/student/learning-hub',
+        icon: Library,
+        area: 'learning-hub',
+    },
 ];
 
 const navigationOpen = ref(false);

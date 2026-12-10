@@ -12,11 +12,20 @@ Local URL: `http://keystone-school-platform.test`
 
 Current working local URL: `http://127.0.0.1:8010/`. `/login` returns HTTP 200 and unauthenticated portal requests redirect to `/login`. The preview is served from the Laravel application with Herd PHP 8.5.
 
-Repository HEAD inspected for the Phase 03D.2 application: `dd54c16db27799d5b0c708d5197a7f752e543b5a`.
+Repository HEAD inspected before Phase 03D.3: `8e1062e` (`docs: clarify phase 03d2 checkpoint state`).
 
-Latest verified implementation commit: `dd54c16db27799d5b0c708d5197a7f752e543b5a` (`feat(assignments): connect teacher and student workflow`).
+Latest verified implementation commit: `c5bb04a` (`feat(learning-hub): add digital library vertical slice`).
 
-Current repository HEAD: `eac8dea` (`docs: record phase 03d2 assignment verification`), a documentation-only checkpoint. It does not replace or imply new application-level verification beyond `dd54c16`.
+Current repository HEAD: `c5bb04a` (`feat(learning-hub): add digital library vertical slice`). It contains the Learning Hub/Digital Library implementation and its documentation; no remote push or deployment was performed.
+
+## Phase 03D.3 Learning Hub and Digital Library — verified
+
+- Student routes: `/student/learning-hub`, `/student/library`, `/student/library/{book:slug}` and protected progress/bookmark/bookshelf/cover actions.
+- Staff routes: `/staff/library` with draft metadata, private cover upload, chapter authoring, preview, review submission, publish and archive.
+- Migration `000021` is applied locally as batch 16. The dedicated `can_manage_learning_library` capability defaults false; activated-student and publication policies enforce the boundary.
+- Verification: targeted 6/73; assignment/academics/parent regression 24/446; full suite 211/2,090; PHPStan 0; TypeScript; scoped Vite Plus; Pint; production build 3,735 modules; migration/route checks; `/login` 200 and unauthenticated library redirects 302 on port 8010.
+- Result report: `docs/PHASE_03D3_LEARNING_HUB_RESULT.md`.
+- Next approved task: capture authenticated responsive browser evidence for the Learning Hub/reader at 1440, 768 and 390 CSS px, then obtain policy approval for independent editorial review, rights metadata and production media retention before expanding the library or starting Past Questions/Quiz Academy.
 
 Phase 01W checkpoint state: locally committed on `main`; not pushed because no remote/upstream exists; not deployed.
 

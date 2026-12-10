@@ -179,17 +179,18 @@ const formatDate = (value: string): string =>
                     </span>
                     <ArrowRight :size="19" aria-hidden="true" />
                 </Link>
-                <div
-                    class="ksd-launchpad__item ksd-launchpad__item--future"
-                    aria-label="Keystone Learning Hub is a future module"
+                <Link
+                    href="/student/learning-hub"
+                    class="ksd-launchpad__item ksd-launchpad__item--royal"
                 >
                     <Library :size="25" aria-hidden="true" />
                     <span>
-                        <small>FUTURE MODULE</small>
+                        <small>LEARNING HUB</small>
                         <strong>Keystone Learning Hub</strong>
-                        <em>Not yet available</em>
+                        <em>Read, save and continue</em>
                     </span>
-                </div>
+                    <ArrowRight :size="19" aria-hidden="true" />
+                </Link>
             </div>
         </section>
 

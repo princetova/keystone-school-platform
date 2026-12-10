@@ -11,6 +11,7 @@ use App\Http\Controllers\PublicSchoolLifeController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
 use App\Http\Controllers\Staff\WebsiteContentController;
+use App\Http\Controllers\Staff\LibraryController as StaffLibraryController;
 use App\Http\Controllers\Student\AssignmentController as StudentAssignmentController;
 use App\Http\Controllers\Student\ExaminationAttemptController;
 use App\Http\Controllers\Student\ExaminationWorkspaceController;
@@ -18,6 +19,8 @@ use App\Http\Controllers\Student\StudentAcademicWorkspaceController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
+use App\Http\Controllers\Student\LearningHubController;
+use App\Http\Controllers\Student\LibraryController as StudentLibraryController;
 use App\Http\Controllers\Teacher\AssignmentController as TeacherAssignmentController;
 use App\Http\Controllers\Teacher\ExaminationController;
 use App\Http\Controllers\Teacher\ExaminationImportController;
@@ -141,6 +144,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/{assignment}/materials/{material}/download', [StudentAssignmentController::class, 'downloadMaterial'])->name('materials.download');
         Route::post('/{assignment}/submit', [StudentAssignmentController::class, 'submit'])->name('submit');
     });
+    Route::get('/student/learning-hub', LearningHubController::class)->name('student.learning-hub');
+    Route::prefix('/student/library')->name('student.library.')->group(function () {
+        Route::get('/', [StudentLibraryController::class, 'index'])->name('index');
+        Route::get('/{book:slug}/cover', [StudentLibraryController::class, 'cover'])->name('cover');
+        Route::get('/{book:slug}', [StudentLibraryController::class, 'show'])->name('show');
+        Route::post('/{book:slug}/progress', [StudentLibraryController::class, 'progress'])->name('progress');
+        Route::post('/{book:slug}/bookmarks', [StudentLibraryController::class, 'bookmark'])->name('bookmarks');
+        Route::post('/{book:slug}/bookshelf', [StudentLibraryController::class, 'bookshelf'])->name('bookshelf');
+    });
     Route::get('/parent', ParentWorkspaceController::class)
         ->name('parent.portal');
     Route::get('/student/examinations', ExaminationWorkspaceController::class)->name('student.examinations.index');
@@ -214,6 +226,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/entries/{content}/media', [WebsiteContentController::class, 'storeMedia'])->name('media.store');
         Route::get('/media/{media}', [WebsiteContentController::class, 'showMedia'])->name('media.show');
         Route::delete('/entries/{content}/media/{media}', [WebsiteContentController::class, 'destroyMedia'])->name('media.destroy');
+    });
+    Route::prefix('/staff/library')->name('staff.library.')->middleware('can:manage-learning-library')->group(function () {
+        Route::get('/', [StaffLibraryController::class, 'index'])->name('index');
+        Route::get('/create', [StaffLibraryController::class, 'create'])->name('create');
+        Route::post('/', [StaffLibraryController::class, 'store'])->name('store');
+        Route::get('/{book}/edit', [StaffLibraryController::class, 'edit'])->name('edit');
+        Route::put('/{book}', [StaffLibraryController::class, 'update'])->name('update');
+        Route::post('/{book}/cover', [StaffLibraryController::class, 'cover'])->name('cover');
+        Route::post('/{book}/chapters', [StaffLibraryController::class, 'storeChapter'])->name('chapters.store');
+        Route::put('/{book}/chapters/{chapter}', [StaffLibraryController::class, 'updateChapter'])->name('chapters.update');
+        Route::delete('/{book}/chapters/{chapter}', [StaffLibraryController::class, 'destroyChapter'])->name('chapters.destroy');
+        Route::post('/{book}/submit-review', [StaffLibraryController::class, 'submitReview'])->name('submit-review');
+        Route::post('/{book}/publish', [StaffLibraryController::class, 'publish'])->name('publish');
+        Route::post('/{book}/archive', [StaffLibraryController::class, 'archive'])->name('archive');
+        Route::get('/{book}/preview', [StaffLibraryController::class, 'preview'])->name('preview');
     });
 });
 

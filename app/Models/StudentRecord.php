@@ -112,6 +112,24 @@ class StudentRecord extends Model
         return $this->hasMany(AssignmentSubmission::class);
     }
 
+    /** @return HasMany<LibraryReadingProgress, $this> */
+    public function libraryProgress(): HasMany
+    {
+        return $this->hasMany(LibraryReadingProgress::class);
+    }
+
+    /** @return HasMany<LibraryBookmark, $this> */
+    public function libraryBookmarks(): HasMany
+    {
+        return $this->hasMany(LibraryBookmark::class);
+    }
+
+    /** @return HasMany<LibraryBookshelf, $this> */
+    public function libraryBookshelf(): HasMany
+    {
+        return $this->hasMany(LibraryBookshelf::class);
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {

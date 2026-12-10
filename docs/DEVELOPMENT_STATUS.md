@@ -2,11 +2,24 @@
 
 Last verified: 2026-12-10
 
-Current phase: Phase 03D.2 Assignments and Student Submissions
+Current phase: Phase 03D.3 Keystone Learning Hub and Digital Library
 
-Phase status: Phase 03D.2 is implemented and verified in application commit `dd54c16db27799d5b0c708d5197a7f752e543b5a`; documentation checkpoint HEAD is `eac8dea` (docs-only), unpushed and undeployed
+Phase status: Phase 03D.3 is implemented and locally verified in commit `09513b3`; no remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/student` redirects to `/login`. The local preview was restarted from the verified project with Herd PHP 8.5 on 2026-12-10.
+
+## Phase 03D.3 Keystone Learning Hub and Digital Library — verified
+
+- Added the authenticated Student Learning Hub and a database-backed Digital Library with published catalogue search/filtering, pagination, chapter reader, progress, bookmarks, bookshelf, private cover delivery, keyboard controls, responsive layout and reduced-motion support.
+- Added a dedicated default-false staff capability, server-enforced draft → review → published → archived workflow, private cover uploads, chapter editing, preview and immutable publication events. Unpublished books remain inaccessible to students.
+- Migration `2026_12_10_000021_create_learning_library_tables.php` is applied locally as batch 16. Student library data is protected by resource policies and student-scoped unique constraints.
+- Verification passed: targeted 6 tests / 73 assertions; assignment/academics/parent regression 24 / 446; complete Laravel 211 / 2,090; PHPStan 0; TypeScript; scoped Vite Plus; Pint; production build with 3,735 modules; migration, route and HTTP smoke checks.
+- Authenticated visual browser captures for this new slice remain a review follow-up; prior responsive browser evidence and the automated feature/regression suite remain intact. The repository-wide Vite Plus obstruction is the unrelated untracked Phase 01L4 preview's invalid `</br>` tag.
+- Full details are in `docs/PHASE_03D3_LEARNING_HUB_RESULT.md`.
+
+### Phase 03D.3 outstanding boundary
+
+Independent editorial approval, copyright/rights records, malware scanning, production object storage/retention/backups, large-publication streaming and offline synchronization remain deferred pending explicit policy approval. Past Questions and Quiz Academy are placeholders only.
 
 ## Phase 03D.2 Assignments and Student Submissions — verified and locally committed
 
