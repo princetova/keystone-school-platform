@@ -1,12 +1,21 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-12-10
+Last verified: 2026-12-11
 
-Current phase: Phase 03E.1 Unified Staff Portal
+Current phase: Phase 03F.1 Unified Administrative Portal
 
-Phase status: Phase 03E.1 is implemented and locally verified through application commit `5ea65a1`; documentation checkpoint: `1fa21b5`. No remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03F.1 is implemented locally and verified through the application checks recorded below. The application and documentation commits are pending this checkpoint; no remote is configured and nothing is pushed or deployed.
 
-Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/staff` redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-10.
+Current review URL: `http://127.0.0.1:8010/admin`; `/login` returns HTTP 200 and unauthenticated `/admin` redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
+
+## Phase 03F.1 Unified Administrative Portal — implemented and verified locally
+
+- Added the protected `/admin` administrative workspace behind the explicit default-false `can_access_administrative_portal` capability. Existing narrow staff capabilities continue to authorize each linked management route; public registration cannot grant administrative access.
+- Reused existing student, guardian, staff, academic, attendance, examination, website, library and practice-question systems. The overview contains only database-backed counts and bounded unavailable states for finance/fees, advanced reports, role provisioning and examination monitoring.
+- Added migration `2026_12_11_000024_add_administrative_portal_capability_to_users_table.php`, applied locally as batch 19. No authentication architecture, homepage, portal workflow or dependency was replaced.
+- Verification passed: focused admin/staff tests 6 / 100; complete Laravel suite 223 / 2,319; PHPStan 0; TypeScript; scoped Vite Plus; Pint; production build with 3,756 modules; migration and route checks; `/login` 200 and unauthenticated `/admin` 302 to `/login`.
+- Isolated authenticated browser QA was attempted with temporary SQLite fixtures and a temporary server/browser, but the harness stalled during login before screenshots/assertions. All temporary fixtures and processes were cleaned; authenticated responsive QA remains explicitly outstanding.
+- Full details: `docs/PHASE_03F1_UNIFIED_ADMIN_PORTAL_RESULT.md`.
 
 ## Phase 03E.1 Unified Staff Portal — verified
 
