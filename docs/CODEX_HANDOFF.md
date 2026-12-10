@@ -12,9 +12,11 @@ Local URL: `http://keystone-school-platform.test`
 
 Current working local URL: `http://127.0.0.1:8010/`. `/login` returns HTTP 200 and unauthenticated portal requests redirect to `/login`. The preview is served from the Laravel application with Herd PHP 8.5.
 
-Repository HEAD inspected for Phase 03D.2: `dd54c16db27799d5b0c708d5197a7f752e543b5a`.
+Repository HEAD inspected for the Phase 03D.2 application: `dd54c16db27799d5b0c708d5197a7f752e543b5a`.
 
 Latest verified implementation commit: `dd54c16db27799d5b0c708d5197a7f752e543b5a` (`feat(assignments): connect teacher and student workflow`).
+
+Current repository HEAD: `eac8dea` (`docs: record phase 03d2 assignment verification`), a documentation-only checkpoint. It does not replace or imply new application-level verification beyond `dd54c16`.
 
 Phase 01W checkpoint state: locally committed on `main`; not pushed because no remote/upstream exists; not deployed.
 
