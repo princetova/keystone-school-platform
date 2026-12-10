@@ -14,9 +14,9 @@ Current working local URL: `http://127.0.0.1:8010/`. `/login` returns HTTP 200 a
 
 Repository HEAD inspected before Phase 03D.3: `8e1062e` (`docs: clarify phase 03d2 checkpoint state`).
 
-Latest verified implementation commit: `c5bb04a` (`feat(learning-hub): add digital library vertical slice`).
+Latest verified implementation commit: `5a0169a` (`feat(learning-hub): add digital library vertical slice`).
 
-Current repository HEAD: `c5bb04a` (`feat(learning-hub): add digital library vertical slice`). It contains the Learning Hub/Digital Library implementation and its documentation; no remote push or deployment was performed.
+The current repository HEAD is a subsequent documentation checkpoint on `main`; it records this verified application commit and contains no additional application changes. No remote push or deployment was performed.
 
 ## Phase 03D.3 Learning Hub and Digital Library — verified
 
