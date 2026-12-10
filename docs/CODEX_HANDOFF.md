@@ -16,6 +16,8 @@ Repository HEAD inspected before Phase 03D.4: `592f824` (`docs: record phase 03d
 
 Phase 03D.4 application implementation commit: `377164d` (`feat(practice): add past questions practice centre`). The current documentation checkpoint is a subsequent commit and records the PHP 8.4.1+ verification gap; do not treat the milestone as fully verified until that runtime completes the full suite, PHPStan, Pint and production build.
 
+Phase 03D.4 documentation checkpoint: `21802a8` (`docs(practice): record phase 03d4 checkpoint`).
+
 Latest verified implementation commit: `5a0169a` (`feat(learning-hub): add digital library vertical slice`).
 
 The current repository HEAD is a subsequent documentation checkpoint on `main`; it records this verified application commit and contains no additional application changes. No remote push or deployment was performed.

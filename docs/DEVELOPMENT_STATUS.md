@@ -4,7 +4,7 @@ Last verified: 2026-12-10
 
 Current phase: Phase 03D.4 Past Questions and Practice Centre
 
-Phase status: Phase 03D.4 is implemented locally; focused feature coverage and TypeScript passed, while the full PHP pipeline awaits the project's PHP 8.4.1+ runtime. No remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03D.4 is implemented locally in application commit `377164d`; focused feature coverage and TypeScript passed, while the full PHP pipeline awaits the project's PHP 8.4.1+ runtime. Documentation checkpoint: `21802a8`. No remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/student` redirects to `/login`. The local preview was restarted from the verified project with Herd PHP 8.5 on 2026-12-10.
 
