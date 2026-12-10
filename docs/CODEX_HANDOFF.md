@@ -12,7 +12,9 @@ Local URL: `http://keystone-school-platform.test`
 
 Current working local URL: `http://127.0.0.1:8010/`. `/login` returns HTTP 200 and unauthenticated portal requests redirect to `/login`. The preview is served from the Laravel application with Herd PHP 8.5.
 
-Repository HEAD inspected before Phase 03D.3: `8e1062e` (`docs: clarify phase 03d2 checkpoint state`).
+Repository HEAD inspected before Phase 03D.4: `592f824` (`docs: record phase 03d3 verification`).
+
+Phase 03D.4 application implementation commit: `377164d` (`feat(practice): add past questions practice centre`). The current documentation checkpoint is a subsequent commit and records the PHP 8.4.1+ verification gap; do not treat the milestone as fully verified until that runtime completes the full suite, PHPStan, Pint and production build.
 
 Latest verified implementation commit: `5a0169a` (`feat(learning-hub): add digital library vertical slice`).
 

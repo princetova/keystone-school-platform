@@ -2,11 +2,20 @@
 
 Last verified: 2026-12-10
 
-Current phase: Phase 03D.3 Keystone Learning Hub and Digital Library
+Current phase: Phase 03D.4 Past Questions and Practice Centre
 
-Phase status: Phase 03D.3 is implemented and locally verified in application commit `5a0169a`; no remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03D.4 is implemented locally; focused feature coverage and TypeScript passed, while the full PHP pipeline awaits the project's PHP 8.4.1+ runtime. No remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/student` redirects to `/login`. The local preview was restarted from the verified project with Herd PHP 8.5 on 2026-12-10.
+
+## Phase 03D.4 Past Questions and Practice Centre — implementation checkpoint
+
+- Added `/student/practice-centre` and its untimed, server-scored objective session workflow, plus protected staff question authoring/review/preview/publish/archive routes under `/staff/practice-questions`.
+- Added separate versioned question, option, attempt and immutable audit tables in migration `2026_12_10_000022_create_practice_centre_tables.php`; official CBT examination content remains isolated.
+- Students are restricted to published questions matching their current verified grade and subject offerings. Correct answers and explanations are exposed only after server-confirmed submission; duplicate submission is idempotent.
+- Added default-false author and publisher capabilities and sharp-edged responsive Student Learning Hub/staff interfaces using the existing Keystone crest, Lora/DM Sans and selective glass treatment.
+- Focused verification passed at 3 tests / 75 assertions and `npm run types:check`. PHP syntax passed for 17 new/changed PHP files. The current shell has PHP 8.2.12, while Composer requires PHP >= 8.4.1, so full Laravel/PHPStan/Pint and build regeneration are pending the verified Herd runtime.
+- Full details: `docs/PHASE_03D4_PRACTICE_CENTRE_RESULT.md`.
 
 ## Phase 03D.3 Keystone Learning Hub and Digital Library — verified
 
