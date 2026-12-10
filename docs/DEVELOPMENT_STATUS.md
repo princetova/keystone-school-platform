@@ -1,10 +1,27 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-12-09
+Last verified: 2026-12-10
 
-Current phase: Phase 01W checkpoint and portal implementation audit
+Current phase: Phase 03C Parent/Guardian Portal
 
-Phase status: Phase 01W is locally committed at `bf6a9c419864cd60f3071b4001c9e906c47ce55b`; the portal audit is complete; push is blocked because no Git remote or upstream is configured; nothing was deployed
+Phase status: Phase 03C is implemented and verified in the local working tree on `main`; it is intentionally uncommitted, unpushed and undeployed
+
+Current review URL: `http://127.0.0.1:8010/` (HTTP 200 on 2026-12-10); `/login` is operational and `/parent` is authentication-protected. The configured Herd hostname was not accepting connections during the final handoff check.
+
+## Phase 03C Parent/Guardian Portal — verified local working tree
+
+- Added staff-authorized, one-time, expiring guardian activation on the existing Fortify identity system. Public parent self-registration remains prohibited.
+- Added a default-false guardian-provisioning capability, transactional credential consumption, rate limiting, immutable security events, multiple-child linking and audited immediate relationship revocation.
+- Added `/parent` with authenticated child switching, active-link authorization, current enrollment/subjects and published announcements/events. Attendance, released results and notifications remain truthful unavailable states.
+- Added responsive activation, guardian administration and parent dashboard interfaces using the official crest, approved type and restrained Keystone palette/glass treatment.
+- Migration `2026_12_09_000019` was reviewed, applied locally and exercised from a fresh database.
+- Verification passed: focused 7 tests / 186 assertions; full 193 / 1,826; PHPStan zero errors; TypeScript; production build; scoped Pint/Vite+; authenticated browser QA at 1440, 768 and 390 CSS px with no overflow or console errors.
+- Screenshots and machine-readable browser evidence are under `docs/screenshots/phase03c/`. Full detail is in `docs/PHASE_03C_PARENT_PORTAL_RESULT.md`.
+- No homepage, CBT, unrelated portal, package dependency or remote/deployment change was made.
+
+### Phase 03C outstanding boundary
+
+Attendance, results release, private notifications, messaging, fees/payments, documents and a private academic calendar remain unimplemented pending approved data/release policies. Existing-account multi-role guardian linking and production mail/database verification also remain separate approval items.
 
 ## Phase 01W Public Website Laravel Integration — verified and locally committed
 
@@ -17,16 +34,16 @@ Phase status: Phase 01W is locally committed at `bf6a9c419864cd60f3071b4001c9e90
 
 ### Phase 01W verification
 
-| Check | Result |
-| --- | --- |
-| Public website suite | Passed after checkpoint formatting: 39 tests / 381 assertions. |
-| Complete Laravel suite | Passed: 186 tests / 1,640 assertions. |
-| Static/frontend | PHPStan level 7: 0 errors; TypeScript passed; 27 scoped frontend files formatted and 19 analyzable files passed with no warnings/errors; targeted Pint passed. |
-| Production build | Passed under Herd PHP 8.5.13: 3,694 modules transformed in 29.22 seconds; optional `fontaine` notice only. |
-| Browser QA | Seven pages passed at 1440/768/true 390 CSS px; no horizontal overflow, browser errors or broken above-fold images; mobile Escape/focus return and reduced motion passed. |
-| HTTP | Ten public/auth endpoints returned HTTP 200 at `http://127.0.0.1:8010/`. |
-| Assets/scope | 169 integrated images decoded successfully; staged secret and whitespace scans passed; packages, ZIPs, screenshots and unrelated files were excluded. |
-| Git | Application checkpoint `bf6a9c419864cd60f3071b4001c9e906c47ce55b` on `main`; no remote/upstream exists, so push was not possible; no deployment. |
+| Check                  | Result                                                                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public website suite   | Passed after checkpoint formatting: 39 tests / 381 assertions.                                                                                                            |
+| Complete Laravel suite | Passed: 186 tests / 1,640 assertions.                                                                                                                                     |
+| Static/frontend        | PHPStan level 7: 0 errors; TypeScript passed; 27 scoped frontend files formatted and 19 analyzable files passed with no warnings/errors; targeted Pint passed.            |
+| Production build       | Passed under Herd PHP 8.5.13: 3,694 modules transformed in 29.22 seconds; optional `fontaine` notice only.                                                                |
+| Browser QA             | Seven pages passed at 1440/768/true 390 CSS px; no horizontal overflow, browser errors or broken above-fold images; mobile Escape/focus return and reduced motion passed. |
+| HTTP                   | Ten public/auth endpoints returned HTTP 200 at `http://127.0.0.1:8010/`.                                                                                                  |
+| Assets/scope           | 169 integrated images decoded successfully; staged secret and whitespace scans passed; packages, ZIPs, screenshots and unrelated files were excluded.                     |
+| Git                    | Application checkpoint `bf6a9c419864cd60f3071b4001c9e906c47ce55b` on `main`; no remote/upstream exists, so push was not possible; no deployment.                          |
 
 Current local application URL: `http://keystone-school-platform.test/` (HTTP 200 on 2026-12-09). The former temporary port-8010 preview is not running.
 
@@ -36,14 +53,14 @@ Full changed-file, database, verification and missing-media details are in `docs
 
 This classification is based on the actual routes, controllers, models, policies, migrations, Vue pages and feature tests at the Phase 01W checkpoint. “Complete” means complete only for the explicitly approved slice, not for the eventual full portal.
 
-| Area | State | Implemented now | Main outstanding work |
-| --- | --- | --- | --- |
-| Student Portal | Partially implemented | Staff-issued activation, permanent registration identity, registration-number login, owner-scoped dashboard identity, current enrollment context, and the protected online examination workspace/attempt/receipt flow. | Subjects, timetable, lesson notes, assignments, progress, released results, learning hub, messages and broader profile workflows are not implemented. |
-| Parent Portal | Not started as a user-facing portal | Verified guardian records, revocable guardian-to-student links, owner/relationship policies and isolation tests exist as a backend foundation. | No guardian activation/onboarding, routes, controller, Vue workspace, navigation or parent-facing child view exists. Public parent registration remains prohibited. |
-| Teacher Portal | Partially implemented | Staff-authorized activation, active teaching assignments, current-session offering/roster workspace, smart-attendance client, and examination authoring/DOCX import. | Timetable, lesson notes, assignments, messaging, marking/results, teacher lifecycle administration and approved class subdivisions remain outstanding. |
-| Administrative Portal | Partially implemented as protected staff tools | Capability-protected screens exist for student activation, academic catalogue/enrollment, teacher provisioning/assignments, attendance, examination approval/scheduling and website publishing. | There is no unified administrative dashboard or final permission administration model; admissions review, delegation/revocation, finance and broader school operations are not implemented. |
-| Applicant Portal | Complete for the approved preliminary-interest slice | Applicant-only public registration, email verification, protected account, database-backed draft/save/submit, immutable submitted enquiry and owner isolation are working. | Formal applications, documents, requirements, staff review/decisions, payment, notifications and retention/privacy workflows remain outside the approved slice. |
-| CBT examination system | Partially implemented online vertical slice | Assignment-scoped teacher authoring, safe template-driven DOCX import, immutable approval snapshots, scheduling/eligibility, objective/typed-theory/handwriting saves, stale-save protection, submission and receipts. | Marking/scoring, annotations, results publication, approved offline synchronization, monitoring/proctoring, question-bank integration, accommodations and cancellation/rescheduling remain outstanding. |
+| Area                   | State                                                | Implemented now                                                                                                                                                                                                        | Main outstanding work                                                                                                                                                                                   |
+| ---------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Student Portal         | Partially implemented                                | Staff-issued activation, permanent registration identity, registration-number login, owner-scoped dashboard identity, current enrollment context, and the protected online examination workspace/attempt/receipt flow. | Subjects, timetable, lesson notes, assignments, progress, released results, learning hub, messages and broader profile workflows are not implemented.                                                   |
+| Parent Portal          | Not started as a user-facing portal                  | Verified guardian records, revocable guardian-to-student links, owner/relationship policies and isolation tests exist as a backend foundation.                                                                         | No guardian activation/onboarding, routes, controller, Vue workspace, navigation or parent-facing child view exists. Public parent registration remains prohibited.                                     |
+| Teacher Portal         | Partially implemented                                | Staff-authorized activation, active teaching assignments, current-session offering/roster workspace, smart-attendance client, and examination authoring/DOCX import.                                                   | Timetable, lesson notes, assignments, messaging, marking/results, teacher lifecycle administration and approved class subdivisions remain outstanding.                                                  |
+| Administrative Portal  | Partially implemented as protected staff tools       | Capability-protected screens exist for student activation, academic catalogue/enrollment, teacher provisioning/assignments, attendance, examination approval/scheduling and website publishing.                        | There is no unified administrative dashboard or final permission administration model; admissions review, delegation/revocation, finance and broader school operations are not implemented.             |
+| Applicant Portal       | Complete for the approved preliminary-interest slice | Applicant-only public registration, email verification, protected account, database-backed draft/save/submit, immutable submitted enquiry and owner isolation are working.                                             | Formal applications, documents, requirements, staff review/decisions, payment, notifications and retention/privacy workflows remain outside the approved slice.                                         |
+| CBT examination system | Partially implemented online vertical slice          | Assignment-scoped teacher authoring, safe template-driven DOCX import, immutable approval snapshots, scheduling/eligibility, objective/typed-theory/handwriting saves, stale-save protection, submission and receipts. | Marking/scoring, annotations, results publication, approved offline synchronization, monitoring/proctoring, question-bank integration, accommodations and cancellation/rescheduling remain outstanding. |
 
 ### Recommended next milestone
 

@@ -7,6 +7,9 @@ return [
     'teacher_activation' => [
         'ttl_minutes' => max(15, (int) env('TEACHER_ACTIVATION_TTL_MINUTES', 1440)),
     ],
+    'guardian_activation' => [
+        'ttl_minutes' => max(15, (int) env('GUARDIAN_ACTIVATION_TTL_MINUTES', 1440)),
+    ],
     'attendance' => [
         'timezone' => 'Africa/Lagos',
         'enforcement_approved' => (bool) env('ATTENDANCE_ENFORCEMENT_APPROVED', false),

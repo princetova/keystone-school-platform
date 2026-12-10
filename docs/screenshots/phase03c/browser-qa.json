@@ -1,0 +1,69 @@
+{
+  "results": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "overflow": false,
+      "crestReady": true,
+      "title": "Parent portal | Keystone British Schools - Keystone School Platform",
+      "guardian": "Chinwe Okafor",
+      "student": "Amara Okafor",
+      "mobileMenuVisible": false,
+      "screenshot": "C:\\Users\\HP\\Herd\\keystone-school-platform\\docs\\screenshots\\phase03c\\parent-dashboard-desktop.png"
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 900,
+      "mobile": true,
+      "viewport": [
+        768,
+        900
+      ],
+      "scrollWidth": 768,
+      "overflow": false,
+      "crestReady": true,
+      "title": "Parent portal | Keystone British Schools - Keystone School Platform",
+      "guardian": "Chinwe Okafor",
+      "student": "Amara Okafor",
+      "mobileMenuVisible": true,
+      "menu": {
+        "open": true,
+        "expanded": "true",
+        "closedAfterEscape": true
+      },
+      "screenshot": "C:\\Users\\HP\\Herd\\keystone-school-platform\\docs\\screenshots\\phase03c\\parent-dashboard-tablet.png"
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "overflow": false,
+      "crestReady": true,
+      "title": "Parent portal | Keystone British Schools - Keystone School Platform",
+      "guardian": "Chinwe Okafor",
+      "student": "Amara Okafor",
+      "mobileMenuVisible": true,
+      "menu": {
+        "open": true,
+        "expanded": "true",
+        "closedAfterEscape": true
+      },
+      "screenshot": "C:\\Users\\HP\\Herd\\keystone-school-platform\\docs\\screenshots\\phase03c\\parent-dashboard-mobile.png"
+    }
+  ],
+  "consoleErrors": []
+}

@@ -14,9 +14,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int|null $user_id
  * @property string $first_name
  * @property string $last_name
+ * @property string|null $email
  * @property string $registered_phone
  * @property CarbonInterface $verified_at
  * @property int|null $verified_by_user_id
+ * @property CarbonInterface|null $activated_at
  */
 class GuardianRecord extends Model
 {
@@ -24,9 +26,11 @@ class GuardianRecord extends Model
         'user_id',
         'first_name',
         'last_name',
+        'email',
         'registered_phone',
         'verified_at',
         'verified_by_user_id',
+        'activated_at',
     ];
 
     /** @return BelongsTo<User, $this> */
@@ -47,9 +51,24 @@ class GuardianRecord extends Model
         return $this->hasMany(GuardianStudentLink::class);
     }
 
+    /** @return HasMany<GuardianActivationCredential, $this> */
+    public function activationCredentials(): HasMany
+    {
+        return $this->hasMany(GuardianActivationCredential::class);
+    }
+
+    /** @return HasMany<GuardianSecurityEvent, $this> */
+    public function securityEvents(): HasMany
+    {
+        return $this->hasMany(GuardianSecurityEvent::class);
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['verified_at' => 'immutable_datetime'];
+        return [
+            'verified_at' => 'immutable_datetime',
+            'activated_at' => 'immutable_datetime',
+        ];
     }
 }

@@ -3,6 +3,9 @@
 use App\Http\Controllers\Academics\AcademicManagementController;
 use App\Http\Controllers\Admissions\AdmissionsInterestController;
 use App\Http\Controllers\Admissions\ApplicantAccountController;
+use App\Http\Controllers\Guardian\GuardianActivationController;
+use App\Http\Controllers\Guardian\GuardianAdministrationController;
+use App\Http\Controllers\Guardian\ParentWorkspaceController;
 use App\Http\Controllers\PublicNewsEventsController;
 use App\Http\Controllers\PublicSchoolLifeController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
@@ -54,6 +57,10 @@ Route::middleware('guest')->group(function () {
         ->name('teacher.activation.show');
     Route::post('/teacher/activate/{token}', [TeacherActivationController::class, 'activate'])
         ->name('teacher.activation.activate');
+    Route::get('/parent/activate/{token}', [GuardianActivationController::class, 'show'])
+        ->name('parent.activation.show');
+    Route::post('/parent/activate/{token}', [GuardianActivationController::class, 'activate'])
+        ->name('parent.activation.activate');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -72,6 +79,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('staff.student-activations.index');
     Route::post('/staff/student-activations', [StudentActivationAdministrationController::class, 'store'])
         ->name('staff.student-activations.store');
+
+    Route::prefix('/staff/guardians')
+        ->name('staff.guardians.')
+        ->middleware('can:provision-guardian-accounts')
+        ->group(function () {
+            Route::get('/', [GuardianAdministrationController::class, 'index'])->name('index');
+            Route::post('/', [GuardianAdministrationController::class, 'store'])->name('store');
+            Route::delete('/links/{guardianStudentLink}', [GuardianAdministrationController::class, 'revokeLink'])
+                ->name('links.revoke');
+        });
 
     Route::get('/staff/teachers', [TeacherAdministrationController::class, 'index'])
         ->middleware('can:access-teacher-administration')
@@ -107,6 +124,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/student', StudentWorkspaceController::class)
         ->name('student.portal');
+    Route::get('/parent', ParentWorkspaceController::class)
+        ->name('parent.portal');
     Route::get('/student/examinations', ExaminationWorkspaceController::class)->name('student.examinations.index');
     Route::post('/student/examinations/{schedule}/start', [ExaminationAttemptController::class, 'start'])->name('student.examinations.start');
     Route::get('/student/examinations/attempts/{attempt}', [ExaminationAttemptController::class, 'show'])->name('student.examinations.attempts.show');

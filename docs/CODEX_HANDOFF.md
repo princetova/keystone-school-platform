@@ -1,6 +1,6 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-12-09
+Handoff prepared: 2026-12-10
 
 Current branch: `main`
 
@@ -10,13 +10,31 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Current working local URL: `http://keystone-school-platform.test/` (HTTP 200 on 2026-12-09). The former temporary `http://127.0.0.1:8010/` preview is not running.
+Current working local URL: `http://127.0.0.1:8010/` (HTTP 200 on 2026-12-10). `/login` returns HTTP 200 and unauthenticated `/parent` redirects to `/login`. The canonical Herd hostname was configured but not accepting connections at handoff time.
 
 Repository HEAD inspected at Phase 01W assignment start: `897229342c47353be5fed45c0d4e3bac7178e881`.
 
 Latest verified implementation commit: `bf6a9c419864cd60f3071b4001c9e906c47ce55b` (`Checkpoint Phase 01W public website integration`).
 
 Phase 01W checkpoint state: locally committed on `main`; not pushed because no remote/upstream exists; not deployed.
+
+Phase 03C working-tree state: implemented and verified on `main` at repository HEAD `f01b81891283ba68a707df02264b2ae3f7b15a09`; intentionally not committed, pushed, merged or deployed.
+
+## Phase 03C Parent/Guardian Portal — verified local working tree
+
+- Authorized verified staff can issue/reissue a hashed, one-time, expiring guardian invitation, link an active guardian to another verified child and revoke a relationship with an audited reason.
+- Guardian activation matches school-authorized identity plus an active child link, rate-limits attempts, consumes the credential transactionally, verifies the Fortify email state and grants no management capability.
+- Fortify password and passkey responses route activated guardians to `/parent`; existing applicant, student and teacher routing remains intact.
+- The parent workspace enforces `GuardianRecordPolicy` and `StudentRecordPolicy::viewAsGuardian`, supports multiple-child switching and returns HTTP 403 for unlinked child IDs or accounts without active links.
+- Real current enrollment, active subjects, public news and public events are connected. Attendance, released results and notifications remain explicit unavailable states rather than fabricated records.
+- Migration `2026_12_09_000019` adds the default-false provisioning capability, guardian email/activation state, hashed activation credentials and immutable security events; it was reviewed and applied locally.
+- Verification passed: focused parent 7 tests / 186 assertions; complete Laravel 193 / 1,826; PHPStan 0; TypeScript; scoped Pint/Vite+; production build (3,703 modules); authenticated 1440/768/390 browser QA with no overflow or console errors and working Escape/focus return.
+- Review captures and `browser-qa.json` are in `docs/screenshots/phase03c/`. Full implementation, database, security and outstanding details are in `docs/PHASE_03C_PARENT_PORTAL_RESULT.md`.
+- No homepage, CBT, unrelated portal, dependency, push, merge or deployment change occurred.
+
+### Phase 03C next boundary
+
+Do not add attendance, released results, portal notifications, messaging, payments, documents or private calendar records until their schemas, publication/correction rules and authorization are approved. Existing-account multi-role guardian linking, deployment mail transport and production-database behavior also require separate approval.
 
 ## Phase 01W Public Website Laravel Integration — verified and locally committed
 
@@ -45,14 +63,14 @@ Full file lists, corrected verification failures, missing media and review bound
 
 ## Portal implementation audit — 2026-12-09
 
-| Area | Audit classification | Verified implementation boundary |
-| --- | --- | --- |
-| Student Portal | Partial | Activation/identity, registration-number login, owner-scoped dashboard identity/current enrollment and online CBT workspace/attempt/receipt exist. The wider academic and learning modules do not. |
-| Parent Portal | Not started as a portal | Guardian records, revocable student links and default-deny policies/tests exist, but there are no onboarding/activation routes, controllers, Vue pages or parent workspace. |
-| Teacher Portal | Partial | Activation, assignments/rosters, smart attendance and examination authoring/import exist. Timetable, lesson notes, assignments, messaging and marking/results do not. |
-| Administrative Portal | Partial/distributed | Capability-protected staff screens cover student activation, academics/enrollment, teachers/assignments, attendance, exam approval/scheduling and website publishing. There is no unified admin portal or supported permission-administration workflow. |
-| Applicant Portal | Complete for approved limited slice | Applicant registration, email verification, protected account, preliminary-interest draft/submission, immutability and isolation work. It is not a formal admissions application. |
-| CBT | Partial online vertical slice | Authoring/import, approval snapshot, scheduling/eligibility, online answer persistence and server-confirmed submission/receipt work. Marking/results, approved offline sync, monitoring and question-bank integration do not. |
+| Area                  | Audit classification                | Verified implementation boundary                                                                                                                                                                                                                        |
+| --------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Student Portal        | Partial                             | Activation/identity, registration-number login, owner-scoped dashboard identity/current enrollment and online CBT workspace/attempt/receipt exist. The wider academic and learning modules do not.                                                      |
+| Parent Portal         | Not started as a portal             | Guardian records, revocable student links and default-deny policies/tests exist, but there are no onboarding/activation routes, controllers, Vue pages or parent workspace.                                                                             |
+| Teacher Portal        | Partial                             | Activation, assignments/rosters, smart attendance and examination authoring/import exist. Timetable, lesson notes, assignments, messaging and marking/results do not.                                                                                   |
+| Administrative Portal | Partial/distributed                 | Capability-protected staff screens cover student activation, academics/enrollment, teachers/assignments, attendance, exam approval/scheduling and website publishing. There is no unified admin portal or supported permission-administration workflow. |
+| Applicant Portal      | Complete for approved limited slice | Applicant registration, email verification, protected account, preliminary-interest draft/submission, immutability and isolation work. It is not a formal admissions application.                                                                       |
+| CBT                   | Partial online vertical slice       | Authoring/import, approval snapshot, scheduling/eligibility, online answer persistence and server-confirmed submission/receipt work. Marking/results, approved offline sync, monitoring and question-bank integration do not.                           |
 
 ### Recommended next implementation milestone
 

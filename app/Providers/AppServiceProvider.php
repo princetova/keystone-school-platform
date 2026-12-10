@@ -75,6 +75,10 @@ class AppServiceProvider extends ServiceProvider
             'manage-website-content',
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_website_content,
         );
+        Gate::define(
+            'provision-guardian-accounts',
+            fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_provision_guardian_accounts,
+        );
         $this->configureDefaults();
     }
 
