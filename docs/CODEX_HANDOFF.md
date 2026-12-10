@@ -6,7 +6,7 @@ Current branch: `main`
 
 Phase 03D.5 Quiz Academy application checkpoints: `b5af3ea` (`feat(quiz): add quiz academy`) and `25c06bf` (`fix(quiz): finalize expired sessions on resume`). The implementation is verified locally with Herd PHP 8.5; no remote is configured and no push or deployment is authorized.
 
-Phase 03D.5 documentation checkpoint: pending.
+Phase 03D.5 documentation checkpoint: `c01dff3` (`docs(quiz): update verified checkpoint`).
 
 Git remote/upstream: none configured. `git remote -v` is empty and `main` has no upstream, so the authorized push could not be performed without inventing an unapproved destination.
 

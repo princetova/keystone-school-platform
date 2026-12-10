@@ -4,7 +4,7 @@ Last verified: 2026-12-10
 
 Current phase: Phase 03D.5 Quiz Academy
 
-Phase status: Phase 03D.5 is implemented and locally verified through application commit `25c06bf`; documentation checkpoint: pending. No remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03D.5 is implemented and locally verified through application commit `25c06bf`; documentation checkpoint: `c01dff3`. No remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/student` redirects to `/login`. The local preview was restarted from the verified project with Herd PHP 8.5 on 2026-12-10.
 
