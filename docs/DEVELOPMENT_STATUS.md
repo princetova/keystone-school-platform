@@ -2,11 +2,19 @@
 
 Last verified: 2026-12-10
 
-Current phase: Phase 03D.4 Past Questions and Practice Centre
+Current phase: Phase 03D.5 Quiz Academy
 
-Phase status: Phase 03D.4 is implemented locally in application commit `377164d`; focused feature coverage and TypeScript passed, while the full PHP pipeline awaits the project's PHP 8.4.1+ runtime. Documentation checkpoint: `21802a8`. No remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03D.5 is implemented and locally verified in application commit `b5af3ea`; no remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/student` redirects to `/login`. The local preview was restarted from the verified project with Herd PHP 8.5 on 2026-12-10.
+
+## Phase 03D.5 Quiz Academy — verified
+
+- Added `/student/quiz-academy` with Quick Practice, Topic Challenge and server-timed Challenge modes using the existing published Practice Centre question versions.
+- Added quiz dashboard, authorized subject/topic selection, instructions, question navigation, review marks, accessible countdown, final results, private history and real recorded progress summaries. Future quiz modes remain explicit planned states.
+- Migration `2026_12_10_000023_add_quiz_academy_fields_to_practice_attempts.php` is applied locally as batch 18. It adds attempt mode, deadline/expiration fields and review marks without creating a duplicate question bank.
+- Verification passed: Quiz Academy 3 tests / 54 assertions; Practice Centre + Quiz Academy 6 / 129; complete Laravel 217 / 2,219; PHPStan 0; Pint; TypeScript; scoped Vite Plus; production build with 3,750 modules; migration status; responsive browser QA at 1440/768/390 with no horizontal overflow.
+- Full details: `docs/PHASE_03D5_QUIZ_ACADEMY_RESULT.md`; browser evidence: `docs/screenshots/phase03d5/browser-qa.json`.
 
 ## Phase 03D.4 Past Questions and Practice Centre — implementation checkpoint
 

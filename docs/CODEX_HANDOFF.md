@@ -4,6 +4,8 @@ Handoff prepared: 2026-12-10
 
 Current branch: `main`
 
+Phase 03D.5 Quiz Academy application commit: `b5af3ea` (`feat(quiz): add quiz academy`). The implementation is verified locally with Herd PHP 8.5; no remote is configured and no push or deployment is authorized.
+
 Git remote/upstream: none configured. `git remote -v` is empty and `main` has no upstream, so the authorized push could not be performed without inventing an unapproved destination.
 
 Repository: `C:\Users\HP\Herd\keystone-school-platform`
