@@ -12,6 +12,7 @@ use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
 use App\Http\Controllers\Staff\WebsiteContentController;
 use App\Http\Controllers\Staff\LibraryController as StaffLibraryController;
+use App\Http\Controllers\Staff\PracticeQuestionController;
 use App\Http\Controllers\Student\AssignmentController as StudentAssignmentController;
 use App\Http\Controllers\Student\ExaminationAttemptController;
 use App\Http\Controllers\Student\ExaminationWorkspaceController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
 use App\Http\Controllers\Student\LearningHubController;
 use App\Http\Controllers\Student\LibraryController as StudentLibraryController;
+use App\Http\Controllers\Student\PracticeCentreController;
 use App\Http\Controllers\Teacher\AssignmentController as TeacherAssignmentController;
 use App\Http\Controllers\Teacher\ExaminationController;
 use App\Http\Controllers\Teacher\ExaminationImportController;
@@ -153,6 +155,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/{book:slug}/bookmarks', [StudentLibraryController::class, 'bookmark'])->name('bookmarks');
         Route::post('/{book:slug}/bookshelf', [StudentLibraryController::class, 'bookshelf'])->name('bookshelf');
     });
+    Route::prefix('/student/practice-centre')->name('student.practice.')->group(function () {
+        Route::get('/', [PracticeCentreController::class, 'index'])->name('index');
+        Route::post('/sessions', [PracticeCentreController::class, 'start'])->name('sessions.start');
+        Route::get('/sessions/{attempt}', [PracticeCentreController::class, 'show'])->name('sessions.show');
+        Route::post('/sessions/{attempt}/questions/{attemptQuestion}/answer', [PracticeCentreController::class, 'answer'])->name('sessions.answer');
+        Route::post('/sessions/{attempt}/submit', [PracticeCentreController::class, 'submit'])->name('sessions.submit');
+    });
     Route::get('/parent', ParentWorkspaceController::class)
         ->name('parent.portal');
     Route::get('/student/examinations', ExaminationWorkspaceController::class)->name('student.examinations.index');
@@ -241,6 +250,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/{book}/publish', [StaffLibraryController::class, 'publish'])->name('publish');
         Route::post('/{book}/archive', [StaffLibraryController::class, 'archive'])->name('archive');
         Route::get('/{book}/preview', [StaffLibraryController::class, 'preview'])->name('preview');
+    });
+    Route::prefix('/staff/practice-questions')->name('staff.practice.')->middleware('can:access-practice-questions')->group(function () {
+        Route::get('/', [PracticeQuestionController::class, 'index'])->name('index');
+        Route::get('/create', [PracticeQuestionController::class, 'create'])->name('create');
+        Route::post('/', [PracticeQuestionController::class, 'store'])->name('store');
+        Route::get('/{question}/edit', [PracticeQuestionController::class, 'edit'])->name('edit');
+        Route::put('/{question}', [PracticeQuestionController::class, 'update'])->name('update');
+        Route::post('/{question}/submit-review', [PracticeQuestionController::class, 'submitReview'])->name('submit-review');
+        Route::get('/{question}/preview', [PracticeQuestionController::class, 'preview'])->name('preview');
+    });
+    Route::prefix('/staff/practice-questions')->name('staff.practice.')->middleware('can:publish-practice-questions')->group(function () {
+        Route::post('/{question}/publish', [PracticeQuestionController::class, 'publish'])->name('publish');
+        Route::post('/{question}/archive', [PracticeQuestionController::class, 'archive'])->name('archive');
     });
 });
 

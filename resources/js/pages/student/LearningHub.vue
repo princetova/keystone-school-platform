@@ -82,16 +82,18 @@ defineProps<{
                         ><em>Books, stories and your reading progress</em></span
                     ><ArrowRight :size="18" aria-hidden="true"
                 /></Link>
-                <div class="klh-module klh-module--future">
+                <Link
+                    href="/student/practice-centre"
+                    class="klh-module klh-module--primary"
+                >
                     <FileQuestion :size="26" aria-hidden="true" /><span
-                        ><small>COMING AFTER APPROVAL</small
+                        ><small>AVAILABLE NOW</small
                         ><strong>Past Questions &amp; Practice</strong
                         ><em
-                            >Approved question-bank workflows are not live
-                            yet.</em
+                            >Practise approved questions at your own pace.</em
                         ></span
-                    >
-                </div>
+                    ><ArrowRight :size="18" aria-hidden="true" />
+                </Link>
                 <div class="klh-module klh-module--future">
                     <ClipboardList :size="26" aria-hidden="true" /><span
                         ><small>COMING AFTER APPROVAL</small

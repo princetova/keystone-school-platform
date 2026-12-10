@@ -130,6 +130,12 @@ class StudentRecord extends Model
         return $this->hasMany(LibraryBookshelf::class);
     }
 
+    /** @return HasMany<PracticeAttempt, $this> */
+    public function practiceAttempts(): HasMany
+    {
+        return $this->hasMany(PracticeAttempt::class);
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {
