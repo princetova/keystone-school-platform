@@ -8,6 +8,8 @@ Current branch: `main`
 
 Application commit: `5ea65a1` (`feat(staff): add unified staff workspace`). The protected `/staff` route and `staff/Portal` page are present in the Laravel application. Existing `/teacher` remains unchanged for compatibility with current bookmarks and tests. No remote is configured; nothing was pushed or deployed.
 
+Documentation checkpoint: `1fa21b5` (`docs(staff): record phase 03e1 verification`).
+
 Verification: focused staff tests 3/57; full Laravel suite 220/2,276; PHPStan 0; targeted Pint; TypeScript; scoped Vite Plus; production build 3,753 modules; all migrations applied; `/login` 200 and unauthenticated `/staff` 302 to `/login`. Authenticated browser QA remains a review follow-up because no safe seeded staff credential exists in the local environment.
 
 Next approved task: review the unified staff workspace visually with an authorized staff account, then approve a separate lesson-management data/workflow milestone before implementing lesson features.

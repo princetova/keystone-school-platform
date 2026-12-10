@@ -4,7 +4,7 @@ Last verified: 2026-12-10
 
 Current phase: Phase 03E.1 Unified Staff Portal
 
-Phase status: Phase 03E.1 is implemented and locally verified through application commit `5ea65a1`; documentation checkpoint follows this implementation. No remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03E.1 is implemented and locally verified through application commit `5ea65a1`; documentation checkpoint: `1fa21b5`. No remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/staff` redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-10.
 
