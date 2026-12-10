@@ -6,7 +6,9 @@ Branch: `main`
 
 Repository HEAD before Phase 03D.1: `cbf9a22d5e69ba0340a1bdf116160958a2ad700e` (verified Phase 03C Parent/Guardian Portal checkpoint)
 
-Phase 03D.1 state: implemented and verified locally. The exact application checkpoint is recorded in `docs/CODEX_HANDOFF.md` after checkpoint creation. Nothing was pushed, merged or deployed; no Git remote is configured.
+Application checkpoint: `4859051e098791593697ca0dba119d869c074653` (`feat(student): add authorized academic workspace`)
+
+Phase 03D.1 state: implemented, verified and locally committed. Nothing was pushed, merged or deployed; no Git remote is configured.
 
 ## Outcome
 
@@ -56,21 +58,21 @@ All 30 existing migrations, including guardian migration `000019`, migrated succ
 
 ## Verification
 
-| Check | Exact result |
-| --- | --- |
-| Phase 03C checkpoint recheck | Parent suite passed: 7 tests / 186 assertions; migration `000019` reports `Ran`; all six guardian routes were present. |
-| Targeted Phase 03D.1/regression suite | Passed: 41 tests / 652 assertions covering the new workspace, existing student authorization, academic management, teaching assignments, CBT attempts and Parent Portal. |
-| Complete Laravel suite | Passed: 199 tests / 1,933 assertions. |
-| PHPStan | Passed with 0 errors at the configured project level. |
-| PHP syntax/Pint | All scoped Phase 03D.1 PHP files parsed; scoped Pint passed after one mechanical import-order fix. |
-| TypeScript | `npm run types:check` passed. |
-| Scoped frontend format/lint | Seven scoped Vue/TypeScript/CSS files formatted; six analyzable files reported no warnings or lint errors. |
-| Production build | Passed under Herd PHP 8.5.13: 3,711 modules transformed in 15.92 seconds. Existing non-blocking notices remain for optional `fontaine` and one pre-existing Phase 01W image resolved at runtime. |
-| Authenticated browser QA | Passed at 1440×900, 768×900 and 390×844 with viewport-equal document widths, no horizontal overflow, loaded crest, correct identity, six authorized subjects and zero console errors. |
-| Academics browser QA | All three widths showed six authorized subjects, active teacher attribution, honest timetable state and no overflow. |
-| Keyboard/mobile | Tablet and mobile drawers opened with `aria-expanded=true`, moved focus inside, closed with Escape and restored focus to the menu control. |
-| Reduced motion | Forced `prefers-reduced-motion: reduce` produced a `0.01ms` final-state animation duration at every viewport. |
-| Visual inspection | Dashboard and Academics captures were inspected at all three widths; hierarchy, sidebar/mobile navigation, sharp geometry, typography and empty-state treatment remained coherent. |
+| Check                                 | Exact result                                                                                                                                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Phase 03C checkpoint recheck          | Parent suite passed: 7 tests / 186 assertions; migration `000019` reports `Ran`; all six guardian routes were present.                                                                           |
+| Targeted Phase 03D.1/regression suite | Passed: 41 tests / 652 assertions covering the new workspace, existing student authorization, academic management, teaching assignments, CBT attempts and Parent Portal.                         |
+| Complete Laravel suite                | Passed: 199 tests / 1,933 assertions.                                                                                                                                                            |
+| PHPStan                               | Passed with 0 errors at the configured project level.                                                                                                                                            |
+| PHP syntax/Pint                       | All scoped Phase 03D.1 PHP files parsed; scoped Pint passed after one mechanical import-order fix.                                                                                               |
+| TypeScript                            | `npm run types:check` passed.                                                                                                                                                                    |
+| Scoped frontend format/lint           | Seven scoped Vue/TypeScript/CSS files formatted; six analyzable files reported no warnings or lint errors.                                                                                       |
+| Production build                      | Passed under Herd PHP 8.5.13: 3,711 modules transformed in 15.92 seconds. Existing non-blocking notices remain for optional `fontaine` and one pre-existing Phase 01W image resolved at runtime. |
+| Authenticated browser QA              | Passed at 1440×900, 768×900 and 390×844 with viewport-equal document widths, no horizontal overflow, loaded crest, correct identity, six authorized subjects and zero console errors.            |
+| Academics browser QA                  | All three widths showed six authorized subjects, active teacher attribution, honest timetable state and no overflow.                                                                             |
+| Keyboard/mobile                       | Tablet and mobile drawers opened with `aria-expanded=true`, moved focus inside, closed with Escape and restored focus to the menu control.                                                       |
+| Reduced motion                        | Forced `prefers-reduced-motion: reduce` produced a `0.01ms` final-state animation duration at every viewport.                                                                                    |
+| Visual inspection                     | Dashboard and Academics captures were inspected at all three widths; hierarchy, sidebar/mobile navigation, sharp geometry, typography and empty-state treatment remained coherent.               |
 
 The browser run used an isolated temporary SQLite database, hidden local PHP server, hidden headless Chrome profile and synthetic QA identities. It did not modify the project database or control the visible laptop.
 

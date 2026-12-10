@@ -10,15 +10,34 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Current working local URL: `http://127.0.0.1:8010/` (HTTP 200 on 2026-12-10). `/login` returns HTTP 200 and unauthenticated `/parent` redirects to `/login`. The canonical Herd hostname was configured but not accepting connections at handoff time.
+Current working local URL: `http://127.0.0.1:8010/`. `/login` returned HTTP 200 and unauthenticated `/student` redirected to `/login` after the Phase 03D.1 checkpoint. The preview is a hidden Herd PHP 8.5 development server; PID at handoff was `30552`.
 
 Repository HEAD inspected at Phase 01W assignment start: `897229342c47353be5fed45c0d4e3bac7178e881`.
 
-Latest verified implementation commit: `bf6a9c419864cd60f3071b4001c9e906c47ce55b` (`Checkpoint Phase 01W public website integration`).
+Latest verified implementation commit: `4859051e098791593697ca0dba119d869c074653` (`feat(student): add authorized academic workspace`).
 
 Phase 01W checkpoint state: locally committed on `main`; not pushed because no remote/upstream exists; not deployed.
 
-Phase 03C working-tree state: implemented and verified on `main` at repository HEAD `f01b81891283ba68a707df02264b2ae3f7b15a09`; intentionally not committed, pushed, merged or deployed.
+Phase 03C checkpoint: `cbf9a22d5e69ba0340a1bdf116160958a2ad700e` (`feat(parent): add guardian activation and portal foundation`).
+
+Phase 03D.1 state: implemented, verified and locally committed on `main` at `4859051e098791593697ca0dba119d869c074653`; not pushed, merged or deployed.
+
+## Phase 03D.1 Student Academic Workspace — verified and locally committed
+
+- `/student`, `/student/academics`, `/student/academics/subjects/{offering}` and `/student/assignments` use a shared responsive Student Portal shell and the existing Fortify student identity.
+- `StudentAcademicWorkspaceService` resolves the activated authenticated student's own record, repeats policy authorization, selects only the current enrollment/current session and derives the matching active subject offerings.
+- Dashboard and Academics expose the real student name, registration number, class, session, subject count, active assigned-teacher names and that student's enrollment history. Private email/guardian phone and other students' data are absent.
+- Subject route tampering across grade/session boundaries returns HTTP 403. The client cannot select another grade to broaden access.
+- Existing CBT eligibility, schedule, attempt, answer-save and submission services were not modified. Examination navigation continues to `/student/examinations`.
+- Existing teaching assignments are used only for teacher attribution. They are not treated as student homework. Assignments, timetable and learning materials remain explicit unavailable states pending approved domain models.
+- No migration or dependency was added. Existing academic, teaching-assignment and examination tables were reused.
+- Verification passed: targeted 41 tests / 652 assertions; complete Laravel 199 / 1,933; PHPStan 0; TypeScript; scoped Pint/Vite+; production build with 3,711 modules; authenticated 1440/768/390 browser QA with no overflow or console errors, working mobile focus/Escape behavior and reduced-motion final states.
+- Result report and six captures plus machine-readable evidence are in `docs/PHASE_03D1_STUDENT_ACADEMICS_RESULT.md` and `docs/screenshots/phase03d1/`.
+- Application checkpoint: `4859051e098791593697ca0dba119d869c074653`. No push, merge or deployment occurred; `git remote -v` remains empty.
+
+### Phase 03D.1 next boundary
+
+Do not add student homework publishing/submission, timetable, lesson-resource files, released results/progress, Learning Hub, messaging or class-arm records until their ownership, release, correction, storage, retention and authorization rules are approved. The smallest next complete milestone is a teacher-authored assignment workflow only after those decisions are recorded.
 
 ## Phase 03C Parent/Guardian Portal — verified local working tree
 

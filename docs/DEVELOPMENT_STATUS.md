@@ -2,13 +2,29 @@
 
 Last verified: 2026-12-10
 
-Current phase: Phase 03C Parent/Guardian Portal
+Current phase: Phase 03D.1 Student Academic Workspace
 
-Phase status: Phase 03C is implemented and verified in the local working tree on `main`; it is intentionally uncommitted, unpushed and undeployed
+Phase status: Phase 03D.1 is implemented, verified and locally checkpointed on `main` at `4859051e098791593697ca0dba119d869c074653`; it is unpushed and undeployed
 
-Current review URL: `http://127.0.0.1:8010/` (HTTP 200 on 2026-12-10); `/login` is operational and `/parent` is authentication-protected. The configured Herd hostname was not accepting connections during the final handoff check.
+Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/student` redirects to `/login`. The local preview was restarted from the verified project with Herd PHP 8.5 on 2026-12-10.
 
-## Phase 03C Parent/Guardian Portal — verified local working tree
+## Phase 03D.1 Student Academic Workspace — verified and locally committed
+
+- Added protected Dashboard, My Academics, Subject and Assignments experiences under a shared responsive Student Portal shell.
+- Student identity, current class, academic session, enrollment history, subjects and active assigned teachers come from the authenticated student's authorized Laravel records.
+- Subject routes reject offerings outside the student's current verified grade/session with HTTP 403. No client grade selector or registration-number-only authorization exists.
+- Existing CBT scheduling, eligibility, attempts, answers and submission services remain unchanged and are linked through the Examination Centre.
+- Assignments, timetable and learning materials render explicit unavailable states because their approved publishing/data models do not yet exist. No academic content was invented.
+- No migration was added. Existing academic, teacher-assignment and examination tables were reused.
+- Verification passed: targeted 41 tests / 652 assertions; full 199 / 1,933; PHPStan zero errors; TypeScript; scoped Pint/Vite+; production build with 3,711 modules; authenticated browser QA at 1440, 768 and 390 CSS px with no overflow or console errors.
+- Browser evidence is under `docs/screenshots/phase03d1/`. Full implementation and security detail is in `docs/PHASE_03D1_STUDENT_ACADEMICS_RESULT.md`.
+- Application checkpoint: `4859051e098791593697ca0dba119d869c074653`. No push or deployment occurred; no remote is configured.
+
+### Phase 03D.1 outstanding boundary
+
+Student homework authoring/submission, timetable, learning-resource publishing, released results/progress, Learning Hub, messaging and class-arm rules remain unimplemented pending approved schemas, workflows and authorization/release policies.
+
+## Phase 03C Parent/Guardian Portal — verified and locally committed
 
 - Added staff-authorized, one-time, expiring guardian activation on the existing Fortify identity system. Public parent self-registration remains prohibited.
 - Added a default-false guardian-provisioning capability, transactional credential consumption, rate limiting, immutable security events, multiple-child linking and audited immediate relationship revocation.
@@ -18,6 +34,7 @@ Current review URL: `http://127.0.0.1:8010/` (HTTP 200 on 2026-12-10); `/login` 
 - Verification passed: focused 7 tests / 186 assertions; full 193 / 1,826; PHPStan zero errors; TypeScript; production build; scoped Pint/Vite+; authenticated browser QA at 1440, 768 and 390 CSS px with no overflow or console errors.
 - Screenshots and machine-readable browser evidence are under `docs/screenshots/phase03c/`. Full detail is in `docs/PHASE_03C_PARENT_PORTAL_RESULT.md`.
 - No homepage, CBT, unrelated portal, package dependency or remote/deployment change was made.
+- Local checkpoint: `cbf9a22d5e69ba0340a1bdf116160958a2ad700e`.
 
 ### Phase 03C outstanding boundary
 
