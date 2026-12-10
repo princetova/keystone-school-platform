@@ -2,11 +2,19 @@
 
 Last verified: 2026-12-10
 
-Current phase: Phase 03D.5 Quiz Academy
+Current phase: Phase 03E.1 Unified Staff Portal
 
-Phase status: Phase 03D.5 is implemented and locally verified through application commit `25c06bf`; documentation checkpoint: `c01dff3`. No remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03E.1 is implemented and locally verified through application commit `5ea65a1`; documentation checkpoint follows this implementation. No remote is configured and nothing is pushed or deployed.
 
-Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/student` redirects to `/login`. The local preview was restarted from the verified project with Herd PHP 8.5 on 2026-12-10.
+Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/staff` redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-10.
+
+## Phase 03E.1 Unified Staff Portal — verified
+
+- Added the protected `/staff` workspace as a unified, role-aware landing page for activated teachers and verified staff accounts with existing capabilities. It derives identity, current academic session, assignments, classes, attendance summary and responsibilities from existing records only.
+- Added authorized links for existing teacher assignments, examination authoring and attendance, plus existing staff academic, teacher, attendance, examination approval, library, practice-question, website, student-account and guardian workflows. Lesson management is shown only as a bounded pending-approval state because no compatible approved backend workflow exists yet.
+- Existing `/teacher` remains the backward-compatible teacher dashboard and was not replaced. No migration, dependency, authentication architecture, homepage or existing portal workflow was changed.
+- Verification passed: focused staff portal 3 tests / 57 assertions; complete Laravel suite 220 / 2,276; PHPStan 0; targeted Pint; TypeScript; scoped Vite Plus; production build with 3,753 modules; migration status (all 28 migrations applied); HTTP smoke checks (`/login` 200, unauthenticated `/staff` 302 to `/login`).
+- Authenticated browser captures were not run because the repository contains no safe seeded staff QA credential and creating a privileged local account would violate the phase boundary. Feature tests cover authenticated Inertia rendering and authorization; responsive behavior is covered by the CSS breakpoints and frontend checks. Full details: `docs/PHASE_03E1_UNIFIED_STAFF_PORTAL_RESULT.md`.
 
 ## Phase 03D.5 Quiz Academy — verified
 

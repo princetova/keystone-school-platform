@@ -4,6 +4,14 @@ Handoff prepared: 2026-12-10
 
 Current branch: `main`
 
+## Phase 03E.1 Unified Staff Portal — current checkpoint
+
+Application commit: `5ea65a1` (`feat(staff): add unified staff workspace`). The protected `/staff` route and `staff/Portal` page are present in the Laravel application. Existing `/teacher` remains unchanged for compatibility with current bookmarks and tests. No remote is configured; nothing was pushed or deployed.
+
+Verification: focused staff tests 3/57; full Laravel suite 220/2,276; PHPStan 0; targeted Pint; TypeScript; scoped Vite Plus; production build 3,753 modules; all migrations applied; `/login` 200 and unauthenticated `/staff` 302 to `/login`. Authenticated browser QA remains a review follow-up because no safe seeded staff credential exists in the local environment.
+
+Next approved task: review the unified staff workspace visually with an authorized staff account, then approve a separate lesson-management data/workflow milestone before implementing lesson features.
+
 Phase 03D.5 Quiz Academy application checkpoints: `b5af3ea` (`feat(quiz): add quiz academy`) and `25c06bf` (`fix(quiz): finalize expired sessions on resume`). The implementation is verified locally with Herd PHP 8.5; no remote is configured and no push or deployment is authorized.
 
 Phase 03D.5 documentation checkpoint: `c01dff3` (`docs(quiz): update verified checkpoint`).
