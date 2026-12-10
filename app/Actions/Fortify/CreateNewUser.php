@@ -55,6 +55,7 @@ class CreateNewUser implements CreatesNewUsers
             $user->forceFill([
                 'can_approve_examinations' => false,
                 'can_manage_website_content' => false,
+                'can_access_administrative_portal' => false,
             ])->save();
 
             AdmissionsApplicantProfile::create(['user_id' => $user->id]);

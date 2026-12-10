@@ -1,0 +1,158 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\AcademicSession;
+use App\Models\ExaminationDraft;
+use App\Models\LibraryBook;
+use App\Models\PracticeQuestion;
+use App\Models\StaffAttendanceRecord;
+use App\Models\StudentEnrollment;
+use App\Models\StudentRecord;
+use App\Models\TeacherRecord;
+use App\Models\TeachingAssignment;
+use App\Models\User;
+use App\Models\WebsiteContent;
+use Carbon\CarbonImmutable;
+
+final class AdministrativeWorkspaceService
+{
+    /** @return array<string, mixed> */
+    public function dashboard(User $user): array
+    {
+        $academic = $user->can_manage_academic_enrollment;
+        $students = $user->can_issue_student_activations || $academic;
+        $staff = $user->can_provision_teacher_accounts || $user->can_manage_teaching_assignments || $user->can_manage_staff_attendance;
+        $guardians = $user->can_provision_guardian_accounts;
+        $examinations = $user->can_approve_examinations;
+        $website = $user->can_manage_website_content;
+        $library = $user->can_manage_learning_library;
+        $practice = $user->can_manage_practice_questions || $user->can_publish_practice_questions;
+        $session = AcademicSession::query()->where('current_marker', 1)->first();
+
+        return [
+            'administrator' => [
+                'name' => $user->name,
+                'first_name' => str($user->name)->before(' ')->toString(),
+                'email' => $user->email,
+            ],
+            'current_session' => $session === null ? null : ['id' => $session->id, 'name' => $session->name],
+            'overview' => [
+                'students' => $students ? [
+                    'available' => true,
+                    'primary' => StudentRecord::query()->whereNotNull('registration_number')->count(),
+                    'secondary' => StudentRecord::query()->whereNotNull('activated_at')->count(),
+                    'primary_label' => 'Verified students',
+                    'secondary_label' => 'Activated accounts',
+                ] : $this->unavailable('Student records require student-account or academic authorization.'),
+                'staff' => $staff ? [
+                    'available' => true,
+                    'primary' => TeacherRecord::query()->whereNotNull('activated_at')->whereNull('deactivated_at')->count(),
+                    'secondary' => $user->can_manage_staff_attendance
+                        ? StaffAttendanceRecord::query()->whereDate('attendance_date', CarbonImmutable::now(config('keystone.attendance.timezone'))->toDateString())->count()
+                        : TeachingAssignment::query()->where('status', TeachingAssignment::STATUS_ASSIGNED)->where('current_marker', 1)->count(),
+                    'primary_label' => 'Active staff records',
+                    'secondary_label' => $user->can_manage_staff_attendance ? 'Check-ins today' : 'Current assignments',
+                ] : $this->unavailable('Staff records require an existing staff-management capability.'),
+                'academics' => $academic ? [
+                    'available' => true,
+                    'primary' => AcademicSession::query()->count(),
+                    'secondary' => $session === null ? 0 : StudentEnrollment::query()->where('academic_session_id', $session->id)->where('current_marker', 1)->count(),
+                    'primary_label' => 'Academic sessions',
+                    'secondary_label' => 'Current enrollments',
+                ] : $this->unavailable('Academic figures require academic-enrollment authorization.'),
+                'examinations' => $examinations ? [
+                    'available' => true,
+                    'primary' => ExaminationDraft::query()->where('state', ExaminationDraft::STATE_SUBMITTED)->count(),
+                    'secondary' => ExaminationDraft::query()->where('state', ExaminationDraft::STATE_SCHEDULED)->count(),
+                    'primary_label' => 'Awaiting approval',
+                    'secondary_label' => 'Scheduled papers',
+                ] : $this->unavailable('Examination information requires approval authorization.'),
+                'website' => $website ? [
+                    'available' => true,
+                    'primary' => WebsiteContent::query()->where('status', WebsiteContent::STATUS_DRAFT)->count(),
+                    'secondary' => WebsiteContent::query()->where('status', WebsiteContent::STATUS_PUBLISHED)->count(),
+                    'primary_label' => 'Draft entries',
+                    'secondary_label' => 'Published entries',
+                ] : $this->unavailable('Website information requires publishing authorization.'),
+                'resources' => ($library || $practice) ? [
+                    'available' => true,
+                    'primary' => $library ? LibraryBook::query()->whereIn('status', [LibraryBook::STATUS_DRAFT, LibraryBook::STATUS_REVIEW])->count() : PracticeQuestion::query()->where('status', PracticeQuestion::STATUS_REVIEW)->count(),
+                    'secondary' => $practice ? PracticeQuestion::query()->where('status', PracticeQuestion::STATUS_REVIEW)->count() : LibraryBook::query()->where('status', LibraryBook::STATUS_PUBLISHED)->count(),
+                    'primary_label' => $library ? 'Library items in review' : 'Questions in review',
+                    'secondary_label' => $practice ? 'Questions in review' : 'Published books',
+                ] : $this->unavailable('Learning-resource information requires a library or practice capability.'),
+            ],
+            'responsibilities' => $this->responsibilities($user),
+            'modules' => $this->modules($user),
+            'unavailable_modules' => [
+                ['key' => 'finance', 'label' => 'Finance and fees', 'reason' => 'No approved financial model or workflow exists.'],
+                ['key' => 'reports', 'label' => 'Advanced reports', 'reason' => 'No approved reporting and retention specification exists.'],
+                ['key' => 'role-provisioning', 'label' => 'Role provisioning', 'reason' => 'Administrator elevation remains an explicitly controlled infrastructure task.'],
+                ['key' => 'exam-monitoring', 'label' => 'Examination monitoring', 'reason' => 'Live monitoring and result-release rules are separate milestones.'],
+            ],
+        ];
+    }
+
+    /** @return array{available:bool,primary:null,secondary:null,primary_label:string,secondary_label:string,reason:string} */
+    private function unavailable(string $reason): array
+    {
+        return ['available' => false, 'primary' => null, 'secondary' => null, 'primary_label' => 'Unavailable', 'secondary_label' => 'Pending approval', 'reason' => $reason];
+    }
+
+    /** @return list<string> */
+    private function responsibilities(User $user): array
+    {
+        return array_values(array_filter([
+            $user->can_manage_academic_enrollment ? 'Academic records and enrollment' : null,
+            $user->can_issue_student_activations ? 'Student identity activation' : null,
+            $user->can_provision_guardian_accounts ? 'Guardian relationships' : null,
+            $user->can_provision_teacher_accounts || $user->can_manage_teaching_assignments ? 'Staff and teaching assignments' : null,
+            $user->can_manage_staff_attendance ? 'Staff attendance administration' : null,
+            $user->can_approve_examinations ? 'Examination approval and scheduling' : null,
+            $user->can_manage_website_content ? 'Public website publishing' : null,
+            $user->can_manage_learning_library ? 'Digital Library publishing' : null,
+            $user->can_manage_practice_questions || $user->can_publish_practice_questions ? 'Practice-question publishing' : null,
+        ]));
+    }
+
+    /** @return list<array{key:string,label:string,description:string,href:string,enabled:bool}> */
+    private function modules(User $user): array
+    {
+        $modules = [];
+        $add = function (string $key, string $label, string $description, string $href, bool $enabled = true) use (&$modules): void {
+            $modules[] = compact('key', 'label', 'description', 'href', 'enabled');
+        };
+
+        if ($user->can_manage_academic_enrollment) {
+            $add('academics', 'Academic management', 'Sessions, grades, subjects and verified enrollment.', '/staff/academics');
+        }
+        if ($user->can_issue_student_activations) {
+            $add('students', 'Student accounts', 'Issue school-authorized registration identities and invitations.', '/staff/student-activations');
+        }
+        if ($user->can_provision_guardian_accounts) {
+            $add('guardians', 'Guardian management', 'Authorize, invite and revoke verified family links.', '/staff/guardians');
+        }
+        if ($user->can_provision_teacher_accounts || $user->can_manage_teaching_assignments) {
+            $add('staff', 'Staff and assignments', 'Manage authorized teacher records and teaching allocations.', '/staff/teachers');
+        }
+        if ($user->can_manage_staff_attendance) {
+            $add('attendance', 'Attendance register', 'Review attendance, exceptions and audited corrections.', '/staff/attendance');
+        }
+        if ($user->can_approve_examinations) {
+            $add('examinations', 'Examination approval', 'Review, decide and schedule submitted papers.', '/staff/examinations');
+        }
+        if ($user->can_manage_website_content) {
+            $add('website', 'Website management', 'Manage approved news, events and school-life publishing.', '/staff/website');
+        }
+        if ($user->can_manage_learning_library) {
+            $add('library', 'Digital Library', 'Review and publish approved library content.', '/staff/library');
+        }
+        if ($user->can_manage_practice_questions || $user->can_publish_practice_questions) {
+            $add('practice', 'Practice questions', 'Author, review and publish separate practice content.', '/staff/practice-questions');
+        }
+        $add('staff-workspace', 'Staff workspace', 'Open the shared staff landing page.', '/staff', $user->can_access_administrative_portal);
+
+        return $modules;
+    }
+}

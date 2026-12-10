@@ -8,6 +8,7 @@ use App\Http\Controllers\Guardian\GuardianAdministrationController;
 use App\Http\Controllers\Guardian\ParentWorkspaceController;
 use App\Http\Controllers\PublicNewsEventsController;
 use App\Http\Controllers\PublicSchoolLifeController;
+use App\Http\Controllers\Staff\AdministrativeWorkspaceController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
 use App\Http\Controllers\Staff\LibraryController as StaffLibraryController;
@@ -76,6 +77,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
     Route::get('/staff', StaffWorkspaceController::class)->middleware('can:access-staff-portal')->name('staff.portal');
+    Route::get('/admin', AdministrativeWorkspaceController::class)->middleware('can:access-administrative-portal')->name('admin.portal');
 
     Route::get('/admissions/account', ApplicantAccountController::class)
         ->name('admissions.account');
