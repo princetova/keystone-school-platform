@@ -6,7 +6,7 @@ Current branch: `main`
 
 ## Phase 03F.1 Unified Administrative Portal — current checkpoint
 
-Application implementation is present in the Laravel repository and is ready for local review. The protected `/admin` route uses the explicit default-false `can_access_administrative_portal` capability and links only to existing capability-scoped management workflows. The application commit and documentation checkpoint are created below in this handoff after verification; no remote is configured, so nothing is pushed or deployed.
+Application commit: `770ef63` (`feat(admin): add unified administrative portal`). Documentation checkpoint: `2805de4` (`docs(admin): record phase 03f1 verification`). The protected `/admin` route uses the explicit default-false `can_access_administrative_portal` capability and links only to existing capability-scoped management workflows. No remote is configured, so nothing is pushed or deployed.
 
 Verification: focused admin/staff tests 6/100; complete Laravel suite 223/2,319; PHPStan 0; TypeScript; scoped Vite Plus; Pint; production build 3,756 modules; migration `000024` applied as batch 19; `/login` 200 and unauthenticated `/admin` 302 to `/login`. Authenticated browser QA was attempted with isolated temporary fixtures but stalled during login before screenshots/assertions; temporary data and processes were cleaned and this limitation is not presented as a pass.
 

@@ -4,7 +4,7 @@ Last verified: 2026-12-11
 
 Current phase: Phase 03F.1 Unified Administrative Portal
 
-Phase status: Phase 03F.1 is implemented locally and verified through the application checks recorded below. The application and documentation commits are pending this checkpoint; no remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03F.1 is implemented locally and verified through application commit `770ef63`; documentation checkpoint: `2805de4`. No remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/admin`; `/login` returns HTTP 200 and unauthenticated `/admin` redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
 
