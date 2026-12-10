@@ -1,0 +1,101 @@
+{
+  "results": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "overflow": false,
+      "crestReady": true,
+      "title": "Student dashboard | Keystone British Schools - Keystone School Platform",
+      "student": "Amara Okafor",
+      "registration": "KS/KJ/26/0042",
+      "subjectCount": 6,
+      "reducedMotionDuration": "1e-05s",
+      "mobileMenuVisible": false,
+      "academics": {
+        "componentTitle": "My academics | Keystone British Schools - Keystone School Platform",
+        "subjectCount": 6,
+        "teacherVisible": true,
+        "honestTimetableState": true,
+        "overflow": false,
+        "screenshot": "C:\\Users\\HP\\Documents\\ChatGPT\\KeystoneBritishSchools\\phase03d1-qa-aaa001a1e4e54a87b720c672002da280\\output\\student-academics-desktop.png"
+      },
+      "screenshot": "C:\\Users\\HP\\Documents\\ChatGPT\\KeystoneBritishSchools\\phase03d1-qa-aaa001a1e4e54a87b720c672002da280\\output\\student-dashboard-desktop.png"
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 900,
+      "mobile": true,
+      "viewport": [
+        768,
+        900
+      ],
+      "scrollWidth": 768,
+      "overflow": false,
+      "crestReady": true,
+      "title": "Student dashboard | Keystone British Schools - Keystone School Platform",
+      "student": "Amara Okafor",
+      "registration": "KS/KJ/26/0042",
+      "subjectCount": 6,
+      "reducedMotionDuration": "1e-05s",
+      "mobileMenuVisible": true,
+      "menu": {
+        "open": true,
+        "expanded": "true",
+        "focusInside": true,
+        "closedAfterEscape": true
+      },
+      "academics": {
+        "componentTitle": "My academics | Keystone British Schools - Keystone School Platform",
+        "subjectCount": 6,
+        "teacherVisible": true,
+        "honestTimetableState": true,
+        "overflow": false,
+        "screenshot": "C:\\Users\\HP\\Documents\\ChatGPT\\KeystoneBritishSchools\\phase03d1-qa-aaa001a1e4e54a87b720c672002da280\\output\\student-academics-tablet.png"
+      },
+      "screenshot": "C:\\Users\\HP\\Documents\\ChatGPT\\KeystoneBritishSchools\\phase03d1-qa-aaa001a1e4e54a87b720c672002da280\\output\\student-dashboard-tablet.png"
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "overflow": false,
+      "crestReady": true,
+      "title": "Student dashboard | Keystone British Schools - Keystone School Platform",
+      "student": "Amara Okafor",
+      "registration": "KS/KJ/26/0042",
+      "subjectCount": 6,
+      "reducedMotionDuration": "1e-05s",
+      "mobileMenuVisible": true,
+      "menu": {
+        "open": true,
+        "expanded": "true",
+        "focusInside": true,
+        "closedAfterEscape": true
+      },
+      "academics": {
+        "componentTitle": "My academics | Keystone British Schools - Keystone School Platform",
+        "subjectCount": 6,
+        "teacherVisible": true,
+        "honestTimetableState": true,
+        "overflow": false,
+        "screenshot": "C:\\Users\\HP\\Documents\\ChatGPT\\KeystoneBritishSchools\\phase03d1-qa-aaa001a1e4e54a87b720c672002da280\\output\\student-academics-mobile.png"
+      },
+      "screenshot": "C:\\Users\\HP\\Documents\\ChatGPT\\KeystoneBritishSchools\\phase03d1-qa-aaa001a1e4e54a87b720c672002da280\\output\\student-dashboard-mobile.png"
+    }
+  ],
+  "consoleErrors": []
+}

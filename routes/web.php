@@ -13,6 +13,7 @@ use App\Http\Controllers\Staff\ExaminationApprovalController;
 use App\Http\Controllers\Staff\WebsiteContentController;
 use App\Http\Controllers\Student\ExaminationAttemptController;
 use App\Http\Controllers\Student\ExaminationWorkspaceController;
+use App\Http\Controllers\Student\StudentAcademicWorkspaceController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
@@ -124,6 +125,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/student', StudentWorkspaceController::class)
         ->name('student.portal');
+    Route::get('/student/academics', [StudentAcademicWorkspaceController::class, 'index'])
+        ->name('student.academics.index');
+    Route::get('/student/academics/subjects/{offering}', [StudentAcademicWorkspaceController::class, 'subject'])
+        ->name('student.academics.subjects.show');
+    Route::get('/student/assignments', [StudentAcademicWorkspaceController::class, 'assignments'])
+        ->name('student.assignments.index');
     Route::get('/parent', ParentWorkspaceController::class)
         ->name('parent.portal');
     Route::get('/student/examinations', ExaminationWorkspaceController::class)->name('student.examinations.index');
