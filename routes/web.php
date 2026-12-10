@@ -10,20 +10,21 @@ use App\Http\Controllers\PublicNewsEventsController;
 use App\Http\Controllers\PublicSchoolLifeController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
-use App\Http\Controllers\Staff\WebsiteContentController;
 use App\Http\Controllers\Staff\LibraryController as StaffLibraryController;
 use App\Http\Controllers\Staff\PracticeQuestionController;
+use App\Http\Controllers\Staff\StaffWorkspaceController;
+use App\Http\Controllers\Staff\WebsiteContentController;
 use App\Http\Controllers\Student\AssignmentController as StudentAssignmentController;
 use App\Http\Controllers\Student\ExaminationAttemptController;
 use App\Http\Controllers\Student\ExaminationWorkspaceController;
-use App\Http\Controllers\Student\StudentAcademicWorkspaceController;
-use App\Http\Controllers\Student\StudentActivationAdministrationController;
-use App\Http\Controllers\Student\StudentActivationController;
-use App\Http\Controllers\Student\StudentWorkspaceController;
 use App\Http\Controllers\Student\LearningHubController;
 use App\Http\Controllers\Student\LibraryController as StudentLibraryController;
 use App\Http\Controllers\Student\PracticeCentreController;
 use App\Http\Controllers\Student\QuizAcademyController;
+use App\Http\Controllers\Student\StudentAcademicWorkspaceController;
+use App\Http\Controllers\Student\StudentActivationAdministrationController;
+use App\Http\Controllers\Student\StudentActivationController;
+use App\Http\Controllers\Student\StudentWorkspaceController;
 use App\Http\Controllers\Teacher\AssignmentController as TeacherAssignmentController;
 use App\Http\Controllers\Teacher\ExaminationController;
 use App\Http\Controllers\Teacher\ExaminationImportController;
@@ -74,6 +75,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+    Route::get('/staff', StaffWorkspaceController::class)->middleware('can:access-staff-portal')->name('staff.portal');
 
     Route::get('/admissions/account', ApplicantAccountController::class)
         ->name('admissions.account');

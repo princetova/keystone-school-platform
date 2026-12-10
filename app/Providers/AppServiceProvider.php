@@ -70,6 +70,26 @@ class AppServiceProvider extends ServiceProvider
                 && ($user->can_provision_teacher_accounts || $user->can_manage_teaching_assignments),
         );
         Gate::define(
+            'access-staff-portal',
+            fn (User $user): bool => $user->hasVerifiedEmail()
+                && (TeacherRecord::query()
+                    ->where('user_id', $user->id)
+                    ->whereNotNull('activated_at')
+                    ->whereNull('deactivated_at')
+                    ->exists()
+                    || $user->can_issue_student_activations
+                    || $user->can_manage_academic_enrollment
+                    || $user->can_provision_teacher_accounts
+                    || $user->can_manage_teaching_assignments
+                    || $user->can_manage_staff_attendance
+                    || $user->can_approve_examinations
+                    || $user->can_manage_website_content
+                    || $user->can_manage_learning_library
+                    || $user->can_manage_practice_questions
+                    || $user->can_publish_practice_questions
+                    || $user->can_provision_guardian_accounts),
+        );
+        Gate::define(
             'manage-staff-attendance',
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_staff_attendance,
         );
