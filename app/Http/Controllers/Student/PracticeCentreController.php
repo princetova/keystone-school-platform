@@ -19,6 +19,7 @@ final class PracticeCentreController extends Controller
     public function index(Request $request, PracticeCentreService $practice, StudentAcademicWorkspaceService $academics): Response
     {
         $context = $academics->resolve($request->user());
+
         return Inertia::render('student/PracticeCentre', [
             'student' => $academics->identity($context['record']),
             'academic_context' => $academics->academicContext($context['enrollment']),
@@ -33,6 +34,7 @@ final class PracticeCentreController extends Controller
     public function start(StartPracticeRequest $request, PracticeCentreService $practice): RedirectResponse
     {
         $attempt = $practice->start($request->user(), $request->validated());
+
         return to_route('student.practice.sessions.show', $attempt);
     }
 
@@ -42,6 +44,7 @@ final class PracticeCentreController extends Controller
         abort_unless($attempt->student_record_id === $studentContext['student']->id, 403);
         $attempt->load(['subject:id,name', 'schoolGrade:id,name', 'questions.version.options']);
         $context = $academics->resolve($request->user());
+
         return Inertia::render('student/PracticeSession', [
             'student' => $academics->identity($context['record']),
             'academic_context' => $academics->academicContext($context['enrollment']),
@@ -52,13 +55,15 @@ final class PracticeCentreController extends Controller
 
     public function answer(SavePracticeAnswerRequest $request, PracticeAttempt $attempt, PracticeAttemptQuestion $attemptQuestion, PracticeCentreService $practice): RedirectResponse
     {
-        $practice->answer($request->user(), $attempt, $attemptQuestion, (string) $request->validated('option_key'));
-        return back()->with('status', 'Answer saved.');
+        $saved = $practice->answer($request->user(), $attempt, $attemptQuestion, (string) $request->validated('option_key'));
+
+        return back()->with('status', $saved->status === PracticeAttempt::STATUS_EXPIRED ? 'The deadline passed. Your answers were finalized.' : 'Answer saved.');
     }
 
     public function submit(Request $request, PracticeAttempt $attempt, PracticeCentreService $practice): RedirectResponse
     {
         $practice->submit($request->user(), $attempt);
+
         return to_route('student.practice.sessions.show', $attempt)->with('status', 'Practice submitted. Your score and explanations are ready.');
     }
 }

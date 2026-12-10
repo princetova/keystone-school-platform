@@ -35,6 +35,7 @@ function d4Student(User $user, SchoolGrade $grade, AcademicSession $session, int
     $registration = 'KS/KJ/26/'.str_pad((string) $sequence, 4, '0', STR_PAD_LEFT);
     $record = StudentRecord::query()->create(['student_reference' => $registration, 'first_name' => $firstName, 'last_name' => 'Practice', 'registration_number' => $registration, 'admission_section' => 'junior', 'admission_year' => 2026, 'registration_sequence' => $sequence, 'name' => $firstName.' Practice', 'email' => $user->email, 'verified_at' => now(), 'user_id' => $user->id, 'activated_at' => now()]);
     StudentEnrollment::query()->create(['student_record_id' => $record->id, 'academic_session_id' => $session->id, 'school_grade_id' => $grade->id, 'status' => StudentEnrollment::STATUS_ENROLLED, 'current_marker' => 1, 'created_by_user_id' => $user->id]);
+
     return $record;
 }
 
@@ -44,6 +45,7 @@ function d4Question(array $context, array $overrides = []): PracticeQuestion
     $question = PracticeQuestion::query()->create(array_merge(['school_grade_id' => $context['grade']->id, 'subject_id' => $context['subject']->id, 'topic' => 'Fractions', 'difficulty' => 'easy', 'question_type' => 'objective', 'collection_name' => 'Number Sense Foundations', 'source_type' => PracticeQuestion::SOURCE_KEYSTONE, 'source_label' => 'KEYSTONE PRACTICE QUESTIONS', 'rights_verified_at' => now(), 'rights_verified_by_user_id' => $context['author']->id, 'status' => PracticeQuestion::STATUS_PUBLISHED, 'created_by_user_id' => $context['author']->id, 'updated_by_user_id' => $context['author']->id, 'published_by_user_id' => $context['publisher']->id, 'published_at' => now()], $overrides));
     $version = $question->versions()->create(['version_number' => 1, 'prompt' => 'What is one half of 10?', 'explanation' => 'Divide 10 into two equal parts: 5.', 'correct_option_key' => 'B', 'created_by_user_id' => $context['author']->id]);
     $version->options()->createMany([['option_key' => 'A', 'sequence' => 1, 'content' => '2'], ['option_key' => 'B', 'sequence' => 2, 'content' => '5'], ['option_key' => 'C', 'sequence' => 3, 'content' => '10']]);
+
     return $question->fresh(['currentVersion.options']);
 }
 

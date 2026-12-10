@@ -6,6 +6,7 @@ use App\Models\PracticeAttempt;
 use App\Models\PracticeAttemptQuestion;
 use App\Models\PracticeQuestion;
 use App\Models\PracticeQuestionVersion;
+use App\Models\StudentEnrollment;
 use App\Models\StudentRecord;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -28,7 +29,7 @@ final class PracticeCentreService
         Gate::forUser($user)->authorize('publish-practice-questions');
     }
 
-    /** @return array{student:StudentRecord,enrollment:\App\Models\StudentEnrollment|null,subject_ids:list<int>} */
+    /** @return array{student:StudentRecord,enrollment:StudentEnrollment|null,subject_ids:list<int>} */
     public function studentContext(User $user): array
     {
         $context = $this->academics->resolve($user);
@@ -41,7 +42,7 @@ final class PracticeCentreService
     }
 
     /**
-     * @param array<string,mixed> $filters
+     * @param  array<string,mixed>  $filters
      * @return array<string,mixed>
      */
     public function catalogue(User $user, array $filters = []): array
@@ -111,6 +112,7 @@ final class PracticeCentreService
                 'student_record_id' => $context['student']->id,
                 'school_grade_id' => $enrollment->school_grade_id,
                 'subject_id' => (int) $filters['subject_id'],
+                'mode' => PracticeAttempt::MODE_PRACTICE,
                 'topic' => blank($filters['topic'] ?? null) ? null : trim((string) $filters['topic']),
                 'collection_name' => blank($filters['collection_name'] ?? null) ? null : trim((string) $filters['collection_name']),
                 'status' => PracticeAttempt::STATUS_IN_PROGRESS,
@@ -143,6 +145,11 @@ final class PracticeCentreService
             if ($locked->status !== PracticeAttempt::STATUS_IN_PROGRESS) {
                 throw ValidationException::withMessages(['attempt' => 'This practice session has already been submitted.']);
             }
+            if ($locked->deadline_at !== null && now()->greaterThanOrEqualTo($locked->deadline_at)) {
+                $this->finalizeLocked($locked, $user, PracticeAttempt::STATUS_EXPIRED);
+
+                return $locked->refresh();
+            }
             abort_unless($attemptQuestion->practice_attempt_id === $locked->id, 404);
             $item = PracticeAttemptQuestion::query()->with('version.options')->lockForUpdate()->findOrFail($attemptQuestion->id);
             $key = strtoupper(trim($optionKey));
@@ -164,49 +171,61 @@ final class PracticeCentreService
 
         return DB::transaction(function () use ($attempt, $user): PracticeAttempt {
             $locked = PracticeAttempt::query()->lockForUpdate()->findOrFail($attempt->id);
-            if ($locked->status === PracticeAttempt::STATUS_SUBMITTED) {
+            if (in_array($locked->status, [PracticeAttempt::STATUS_SUBMITTED, PracticeAttempt::STATUS_EXPIRED], true)) {
                 return $locked->fresh(['subject', 'schoolGrade', 'questions.version.options']);
             }
-            $items = PracticeAttemptQuestion::query()->with('version.options')->where('practice_attempt_id', $locked->id)->lockForUpdate()->get();
-            $answered = 0;
-            $correct = 0;
-            foreach ($items as $item) {
-                $selected = $item->selected_option_key;
-                $isCorrect = $selected !== null && strtoupper($selected) === strtoupper($item->version->correct_option_key);
-                if ($selected !== null) {
-                    $answered++;
-                }
-                if ($isCorrect) {
-                    $correct++;
-                }
-                $item->update(['is_correct' => $isCorrect]);
-            }
-            $score = $locked->question_count > 0 ? round(($correct / $locked->question_count) * 100, 2) : 0;
-            $locked->update(['status' => PracticeAttempt::STATUS_SUBMITTED, 'answered_count' => $answered, 'correct_count' => $correct, 'score_percent' => $score, 'submitted_at' => now()]);
-            $this->attemptEvent($locked, $user, 'submitted', ['correct_count' => $correct, 'score_percent' => $score]);
+            $status = $locked->deadline_at !== null && now()->greaterThanOrEqualTo($locked->deadline_at)
+                ? PracticeAttempt::STATUS_EXPIRED
+                : PracticeAttempt::STATUS_SUBMITTED;
+            $this->finalizeLocked($locked, $user, $status);
 
             return $locked->fresh(['subject', 'schoolGrade', 'questions.version.options']);
+        });
+    }
+
+    public function markForReview(User $user, PracticeAttempt $attempt, PracticeAttemptQuestion $attemptQuestion, bool $marked): PracticeAttemptQuestion
+    {
+        $this->assertOwnedAttempt($user, $attempt);
+
+        return DB::transaction(function () use ($attempt, $attemptQuestion, $marked, $user): PracticeAttemptQuestion {
+            $locked = PracticeAttempt::query()->lockForUpdate()->findOrFail($attempt->id);
+            if ($locked->status !== PracticeAttempt::STATUS_IN_PROGRESS) {
+                throw ValidationException::withMessages(['attempt' => 'This quiz is no longer active.']);
+            }
+            if ($locked->deadline_at !== null && now()->greaterThanOrEqualTo($locked->deadline_at)) {
+                throw ValidationException::withMessages(['attempt' => 'The quiz deadline has passed.']);
+            }
+            abort_unless($attemptQuestion->practice_attempt_id === $locked->id, 404);
+            $item = PracticeAttemptQuestion::query()->lockForUpdate()->findOrFail($attemptQuestion->id);
+            $item->update(['marked_for_review' => $marked]);
+            $this->attemptEvent($locked, $user, 'review_marked', ['question_id' => $item->id, 'marked' => $marked]);
+
+            return $item->refresh();
         });
     }
 
     /** @return array<string,mixed> */
     public function attemptPayload(PracticeAttempt $attempt): array
     {
-        $submitted = $attempt->status === PracticeAttempt::STATUS_SUBMITTED;
+        $submitted = in_array($attempt->status, [PracticeAttempt::STATUS_SUBMITTED, PracticeAttempt::STATUS_EXPIRED], true);
 
         return [
             'id' => $attempt->id,
+            'mode' => $attempt->mode,
             'status' => $attempt->status,
             'subject' => $attempt->subject->name,
             'grade' => $attempt->schoolGrade->name,
             'topic' => $attempt->topic,
             'collection_name' => $attempt->collection_name,
             'question_count' => $attempt->question_count,
+            'duration_seconds' => $attempt->duration_seconds,
             'answered_count' => $attempt->answered_count,
             'correct_count' => $attempt->correct_count,
             'score_percent' => $attempt->score_percent === null ? null : (float) $attempt->score_percent,
             'started_at' => $attempt->started_at->toIso8601String(),
+            'deadline_at' => $attempt->deadline_at?->toIso8601String(),
             'submitted_at' => $attempt->submitted_at?->toIso8601String(),
+            'expired_at' => $attempt->expired_at?->toIso8601String(),
             'questions' => $attempt->questions->map(function (PracticeAttemptQuestion $item) use ($submitted): array {
                 $options = $item->version->options->keyBy('option_key');
                 $ordered = collect($item->option_order)->map(fn ($key) => $options->get((string) $key))->filter();
@@ -216,6 +235,7 @@ final class PracticeCentreService
                     'prompt' => $item->version->prompt,
                     'options' => $ordered->map(fn ($option): array => ['option_key' => $option->option_key, 'content' => $option->content])->values()->all(),
                     'selected_option_key' => $item->selected_option_key,
+                    'marked_for_review' => $item->marked_for_review,
                 ];
                 if ($submitted) {
                     $payload['correct_option_key'] = $item->version->correct_option_key;
@@ -232,7 +252,7 @@ final class PracticeCentreService
     public function history(User $user): array
     {
         $student = $this->studentContext($user)['student'];
-        $attempts = PracticeAttempt::query()->with(['subject:id,name', 'schoolGrade:id,name'])->where('student_record_id', $student->id)->where('status', PracticeAttempt::STATUS_SUBMITTED)->latest('submitted_at')->paginate(10)->withQueryString();
+        $attempts = PracticeAttempt::query()->with(['subject:id,name', 'schoolGrade:id,name'])->where('student_record_id', $student->id)->where('mode', PracticeAttempt::MODE_PRACTICE)->where('status', PracticeAttempt::STATUS_SUBMITTED)->latest('submitted_at')->paginate(10)->withQueryString();
         $payload = $attempts->toArray();
         $payload['data'] = $attempts->getCollection()->map(fn (PracticeAttempt $attempt): array => [
             'id' => $attempt->id, 'subject' => $attempt->subject->name, 'grade' => $attempt->schoolGrade->name,
@@ -244,14 +264,41 @@ final class PracticeCentreService
         return $payload;
     }
 
+    private function finalizeLocked(PracticeAttempt $locked, User $user, string $status): void
+    {
+        $items = PracticeAttemptQuestion::query()->with('version.options')->where('practice_attempt_id', $locked->id)->lockForUpdate()->get();
+        $answered = 0;
+        $correct = 0;
+        foreach ($items as $item) {
+            $selected = $item->selected_option_key;
+            $isCorrect = $selected !== null && strtoupper($selected) === strtoupper($item->version->correct_option_key);
+            if ($selected !== null) {
+                $answered++;
+            }
+            if ($isCorrect) {
+                $correct++;
+            }
+            $item->update(['is_correct' => $isCorrect]);
+        }
+        $score = $locked->question_count > 0 ? round(($correct / $locked->question_count) * 100, 2) : 0;
+        $updates = ['status' => $status, 'answered_count' => $answered, 'correct_count' => $correct, 'score_percent' => $score, 'submitted_at' => now()];
+        if ($status === PracticeAttempt::STATUS_EXPIRED) {
+            $updates['expired_at'] = now();
+        }
+        $locked->update($updates);
+        $this->attemptEvent($locked, $user, $status === PracticeAttempt::STATUS_EXPIRED ? 'expired' : 'submitted', ['correct_count' => $correct, 'score_percent' => $score]);
+    }
+
     /** @param array<string,mixed> $data */
     public function createQuestion(User $actor, array $data): PracticeQuestion
     {
         $this->manage($actor);
+
         return DB::transaction(function () use ($actor, $data): PracticeQuestion {
             $question = PracticeQuestion::query()->create($this->questionFields($actor, $data) + ['status' => PracticeQuestion::STATUS_DRAFT, 'created_by_user_id' => $actor->id, 'updated_by_user_id' => $actor->id]);
             $version = $this->createVersion($question, $actor, $data, 1);
             $this->questionEvent($question, $actor, 'created', null, PracticeQuestion::STATUS_DRAFT, $version->version_number);
+
             return $question->refresh();
         });
     }
@@ -263,10 +310,12 @@ final class PracticeCentreService
         if (in_array($question->status, [PracticeQuestion::STATUS_PUBLISHED, PracticeQuestion::STATUS_ARCHIVED], true)) {
             throw ValidationException::withMessages(['question' => 'Published and archived questions are locked; create a new question for a new version.']);
         }
+
         return DB::transaction(function () use ($question, $actor, $data): PracticeQuestion {
             $question->update($this->questionFields($actor, $data) + ['status' => PracticeQuestion::STATUS_DRAFT, 'reviewed_by_user_id' => null]);
             $version = $this->createVersion($question, $actor, $data, ((int) $question->versions()->max('version_number')) + 1);
             $this->questionEvent($question, $actor, 'updated', PracticeQuestion::STATUS_DRAFT, PracticeQuestion::STATUS_DRAFT, $version->version_number);
+
             return $question->refresh();
         });
     }
@@ -278,6 +327,7 @@ final class PracticeCentreService
         $from = $question->status;
         $question->update(['status' => PracticeQuestion::STATUS_REVIEW, 'updated_by_user_id' => $actor->id, 'reviewed_by_user_id' => null]);
         $this->questionEvent($question, $actor, 'submitted_for_review', $from, PracticeQuestion::STATUS_REVIEW, $question->currentVersion()->value('version_number'));
+
         return $question->refresh();
     }
 
@@ -291,6 +341,7 @@ final class PracticeCentreService
         $from = $question->status;
         $question->update(['status' => PracticeQuestion::STATUS_PUBLISHED, 'published_at' => now(), 'published_by_user_id' => $actor->id, 'reviewed_by_user_id' => $actor->id, 'updated_by_user_id' => $actor->id]);
         $this->questionEvent($question, $actor, 'published', $from, PracticeQuestion::STATUS_PUBLISHED, $question->currentVersion()->value('version_number'));
+
         return $question->refresh();
     }
 
@@ -303,12 +354,13 @@ final class PracticeCentreService
         $from = $question->status;
         $question->update(['status' => PracticeQuestion::STATUS_ARCHIVED, 'archived_at' => now(), 'updated_by_user_id' => $actor->id]);
         $this->questionEvent($question, $actor, 'archived', $from, PracticeQuestion::STATUS_ARCHIVED, $question->currentVersion()->value('version_number'));
+
         return $question->refresh();
     }
 
     /**
-     * @param Builder<PracticeQuestion> $query
-     * @param array<string,mixed> $filters
+     * @param  Builder<PracticeQuestion>  $query
+     * @param  array<string,mixed>  $filters
      */
     private function applyFilters(Builder $query, array $filters): void
     {
@@ -345,7 +397,7 @@ final class PracticeCentreService
     }
 
     /**
-     * @param array<string,mixed> $data
+     * @param  array<string,mixed>  $data
      * @return array<string,mixed>
      */
     private function questionFields(User $actor, array $data): array
@@ -384,6 +436,7 @@ final class PracticeCentreService
         foreach ($options as $index => $option) {
             $version->options()->create(['option_key' => strtoupper(trim((string) $option['option_key'])), 'sequence' => $index + 1, 'content' => trim((string) $option['content'])]);
         }
+
         return $version->refresh();
     }
 

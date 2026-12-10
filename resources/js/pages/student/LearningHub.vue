@@ -94,16 +94,19 @@ defineProps<{
                         ></span
                     ><ArrowRight :size="18" aria-hidden="true" />
                 </Link>
-                <div class="klh-module klh-module--future">
+                <Link
+                    href="/student/quiz-academy"
+                    class="klh-module klh-module--primary"
+                >
                     <ClipboardList :size="26" aria-hidden="true" /><span
-                        ><small>COMING AFTER APPROVAL</small
+                        ><small>AVAILABLE NOW</small
                         ><strong>Quiz Academy</strong
                         ><em
-                            >Interactive quizzes remain a separate future
-                            module.</em
+                            >Quick, topic and timed challenges from your
+                            approved question bank.</em
                         ></span
-                    >
-                </div>
+                    ><ArrowRight :size="18" aria-hidden="true" />
+                </Link>
             </div>
         </section>
 

@@ -23,6 +23,7 @@ use App\Http\Controllers\Student\StudentWorkspaceController;
 use App\Http\Controllers\Student\LearningHubController;
 use App\Http\Controllers\Student\LibraryController as StudentLibraryController;
 use App\Http\Controllers\Student\PracticeCentreController;
+use App\Http\Controllers\Student\QuizAcademyController;
 use App\Http\Controllers\Teacher\AssignmentController as TeacherAssignmentController;
 use App\Http\Controllers\Teacher\ExaminationController;
 use App\Http\Controllers\Teacher\ExaminationImportController;
@@ -147,6 +148,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/{assignment}/submit', [StudentAssignmentController::class, 'submit'])->name('submit');
     });
     Route::get('/student/learning-hub', LearningHubController::class)->name('student.learning-hub');
+    Route::prefix('/student/quiz-academy')->name('student.quiz-academy.')->group(function () {
+        Route::get('/', [QuizAcademyController::class, 'index'])->name('index');
+        Route::post('/sessions', [QuizAcademyController::class, 'start'])->name('sessions.start');
+        Route::get('/sessions/{attempt}', [QuizAcademyController::class, 'show'])->name('sessions.show');
+        Route::post('/sessions/{attempt}/questions/{attemptQuestion}/answer', [QuizAcademyController::class, 'answer'])->name('sessions.answer');
+        Route::post('/sessions/{attempt}/questions/{attemptQuestion}/review', [QuizAcademyController::class, 'review'])->name('sessions.review');
+        Route::post('/sessions/{attempt}/submit', [QuizAcademyController::class, 'submit'])->name('sessions.submit');
+    });
     Route::prefix('/student/library')->name('student.library.')->group(function () {
         Route::get('/', [StudentLibraryController::class, 'index'])->name('index');
         Route::get('/{book:slug}/cover', [StudentLibraryController::class, 'cover'])->name('cover');

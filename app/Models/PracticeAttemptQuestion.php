@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class PracticeAttemptQuestion extends Model
 {
-    protected $fillable = ['practice_attempt_id', 'practice_question_id', 'practice_question_version_id', 'sequence', 'option_order', 'selected_option_key', 'is_correct', 'answered_at'];
+    protected $fillable = ['practice_attempt_id', 'practice_question_id', 'practice_question_version_id', 'sequence', 'option_order', 'selected_option_key', 'marked_for_review', 'is_correct', 'answered_at'];
 
     /** @return BelongsTo<PracticeAttempt, $this> */
     public function attempt(): BelongsTo
@@ -41,6 +41,6 @@ class PracticeAttemptQuestion extends Model
 
     protected function casts(): array
     {
-        return ['sequence' => 'integer', 'option_order' => 'array', 'is_correct' => 'boolean', 'answered_at' => 'immutable_datetime'];
+        return ['sequence' => 'integer', 'option_order' => 'array', 'marked_for_review' => 'boolean', 'is_correct' => 'boolean', 'answered_at' => 'immutable_datetime'];
     }
 }
