@@ -2,11 +2,24 @@
 
 Last verified: 2026-12-10
 
-Current phase: Phase 03D.1 Student Academic Workspace
+Current phase: Phase 03D.2 Assignments and Student Submissions
 
-Phase status: Phase 03D.1 is implemented, verified and locally checkpointed on `main` at `4859051e098791593697ca0dba119d869c074653`; it is unpushed and undeployed
+Phase status: Phase 03D.2 is implemented, verified and locally checkpointed on `main` at `dd54c16db27799d5b0c708d5197a7f752e543b5a`; it is unpushed and undeployed
 
 Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unauthenticated `/student` redirects to `/login`. The local preview was restarted from the verified project with Herd PHP 8.5 on 2026-12-10.
+
+## Phase 03D.2 Assignments and Student Submissions — verified and locally committed
+
+- Teacher assignment drafts, current-scope publishing, private learning materials, student eligibility snapshots, typed/file submissions, deadline enforcement, immutable submitted work, teacher review and explicit feedback release are implemented in the existing application.
+- Teacher and student records are resource-scoped through existing Fortify identities, teaching assignments, enrollments and assignment eligibility rows. Private files are stored on Laravel's non-public local disk and downloaded only through authorized controllers.
+- Migration `2026_12_10_000020_create_assignment_workflow_tables.php` is applied locally as batch 15. The assignment workflow records immutable audit events and uses database uniqueness constraints for one eligibility/submission per student and assignment.
+- Verification passed: targeted 23 tests / 472 assertions; complete 205 / 2,017; PHPStan zero errors; TypeScript; scoped Vite Plus check; targeted Pint; production build with 3,722 modules; migration and route checks; responsive teacher/student browser evidence at 1440, 768 and 390 CSS px.
+- The repository-wide Vite Plus check remains blocked by a malformed HTML tag in an unrelated untracked Phase 01L4 preview package. The user-owned package was preserved; no unrelated file was changed.
+- Full details are in `docs/PHASE_03D2_ASSIGNMENTS_RESULT.md` and browser evidence is under `docs/screenshots/phase03d2/`.
+
+### Phase 03D.2 outstanding boundary
+
+Late-work exceptions, resubmission policy, marking moderation, timetable, lesson resources, released results/progress, notifications and production attachment storage/retention remain unimplemented pending approved rules.
 
 ## Phase 03D.1 Student Academic Workspace — verified and locally committed
 
@@ -14,7 +27,7 @@ Current review URL: `http://127.0.0.1:8010/`; `/login` returns HTTP 200 and unau
 - Student identity, current class, academic session, enrollment history, subjects and active assigned teachers come from the authenticated student's authorized Laravel records.
 - Subject routes reject offerings outside the student's current verified grade/session with HTTP 403. No client grade selector or registration-number-only authorization exists.
 - Existing CBT scheduling, eligibility, attempts, answers and submission services remain unchanged and are linked through the Examination Centre.
-- Assignments, timetable and learning materials render explicit unavailable states because their approved publishing/data models do not yet exist. No academic content was invented.
+- At the Phase 03D.1 checkpoint, assignments, timetable and learning materials rendered explicit unavailable states because their approved publishing/data models did not yet exist. Phase 03D.2 now supersedes the assignment portion with the verified workflow documented above; timetable and learning materials remain unavailable.
 - No migration was added. Existing academic, teacher-assignment and examination tables were reused.
 - Verification passed: targeted 41 tests / 652 assertions; full 199 / 1,933; PHPStan zero errors; TypeScript; scoped Pint/Vite+; production build with 3,711 modules; authenticated browser QA at 1440, 768 and 390 CSS px with no overflow or console errors.
 - Browser evidence is under `docs/screenshots/phase03d1/`. Full implementation and security detail is in `docs/PHASE_03D1_STUDENT_ACADEMICS_RESULT.md`.
@@ -72,9 +85,9 @@ This classification is based on the actual routes, controllers, models, policies
 
 | Area                   | State                                                | Implemented now                                                                                                                                                                                                        | Main outstanding work                                                                                                                                                                                   |
 | ---------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Student Portal         | Partially implemented                                | Staff-issued activation, permanent registration identity, registration-number login, owner-scoped dashboard identity, current enrollment context, and the protected online examination workspace/attempt/receipt flow. | Subjects, timetable, lesson notes, assignments, progress, released results, learning hub, messages and broader profile workflows are not implemented.                                                   |
+| Student Portal         | Partially implemented                                | Staff-issued activation, permanent registration identity, registration-number login, owner-scoped dashboard identity, current enrollment context, published assignment/submission workflow, and the protected online examination workspace/attempt/receipt flow. | Timetable, lesson notes, progress, released results, learning hub, messages and broader profile workflows are not implemented.                                                                                  |
 | Parent Portal          | Not started as a user-facing portal                  | Verified guardian records, revocable guardian-to-student links, owner/relationship policies and isolation tests exist as a backend foundation.                                                                         | No guardian activation/onboarding, routes, controller, Vue workspace, navigation or parent-facing child view exists. Public parent registration remains prohibited.                                     |
-| Teacher Portal         | Partially implemented                                | Staff-authorized activation, active teaching assignments, current-session offering/roster workspace, smart-attendance client, and examination authoring/DOCX import.                                                   | Timetable, lesson notes, assignments, messaging, marking/results, teacher lifecycle administration and approved class subdivisions remain outstanding.                                                  |
+| Teacher Portal         | Partially implemented                                | Staff-authorized activation, active teaching assignments, current-session offering/roster workspace, assignment authoring/publishing/review, smart-attendance client, and examination authoring/DOCX import. | Timetable, lesson notes, messaging, broader marking/results, teacher lifecycle administration and approved class subdivisions remain outstanding. |
 | Administrative Portal  | Partially implemented as protected staff tools       | Capability-protected screens exist for student activation, academic catalogue/enrollment, teacher provisioning/assignments, attendance, examination approval/scheduling and website publishing.                        | There is no unified administrative dashboard or final permission administration model; admissions review, delegation/revocation, finance and broader school operations are not implemented.             |
 | Applicant Portal       | Complete for the approved preliminary-interest slice | Applicant-only public registration, email verification, protected account, database-backed draft/save/submit, immutable submitted enquiry and owner isolation are working.                                             | Formal applications, documents, requirements, staff review/decisions, payment, notifications and retention/privacy workflows remain outside the approved slice.                                         |
 | CBT examination system | Partially implemented online vertical slice          | Assignment-scoped teacher authoring, safe template-driven DOCX import, immutable approval snapshots, scheduling/eligibility, objective/typed-theory/handwriting saves, stale-save protection, submission and receipts. | Marking/scoring, annotations, results publication, approved offline synchronization, monitoring/proctoring, question-bank integration, accommodations and cancellation/rescheduling remain outstanding. |

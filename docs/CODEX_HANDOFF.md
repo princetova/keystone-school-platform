@@ -10,17 +10,30 @@ Repository: `C:\Users\HP\Herd\keystone-school-platform`
 
 Local URL: `http://keystone-school-platform.test`
 
-Current working local URL: `http://127.0.0.1:8010/`. `/login` returned HTTP 200 and unauthenticated `/student` redirected to `/login` after the Phase 03D.1 checkpoint. The preview is a hidden Herd PHP 8.5 development server; PID at handoff was `30552`.
+Current working local URL: `http://127.0.0.1:8010/`. `/login` returns HTTP 200 and unauthenticated portal requests redirect to `/login`. The preview is served from the Laravel application with Herd PHP 8.5.
 
-Repository HEAD inspected at Phase 01W assignment start: `897229342c47353be5fed45c0d4e3bac7178e881`.
+Repository HEAD inspected for Phase 03D.2: `dd54c16db27799d5b0c708d5197a7f752e543b5a`.
 
-Latest verified implementation commit: `4859051e098791593697ca0dba119d869c074653` (`feat(student): add authorized academic workspace`).
+Latest verified implementation commit: `dd54c16db27799d5b0c708d5197a7f752e543b5a` (`feat(assignments): connect teacher and student workflow`).
 
 Phase 01W checkpoint state: locally committed on `main`; not pushed because no remote/upstream exists; not deployed.
 
 Phase 03C checkpoint: `cbf9a22d5e69ba0340a1bdf116160958a2ad700e` (`feat(parent): add guardian activation and portal foundation`).
 
 Phase 03D.1 state: implemented, verified and locally committed on `main` at `4859051e098791593697ca0dba119d869c074653`; not pushed, merged or deployed.
+
+## Phase 03D.2 Assignments and Student Submissions — verified
+
+- The requested assignment workflow is present in the actual Laravel application at `dd54c16`, not only in a staging directory. Teachers can author scoped drafts, attach private materials, publish to the current eligible roster, review submissions and release feedback. Students can view published eligible work, save typed/file drafts and submit server-confirmed immutable work.
+- Existing Fortify authentication, student/teacher authorization, academic enrollment boundaries and portal layouts are preserved. No homepage, CBT, parent or unrelated backend architecture was changed by the assignment implementation.
+- Migration `000020` is applied locally as batch 15. Twenty-three assignment routes are registered.
+- Verification passed: targeted 23 tests / 472 assertions; full suite 205 / 2,017; PHPStan 0; TypeScript; scoped frontend check; Pint; production build 3,722 modules; route/migration checks; responsive browser evidence at 1440/768/390 for teacher and student pages.
+- The global frontend check remains blocked only by the unrelated untracked Phase 01L4 preview's invalid `</br>` tag. No unrelated user package was modified.
+- Full report: `docs/PHASE_03D2_ASSIGNMENTS_RESULT.md`; browser evidence: `docs/screenshots/phase03d2/`.
+
+### Phase 03D.2 next boundary
+
+Obtain approval for late work/resubmission and grading-release rules before extending this workflow. Timetable, lesson resources, released results/progress, notifications and production file-storage/retention remain separate milestones.
 
 ## Phase 03D.1 Student Academic Workspace — verified and locally committed
 
@@ -29,7 +42,7 @@ Phase 03D.1 state: implemented, verified and locally committed on `main` at `485
 - Dashboard and Academics expose the real student name, registration number, class, session, subject count, active assigned-teacher names and that student's enrollment history. Private email/guardian phone and other students' data are absent.
 - Subject route tampering across grade/session boundaries returns HTTP 403. The client cannot select another grade to broaden access.
 - Existing CBT eligibility, schedule, attempt, answer-save and submission services were not modified. Examination navigation continues to `/student/examinations`.
-- Existing teaching assignments are used only for teacher attribution. They are not treated as student homework. Assignments, timetable and learning materials remain explicit unavailable states pending approved domain models.
+- At the Phase 03D.1 checkpoint, existing teaching assignments were used only for teacher attribution and assignments/timetable/learning materials were unavailable. Phase 03D.2 now provides the approved assignment workflow; timetable and learning materials remain explicit unavailable states pending their own models.
 - No migration or dependency was added. Existing academic, teaching-assignment and examination tables were reused.
 - Verification passed: targeted 41 tests / 652 assertions; complete Laravel 199 / 1,933; PHPStan 0; TypeScript; scoped Pint/Vite+; production build with 3,711 modules; authenticated 1440/768/390 browser QA with no overflow or console errors, working mobile focus/Escape behavior and reduced-motion final states.
 - Result report and six captures plus machine-readable evidence are in `docs/PHASE_03D1_STUDENT_ACADEMICS_RESULT.md` and `docs/screenshots/phase03d1/`.
