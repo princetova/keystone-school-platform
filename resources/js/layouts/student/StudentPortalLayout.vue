@@ -30,6 +30,7 @@ type StudentArea =
     | 'academics'
     | 'assignments'
     | 'examinations'
+    | 'results'
     | 'learning-hub'
     | 'profile';
 
@@ -73,6 +74,12 @@ const primaryNavigation: NavigationItem[] = [
         href: '/student/examinations',
         icon: FileText,
         area: 'examinations',
+    },
+    {
+        label: 'My results',
+        href: '/student/results',
+        icon: FileText,
+        area: 'results',
     },
 ];
 

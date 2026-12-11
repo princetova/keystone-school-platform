@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\AcademicSession;
 use App\Models\ExaminationDraft;
+use App\Models\ExaminationResultVersion;
 use App\Models\LibraryBook;
 use App\Models\PracticeQuestion;
 use App\Models\StaffAttendanceRecord;
@@ -25,6 +26,7 @@ final class AdministrativeWorkspaceService
         $staff = $user->can_provision_teacher_accounts || $user->can_manage_teaching_assignments || $user->can_manage_staff_attendance;
         $guardians = $user->can_provision_guardian_accounts;
         $examinations = $user->can_approve_examinations;
+        $results = $user->can_review_examination_results;
         $website = $user->can_manage_website_content;
         $library = $user->can_manage_learning_library;
         $practice = $user->can_manage_practice_questions || $user->can_publish_practice_questions;
@@ -68,6 +70,13 @@ final class AdministrativeWorkspaceService
                     'primary_label' => 'Awaiting approval',
                     'secondary_label' => 'Scheduled papers',
                 ] : $this->unavailable('Examination information requires approval authorization.'),
+                'results' => $results ? [
+                    'available' => true,
+                    'primary' => ExaminationResultVersion::query()->where('status', ExaminationResultVersion::STATUS_AWAITING_ADMIN_REVIEW)->count(),
+                    'secondary' => ExaminationResultVersion::query()->where('status', ExaminationResultVersion::STATUS_PUBLISHED)->count(),
+                    'primary_label' => 'Results awaiting review',
+                    'secondary_label' => 'Published snapshots',
+                ] : $this->unavailable('Result information requires examination-result review authorization.'),
                 'website' => $website ? [
                     'available' => true,
                     'primary' => WebsiteContent::query()->where('status', WebsiteContent::STATUS_DRAFT)->count(),
@@ -110,6 +119,7 @@ final class AdministrativeWorkspaceService
             $user->can_provision_teacher_accounts || $user->can_manage_teaching_assignments ? 'Staff and teaching assignments' : null,
             $user->can_manage_staff_attendance ? 'Staff attendance administration' : null,
             $user->can_approve_examinations ? 'Examination approval and scheduling' : null,
+            $user->can_review_examination_results ? 'Examination result moderation' : null,
             $user->can_manage_website_content ? 'Public website publishing' : null,
             $user->can_manage_learning_library ? 'Digital Library publishing' : null,
             $user->can_manage_practice_questions || $user->can_publish_practice_questions ? 'Practice-question publishing' : null,
@@ -141,6 +151,9 @@ final class AdministrativeWorkspaceService
         }
         if ($user->can_approve_examinations) {
             $add('examinations', 'Examination approval', 'Review, decide and schedule submitted papers.', '/staff/examinations');
+        }
+        if ($user->can_review_examination_results) {
+            $add('results', 'Results centre', 'Moderate, approve and explicitly publish immutable result snapshots.', '/admin/results');
         }
         if ($user->can_manage_website_content) {
             $add('website', 'Website management', 'Manage approved news, events and school-life publishing.', '/staff/website');

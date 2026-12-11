@@ -2,11 +2,20 @@
 
 Last verified: 2026-12-11
 
-Current phase: Phase 03B.8 Digital Theory Marking
+Current phase: Phase 03B.9 Examination Result Management
 
-Phase status: Phase 03B.8 is implemented locally and verified through application commit `8f6d39f`; no remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03B.9 is implemented locally and verified through scoped commit `9e8ac83`; no remote is configured and nothing is pushed or deployed.
 
-Current review URL: `http://127.0.0.1:8010/teacher/examinations/scripts`; `/login` returns HTTP 200 and unauthenticated script access redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
+Current review URL: `http://127.0.0.1:8010/`; authenticated result routes are `/admin/results` and `/student/results`; `/login` returns HTTP 200 and unauthenticated portal requests redirect to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
+
+## Phase 03B.9 Examination Result Management — implemented and verified locally
+
+- Added versioned, immutable server-calculated result snapshots combining completed objective marking with finalized theory marks. Missing marks, invalid approved versions, unresolved flags/problem reports and allocation mismatches block readiness instead of becoming silent zeroes.
+- Added default-false moderation capabilities, protected Administrative Results Centre routes with database-backed status summaries, session/grade/subject/status filters and pagination, append-only result audit events, audited return/withhold decisions, explicit approve/publish actions and duplicate-publication prevention.
+- Added published-only student results and active-guardian-link parent results while preserving answer-key, submitted-answer and teacher-annotation confidentiality. Existing CBT, Fortify authentication, homepage and other portals remain unchanged.
+- Migration `2026_12_11_000027_create_examination_result_management_tables.php` is applied locally as batch 22.
+- Verification passed: focused 5 tests / 81 assertions; complete Laravel suite 235 / 2,499; PHPStan 0; TypeScript; scoped Pint; production build 3,770 modules. Repository-wide `npm run check` remains blocked by the preserved unrelated untracked Phase 01L4 preview's invalid `</br>` tag. Authenticated multi-width browser capture remains a visual-review follow-up because no approved seeded result credentials are stored.
+- Full details: `docs/PHASE_03B9_RESULT_MANAGEMENT_RESULT.md`.
 
 ## Phase 03B.8 Digital Theory Marking — implemented and verified locally
 

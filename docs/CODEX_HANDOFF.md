@@ -4,6 +4,18 @@ Handoff prepared: 2026-12-11
 
 Current branch: `main`
 
+## Phase 03B.9 Examination Result Management — current checkpoint
+
+Application commit: `9e8ac83` (`feat(results): add moderated examination result release`). Implementation is present in the actual Laravel application. The existing CBT marking records now feed an immutable, versioned result snapshot boundary. `/admin/results` is protected by the existing administrative gate plus default-false review/approval/publication capabilities; `/student/results` exposes only published snapshots for the authenticated student; `/parent` exposes only published snapshots for active verified guardian links. No answer keys, submitted answers or teacher annotations are released.
+
+Migration `2026_12_11_000027_create_examination_result_management_tables.php` is applied locally as batch 22. Result snapshots and moderation events are immutable/audited, publication is explicit and duplicate publication is rejected. Existing homepage, Fortify authentication, CBT and other portal workflows were preserved.
+
+Verification: focused result tests 5/81; complete Laravel suite 235/2,499; PHPStan 0; TypeScript; scoped Pint; production build 3,770 modules. Repository-wide `npm run check` remains blocked before analysis by the preserved unrelated untracked Phase 01L4 preview's invalid `</br>` tag. Authenticated multi-width browser capture for the new views remains a visual-review follow-up because no approved seeded result/admin/guardian credentials are stored. No remote is configured, so nothing is pushed or deployed.
+
+Result report: `docs/PHASE_03B9_RESULT_MANAGEMENT_RESULT.md`.
+
+Next approved task: review the result centre visually with approved local accounts and separately approve a mark-correction/revision workflow before implementing replacement result versions or cohort-wide regrading.
+
 ## Phase 03B.8 Digital Theory Marking — current checkpoint
 
 Application commit: `8f6d39f` (`feat(cbt): add digital theory marking workspace`).

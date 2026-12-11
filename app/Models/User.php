@@ -33,6 +33,9 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property bool $can_publish_practice_questions
  * @property bool $can_provision_guardian_accounts
  * @property bool $can_access_administrative_portal
+ * @property bool $can_review_examination_results
+ * @property bool $can_approve_examination_results
+ * @property bool $can_publish_examination_results
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
  * @property CarbonInterface|null $two_factor_confirmed_at
@@ -86,6 +89,9 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'can_publish_practice_questions' => 'boolean',
             'can_provision_guardian_accounts' => 'boolean',
             'can_access_administrative_portal' => 'boolean',
+            'can_review_examination_results' => 'boolean',
+            'can_approve_examination_results' => 'boolean',
+            'can_publish_examination_results' => 'boolean',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];

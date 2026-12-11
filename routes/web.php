@@ -11,6 +11,7 @@ use App\Http\Controllers\PublicSchoolLifeController;
 use App\Http\Controllers\Staff\AdministrativeWorkspaceController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
+use App\Http\Controllers\Staff\ExaminationResultController;
 use App\Http\Controllers\Staff\LibraryController as StaffLibraryController;
 use App\Http\Controllers\Staff\PracticeQuestionController;
 use App\Http\Controllers\Staff\StaffWorkspaceController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\Student\QuizAcademyController;
 use App\Http\Controllers\Student\StudentAcademicWorkspaceController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
+use App\Http\Controllers\Student\StudentResultController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
 use App\Http\Controllers\Teacher\AssignmentController as TeacherAssignmentController;
 use App\Http\Controllers\Teacher\ExaminationController;
@@ -79,6 +81,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
     Route::get('/staff', StaffWorkspaceController::class)->middleware('can:access-staff-portal')->name('staff.portal');
     Route::get('/admin', AdministrativeWorkspaceController::class)->middleware('can:access-administrative-portal')->name('admin.portal');
+    Route::prefix('/admin/results')->name('admin.results.')->group(function () {
+        Route::get('/', [ExaminationResultController::class, 'index'])->middleware('can:review-examination-results')->name('index');
+        Route::get('/{result}', [ExaminationResultController::class, 'show'])->middleware('can:review-examination-results')->name('show');
+        Route::post('/{result}/approve', [ExaminationResultController::class, 'approve'])->middleware('can:approve-examination-results')->name('approve');
+        Route::post('/{result}/publish', [ExaminationResultController::class, 'publish'])->middleware('can:publish-examination-results')->name('publish');
+        Route::post('/{result}/return', [ExaminationResultController::class, 'returnForCorrection'])->middleware('can:approve-examination-results')->name('return');
+        Route::post('/{result}/withhold', [ExaminationResultController::class, 'withhold'])->middleware('can:approve-examination-results')->name('withhold');
+    });
 
     Route::get('/admissions/account', ApplicantAccountController::class)
         ->name('admissions.account');
@@ -138,6 +148,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/student', StudentWorkspaceController::class)
         ->name('student.portal');
+    Route::get('/student/results', [StudentResultController::class, 'index'])->name('student.results.index');
     Route::get('/student/academics', [StudentAcademicWorkspaceController::class, 'index'])
         ->name('student.academics.index');
     Route::get('/student/academics/subjects/{offering}', [StudentAcademicWorkspaceController::class, 'subject'])

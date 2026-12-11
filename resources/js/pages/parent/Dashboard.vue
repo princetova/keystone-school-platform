@@ -68,7 +68,20 @@ const props = defineProps<{
     };
     subjects: Subject[];
     attendance: { status: 'not_available'; message: string };
-    results: { status: 'not_available'; message: string };
+    results: {
+        status: 'not_available' | 'available';
+        message: string | null;
+        items: Array<{
+            id: number;
+            title: string;
+            subject: string;
+            session: string;
+            published_at: string | null;
+            total_obtained: string;
+            total_maximum: string;
+            percentage: string;
+        }>;
+    };
     notifications: { status: 'not_available'; count: number | null };
     announcements: Announcement[];
     calendar: CalendarItem[];
@@ -254,6 +267,9 @@ const formatDate = (
                 <a href="#attendance" @click="closeNavigation()"
                     ><Clock3 :size="18" aria-hidden="true" />Attendance</a
                 >
+                <a href="#results" @click="closeNavigation()"
+                    ><GraduationCap :size="18" aria-hidden="true" />Results</a
+                >
                 <a href="#announcements" @click="closeNavigation()"
                     ><Bell :size="18" aria-hidden="true" />Announcements</a
                 >
@@ -353,8 +369,8 @@ const formatDate = (
                 <article>
                     <span>03</span>
                     <div>
-                        <small>Released results</small><strong>—</strong>
-                        <p>No released results</p>
+                        <small>Released results</small><strong>{{ results.items.length || '—' }}</strong>
+                        <p>{{ results.items.length ? 'Published academic results' : 'No released results' }}</p>
                     </div>
                 </article>
                 <article>
@@ -417,6 +433,32 @@ const formatDate = (
                     <div class="kpp__empty">
                         <span class="kpp__unavailable">NOT CONNECTED</span>
                         <p>{{ attendance.message }}</p>
+                    </div>
+                </section>
+
+                <section
+                    id="results"
+                    class="kpp__panel kpp__panel--wide"
+                    data-parent-reveal
+                    aria-labelledby="results-heading"
+                >
+                    <div class="kpp__panel-head">
+                        <div>
+                            <p class="kpp__eyebrow">ACADEMIC RESULTS</p>
+                            <h2 id="results-heading">Published results</h2>
+                        </div>
+                        <GraduationCap :size="22" aria-hidden="true" />
+                    </div>
+                    <div v-if="results.items.length" class="kpp__feed">
+                        <article v-for="result in results.items" :key="result.id">
+                            <time>{{ formatDate(result.published_at) }}</time>
+                            <strong>{{ result.title }}</strong>
+                            <p>{{ result.subject }} · {{ result.session }} · {{ result.total_obtained }} / {{ result.total_maximum }} ({{ result.percentage }}%)</p>
+                        </article>
+                    </div>
+                    <div v-else class="kpp__empty">
+                        <GraduationCap :size="25" aria-hidden="true" />
+                        <div><strong>No released results.</strong><p>{{ results.message }}</p></div>
                     </div>
                 </section>
 

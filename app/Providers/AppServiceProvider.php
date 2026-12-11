@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\ExaminationAttempt;
 use App\Models\ExaminationDraft;
+use App\Models\ExaminationResultVersion;
 use App\Models\GuardianRecord;
 use App\Models\LibraryBook;
 use App\Models\PracticeQuestion;
@@ -14,6 +15,7 @@ use App\Models\User;
 use App\Models\WebsiteContent;
 use App\Policies\ExaminationAttemptPolicy;
 use App\Policies\ExaminationDraftPolicy;
+use App\Policies\ExaminationResultVersionPolicy;
 use App\Policies\GuardianRecordPolicy;
 use App\Policies\LibraryBookPolicy;
 use App\Policies\PracticeQuestionPolicy;
@@ -46,6 +48,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(GuardianRecord::class, GuardianRecordPolicy::class);
         Gate::policy(ExaminationDraft::class, ExaminationDraftPolicy::class);
         Gate::policy(ExaminationAttempt::class, ExaminationAttemptPolicy::class);
+        Gate::policy(ExaminationResultVersion::class, ExaminationResultVersionPolicy::class);
         Gate::policy(StudentRecord::class, StudentRecordPolicy::class);
         Gate::policy(TeacherRecord::class, TeacherRecordPolicy::class);
         Gate::policy(TeachingAssignment::class, TeachingAssignmentPolicy::class);
@@ -74,6 +77,24 @@ class AppServiceProvider extends ServiceProvider
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_access_administrative_portal,
         );
         Gate::define(
+            'review-examination-results',
+            fn (User $user): bool => $user->hasVerifiedEmail()
+                && $user->can_access_administrative_portal
+                && $user->can_review_examination_results,
+        );
+        Gate::define(
+            'approve-examination-results',
+            fn (User $user): bool => $user->hasVerifiedEmail()
+                && $user->can_access_administrative_portal
+                && $user->can_approve_examination_results,
+        );
+        Gate::define(
+            'publish-examination-results',
+            fn (User $user): bool => $user->hasVerifiedEmail()
+                && $user->can_access_administrative_portal
+                && $user->can_publish_examination_results,
+        );
+        Gate::define(
             'access-staff-portal',
             fn (User $user): bool => $user->hasVerifiedEmail()
                 && (TeacherRecord::query()
@@ -92,6 +113,9 @@ class AppServiceProvider extends ServiceProvider
                     || $user->can_manage_practice_questions
                     || $user->can_publish_practice_questions
                     || $user->can_provision_guardian_accounts
+                    || $user->can_review_examination_results
+                    || $user->can_approve_examination_results
+                    || $user->can_publish_examination_results
                     || $user->can_access_administrative_portal),
         );
         Gate::define(

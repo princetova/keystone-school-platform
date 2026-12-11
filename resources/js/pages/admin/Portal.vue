@@ -38,6 +38,7 @@ const props = defineProps<{
         staff: Metric;
         academics: Metric;
         examinations: Metric;
+        results: Metric;
         website: Metric;
         resources: Metric;
     };
@@ -105,6 +106,16 @@ const attention = computed(() => {
             label: 'Examinations need review',
             detail: `${props.overview.examinations.primary} submitted paper${props.overview.examinations.primary === 1 ? '' : 's'}`,
             href: '/staff/examinations',
+        });
+    }
+    if (
+        props.overview.results.available &&
+        (props.overview.results.primary ?? 0) > 0
+    ) {
+        items.push({
+            label: 'Results need moderation',
+            detail: `${props.overview.results.primary} result${props.overview.results.primary === 1 ? '' : 's'} awaiting review`,
+            href: '/admin/results',
         });
     }
     if (

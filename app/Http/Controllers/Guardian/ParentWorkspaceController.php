@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Guardian;
 
 use App\Http\Controllers\Controller;
 use App\Models\AcademicOffering;
+use App\Models\ExaminationResultVersion;
 use App\Models\GuardianRecord;
 use App\Models\StudentEnrollment;
 use App\Models\WebsiteContent;
@@ -52,6 +53,24 @@ final class ParentWorkspaceController extends Controller
             ->get()
             ->keyBy('student_record_id');
         $currentEnrollment = $enrollments->get($student->id);
+
+        $releasedResults = ExaminationResultVersion::query()
+            ->with(['schedule.academicOffering.subject:id,name', 'schedule.academicOffering.academicSession:id,name', 'schedule.academicOffering.schoolGrade:id,name'])
+            ->where('student_record_id', $student->id)
+            ->where('status', ExaminationResultVersion::STATUS_PUBLISHED)
+            ->latest('published_at')
+            ->get()
+            ->filter(fn (ExaminationResultVersion $result): bool => Gate::forUser($request->user())->allows('viewGuardian', $result))
+            ->map(fn (ExaminationResultVersion $result): array => [
+                'id' => $result->id,
+                'title' => $result->snapshotData()['metadata']['title'] ?? 'Examination result',
+                'subject' => $result->schedule->academicOffering->subject->name,
+                'session' => $result->schedule->academicOffering->academicSession->name,
+                'published_at' => $result->publishedDate()?->timezone('Africa/Lagos')->toIso8601String(),
+                'total_obtained' => $result->total_obtained,
+                'total_maximum' => $result->total_maximum,
+                'percentage' => $result->percentage,
+            ])->values();
 
         $subjects = $currentEnrollment === null
             ? collect()
@@ -106,7 +125,9 @@ final class ParentWorkspaceController extends Controller
             ],
             'subjects' => $subjects,
             'attendance' => ['status' => 'not_available', 'message' => 'Student attendance records are not connected yet.'],
-            'results' => ['status' => 'not_available', 'message' => 'No released academic results are available in this portal yet.'],
+            'results' => $releasedResults->isEmpty()
+                ? ['status' => 'not_available', 'message' => 'No released academic results are available in this portal yet.', 'items' => []]
+                : ['status' => 'available', 'message' => null, 'items' => $releasedResults],
             'notifications' => ['status' => 'not_available', 'count' => null],
             'announcements' => $this->announcements(),
             'calendar' => $this->calendar(),
