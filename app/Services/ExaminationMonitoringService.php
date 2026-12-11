@@ -47,16 +47,17 @@ final class ExaminationMonitoringService
             ])
             ->get()
             ->groupBy('examination_schedule_id');
-        $eligibleCounts = ExaminationScheduleEligibility::query()
+        $eligibleStudentIds = ExaminationScheduleEligibility::query()
             ->whereIn('examination_schedule_id', $scheduleIds)
             ->where('status', 'eligible')
-            ->selectRaw('examination_schedule_id, count(distinct student_record_id) as aggregate')
+            ->get(['examination_schedule_id', 'student_record_id'])
             ->groupBy('examination_schedule_id')
-            ->pluck('aggregate', 'examination_schedule_id');
+            ->map(fn ($rows) => $rows->pluck('student_record_id')->unique()->values());
 
-        $summaries = $schedules->map(function (ExaminationSchedule $schedule) use ($attempts, $eligibleCounts, $now): array {
-            $scheduleAttempts = $attempts->get($schedule->id, collect());
-            $eligible = (int) ($eligibleCounts->get($schedule->id) ?? 0);
+        $summaries = $schedules->map(function (ExaminationSchedule $schedule) use ($attempts, $eligibleStudentIds, $now): array {
+            $eligibleIds = $eligibleStudentIds->get($schedule->id, collect());
+            $scheduleAttempts = $attempts->get($schedule->id, collect())->filter(fn (ExaminationAttempt $attempt): bool => $eligibleIds->contains($attempt->student_record_id));
+            $eligible = $eligibleIds->count();
             $started = $scheduleAttempts->count();
             $submitted = $scheduleAttempts->where('status', ExaminationAttempt::STATUS_SUBMITTED)->count();
             $inProgress = $scheduleAttempts->where('status', ExaminationAttempt::STATUS_IN_PROGRESS)->count();
