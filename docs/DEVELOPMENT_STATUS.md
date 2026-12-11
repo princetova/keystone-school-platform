@@ -4,7 +4,7 @@ Last verified: 2026-12-11
 
 Current phase: Phase 03B.10 Live Examination Monitoring Centre
 
-Phase status: Phase 03B.10 is implemented locally and verified in checkpoint `3c554b0`; no remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03B.10 is implemented locally and verified in implementation checkpoint `922070d`; no remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://keystone-school-platform.test/`; `/login` and `/` return HTTP 200, while `/admin/examinations/monitoring` redirects unauthenticated visitors to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
 
