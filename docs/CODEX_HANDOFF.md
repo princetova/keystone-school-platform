@@ -658,6 +658,7 @@ Phase 03B.10 is locally verified. The smallest recommended next milestone is an 
 ## Phase 03B.13 handoff — pilot preparation and QA infrastructure
 
 - Result report: `docs/PHASE_03B13_PILOT_PREPARATION_RESULT.md`.
+- Documentation checkpoint: `09f6767` (`docs(examinations): prepare offline CBT pilot QA`), based on the verified implementation checkpoint `aac6eff`.
 - Prepared `docs/CBT_DEVICE_TEST_CHECKLIST.md`, `docs/CBT_EXAMINATION_RECOVERY_PROCEDURE.md`, and `docs/CBT_PILOT_ACCEPTANCE_CRITERIA.md`.
 - The existing isolated Pest fixtures remain the repeatable synthetic backend harness. No persistent login credentials, real school records, browser automation dependency or production configuration was introduced.
 - The documents distinguish prepared, executed/passed, blocked and not-executed checks. The 15 pilot acceptance criteria require client evidence plus authoritative server evidence where state changes.

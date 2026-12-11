@@ -667,6 +667,7 @@ The implementation distinguishes Saved Locally, Synchronized and server-confirme
 
 ## Phase 03B.13 — CBT pilot preparation and QA infrastructure
 
+- Documentation checkpoint: `09f6767` (`docs(examinations): prepare offline CBT pilot QA`), based on implementation checkpoint `aac6eff`.
 - Prepared synthetic-fixture, authenticated-browser, shared-device, graphics-tablet, recovery and acceptance procedures without creating persistent credentials or changing school data.
 - Added `docs/CBT_DEVICE_TEST_CHECKLIST.md`, `docs/CBT_EXAMINATION_RECOVERY_PROCEDURE.md`, `docs/CBT_PILOT_ACCEPTANCE_CRITERIA.md`, and `docs/PHASE_03B13_PILOT_PREPARATION_RESULT.md`.
 - The existing isolated Pest fixtures remain the repeatable local backend QA harness. Browser and hardware scenarios are prepared but not executed because approved credentials, test devices and human supervision were not supplied.
