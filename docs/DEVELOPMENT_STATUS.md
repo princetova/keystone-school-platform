@@ -635,7 +635,7 @@ Phase 03B.11 is locally verified as a bounded offline-continuity checkpoint. Do 
 
 Implemented the approved, bounded offline-continuity layer without changing the online CBT workflow, authentication, monitoring, marking or result publication boundaries.
 
-- Local implementation commit: `4570769` (`feat(examinations): add offline CBT continuity`); repository HEAD inspected before this milestone was `62b2caf`.
+- Local implementation commits: `4570769` (`feat(examinations): add offline CBT continuity`) and `071afc9` (`fix(examinations): preserve offline deadline finalization`); repository HEAD inspected before this milestone was `62b2caf`.
 
 - Added server-authorized offline preparation and synchronization routes under `/student/examinations/attempts/{attempt}/offline/*`.
 - Added IndexedDB persistence for attempt packages, typed/objective/handwriting answers, client sequences, pending operations and submission intents.
