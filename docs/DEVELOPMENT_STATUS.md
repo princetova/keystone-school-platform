@@ -2,7 +2,15 @@
 
 Last verified: 2026-12-11
 
-Current phase: Phase 03G.2 School Timetable Management
+Current phase: Phase 03G.3 School Announcements & In-App Notifications
+
+## Phase 03G.3 School Announcements & In-App Notifications — implemented and verified locally
+
+- Added private, server-backed announcements separate from public WebsiteContent, with controlled audiences, teacher offering restrictions, review/publish lifecycle, scheduling/expiration, immutable snapshots, audit events and per-user read state.
+- Added `/admin/announcements`, `/staff/announcements` and `/notifications`; connected authorized unread indicators to student, staff and parent portal navigation/dashboard surfaces.
+- Added migration `2026_12_12_000031_create_announcement_notification_tables.php`, applied locally as batch 26. Guardian revocation, current enrollment and teaching-assignment checks are evaluated dynamically at read time.
+- Verification passed: focused announcement tests 3/50; complete Laravel suite 250/2,667; PHPStan 0; TypeScript; production build with Herd PHP 8.5 (3,801 modules); scoped Pint. No authenticated browser QA claimed without approved seeded accounts.
+- Full details: `docs/PHASE_03G3_ANNOUNCEMENTS_RESULT.md`.
 
 ## Phase 03G.2 School Timetable Management — implemented and verified locally
 
@@ -12,7 +20,7 @@ Current phase: Phase 03G.2 School Timetable Management
 - Verification passed: focused timetable tests 2/18; complete Laravel suite 247/2,617; PHPStan 0; TypeScript; production build with Herd PHP 8.5 (3,792 modules); scoped Pint. Composer's repository-wide Pint hook remains blocked by unrelated untracked Phase 01N package formatting violations. No browser QA claimed without approved seeded portal credentials.
 - Full details: `docs/PHASE_03G2_TIMETABLE_MANAGEMENT_RESULT.md`.
 
-Phase status: Phase 03G.2 is implemented locally and verified in the current working tree; no remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03G.3 is implemented locally and verified in the current working tree; no remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://keystone-school-platform.test/`; `/login` and `/` return HTTP 200, while `/admin/examinations/monitoring` redirects unauthenticated visitors to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
 

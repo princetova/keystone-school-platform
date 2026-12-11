@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import {
     ClipboardCheck,
     ClipboardList,
     CalendarDays,
+    Bell,
     Clock3,
     FileText,
     LayoutDashboard,
@@ -26,6 +27,7 @@ defineProps<{
 const open = ref(false);
 const menu = ref<HTMLButtonElement | null>(null);
 const drawer = ref<HTMLElement | null>(null);
+const page = usePage<{ notification_summary?: { unread_count: number; href: string } }>();
 const close = (restore = false): void => {
     open.value = false;
     if (restore) void nextTick(() => menu.value?.focus());
@@ -137,6 +139,10 @@ onUnmounted(() => {
                     @click="close()"
                     ><CalendarDays :size="18" aria-hidden="true" />
                     Timetable</Link
+                >
+                <Link href="/notifications" @click="close()"
+                    ><Bell :size="18" aria-hidden="true" /> Notifications
+                    <small v-if="page.props.notification_summary?.unread_count" class="ktp__nav-badge">{{ page.props.notification_summary.unread_count }}</small></Link
                 >
                 <Link
                     href="/teacher/examinations"

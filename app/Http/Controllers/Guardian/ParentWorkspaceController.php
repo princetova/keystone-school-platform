@@ -8,6 +8,7 @@ use App\Models\ExaminationResultVersion;
 use App\Models\GuardianRecord;
 use App\Models\StudentEnrollment;
 use App\Models\WebsiteContent;
+use App\Services\AnnouncementService;
 use App\Services\TimetableService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -17,7 +18,7 @@ use Inertia\Response;
 
 final class ParentWorkspaceController extends Controller
 {
-    public function __invoke(Request $request, TimetableService $timetables): Response
+    public function __invoke(Request $request, TimetableService $timetables, AnnouncementService $announcements): Response
     {
         $guardian = GuardianRecord::query()
             ->where('user_id', $request->user()->id)
@@ -129,7 +130,7 @@ final class ParentWorkspaceController extends Controller
             'results' => $releasedResults->isEmpty()
                 ? ['status' => 'not_available', 'message' => 'No released academic results are available in this portal yet.', 'items' => []]
                 : ['status' => 'available', 'message' => null, 'items' => $releasedResults],
-            'notifications' => ['status' => 'not_available', 'count' => null],
+            'notifications' => ['status' => 'available', 'count' => $announcements->unreadCount($request->user())],
             'announcements' => $this->announcements(),
             'calendar' => $this->calendar(),
             'timetable' => $timetables->forStudent($student),

@@ -6,9 +6,11 @@ use App\Http\Controllers\Admissions\ApplicantAccountController;
 use App\Http\Controllers\Guardian\GuardianActivationController;
 use App\Http\Controllers\Guardian\GuardianAdministrationController;
 use App\Http\Controllers\Guardian\ParentWorkspaceController;
+use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\PublicNewsEventsController;
 use App\Http\Controllers\PublicSchoolLifeController;
 use App\Http\Controllers\Staff\AdministrativeWorkspaceController;
+use App\Http\Controllers\Staff\AnnouncementController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
 use App\Http\Controllers\Staff\ExaminationMonitoringController;
@@ -98,6 +100,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/admin/examinations/monitoring', ExaminationMonitoringController::class)
         ->middleware('can:monitor-examinations')
         ->name('admin.examinations.monitoring');
+    Route::prefix('/admin/announcements')->name('admin.announcements.')->middleware('can:access-announcement-management')->group(function () {
+        Route::get('/', [AnnouncementController::class, 'adminIndex'])->name('index');
+        Route::get('/create', [AnnouncementController::class, 'create'])->name('create');
+        Route::post('/', [AnnouncementController::class, 'store'])->name('store');
+        Route::get('/{announcement}/edit', [AnnouncementController::class, 'edit'])->name('edit');
+        Route::put('/{announcement}', [AnnouncementController::class, 'update'])->name('update');
+        Route::post('/{announcement}/transition/{state}', [AnnouncementController::class, 'transition'])->name('transition');
+    });
+    Route::prefix('/staff/announcements')->name('staff.announcements.')->middleware('can:access-announcement-management')->group(function () {
+        Route::get('/', [AnnouncementController::class, 'staffIndex'])->name('index');
+    });
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notifications/{announcement}', [NotificationController::class, 'show'])->name('notifications.show');
+    Route::post('/notifications/{announcement}/read', [NotificationController::class, 'read'])->name('notifications.read');
     Route::prefix('/admin/timetables')->name('admin.timetables.')->middleware('can:access-timetable-management')->group(function () {
         Route::get('/', [TimetableController::class, 'index'])->name('index');
         Route::post('/terms', [TimetableController::class, 'storeTerm'])->middleware('can:manage-timetables')->name('terms.store');

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\AcademicSession;
+use App\Models\Announcement;
 use App\Models\ExaminationDraft;
 use App\Models\ExaminationResultVersion;
 use App\Models\LibraryBook;
@@ -32,6 +33,7 @@ final class AdministrativeWorkspaceService
         $library = $user->can_manage_learning_library;
         $practice = $user->can_manage_practice_questions || $user->can_publish_practice_questions;
         $timetables = $user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables;
+        $announcements = $user->can_manage_announcements || $user->can_review_announcements || $user->can_publish_announcements;
         $session = AcademicSession::query()->where('current_marker', 1)->first();
 
         return [
@@ -99,6 +101,12 @@ final class AdministrativeWorkspaceService
                     'secondary' => Timetable::query()->where('state', Timetable::PUBLISHED)->count(),
                     'primary_label' => 'Schedules in workflow', 'secondary_label' => 'Published schedules',
                 ] : $this->unavailable('Timetable information requires timetable-management authorization.'),
+                'announcements' => $announcements ? [
+                    'available' => true,
+                    'primary' => Announcement::query()->whereIn('state', [Announcement::STATE_DRAFT, Announcement::STATE_SUBMITTED, Announcement::STATE_UNDER_REVIEW])->count(),
+                    'secondary' => Announcement::query()->whereIn('state', [Announcement::STATE_PUBLISHED, Announcement::STATE_SCHEDULED])->count(),
+                    'primary_label' => 'Announcements in workflow', 'secondary_label' => 'Published notices',
+                ] : $this->unavailable('Announcement information requires announcement-management authorization.'),
             ],
             'responsibilities' => $this->responsibilities($user),
             'modules' => $this->modules($user),
@@ -120,6 +128,8 @@ final class AdministrativeWorkspaceService
     /** @return list<string> */
     private function responsibilities(User $user): array
     {
+        $announcements = $user->can_manage_announcements || $user->can_review_announcements || $user->can_publish_announcements;
+
         return array_values(array_filter([
             $user->can_manage_academic_enrollment ? 'Academic records and enrollment' : null,
             $user->can_issue_student_activations ? 'Student identity activation' : null,
@@ -132,6 +142,7 @@ final class AdministrativeWorkspaceService
             $user->can_manage_learning_library ? 'Digital Library publishing' : null,
             $user->can_manage_practice_questions || $user->can_publish_practice_questions ? 'Practice-question publishing' : null,
             $user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables ? 'Timetable management' : null,
+            $announcements ? 'School announcements' : null,
         ]));
     }
 
@@ -139,6 +150,7 @@ final class AdministrativeWorkspaceService
     private function modules(User $user): array
     {
         $modules = [];
+        $announcements = $user->can_manage_announcements || $user->can_review_announcements || $user->can_publish_announcements;
         $add = function (string $key, string $label, string $description, string $href, bool $enabled = true) use (&$modules): void {
             $modules[] = compact('key', 'label', 'description', 'href', 'enabled');
         };
@@ -176,6 +188,9 @@ final class AdministrativeWorkspaceService
         }
         if ($user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables) {
             $add('timetables', 'Timetable management', 'Configure, review and publish academic schedules.', '/admin/timetables');
+        }
+        if ($announcements) {
+            $add('announcements', 'School announcements', 'Create, review and publish private school communication.', '/admin/announcements');
         }
         $add('staff-workspace', 'Staff workspace', 'Open the shared staff landing page.', '/staff', $user->can_access_administrative_portal);
 

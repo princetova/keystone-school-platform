@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import {
     ArrowUpRight,
+    Bell,
     BookOpenCheck,
     CalendarDays,
     ClipboardList,
@@ -108,6 +109,7 @@ const learningNavigation: NavigationItem[] = [
 const navigationOpen = ref(false);
 const navigation = ref<HTMLElement | null>(null);
 const menuButton = ref<HTMLButtonElement | null>(null);
+const page = usePage<{ notification_summary?: { unread_count: number; href: string } }>();
 
 const closeNavigation = (restoreFocus = false): void => {
     navigationOpen.value = false;
@@ -277,6 +279,11 @@ onUnmounted(() => {
                         <span>{{ item.label }}</span>
                     </Link>
                 </template>
+                <Link href="/notifications" class="ksw__nav-link" @click="closeNavigation()">
+                    <Bell :size="18" :stroke-width="1.8" aria-hidden="true" />
+                    <span>Notifications</span>
+                    <small v-if="page.props.notification_summary?.unread_count" class="ksw__nav-badge">{{ page.props.notification_summary.unread_count }}</small>
+                </Link>
             </nav>
 
             <div class="ksw__sidebar-foot">

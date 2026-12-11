@@ -4,6 +4,16 @@ Handoff prepared: 2026-12-11
 
 Current branch: `main`
 
+## Phase 03G.3 School Announcements & In-App Notifications — current checkpoint
+
+Implementation is present in the actual Laravel application. Migration `2026_12_12_000031_create_announcement_notification_tables.php` is applied locally as batch 26. Private announcements are separate from public WebsiteContent and support audience-scoped visibility, teacher offering restrictions, explicit review/publication, scheduled server-enforced visibility, expiration, immutable snapshots, audit events and per-user reads. `/notifications` and portal unread indicators are connected to the existing student, parent and staff boundaries.
+
+Verification: focused announcement tests 3/50; complete Laravel suite 250/2,667; PHPStan 0; TypeScript passed; production build passed with Herd PHP 8.5 (3,801 modules); scoped Pint passed. Browser QA remains unclaimed without approved seeded portal credentials. No remote push or deployment occurred.
+
+Result report: `docs/PHASE_03G3_ANNOUNCEMENTS_RESULT.md`.
+
+Next approved milestone: authenticated multi-width browser review of announcement authoring and notification centre, followed by any separately approved delivery/notification enhancements.
+
 ## Phase 03G.2 School Timetable Management — current checkpoint
 
 Implementation is present in the actual Laravel application. Migration `2026_12_11_000030_create_timetable_management_tables.php` is applied locally as batch 25. The new `/admin/timetables` workflow supports configurable term blocks, versioned drafts, conflict validation, review and explicit publication. `/staff/timetable`, `/student/timetable` and the verified linked-child parent view expose only published authorized schedules. Examination scheduling and CBT remain separate.

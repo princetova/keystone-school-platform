@@ -79,6 +79,7 @@ final class StaffWorkspaceService
             $user->can_review_lessons ? 'Lesson review' : null,
             $user->can_publish_lessons ? 'Lesson publishing' : null,
             $user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables ? 'Timetable management' : null,
+            $user->can_manage_announcements || $user->can_review_announcements || $user->can_publish_announcements || $user->can_author_class_announcements ? 'School announcements' : null,
         ]));
     }
 
@@ -131,6 +132,9 @@ final class StaffWorkspaceService
         }
         if ($user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables) {
             $add('timetables', 'Timetable management', 'Configure, review and publish academic schedules.', '/admin/timetables');
+        }
+        if ($user->can_manage_announcements || $user->can_review_announcements || $user->can_publish_announcements || $user->can_author_class_announcements) {
+            $add('announcements', 'School announcements', 'Read authorized notices and author assigned-class drafts.', '/staff/announcements');
         }
 
         return $modules;

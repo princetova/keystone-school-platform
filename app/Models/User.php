@@ -41,6 +41,10 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property bool $can_manage_timetables
  * @property bool $can_review_timetables
  * @property bool $can_publish_timetables
+ * @property bool $can_manage_announcements
+ * @property bool $can_review_announcements
+ * @property bool $can_publish_announcements
+ * @property bool $can_author_class_announcements
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
  * @property CarbonInterface|null $two_factor_confirmed_at
@@ -102,6 +106,10 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'can_manage_timetables' => 'boolean',
             'can_review_timetables' => 'boolean',
             'can_publish_timetables' => 'boolean',
+            'can_manage_announcements' => 'boolean',
+            'can_review_announcements' => 'boolean',
+            'can_publish_announcements' => 'boolean',
+            'can_author_class_announcements' => 'boolean',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];

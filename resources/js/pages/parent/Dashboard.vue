@@ -92,7 +92,7 @@ const props = defineProps<{
             percentage: string;
         }>;
     };
-    notifications: { status: 'not_available'; count: number | null };
+    notifications: { status: 'not_available' | 'available'; count: number | null };
     announcements: Announcement[];
     calendar: CalendarItem[];
     timetable: TimetableItem[];
@@ -287,6 +287,9 @@ const formatDate = (
                 <a href="#announcements" @click="closeNavigation()"
                     ><Bell :size="18" aria-hidden="true" />Announcements</a
                 >
+                <Link href="/notifications" @click="closeNavigation()"
+                    ><Bell :size="18" aria-hidden="true" />Notifications</Link
+                >
                 <a href="#calendar" @click="closeNavigation()"
                     ><CalendarDays :size="18" aria-hidden="true" />Calendar</a
                 >
@@ -390,8 +393,8 @@ const formatDate = (
                 <article>
                     <span>04</span>
                     <div>
-                        <small>Notifications</small><strong>—</strong>
-                        <p>Service not connected</p>
+                        <small>Notifications</small><strong>{{ notifications.count ?? '—' }}</strong>
+                        <p>{{ notifications.count ? 'Unread school announcements' : 'No unread announcements' }}</p>
                     </div>
                 </article>
             </section>

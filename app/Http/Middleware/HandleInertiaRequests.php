@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\AnnouncementService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -42,6 +43,9 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            'notification_summary' => fn (): array => $request->user() === null
+                ? ['unread_count' => 0, 'href' => '/notifications']
+                : ['unread_count' => app(AnnouncementService::class)->unreadCount($request->user()), 'href' => '/notifications'],
         ];
     }
 }

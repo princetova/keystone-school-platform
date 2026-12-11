@@ -130,6 +130,10 @@ class AppServiceProvider extends ServiceProvider
                     || $user->can_manage_timetables
                     || $user->can_review_timetables
                     || $user->can_publish_timetables
+                    || $user->can_manage_announcements
+                    || $user->can_review_announcements
+                    || $user->can_publish_announcements
+                    || $user->can_author_class_announcements
                     || $user->can_access_administrative_portal),
         );
         Gate::define('manage-timetables', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_timetables);
@@ -140,6 +144,15 @@ class AppServiceProvider extends ServiceProvider
             fn (User $user): bool => $user->hasVerifiedEmail()
                 && $user->can_access_administrative_portal
                 && ($user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables),
+        );
+        Gate::define('manage-announcements', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_announcements);
+        Gate::define('review-announcements', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_review_announcements);
+        Gate::define('publish-announcements', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_publish_announcements);
+        Gate::define('author-class-announcements', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_author_class_announcements);
+        Gate::define(
+            'access-announcement-management',
+            fn (User $user): bool => $user->hasVerifiedEmail()
+                && ($user->can_access_administrative_portal || $user->can_manage_announcements || $user->can_author_class_announcements),
         );
         Gate::define(
             'manage-staff-attendance',
