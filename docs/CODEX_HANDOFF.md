@@ -6,9 +6,9 @@ Current branch: `main`
 
 ## Phase 03G.1 Teacher Lesson Management & Student Learning Materials — current checkpoint
 
-Implementation is present in the actual Laravel application and is currently uncommitted. It adds `/staff/lessons` for active teacher scopes and explicit lesson review/publishing capabilities, with versioned lifecycle states, private resources, append-only events and `/student/lessons` for published lessons matching current verified enrollment. Existing assignments, Learning Hub, practice, quiz, CBT, authentication and homepage work are preserved.
+Implementation is present in the actual Laravel application in commit `f792e31` (`feat(lessons): add reviewed lesson learning workflow`). It adds `/staff/lessons` for active teacher scopes and explicit lesson review/publishing capabilities, with versioned lifecycle states, private resources, append-only events and `/student/lessons` for published lessons matching current verified enrollment. Existing assignments, Learning Hub, practice, quiz, CBT, authentication and homepage work are preserved.
 
-Migration `2026_12_11_000029_create_lesson_management_tables.php` is applied locally as batch 29. Repository HEAD inspected before this work: `d2a35d9` on `main`.
+Migration `2026_12_11_000029_create_lesson_management_tables.php` is applied locally as batch 29. Repository HEAD before implementation was `d2a35d9`; current branch is `main` at `f792e31`.
 
 Verification: targeted lesson tests 2/31; complete Laravel suite 245/2,599; PHPStan 0; TypeScript passed; scoped Pint passed; production build passed with Herd PHP 8.5. Repository-wide `npm run check` remains blocked by the preserved unrelated untracked Phase 01L4 preview invalid `</br>` tag. No authenticated browser QA is claimed without approved seeded staff/student credentials. No remote push or deployment occurred.
 
