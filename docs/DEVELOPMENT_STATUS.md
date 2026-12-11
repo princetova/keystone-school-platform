@@ -12,7 +12,7 @@ Current review URL: `http://keystone-school-platform.test/`; `/login` and `/` re
 
 - Added the scoped teacher lesson authoring and reviewed publication workflow at `/staff/lessons`, version/history records, protected private resources and server-backed student completion at `/student/lessons`.
 - Student visibility is restricted to published lessons matching the current verified enrollment. Existing assignments, Learning Hub, Practice Centre, Quiz Academy, CBT and authentication remain unchanged.
-- Migration `2026_12_11_000029_create_lesson_management_tables.php` is applied locally as batch 29. Local implementation commit: `f792e31` (`feat(lessons): add reviewed lesson learning workflow`).
+- Migration `2026_12_11_000029_create_lesson_management_tables.php` is applied locally as batch 29. Local implementation commits: `f792e31` (`feat(lessons): add reviewed lesson learning workflow`) and `8b0de51` (`fix(lessons): preserve completed progress on reopen`).
 - Verification passed: targeted lesson tests 2 / 31; complete Laravel suite 245 / 2,599; PHPStan 0; TypeScript; scoped Pint; production build. Repository-wide `npm run check` remains blocked by the preserved unrelated untracked Phase 01L4 preview malformed `</br>` tag. Authenticated browser QA remains outstanding without approved seeded credentials.
 - Full details: `docs/PHASE_03G1_LESSON_MANAGEMENT_RESULT.md`.
 
