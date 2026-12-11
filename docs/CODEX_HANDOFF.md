@@ -640,7 +640,8 @@ Phase 03B.10 is locally verified. The smallest recommended next milestone is an 
 ### Current repository state and next task
 
 - Branch: `main`.
-- Repository HEAD before this checkpoint: `62b2caf` (`docs(examinations): record eligibility fix`). A scoped local implementation commit will be recorded after the final diff review; no remote is configured and nothing will be pushed or deployed.
+- Latest verified implementation commit: `4570769` (`feat(examinations): add offline CBT continuity`).
+- Repository HEAD inspected before this checkpoint: `62b2caf` (`docs(examinations): record eligibility fix`). The implementation checkpoint is local only; no remote is configured and nothing was pushed or deployed.
 - Preserve all untracked user packages/assets. Do not stage them.
 - Next approved task: complete the supervised offline CBT reliability pilot plan and supported browser/device validation, or obtain a separate approval for the next CBT capability. Do not broaden caching, add a school-local exam server, expose answer keys, or alter the homepage.
 
