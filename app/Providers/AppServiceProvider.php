@@ -6,6 +6,7 @@ use App\Models\ExaminationAttempt;
 use App\Models\ExaminationDraft;
 use App\Models\ExaminationResultVersion;
 use App\Models\GuardianRecord;
+use App\Models\Lesson;
 use App\Models\LibraryBook;
 use App\Models\PracticeQuestion;
 use App\Models\StudentRecord;
@@ -17,6 +18,7 @@ use App\Policies\ExaminationAttemptPolicy;
 use App\Policies\ExaminationDraftPolicy;
 use App\Policies\ExaminationResultVersionPolicy;
 use App\Policies\GuardianRecordPolicy;
+use App\Policies\LessonPolicy;
 use App\Policies\LibraryBookPolicy;
 use App\Policies\PracticeQuestionPolicy;
 use App\Policies\StudentRecordPolicy;
@@ -54,6 +56,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(TeachingAssignment::class, TeachingAssignmentPolicy::class);
         Gate::policy(WebsiteContent::class, WebsiteContentPolicy::class);
         Gate::policy(LibraryBook::class, LibraryBookPolicy::class);
+        Gate::policy(Lesson::class, LessonPolicy::class);
         Gate::policy(PracticeQuestion::class, PracticeQuestionPolicy::class);
         Gate::define(
             'manage-academic-enrollment',
@@ -122,6 +125,8 @@ class AppServiceProvider extends ServiceProvider
                     || $user->can_review_examination_results
                     || $user->can_approve_examination_results
                     || $user->can_publish_examination_results
+                    || $user->can_review_lessons
+                    || $user->can_publish_lessons
                     || $user->can_access_administrative_portal),
         );
         Gate::define(
@@ -148,6 +153,8 @@ class AppServiceProvider extends ServiceProvider
             'publish-practice-questions',
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_publish_practice_questions,
         );
+        Gate::define('review-lessons', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_review_lessons);
+        Gate::define('publish-lessons', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_publish_lessons);
         Gate::define(
             'access-practice-questions',
             fn (User $user): bool => $user->hasVerifiedEmail()

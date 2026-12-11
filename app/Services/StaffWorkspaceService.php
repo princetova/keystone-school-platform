@@ -76,6 +76,8 @@ final class StaffWorkspaceService
             $user->can_manage_learning_library ? 'Digital library publishing' : null,
             $user->can_manage_practice_questions || $user->can_publish_practice_questions ? 'Practice question publishing' : null,
             $user->can_provision_guardian_accounts ? 'Guardian account administration' : null,
+            $user->can_review_lessons ? 'Lesson review' : null,
+            $user->can_publish_lessons ? 'Lesson publishing' : null,
         ]));
     }
 
@@ -120,7 +122,9 @@ final class StaffWorkspaceService
         if ($user->can_provision_guardian_accounts) {
             $add('guardians', 'Guardian accounts', 'Manage authorized guardian invitations and links.', '/staff/guardians');
         }
-        $add('lessons', 'Lesson management', 'Foundation pending an approved lesson-resource workflow.', '/staff#lessons', false);
+        if ($isTeacher || $user->can_review_lessons || $user->can_publish_lessons) {
+            $add('lessons', 'Lesson management', 'Author, review and publish structured learning materials.', '/staff/lessons');
+        }
 
         return $modules;
     }

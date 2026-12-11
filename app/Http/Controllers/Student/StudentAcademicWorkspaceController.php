@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\AcademicOffering;
+use App\Models\Lesson;
+use App\Services\LessonWorkflowService;
 use App\Services\StudentAcademicWorkspaceService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
@@ -33,6 +35,7 @@ final class StudentAcademicWorkspaceController extends Controller
         Request $request,
         AcademicOffering $offering,
         StudentAcademicWorkspaceService $workspace,
+        LessonWorkflowService $lessons,
     ): Response {
         $context = $workspace->resolve($request->user());
         $enrollment = $context['enrollment'];
@@ -49,14 +52,17 @@ final class StudentAcademicWorkspaceController extends Controller
         abort_if($authorizedOffering === null, 403, 'This subject is not available in your verified academic enrollment.');
 
         $subject = $workspace->subjectSummaries(new Collection([$authorizedOffering]))->first();
+        $subjectLessons = $lessons->publishedForStudent($context['record'])->filter(fn (Lesson $lesson): bool => $lesson->academic_offering_id === $offering->id)->map(fn (Lesson $lesson): array => [
+            'id' => $lesson->id, 'title' => $lesson->title, 'topic' => $lesson->topic, 'published_at' => $lesson->published_at?->toIso8601String(),
+        ])->values();
 
         return Inertia::render('student/Subject', [
             'student' => $workspace->identity($context['record']),
             'academic_context' => $workspace->academicContext($enrollment),
             'subject' => $subject,
             'resources' => [
-                'status' => 'not_available',
-                'items' => [],
+                'status' => $subjectLessons->isEmpty() ? 'not_available' : 'available',
+                'items' => $subjectLessons,
             ],
         ]);
     }

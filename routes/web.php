@@ -13,6 +13,7 @@ use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
 use App\Http\Controllers\Staff\ExaminationMonitoringController;
 use App\Http\Controllers\Staff\ExaminationResultController;
+use App\Http\Controllers\Staff\LessonController;
 use App\Http\Controllers\Staff\LibraryController as StaffLibraryController;
 use App\Http\Controllers\Staff\PracticeQuestionController;
 use App\Http\Controllers\Staff\StaffWorkspaceController;
@@ -27,6 +28,7 @@ use App\Http\Controllers\Student\QuizAcademyController;
 use App\Http\Controllers\Student\StudentAcademicWorkspaceController;
 use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
+use App\Http\Controllers\Student\StudentLessonController;
 use App\Http\Controllers\Student\StudentResultController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
 use App\Http\Controllers\Teacher\AssignmentController as TeacherAssignmentController;
@@ -157,6 +159,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('student.academics.index');
     Route::get('/student/academics/subjects/{offering}', [StudentAcademicWorkspaceController::class, 'subject'])
         ->name('student.academics.subjects.show');
+    Route::prefix('/student/lessons')->name('student.lessons.')->group(function () {
+        Route::get('/', [StudentLessonController::class, 'index'])->name('index');
+        Route::get('/{lesson}', [StudentLessonController::class, 'show'])->name('show');
+        Route::post('/{lesson}/open', [StudentLessonController::class, 'open'])->name('open');
+        Route::post('/{lesson}/complete', [StudentLessonController::class, 'complete'])->name('complete');
+        Route::get('/{lesson}/resources/{resource}/download', [StudentLessonController::class, 'download'])->name('resources.download');
+    });
     Route::prefix('/student/assignments')->name('student.assignments.')->group(function () {
         Route::get('/', [StudentAssignmentController::class, 'index'])->name('index');
         Route::get('/{assignment}', [StudentAssignmentController::class, 'show'])->name('show');
@@ -286,6 +295,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/{book}/publish', [StaffLibraryController::class, 'publish'])->name('publish');
         Route::post('/{book}/archive', [StaffLibraryController::class, 'archive'])->name('archive');
         Route::get('/{book}/preview', [StaffLibraryController::class, 'preview'])->name('preview');
+    });
+    Route::prefix('/staff/lessons')->name('staff.lessons.')->middleware('can:access-staff-portal')->group(function () {
+        Route::get('/', [LessonController::class, 'index'])->name('index');
+        Route::get('/create', [LessonController::class, 'create'])->name('create');
+        Route::post('/', [LessonController::class, 'store'])->name('store');
+        Route::get('/{lesson}', [LessonController::class, 'show'])->name('show');
+        Route::put('/{lesson}', [LessonController::class, 'update'])->name('update');
+        Route::post('/{lesson}/submit', [LessonController::class, 'submit'])->name('submit');
+        Route::post('/{lesson}/review', [LessonController::class, 'startReview'])->middleware('can:review-lessons')->name('review.start');
+        Route::post('/{lesson}/return', [LessonController::class, 'returnForCorrection'])->middleware('can:review-lessons')->name('return');
+        Route::post('/{lesson}/approve', [LessonController::class, 'approve'])->middleware('can:review-lessons')->name('approve');
+        Route::post('/{lesson}/publish', [LessonController::class, 'publish'])->middleware('can:publish-lessons')->name('publish');
+        Route::post('/{lesson}/archive', [LessonController::class, 'archive'])->middleware('can:publish-lessons')->name('archive');
+        Route::post('/{lesson}/resources', [LessonController::class, 'resource'])->name('resources.store');
+        Route::delete('/{lesson}/resources/{resource}', [LessonController::class, 'destroyResource'])->name('resources.destroy');
+        Route::get('/{lesson}/resources/{resource}/download', [LessonController::class, 'download'])->name('resources.download');
     });
     Route::prefix('/staff/practice-questions')->name('staff.practice.')->middleware('can:access-practice-questions')->group(function () {
         Route::get('/', [PracticeQuestionController::class, 'index'])->name('index');

@@ -18,7 +18,7 @@ defineOptions({ layout: [] });
 
 defineProps<{
     teacher: { first_name: string; full_name: string; email: string };
-    active: 'dashboard' | 'assignments' | 'examinations' | 'attendance';
+    active: 'dashboard' | 'assignments' | 'lessons' | 'examinations' | 'attendance';
     pageTitle: string;
 }>();
 
@@ -122,6 +122,13 @@ onUnmounted(() => {
                     @click="close()"
                     ><ClipboardList :size="18" aria-hidden="true" />
                     Assignments</Link
+                >
+                <Link
+                    href="/staff/lessons"
+                    :class="{ 'is-current': active === 'lessons' }"
+                    @click="close()"
+                    ><ClipboardList :size="18" aria-hidden="true" />
+                    Lessons</Link
                 >
                 <Link
                     href="/teacher/examinations"

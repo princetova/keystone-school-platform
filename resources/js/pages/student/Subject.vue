@@ -21,7 +21,10 @@ defineProps<{
     student: StudentIdentity;
     academic_context: AcademicContext;
     subject: StudentSubject;
-    resources: { status: 'not_available'; items: [] };
+    resources: {
+        status: 'not_available' | 'available';
+        items: { id: number; title: string; topic: string; published_at: string | null }[];
+    };
 }>();
 </script>
 
@@ -92,7 +95,12 @@ defineProps<{
                         <h2 id="resources-title">Learning materials</h2>
                     </div>
                 </header>
-                <div class="ksw__empty ksw__empty--bordered">
+                <div v-if="resources.items.length" class="ksw__empty ksw__empty--bordered">
+                    <Link v-for="lesson in resources.items" :key="lesson.id" :href="`/student/lessons/${lesson.id}`" class="ksw__text-link">
+                        {{ lesson.title }} · {{ lesson.topic }} <ArrowRight :size="16" aria-hidden="true" />
+                    </Link>
+                </div>
+                <div v-else class="ksw__empty ksw__empty--bordered">
                     <h3>No approved resources yet</h3>
                     <p>
                         Lesson notes, worksheets and downloads are not displayed

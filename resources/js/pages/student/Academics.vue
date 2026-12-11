@@ -36,7 +36,7 @@ defineProps<{
     enrollment_history: EnrollmentHistoryItem[];
     availability: {
         timetable: 'not_available';
-        learning_materials: 'not_available';
+        learning_materials: 'available';
     };
 }>();
 </script>
@@ -188,12 +188,15 @@ defineProps<{
                     <BookOpenCheck :size="24" aria-hidden="true" />
                     <div>
                         <p class="ksw__eyebrow">LEARNING MATERIALS</p>
-                        <h2>Awaiting approved resources</h2>
+                        <h2>Approved lessons</h2>
                         <span
-                            >Lesson notes and files will appear only after an
-                            authorized publishing workflow exists.</span
+                            >Open the lesson reader for materials approved for
+                            your current class.</span
                         >
                     </div>
+                    <Link href="/student/lessons" class="ksa-availability__link">
+                        Browse lessons <ArrowRight :size="16" aria-hidden="true" />
+                    </Link>
                 </section>
                 <Link
                     href="/student/assignments"

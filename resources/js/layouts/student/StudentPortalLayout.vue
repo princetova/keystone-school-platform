@@ -92,7 +92,7 @@ const learningNavigation: NavigationItem[] = [
     },
     {
         label: 'Learning materials',
-        href: '/student/academics#learning-materials',
+        href: '/student/lessons',
         icon: BookOpenCheck,
         area: 'academics',
     },

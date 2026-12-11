@@ -8,6 +8,14 @@ Phase status: Phase 03B.10 is implemented locally and verified in implementation
 
 Current review URL: `http://keystone-school-platform.test/`; `/login` and `/` return HTTP 200, while `/admin/examinations/monitoring` redirects unauthenticated visitors to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
 
+## Phase 03G.1 Teacher Lesson Management & Student Learning Materials — implemented locally
+
+- Added the scoped teacher lesson authoring and reviewed publication workflow at `/staff/lessons`, version/history records, protected private resources and server-backed student completion at `/student/lessons`.
+- Student visibility is restricted to published lessons matching the current verified enrollment. Existing assignments, Learning Hub, Practice Centre, Quiz Academy, CBT and authentication remain unchanged.
+- Migration `2026_12_11_000029_create_lesson_management_tables.php` is applied locally as batch 29. The implementation is currently uncommitted; repository HEAD before this milestone was `d2a35d9`.
+- Verification passed: targeted lesson tests 2 / 31; complete Laravel suite 245 / 2,599; PHPStan 0; TypeScript; scoped Pint; production build. Repository-wide `npm run check` remains blocked by the preserved unrelated untracked Phase 01L4 preview malformed `</br>` tag. Authenticated browser QA remains outstanding without approved seeded credentials.
+- Full details: `docs/PHASE_03G1_LESSON_MANAGEMENT_RESULT.md`.
+
 ## Phase 03B.9 Examination Result Management — implemented and verified locally
 
 - Added versioned, immutable server-calculated result snapshots combining completed objective marking with finalized theory marks. Missing marks, invalid approved versions, unresolved flags/problem reports and allocation mismatches block readiness instead of becoming silent zeroes.
