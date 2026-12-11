@@ -2,7 +2,7 @@
 
 Last verified: 2026-12-11
 
-Current phase: Phase 03B.10 Live Examination Monitoring Centre
+Current phase: Phase 03G.1 Teacher Lesson Management & Student Learning Materials
 
 Phase status: Phase 03B.10 is implemented locally and verified in implementation checkpoints `922070d` and `06e8a54`; no remote is configured and nothing is pushed or deployed.
 
