@@ -8,7 +8,7 @@ Current branch: `main`
 
 Implementation is present in the actual Laravel application in commits `f792e31` (`feat(lessons): add reviewed lesson learning workflow`) and `8b0de51` (`fix(lessons): preserve completed progress on reopen`). It adds `/staff/lessons` for active teacher scopes and explicit lesson review/publishing capabilities, with versioned lifecycle states, private resources, append-only events and `/student/lessons` for published lessons matching current verified enrollment. Existing assignments, Learning Hub, practice, quiz, CBT, authentication and homepage work are preserved.
 
-Migration `2026_12_11_000029_create_lesson_management_tables.php` is applied locally as batch 29. Repository HEAD before implementation was `d2a35d9`; current branch is `main` at `8b0de51`.
+Migration `2026_12_11_000029_create_lesson_management_tables.php` is applied locally as batch 29. Repository HEAD before implementation was `d2a35d9`; current branch is `main` at `541a93d` (documentation checkpoint), with application behavior at `8b0de51`.
 
 Verification: targeted lesson tests 2/31; complete Laravel suite 245/2,599; PHPStan 0; TypeScript passed; scoped Pint passed; production build passed with Herd PHP 8.5. Repository-wide `npm run check` remains blocked by the preserved unrelated untracked Phase 01L4 preview invalid `</br>` tag. No authenticated browser QA is claimed without approved seeded staff/student credentials. No remote push or deployment occurred.
 
