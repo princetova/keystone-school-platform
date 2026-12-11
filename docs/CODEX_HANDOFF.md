@@ -655,6 +655,15 @@ Phase 03B.10 is locally verified. The smallest recommended next milestone is an 
 - Real authenticated browser offline interruption, responsive portal screenshots, shared-device cache isolation and graphics-tablet checks were not completed because approved accounts and hardware were unavailable. No physical hardware result is claimed.
 - Pilot recommendation: **not pilot-ready**. Do not deploy, push, or broaden offline caching until the outstanding evidence and recovery procedures are approved.
 
+## Phase 03B.13 handoff — pilot preparation and QA infrastructure
+
+- Result report: `docs/PHASE_03B13_PILOT_PREPARATION_RESULT.md`.
+- Prepared `docs/CBT_DEVICE_TEST_CHECKLIST.md`, `docs/CBT_EXAMINATION_RECOVERY_PROCEDURE.md`, and `docs/CBT_PILOT_ACCEPTANCE_CRITERIA.md`.
+- The existing isolated Pest fixtures remain the repeatable synthetic backend harness. No persistent login credentials, real school records, browser automation dependency or production configuration was introduced.
+- The documents distinguish prepared, executed/passed, blocked and not-executed checks. The 15 pilot acceptance criteria require client evidence plus authoritative server evidence where state changes.
+- Real authenticated browser network interruption, responsive screenshots, shared-device isolation, physical graphics-tablet behavior and human-supervised recovery drills remain unexecuted because approved credentials, devices and supervision were unavailable.
+- Pilot status remains **not pilot-ready** and **not production-ready**. No push or deployment occurred.
+
 ## Startup checklist for the next session
 
 1. Read `AGENTS.md` and `docs/DEVELOPMENT_CONTRACT.md` first, followed by the remaining files in `docs/`.

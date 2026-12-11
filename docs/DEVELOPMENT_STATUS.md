@@ -620,7 +620,7 @@ These results belong to the verified Phase 01A implementation commit `37d33e78f9
 
 ## Next approved task
 
-Phase 03B.11 is locally verified as a bounded offline-continuity checkpoint. Do not treat it as pilot- or production-ready until the documented browser/device, outage-recovery and invigilation checks are completed and approved. The Monitoring Centre remains observation-only; do not add force-submit, reset, reopening, time-extension, answer inspection, proctoring, WebSocket infrastructure or a separate monitoring role until separately approved.
+Phase 03B.13 prepares the controlled offline-CBT pilot QA package. It does not authorize a pilot, deployment or production use. The Monitoring Centre remains observation-only; do not add force-submit, reset, reopening, time-extension, answer inspection, proctoring, WebSocket infrastructure or a separate monitoring role until separately approved.
 
 ## Phase 03B.10 — live examination monitoring
 
@@ -664,3 +664,10 @@ The implementation distinguishes Saved Locally, Synchronized and server-confirme
 - Added cleanup of superseded offline CBT service-worker caches during activation.
 - Synthetic reliability checks and static verification passed, but real authenticated browser network-disconnection testing, responsive authenticated screenshots, shared-device switching, supported-device coverage and graphics-tablet validation were not possible because approved accounts and hardware were not supplied.
 - Phase 03B.12 is **not pilot-ready** and is not production-ready. The exact remaining checks and operational controls are recorded in `docs/PHASE_03B12_CBT_RELIABILITY_RESULT.md`.
+
+## Phase 03B.13 — CBT pilot preparation and QA infrastructure
+
+- Prepared synthetic-fixture, authenticated-browser, shared-device, graphics-tablet, recovery and acceptance procedures without creating persistent credentials or changing school data.
+- Added `docs/CBT_DEVICE_TEST_CHECKLIST.md`, `docs/CBT_EXAMINATION_RECOVERY_PROCEDURE.md`, `docs/CBT_PILOT_ACCEPTANCE_CRITERIA.md`, and `docs/PHASE_03B13_PILOT_PREPARATION_RESULT.md`.
+- The existing isolated Pest fixtures remain the repeatable local backend QA harness. Browser and hardware scenarios are prepared but not executed because approved credentials, test devices and human supervision were not supplied.
+- Phase 03B.13 does not change pilot status: the offline CBT system remains **not pilot-ready** and **not production-ready**.
