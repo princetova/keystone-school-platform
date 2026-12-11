@@ -81,6 +81,9 @@ final class OfflineExaminationSyncService
         /** @return array<string, mixed> */
         $synchronize = function () use ($attempt, $operation): array {
             $locked = ExaminationAttempt::query()->lockForUpdate()->findOrFail($attempt->id);
+            if (now()->gte($locked->deadline_at)) {
+                return ['_deadline_expired' => true];
+            }
             $operationId = (string) ($operation['operation_id'] ?? '');
             $existing = ExaminationAnswerSyncOperation::query()
                 ->where('examination_attempt_id', $locked->id)
@@ -115,7 +118,13 @@ final class OfflineExaminationSyncService
             return $this->operationResponse($record->fresh(), $acknowledgement);
         };
 
-        return DB::transaction($synchronize);
+        $result = DB::transaction($synchronize);
+        if (($result['_deadline_expired'] ?? false) === true) {
+            $this->attempts->finalizeIfExpired($attempt->fresh() ?? $attempt);
+            throw ValidationException::withMessages(['attempt' => 'The examination deadline has passed.']);
+        }
+
+        return $result;
     }
 
     /** @param array<string, mixed> $operation */
