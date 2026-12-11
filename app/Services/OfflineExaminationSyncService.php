@@ -42,8 +42,8 @@ final class OfflineExaminationSyncService
     }
 
     /**
-     * @param array<int, array<string, mixed>> $operations
-     * @param array<string, mixed>|null $submissionIntent
+     * @param  array<int, array<string, mixed>>  $operations
+     * @param  array<string, mixed>|null  $submissionIntent
      * @return array{operations:array<int, array<string,mixed>>,submission:array<string,mixed>|null}
      */
     public function synchronize(ExaminationAttempt $attempt, array $operations, ?array $submissionIntent = null): array
@@ -67,7 +67,7 @@ final class OfflineExaminationSyncService
     }
 
     /**
-     * @param array<string, mixed> $operation
+     * @param  array<string, mixed>  $operation
      * @return array<string, mixed>
      */
     private function synchronizeOperation(ExaminationAttempt $attempt, array $operation): array
@@ -151,7 +151,7 @@ final class OfflineExaminationSyncService
     }
 
     /**
-     * @param array<string, mixed> $operation
+     * @param  array<string, mixed>  $operation
      * @return array{client_sequence:int,objective_option_key:string|null,theory_text:string|null,handwriting_strokes:array<int,mixed>|null}
      */
     private function payload(array $operation): array
@@ -165,7 +165,7 @@ final class OfflineExaminationSyncService
     }
 
     /**
-     * @param array<string, mixed>|null $acknowledgement
+     * @param  array<string, mixed>|null  $acknowledgement
      * @return array<string, mixed>
      */
     private function operationResponse(ExaminationAnswerSyncOperation $operation, ?array $acknowledgement = null): array
@@ -182,8 +182,8 @@ final class OfflineExaminationSyncService
     }
 
     /**
-     * @param array<string, mixed> $intent
-     * @param array<int, array<string, mixed>> $results
+     * @param  array<string, mixed>  $intent
+     * @param  array<int, array<string, mixed>>  $results
      * @return array<string, mixed>
      */
     private function resolveSubmission(ExaminationAttempt $attempt, array $intent, array $results): array

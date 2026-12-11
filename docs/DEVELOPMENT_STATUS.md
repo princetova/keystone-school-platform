@@ -656,3 +656,11 @@ Implemented the approved, bounded offline-continuity layer without changing the 
 ### Phase 03B.11 operational boundary
 
 The implementation distinguishes Saved Locally, Synchronized and server-confirmed Submitted. A supervised pilot still requires the supported-browser/tablet matrix, storage-quota and shared-device wipe checks, graphics-tablet handwriting validation, outage/reconnection drills, invigilation/recovery procedures, and school approval before any operational rollout.
+
+## Phase 03B.12 — offline CBT reliability and device verification
+
+- Removed the unused `LogicException` import that caused the previous Laravel test-suite warning; the final suite now passes without warnings.
+- Stabilized local acknowledgment handling so an older acknowledged operation cannot mark a newer local answer as synchronized. Acknowledged local queue entries are removed after server confirmation, and synchronization remains capped at 50 operations per request.
+- Added cleanup of superseded offline CBT service-worker caches during activation.
+- Synthetic reliability checks and static verification passed, but real authenticated browser network-disconnection testing, responsive authenticated screenshots, shared-device switching, supported-device coverage and graphics-tablet validation were not possible because approved accounts and hardware were not supplied.
+- Phase 03B.12 is **not pilot-ready** and is not production-ready. The exact remaining checks and operational controls are recorded in `docs/PHASE_03B12_CBT_RELIABILITY_RESULT.md`.

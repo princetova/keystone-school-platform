@@ -17,7 +17,6 @@ use App\Models\TeachingAssignment;
 use App\Models\User;
 use App\Services\ExaminationApprovalService;
 use Inertia\Testing\AssertableInertia as Assert;
-use LogicException;
 
 /** @return array<string,mixed> */
 function b8Context(): array

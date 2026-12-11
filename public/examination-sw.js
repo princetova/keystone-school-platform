@@ -3,7 +3,21 @@ const ATTEMPT_PATH = /^\/student\/examinations\/attempts\/\d+$/;
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) =>
-    event.waitUntil(self.clients.claim()),
+    event.waitUntil(
+        (async () => {
+            await self.clients.claim();
+            const cacheNames = await caches.keys();
+            await Promise.all(
+                cacheNames
+                    .filter(
+                        (name) =>
+                            name.startsWith('keystone-cbt-documents-') &&
+                            name !== CACHE_NAME,
+                    )
+                    .map((name) => caches.delete(name)),
+            );
+        })(),
+    ),
 );
 
 self.addEventListener('message', (event) => {

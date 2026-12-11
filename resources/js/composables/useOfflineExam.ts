@@ -245,18 +245,30 @@ export const useOfflineExam = (attemptId: number) => {
             for (const result of results) {
                 const op = operationsById.get(result.operation_id);
                 if (!op) continue;
+                const answer = answersByKey.get(`${key}:${op.questionIndex}`);
+                if (result.state === 'acknowledged') {
+                    const newerPending = operations.some(
+                        (candidate) =>
+                            candidate.attemptId === attemptId &&
+                            candidate.questionIndex === op.questionIndex &&
+                            candidate.state === 'pending' &&
+                            candidate.clientSequence > op.clientSequence,
+                    );
+                    if (answer) {
+                        if (!newerPending) answer.syncState = 'synchronized';
+                        answer.server_saved_at =
+                            result.server_saved_at ?? answer.server_saved_at;
+                        tx.objectStore('answers').put(answer);
+                    }
+                    tx.objectStore('operations').delete(op.operationId);
+                    continue;
+                }
                 op.state = result.state;
                 tx.objectStore('operations').put(op);
-                const answer = answersByKey.get(`${key}:${op.questionIndex}`);
-                if (!answer) continue;
-                answer.syncState =
-                    result.state === 'acknowledged'
-                        ? 'synchronized'
-                        : 'conflict';
-                if (result.state === 'acknowledged')
-                    answer.server_saved_at =
-                        result.server_saved_at ?? answer.server_saved_at;
-                tx.objectStore('answers').put(answer);
+                if (answer) {
+                    answer.syncState = 'conflict';
+                    tx.objectStore('answers').put(answer);
+                }
             }
         });
     };

@@ -645,6 +645,16 @@ Phase 03B.10 is locally verified. The smallest recommended next milestone is an 
 - Preserve all untracked user packages/assets. Do not stage them.
 - Next approved task: complete the supervised offline CBT reliability pilot plan and supported browser/device validation, or obtain a separate approval for the next CBT capability. Do not broaden caching, add a school-local exam server, expose answer keys, or alter the homepage.
 
+## Phase 03B.12 handoff — reliability and device verification
+
+- Result report: `docs/PHASE_03B12_CBT_RELIABILITY_RESULT.md`.
+- The previous Laravel suite warning was identified in `tests/Feature/Examinations/TheoryMarkingTest.php` as an unused `LogicException` import and removed.
+- Local synchronization was stabilized so newer pending answers remain local when an older operation is acknowledged; acknowledged queue entries are deleted locally after confirmation, and requests remain capped at 50 operations.
+- Superseded offline CBT service-worker caches are removed during activation.
+- Final verification passed: 243 Pest tests / 2,568 assertions with no warning, PHPStan zero errors, scoped Pint, TypeScript, scoped Vite+ checks and production build.
+- Real authenticated browser offline interruption, responsive portal screenshots, shared-device cache isolation and graphics-tablet checks were not completed because approved accounts and hardware were unavailable. No physical hardware result is claimed.
+- Pilot recommendation: **not pilot-ready**. Do not deploy, push, or broaden offline caching until the outstanding evidence and recovery procedures are approved.
+
 ## Startup checklist for the next session
 
 1. Read `AGENTS.md` and `docs/DEVELOPMENT_CONTRACT.md` first, followed by the remaining files in `docs/`.

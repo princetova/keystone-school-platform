@@ -1,13 +1,12 @@
 <?php
 
+use App\Models\AcademicOffering;
+use App\Models\AcademicSession;
 use App\Models\ExaminationAnswerSyncOperation;
 use App\Models\ExaminationAttempt;
 use App\Models\ExaminationAttemptAnswer;
-use App\Models\AcademicOffering;
-use App\Models\AcademicSession;
 use App\Models\ExaminationDraft;
 use App\Models\ExaminationQuestion;
-use App\Models\ExaminationSchedule;
 use App\Models\ExaminationSubmissionIntent;
 use App\Models\SchoolGrade;
 use App\Models\StudentEnrollment;
@@ -38,6 +37,7 @@ function b11Context(): array
     $approval = app(ExaminationApprovalService::class);
     $approval->decide($staff, $draft, 'approve', null);
     $schedule = $approval->schedule($staff, $draft, ['opens_at' => now('Africa/Lagos')->subMinutes(5)->format('Y-m-d\\TH:i'), 'closes_at' => now('Africa/Lagos')->addHour()->format('Y-m-d\\TH:i'), 'duration_minutes' => 30]);
+
     return compact('studentUser', 'schedule');
 }
 
