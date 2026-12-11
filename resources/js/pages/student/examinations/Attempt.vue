@@ -23,6 +23,11 @@ import {
     watch,
 } from 'vue';
 import '../../../../css/keystone-cbt.css';
+import {
+    useOfflineExam,
+    type OfflineAnswer,
+    type OfflinePackage,
+} from '@/composables/useOfflineExam';
 
 defineOptions({ layout: [] });
 
@@ -49,7 +54,12 @@ interface Answer {
     client_sequence: number;
     server_saved_at: string | null;
 }
-type SaveState = 'saved' | 'saving' | 'not_saved';
+type SaveState =
+    | 'saved_locally'
+    | 'synchronizing'
+    | 'synchronized'
+    | 'not_saved'
+    | 'conflict';
 interface ServerAcknowledgement {
     status?: string;
     server_saved_at?: string | null;
@@ -62,6 +72,7 @@ interface ServerAcknowledgement {
 const props = defineProps<{
     attempt: {
         id: number;
+        approved_version_id: number;
         title: string;
         subject: string;
         deadline_at: string;
@@ -92,7 +103,7 @@ for (const question of props.questions) {
               server_saved_at: null,
           };
     flags[question.index] = Boolean(props.flags[String(question.index)]);
-    saveStates[question.index] = existing ? 'saved' : 'saved';
+    saveStates[question.index] = existing ? 'synchronized' : 'synchronized';
 }
 
 const currentIndex = ref(1);
@@ -112,6 +123,16 @@ const remainingSeconds = ref(0);
 const submitting = ref(false);
 const submissionError = ref('');
 const serverOffset = new Date(props.attempt.server_now).getTime() - Date.now();
+const offlineExam = useOfflineExam(props.attempt.id);
+const connectionOnline = ref(navigator.onLine);
+const offlineReady = ref(false);
+const storageError = ref('');
+const syncStatus = ref<
+    'idle' | 'syncing' | 'synchronized' | 'pending' | 'conflict'
+>('idle');
+const pendingCount = ref(0);
+const submissionPending = ref(false);
+let submissionIntentId: string | null = null;
 let timer: number | undefined;
 let heartbeatTimer: number | undefined;
 const saveTimers = new Map<number, number>();
@@ -151,7 +172,7 @@ async function request(
 
 function changed(index: number, immediate = false): void {
     answers[index].client_sequence += 1;
-    saveStates[index] = 'saving';
+    saveStates[index] = 'saved_locally';
     const existing = saveTimers.get(index);
     if (existing) window.clearTimeout(existing);
     if (immediate) void saveAnswer(index);
@@ -164,8 +185,18 @@ function changed(index: number, immediate = false): void {
 async function saveAnswer(index: number): Promise<void> {
     const answer = answers[index];
     const sequence = answer.client_sequence;
-    saveStates[index] = 'saving';
+    saveStates[index] = 'saved_locally';
     try {
+        if (offlineReady.value) {
+            await offlineExam.saveAnswer(index, answer as OfflineAnswer);
+            if (answer.client_sequence !== sequence) return void changed(index);
+            if (connectionOnline.value) await synchronizePending();
+            if (syncStatus.value !== 'conflict')
+                saveStates[index] = connectionOnline.value
+                    ? 'synchronized'
+                    : 'saved_locally';
+            return;
+        }
         const ack = await request(
             `/student/examinations/attempts/${props.attempt.id}/answers/${index}`,
             'PUT',
@@ -178,19 +209,58 @@ async function saveAnswer(index: number): Promise<void> {
         );
         answer.server_saved_at = ack.server_saved_at ?? null;
         if (ack.stale) {
-            if (answer.client_sequence === sequence) {
-                answer.client_sequence = Math.max(
-                    ack.client_sequence ?? sequence,
-                    sequence,
-                );
-                saveStates[index] = 'not_saved';
-            }
+            if (answer.client_sequence === sequence)
+                saveStates[index] = 'conflict';
             return;
         }
-        if (answer.client_sequence === sequence) saveStates[index] = 'saved';
-        else changed(index);
-    } catch (error) {
+        if (answer.client_sequence === sequence)
+            saveStates[index] = 'synchronized';
+        else void changed(index);
+    } catch {
         saveStates[index] = 'not_saved';
+    }
+}
+async function synchronizePending(batchCount = 0): Promise<void> {
+    if (!offlineReady.value || !connectionOnline.value) return;
+    syncStatus.value = 'syncing';
+    try {
+        const result = await offlineExam.synchronize(
+            props.attempt.approved_version_id,
+            submissionIntentId,
+        );
+        pendingCount.value = (await offlineExam.pendingOperations()).length;
+        const rejected = result.results.some(
+            (item) => item.state === 'rejected' || item.state === 'stale',
+        );
+        syncStatus.value = rejected
+            ? 'conflict'
+            : pendingCount.value
+              ? 'pending'
+              : 'synchronized';
+        result.results.forEach((item) => {
+            const operation = item.question_index
+                ? props.questions.find(
+                      (question) => question.index === item.question_index,
+                  )
+                : undefined;
+            if (operation && item.state !== 'acknowledged')
+                saveStates[operation.index] = 'conflict';
+        });
+        if (!rejected && pendingCount.value > 0 && batchCount < 20) {
+            await synchronizePending(batchCount + 1);
+            return;
+        }
+        if (result.submission?.state === 'confirmed') {
+            submissionPending.value = false;
+            window.location.assign(
+                `/student/examinations/attempts/${props.attempt.id}`,
+            );
+        }
+    } catch {
+        pendingCount.value = (
+            await offlineExam.pendingOperations().catch(() => [] as never[])
+        ).length;
+        syncStatus.value = pendingCount.value ? 'pending' : 'conflict';
     }
 }
 const chooseOption = (key: string): void => {
@@ -198,7 +268,7 @@ const chooseOption = (key: string): void => {
     changed(currentIndex.value, true);
 };
 const retrySave = (): void => {
-    saveStates[currentIndex.value] = 'saving';
+    saveStates[currentIndex.value] = 'saved_locally';
     void saveAnswer(currentIndex.value);
 };
 
@@ -294,9 +364,34 @@ async function submit(): Promise<void> {
     saveTimers.clear();
     const pending = props.questions
         .map((question) => question.index)
-        .filter((index) => saveStates[index] !== 'saved');
+        .filter(
+            (index) =>
+                saveStates[index] === 'not_saved' ||
+                saveStates[index] === 'conflict',
+        );
+    if (!connectionOnline.value) {
+        if (offlineReady.value) {
+            submissionIntentId = await offlineExam.createSubmissionIntent();
+            submissionPending.value = true;
+            submitting.value = false;
+            syncStatus.value = 'pending';
+            return;
+        }
+        submitting.value = false;
+        submissionError.value =
+            'This device cannot store an offline submission safely. Reconnect before submitting.';
+        return;
+    }
     await Promise.all(pending.map((index) => saveAnswer(index)));
-    if (pending.some((index) => saveStates[index] !== 'saved')) {
+    if (offlineReady.value) await synchronizePending();
+    if (
+        pending.some(
+            (index) =>
+                saveStates[index] === 'not_saved' ||
+                saveStates[index] === 'conflict',
+        ) ||
+        pendingCount.value > 0
+    ) {
         submitting.value = false;
         submissionError.value =
             'One or more answers were not acknowledged by the server. Retry the save before submitting.';
@@ -397,18 +492,78 @@ watch(currentIndex, async (index) => {
     await nextTick();
     drawCanvas();
 });
+async function initializeOffline(): Promise<void> {
+    try {
+        await navigator.serviceWorker?.register('/examination-sw.js', {
+            scope: '/',
+        });
+        const response = await request(
+            `/student/examinations/attempts/${props.attempt.id}/offline/prepare`,
+            'POST',
+            {},
+        );
+        const offlinePackage = (
+            response as ServerAcknowledgement & {
+                offline_package?: OfflinePackage;
+            }
+        ).offline_package;
+        if (!offlinePackage)
+            throw new Error(
+                'The server did not provide an offline examination package.',
+            );
+        await offlineExam.prepare(offlinePackage);
+        await offlineExam.setApprovedVersion(props.attempt.approved_version_id);
+        const localAnswers = await offlineExam.loadAnswers();
+        Object.entries(localAnswers).forEach(([index, answer]) => {
+            const local = answer as Answer;
+            if (
+                (local.client_sequence ?? 0) >=
+                (answers[Number(index)]?.client_sequence ?? 0)
+            )
+                answers[Number(index)] = {
+                    ...local,
+                    handwriting_strokes: (local.handwriting_strokes ??
+                        []) as Stroke[],
+                };
+        });
+        submissionIntentId = await offlineExam.getSubmissionIntent();
+        offlineReady.value = true;
+        pendingCount.value = (await offlineExam.pendingOperations()).length;
+        if (connectionOnline.value) await synchronizePending();
+    } catch (error) {
+        storageError.value =
+            error instanceof Error
+                ? error.message
+                : 'Offline preparation could not be completed.';
+    }
+}
+const onOnline = (): void => {
+    connectionOnline.value = true;
+    void synchronizePending();
+};
+const onOffline = (): void => {
+    connectionOnline.value = false;
+    syncStatus.value = 'pending';
+};
 const beforeUnload = (event: BeforeUnloadEvent): void => {
-    if (Object.values(saveStates).some((state) => state !== 'saved')) {
+    if (
+        Object.values(saveStates).some(
+            (state) => state === 'not_saved' || state === 'conflict',
+        )
+    ) {
         event.preventDefault();
         event.returnValue = '';
     }
 };
 onMounted(() => {
+    void initializeOffline();
     updateTimer();
     timer = window.setInterval(updateTimer, 1000);
     heartbeatTimer = window.setInterval(() => void sendHeartbeat(), 30000);
     window.addEventListener('beforeunload', beforeUnload);
     window.addEventListener('resize', drawCanvas);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
     nextTick(drawCanvas);
 });
 onUnmounted(() => {
@@ -417,6 +572,8 @@ onUnmounted(() => {
     saveTimers.forEach((value) => window.clearTimeout(value));
     window.removeEventListener('beforeunload', beforeUnload);
     window.removeEventListener('resize', drawCanvas);
+    window.removeEventListener('online', onOnline);
+    window.removeEventListener('offline', onOffline);
 });
 </script>
 
@@ -454,6 +611,38 @@ onUnmounted(() => {
                 ><small>{{ attempt.student.registration_number }}</small>
             </div>
         </header>
+
+        <section
+            class="kcbt-offline-status"
+            aria-label="Examination connection and save status"
+        >
+            <span
+                :class="connectionOnline ? 'is-online' : 'is-offline'"
+                role="status"
+                >{{ connectionOnline ? 'ONLINE' : 'OFFLINE' }}</span
+            >
+            <span>{{
+                offlineReady
+                    ? 'Offline readiness confirmed'
+                    : 'Preparing local recovery…'
+            }}</span>
+            <span v-if="storageError" class="is-error">{{ storageError }}</span>
+            <span v-else-if="syncStatus === 'conflict'" class="is-error"
+                >A saved answer needs review before it can be
+                synchronized.</span
+            >
+            <span v-else-if="submissionPending" class="is-warning"
+                >Submission intent stored locally; server receipt is still
+                pending.</span
+            >
+            <span v-else>{{
+                pendingCount
+                    ? `${pendingCount} answer(s) awaiting synchronization`
+                    : syncStatus === 'synchronized'
+                      ? 'Synchronized with server'
+                      : 'Saved locally and ready'
+            }}</span>
+        </section>
 
         <main id="question-workspace" class="kcbt-attempt__layout">
             <aside class="kcbt-navigator" aria-label="Question navigation">
@@ -505,11 +694,15 @@ onUnmounted(() => {
                         aria-atomic="true"
                     >
                         <Save :size="16" aria-hidden="true" /><span>{{
-                            saveStates[currentIndex] === 'saving'
-                                ? 'Saving to server…'
-                                : saveStates[currentIndex] === 'saved'
-                                  ? 'Server saved'
-                                  : 'Not saved'
+                            saveStates[currentIndex] === 'synchronizing'
+                                ? 'Synchronizing…'
+                                : saveStates[currentIndex] === 'synchronized'
+                                  ? 'Synchronized'
+                                  : saveStates[currentIndex] === 'saved_locally'
+                                    ? 'Saved locally'
+                                    : saveStates[currentIndex] === 'conflict'
+                                      ? 'Needs reconciliation'
+                                      : 'Not saved'
                         }}</span
                         ><button
                             v-if="saveStates[currentIndex] === 'not_saved'"
@@ -620,8 +813,8 @@ onUnmounted(() => {
                             >{{
                                 currentAnswer.handwriting_strokes.length
                             }}
-                            stroke(s) · saved only after server
-                            acknowledgment</small
+                            stroke(s) · saved locally first; server
+                            acknowledgment is shown above</small
                         >
                     </section>
                 </div>

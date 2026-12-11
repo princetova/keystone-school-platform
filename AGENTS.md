@@ -46,10 +46,11 @@ Do not invent a missing decision. If it materially affects architecture or produ
 
 ## Offline examinations
 
-- Offline CBT continuity, handwritten theory answers, local answer persistence, and synchronization are confirmed product requirements, not an approved implementation architecture.
-- Do not implement the offline examination engine until its architecture has been approved.
+- Phase 03B.11 accepts a staged offline CBT continuity architecture: a restricted attempt-document service worker cache, IndexedDB local answer persistence, explicit pending-operation synchronization, and server-confirmed submission intents.
+- This approval is limited to the implemented Phase 03B.11 boundaries. Do not add broad PWA caching, answer-key/marking-data caching, school-local exam servers, continuous location tracking, or other offline infrastructure without a new accepted decision.
 - Never treat `saved locally`, `synchronized`, and `server-confirmed submitted` as equivalent states.
 - Never display a successful submission state until the authoritative server has confirmed it.
+- The server remains authoritative for identity, eligibility, approved version, deadlines, accepted answers, submission, marking, and results. Pilot and production readiness require separate browser/device testing and operational approval.
 
 ## Change control
 

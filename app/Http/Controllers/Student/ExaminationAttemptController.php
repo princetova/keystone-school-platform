@@ -9,6 +9,7 @@ use App\Models\ExaminationQuestionFlag;
 use App\Models\ExaminationQuestionProblemReport;
 use App\Models\ExaminationSchedule;
 use App\Services\ExaminationAttemptService;
+use App\Services\OfflineExaminationSyncService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -46,6 +47,7 @@ final class ExaminationAttemptController extends Controller
         return Inertia::render('student/examinations/Attempt', [
             'attempt' => [
                 'id' => $attempt->id,
+                'approved_version_id' => $attempt->examination_approved_version_id,
                 'title' => $metadata['title'],
                 'subject' => $attempt->schedule->academicOffering->subject->name,
                 'deadline_at' => $attempt->deadline_at->toIso8601String(),
@@ -77,6 +79,32 @@ final class ExaminationAttemptController extends Controller
         Gate::authorize('update', $attempt);
 
         return response()->json(['acknowledged' => true] + $service->heartbeat($attempt));
+    }
+
+    public function prepareOffline(Request $request, ExaminationAttempt $attempt, OfflineExaminationSyncService $service): JsonResponse
+    {
+        Gate::authorize('update', $attempt);
+
+        return response()->json(['acknowledged' => true, 'offline_package' => $service->prepare($attempt)]);
+    }
+
+    public function synchronizeOffline(Request $request, ExaminationAttempt $attempt, OfflineExaminationSyncService $service): JsonResponse
+    {
+        Gate::authorize('update', $attempt);
+        $data = $request->validate([
+            'operations' => ['array', 'max:50'],
+            'operations.*.operation_id' => ['required', 'uuid'],
+            'operations.*.approved_version_id' => ['required', 'integer', 'min:1'],
+            'operations.*.question_index' => ['required', 'integer', 'min:1'],
+            'operations.*.client_sequence' => ['required', 'integer', 'min:1'],
+            'operations.*.objective_option_key' => ['nullable', 'string', 'max:8'],
+            'operations.*.theory_text' => ['nullable', 'string', 'max:20000'],
+            'operations.*.handwriting_strokes' => ['nullable', 'array', 'max:500'],
+            'submission_intent' => ['nullable', 'array'],
+            'submission_intent.intent_id' => ['required_with:submission_intent', 'uuid'],
+        ]);
+
+        return response()->json(['acknowledged' => true] + $service->synchronize($attempt, $data['operations'] ?? [], $data['submission_intent'] ?? null));
     }
 
     public function markForReview(Request $request, ExaminationAttempt $attempt, int $questionIndex, ExaminationAttemptService $service): JsonResponse

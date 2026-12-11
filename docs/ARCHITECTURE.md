@@ -65,7 +65,15 @@ SQLite verifies the framework locally in Phase 00. No MySQL or MariaDB service w
 
 ## Offline examination position
 
-Offline examination continuity is a confirmed product requirement, but its implementation architecture is not yet approved. PWA caching, IndexedDB, vector-stroke storage, a school-local exam server, synchronization protocols, and handwriting libraries remain proposals requiring dedicated prototypes and decisions.
+Phase 03B.11 accepts and implements a bounded offline-continuity architecture on the existing Laravel/Inertia CBT engine:
+
+- the service worker may cache only the authenticated examination attempt document after a server-authorized preparation request;
+- IndexedDB stores the attempt package, local typed/objective/handwriting answers, client sequences, pending operation identifiers, and a submission intent;
+- synchronization sends bounded idempotent answer operations to Laravel, which reuses the existing answer validation and server-authoritative deadline/version checks;
+- stale or rejected operations remain visible as conflicts, while a submission is successful only after the server returns a receipt;
+- answer keys, marking data, published results, broad assets, and unrelated application pages are never cached by this feature.
+
+This is an implementation checkpoint, not a production or pilot approval. Browser/storage support, graphics-tablet behavior, shared-device risks, outage recovery, invigilation procedures, and supervised pilot acceptance remain required before operational use. A school-local exam server, broad PWA caching, recognition services, and other offline infrastructure remain deferred.
 
 ## Growth expectations
 

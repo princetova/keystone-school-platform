@@ -619,6 +619,31 @@ Phase 03B.10 is locally verified. The smallest recommended next milestone is an 
 - Verified on repository HEAD inspected before this milestone: focused 3/46, full 238/2,545 (one existing warning), PHPStan 0, scoped Pint passed, TypeScript passed, production build 3,773 modules. `npm run check` remains blocked by the unrelated untracked malformed preview package documented in the result report.
 - Authenticated browser capture at 1440/768/390 remains a review follow-up because no approved seeded credentials were supplied; automated feature/Inertia tests use synthetic isolated records only.
 
+## Phase 03B.11 handoff — offline CBT continuity
+
+- Implementation is present in the actual Laravel application as a bounded extension of the existing CBT attempt workflow. No second authentication system, examination engine, monitoring system, or frontend framework was introduced.
+- Added `database/migrations/2026_12_11_000028_create_examination_offline_sync_tables.php`, `app/Models/ExaminationAnswerSyncOperation.php`, `app/Models/ExaminationSubmissionIntent.php`, and `app/Services/OfflineExaminationSyncService.php` for idempotent answer operations and receipt-backed submission intents.
+- Added the protected preparation/synchronization routes and controller actions, the IndexedDB composable at `resources/js/composables/useOfflineExam.ts`, restricted `public/examination-sw.js`, and the student attempt status/recovery UI.
+- The server remains authoritative for identity, eligibility, approved version, deadlines, accepted answers, submission, marking and results. Answer keys, marking data, results and unrelated assets are not cached.
+- The UI distinguishes Saved Locally, Synchronized, Conflict and server-confirmed Submitted. Submission intent remains pending until a server receipt is returned.
+
+### Verification recorded for this checkpoint
+
+- Focused offline tests: passed, 5 tests / 23 assertions.
+- Full Laravel suite: passed, 243 tests / 2,568 assertions; one existing warning remains.
+- PHPStan under `C:\Users\HP\.config\herd\bin\php85\php.exe`: passed with zero errors.
+- `npm run types:check`: passed.
+- `npm run build` with Herd PHP 8.5 on `PATH`: passed. Existing non-blocking `fontaine` notice and unresolved runtime media path remain documented.
+- Repository-wide `npm run check` is not claimed: it scans an untracked user-supplied Phase 01L.4 preview package containing malformed preview-only `</br>` markup. The package was preserved unchanged.
+- Authenticated browser/device offline QA was not completed because no approved seeded credentials, supported-browser/tablet matrix or graphics-tablet test device was supplied. This checkpoint is not pilot-ready or production-ready.
+
+### Current repository state and next task
+
+- Branch: `main`.
+- Repository HEAD before this checkpoint: `62b2caf` (`docs(examinations): record eligibility fix`). A scoped local implementation commit will be recorded after the final diff review; no remote is configured and nothing will be pushed or deployed.
+- Preserve all untracked user packages/assets. Do not stage them.
+- Next approved task: complete the supervised offline CBT reliability pilot plan and supported browser/device validation, or obtain a separate approval for the next CBT capability. Do not broaden caching, add a school-local exam server, expose answer keys, or alter the homepage.
+
 ## Startup checklist for the next session
 
 1. Read `AGENTS.md` and `docs/DEVELOPMENT_CONTRACT.md` first, followed by the remaining files in `docs/`.
