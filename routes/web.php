@@ -206,6 +206,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/', [ExaminationController::class, 'store'])->name('store');
         Route::get('/scripts', [ExaminationScriptController::class, 'index'])->name('scripts.index');
         Route::get('/scripts/{attempt}', [ExaminationScriptController::class, 'show'])->name('scripts.show');
+        Route::put('/scripts/{attempt}/theory/{questionIndex}', [ExaminationScriptController::class, 'saveTheory'])->whereNumber('questionIndex')->name('scripts.theory.save');
+        Route::post('/scripts/{attempt}/theory/{questionIndex}/finalize', [ExaminationScriptController::class, 'finalizeTheory'])->whereNumber('questionIndex')->name('scripts.theory.finalize');
         Route::get('/{examination}/edit', [ExaminationController::class, 'edit'])->name('edit');
         Route::put('/{examination}', [ExaminationController::class, 'update'])->name('update');
         Route::post('/{examination}/questions', [ExaminationController::class, 'storeQuestion'])->name('questions.store');

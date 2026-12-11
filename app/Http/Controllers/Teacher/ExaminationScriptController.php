@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Teacher;
 
 use App\Http\Controllers\Controller;
 use App\Models\ExaminationAttempt;
+use App\Models\ExaminationTheoryMark;
 use App\Models\TeacherRecord;
 use App\Models\TeachingAssignment;
+use App\Services\ExaminationTheoryMarkingService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
@@ -26,6 +29,7 @@ final class ExaminationScriptController extends Controller
                 'studentRecord:id,first_name,last_name,registration_number',
                 'markingRun:id,examination_attempt_id,status,objective_total,objective_question_count,marked_question_count,error_code',
                 'answers:id,examination_attempt_id,question_type',
+                'theoryMarks:id,examination_attempt_id,question_index,status,awarded_marks,maximum_marks',
             ])
             ->where('status', ExaminationAttempt::STATUS_SUBMITTED)
             ->whereHas('schedule', fn ($query) => $query->whereIn('academic_offering_id', $offeringIds))
@@ -49,17 +53,20 @@ final class ExaminationScriptController extends Controller
             'schedule.approvedVersion.draft:id,title,examination_type',
             'studentRecord:id,first_name,last_name,registration_number',
             'answers',
+            'theoryMarks',
             'problemReports',
             'markingRun.objectiveMarks',
         ]);
         $questions = $attempt->approvedVersion->snapshot['questions'] ?? [];
         $answers = $attempt->answers->keyBy('question_index');
         $marks = $attempt->markingRun?->objectiveMarks->keyBy('question_index') ?? collect();
+        $theoryMarks = $attempt->theoryMarks->keyBy('question_index');
         $questionProps = [];
         foreach ($questions as $offset => $question) {
             $index = $offset + 1;
             $answer = $answers->get($index);
             $mark = $marks->get($index);
+            $theoryMark = $theoryMarks->get($index);
             $questionProps[] = [
                 'index' => $index,
                 'number_label' => is_array($question) ? ($question['number_label'] ?? (string) $index) : (string) $index,
@@ -71,6 +78,13 @@ final class ExaminationScriptController extends Controller
                 'handwriting_strokes' => $answer === null ? [] : ($answer->handwriting_strokes ?? []),
                 'awarded_marks' => $mark?->awarded_marks,
                 'marking_outcome' => $mark?->outcome,
+                'theory_mark' => $theoryMark === null ? [
+                    'status' => 'unmarked', 'awarded_marks' => null, 'maximum_marks' => is_array($question) ? ($question['marks'] ?? null) : null,
+                    'comments' => null, 'annotations' => [],
+                ] : [
+                    'status' => $theoryMark->status, 'awarded_marks' => $theoryMark->awarded_marks, 'maximum_marks' => $theoryMark->maximum_marks,
+                    'comments' => $theoryMark->comments, 'annotations' => $theoryMark->annotations ?? [],
+                ],
             ];
         }
 
@@ -110,6 +124,30 @@ final class ExaminationScriptController extends Controller
         ]);
     }
 
+    public function saveTheory(Request $request, ExaminationAttempt $attempt, int $questionIndex, ExaminationTheoryMarkingService $service): JsonResponse
+    {
+        Gate::authorize('markTeacherScript', $attempt);
+        $teacher = $this->teacher($request);
+        $validated = $request->validate([
+            'awarded_marks' => ['nullable', 'numeric', 'min:0'],
+            'comments' => ['nullable', 'string', 'max:5000'],
+            'annotations' => ['nullable', 'array', 'max:300'],
+            'annotations.*' => ['array'],
+        ]);
+        $mark = $service->saveDraft($attempt->load('approvedVersion'), $questionIndex, $request->user(), $validated);
+
+        return response()->json(['saved' => true, 'mark' => $this->markProps($mark)]);
+    }
+
+    public function finalizeTheory(Request $request, ExaminationAttempt $attempt, int $questionIndex, ExaminationTheoryMarkingService $service): JsonResponse
+    {
+        Gate::authorize('markTeacherScript', $attempt);
+        $teacher = $this->teacher($request);
+        $mark = $service->finalize($attempt->load('approvedVersion'), $questionIndex, $request->user());
+
+        return response()->json(['finalized' => true, 'mark' => $this->markProps($mark)]);
+    }
+
     private function teacher(Request $request): TeacherRecord
     {
         $teacher = TeacherRecord::query()->where('user_id', $request->user()->id)->whereNotNull('activated_at')->whereNull('deactivated_at')->first();
@@ -145,7 +183,8 @@ final class ExaminationScriptController extends Controller
                 $theoryCount++;
             }
         }
-        $theoryAnswered = $attempt->answers->where('question_type', 'theory')->filter(fn ($answer): bool => filled($answer->theory_text) || filled($answer->handwriting_strokes))->count();
+        $theoryMarks = $attempt->theoryMarks;
+        $theoryFinalized = $theoryMarks->whereIn('status', ['teacher_finalized', 'awaiting_admin_review'])->count();
         $markingRun = $attempt->markingRun;
 
         return [
@@ -160,7 +199,13 @@ final class ExaminationScriptController extends Controller
             'submission_reason' => $attempt->submission_reason,
             'marking_status' => $markingRun === null ? 'pending' : $markingRun->status,
             'objective_total' => $markingRun?->objective_total,
-            'theory_status' => $theoryCount === 0 ? 'not_applicable' : ($theoryAnswered < $theoryCount ? 'awaiting_marking' : 'responses_ready'),
+            'theory_status' => $theoryCount === 0 ? 'not_applicable' : ($theoryFinalized === $theoryCount ? 'awaiting_admin_review' : ($theoryMarks->isEmpty() ? 'unmarked' : 'draft_saved')),
         ];
+    }
+
+    /** @return array<string,mixed> */
+    private function markProps(ExaminationTheoryMark $mark): array
+    {
+        return ['status' => $mark->status, 'awarded_marks' => $mark->awarded_marks, 'maximum_marks' => $mark->maximum_marks, 'comments' => $mark->comments, 'annotations' => $mark->annotations ?? []];
     }
 }

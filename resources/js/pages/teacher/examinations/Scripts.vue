@@ -59,8 +59,8 @@ function label(value: string): string {
                 <ShieldCheck :size="20" aria-hidden="true" />
                 <p>
                     Objective marks are calculated from the immutable approved
-                    examination version. Theory grading and red-pen annotations
-                    are not enabled in this milestone.
+                    examination version. Open a submitted script to save
+                    question-level theory marks and separate red-pen feedback.
                 </p>
             </section>
 

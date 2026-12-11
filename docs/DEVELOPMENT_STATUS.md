@@ -2,11 +2,19 @@
 
 Last verified: 2026-12-11
 
-Current phase: Phase 03B.7 Automatic Objective Marking and Teacher Script Management
+Current phase: Phase 03B.8 Digital Theory Marking
 
-Phase status: Phase 03B.7 is implemented locally and verified through application commit `6981701`; documentation checkpoint: `1646cd2`. No remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03B.8 is implemented locally and verified; no remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/teacher/examinations/scripts`; `/login` returns HTTP 200 and unauthenticated script access redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
+
+## Phase 03B.8 Digital Theory Marking — implemented and verified locally
+
+- Extended the existing assignment-scoped teacher script workspace with read-only typed/handwritten answers, separate SVG red-pen annotations, comments, whole/fractional marks, draft saving and per-question finalization.
+- Added migration `2026_12_11_000026_create_examination_theory_marks_table.php` (local batch 21), server-side mark bounds, immutable finalization, append-only attempt-event audits and a restricted `awaiting_admin_review` boundary. Objective marking and student/parent confidentiality remain unchanged.
+- Authenticated browser QA now passes for `/staff`, `/admin` and `/teacher/examinations/scripts` at 1440/768/390 CSS px using isolated local fixtures; the prior CDP stall was traced to the temporary harness's fixture hashing and Laravel serve environment propagation, not an application authentication bypass.
+- Verification passed: focused theory tests 2 / 36; complete Laravel suite 230 / 2,418; PHPStan 0; TypeScript; scoped Pint; production build 3,761 modules. Repository-wide Vite Plus check remains blocked by the unrelated untracked Phase 01L4 preview's invalid `</br>` tag.
+- Full details: `docs/PHASE_03B8_THEORY_MARKING_RESULT.md`.
 
 ## Phase 03B.7 Automatic Objective Marking and Teacher Script Management — implemented and verified locally
 

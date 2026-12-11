@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -24,6 +25,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property-read ExaminationApprovedVersion $approvedVersion
  * @property-read StudentRecord $studentRecord
  * @property-read ExaminationMarkingRun|null $markingRun
+ * @property-read Collection<int, ExaminationTheoryMark> $theoryMarks
  */
 class ExaminationAttempt extends Model
 {
@@ -79,6 +81,12 @@ class ExaminationAttempt extends Model
     public function markingRun(): HasOne
     {
         return $this->hasOne(ExaminationMarkingRun::class);
+    }
+
+    /** @return HasMany<ExaminationTheoryMark, $this> */
+    public function theoryMarks(): HasMany
+    {
+        return $this->hasMany(ExaminationTheoryMark::class)->orderBy('question_index');
     }
 
     protected function casts(): array

@@ -4,15 +4,27 @@ Handoff prepared: 2026-12-11
 
 Current branch: `main`
 
-## Phase 03B.7 Automatic Objective Marking — current checkpoint
+## Phase 03B.8 Digital Theory Marking — current checkpoint
+
+Implementation is present in the actual Laravel application. The existing teacher script workspace now supports read-only typed and handwritten responses, separately stored red-pen annotations, comments, fractional/whole marks, draft saving, question finalization and the `awaiting_admin_review` boundary. Server-side policy checks still require a verified active teacher assigned to the exact academic offering. Student answers remain immutable and no result is released to students or parents.
+
+Migration `2026_12_11_000026_create_examination_theory_marks_table.php` is applied locally as batch 21. The local browser harness now uses isolated SQLite fixtures and the real Fortify endpoint; `/staff`, `/admin` and `/teacher/examinations/scripts` passed at 1440/768/390 with no overflow or console errors, official crest loading, reduced-motion and mobile focus checks.
+
+Verification: focused theory tests 2/36; complete Laravel suite 230/2,418 under Herd PHP 8.5; PHPStan 0; TypeScript; scoped Pint; production build 3,761 modules. Repository-wide `npm run check` remains blocked by the preserved unrelated untracked Phase 01L4 preview's invalid `</br>` tag. No remote is configured, so nothing is pushed or deployed.
+
+Result report: `docs/PHASE_03B8_THEORY_MARKING_RESULT.md`.
+
+Next approved task: specify administrative moderation, correction/audit rules and result-release policy. Do not implement result publication or unrestricted correction workflows yet.
+
+## Phase 03B.7 Automatic Objective Marking — historical checkpoint
 
 Application commit: `6981701` (`feat(cbt): add automatic objective marking`). The existing CBT finalization path now creates an idempotent, approved-version-pinned objective marking run and preserves the original submitted script. Verified active teachers can review only submitted scripts for their exact current teaching assignments at `/teacher/examinations/scripts`; students receive no marking data or answer keys. Migration `000025` is applied locally as batch 20.
 
-Verification: focused marking tests 5/63; CBT/approval/marking regression 26/229; complete Laravel suite 228/2,382; PHPStan 0; TypeScript; scoped Vite Plus; Pint; production build 3,761 modules; route, migration and HTTP checks passed. Repository-wide `npm run check` remains blocked by the preserved unrelated untracked Phase 01L4 preview's invalid `</br>` tag. Authenticated `/staff` and `/admin` browser QA was attempted with isolated temporary fixtures but the CDP login interaction stalled before authenticated rendering; no browser pass is claimed and all temporary data/processes were cleaned.
+Verification at that checkpoint: focused marking tests 5/63; CBT/approval/marking regression 26/229; complete Laravel suite 228/2,382; PHPStan 0; TypeScript; scoped Vite Plus; Pint; production build 3,761 modules; route, migration and HTTP checks passed. The browser limitation was resolved and is documented in the Phase 03B.8 result.
 
 Result report: `docs/PHASE_03B7_AUTOMATIC_MARKING_RESULT.md`.
 
-Next approved task: resolve the isolated browser-login synchronization blocker and capture authenticated portal evidence, then obtain a separate approved Phase 03B.8 theory-marking/result-release specification. Do not expose examination results or implement manual theory grading yet.
+That checkpoint is superseded by the Phase 03B.8 theory-marking implementation above; result release remains deferred.
 
 ## Phase 03F.1 Unified Administrative Portal — current checkpoint
 
