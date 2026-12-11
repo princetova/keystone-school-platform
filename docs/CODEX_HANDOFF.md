@@ -6,7 +6,7 @@ Current branch: `main`
 
 ## Phase 03B.9 Examination Result Management — current checkpoint
 
-Application commit: `9e8ac83` (`feat(results): add moderated examination result release`). Implementation is present in the actual Laravel application. The existing CBT marking records now feed an immutable, versioned result snapshot boundary. `/admin/results` is protected by the existing administrative gate plus default-false review/approval/publication capabilities; `/student/results` exposes only published snapshots for the authenticated student; `/parent` exposes only published snapshots for active verified guardian links. No answer keys, submitted answers or teacher annotations are released.
+Application commit: `96fc2f5` (`feat(results): add moderated examination result release`). Implementation is present in the actual Laravel application. The existing CBT marking records now feed an immutable, versioned result snapshot boundary. `/admin/results` is protected by the existing administrative gate plus default-false review/approval/publication capabilities; `/student/results` exposes only published snapshots for the authenticated student; `/parent` exposes only published snapshots for active verified guardian links. No answer keys, submitted answers or teacher annotations are released.
 
 Migration `2026_12_11_000027_create_examination_result_management_tables.php` is applied locally as batch 22. Result snapshots and moderation events are immutable/audited, publication is explicit and duplicate publication is rejected. Existing homepage, Fortify authentication, CBT and other portal workflows were preserved.
 
