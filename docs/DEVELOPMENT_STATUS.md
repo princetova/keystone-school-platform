@@ -4,7 +4,7 @@ Last verified: 2026-12-11
 
 Current phase: Phase 03B.9 Examination Result Management
 
-Phase status: Phase 03B.9 is implemented locally and verified through scoped commit `96fc2f5`; no remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03B.9 is implemented locally and verified through scoped commits `96fc2f5` and `8834d5e`; no remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/`; authenticated result routes are `/admin/results` and `/student/results`; `/login` returns HTTP 200 and unauthenticated portal requests redirect to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
 

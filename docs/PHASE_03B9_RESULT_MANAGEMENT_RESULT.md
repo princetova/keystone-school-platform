@@ -1,6 +1,6 @@
 # Phase 03B.9 — Examination Result Management
 
-Verified locally on 2026-12-11 in `C:\Users\HP\Herd\keystone-school-platform`; application commit `96fc2f5`.
+Verified locally on 2026-12-11 in `C:\Users\HP\Herd\keystone-school-platform`; application commits `96fc2f5` and `8834d5e`.
 
 ## Scope implemented
 
