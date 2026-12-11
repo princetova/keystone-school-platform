@@ -228,7 +228,12 @@ final class LessonWorkflowService
         $this->studentLesson($student, $lesson);
         $version = $lesson->versions()->where('state', LessonVersion::STATE_PUBLISHED)->latest('version_number')->firstOrFail();
 
-        return StudentLessonProgress::query()->updateOrCreate(['lesson_id' => $lesson->id, 'student_record_id' => $student->id], ['lesson_version_id' => $version->id, 'opened_at' => now(), 'completed_at' => $complete ? now() : null]);
+        $attributes = ['lesson_version_id' => $version->id, 'opened_at' => now()];
+        if ($complete) {
+            $attributes['completed_at'] = now();
+        }
+
+        return StudentLessonProgress::query()->updateOrCreate(['lesson_id' => $lesson->id, 'student_record_id' => $student->id], $attributes);
     }
 
     private function editableVersion(Lesson $lesson, User $actor): LessonVersion
