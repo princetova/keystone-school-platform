@@ -4,6 +4,8 @@ Date: 2026-12-11
 Status: Implemented and locally verified
 Scope: Existing teacher examination-script workspace only
 
+Local checkpoint: `8f6d39f` (`feat(cbt): add digital theory marking workspace`); no remote is configured and nothing was pushed or deployed.
+
 ## Browser QA checkpoint
 
 The earlier CDP login stall was diagnosed without weakening authentication. The fixture password had initially been double-hashed by the model cast, and Laravel's `artisan serve` child process also discarded the temporary `DB_*` variables. The isolated harness now uses plaintext fixture passwords, verified email timestamps, a temporary SQLite database, a direct PHP server/router with the isolated environment, and the real Fortify `/login` endpoint. No MFA, email verification or authorization bypass was introduced.

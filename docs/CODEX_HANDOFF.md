@@ -6,6 +6,8 @@ Current branch: `main`
 
 ## Phase 03B.8 Digital Theory Marking — current checkpoint
 
+Application commit: `8f6d39f` (`feat(cbt): add digital theory marking workspace`).
+
 Implementation is present in the actual Laravel application. The existing teacher script workspace now supports read-only typed and handwritten responses, separately stored red-pen annotations, comments, fractional/whole marks, draft saving, question finalization and the `awaiting_admin_review` boundary. Server-side policy checks still require a verified active teacher assigned to the exact academic offering. Student answers remain immutable and no result is released to students or parents.
 
 Migration `2026_12_11_000026_create_examination_theory_marks_table.php` is applied locally as batch 21. The local browser harness now uses isolated SQLite fixtures and the real Fortify endpoint; `/staff`, `/admin` and `/teacher/examinations/scripts` passed at 1440/768/390 with no overflow or console errors, official crest loading, reduced-motion and mobile focus checks.

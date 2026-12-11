@@ -4,7 +4,7 @@ Last verified: 2026-12-11
 
 Current phase: Phase 03B.8 Digital Theory Marking
 
-Phase status: Phase 03B.8 is implemented locally and verified; no remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03B.8 is implemented locally and verified through application commit `8f6d39f`; no remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://127.0.0.1:8010/teacher/examinations/scripts`; `/login` returns HTTP 200 and unauthenticated script access redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
 
