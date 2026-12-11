@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import {
+    ClipboardCheck,
     ClipboardList,
     Clock3,
     FileText,
@@ -128,6 +129,10 @@ onUnmounted(() => {
                     @click="close()"
                     ><FileText :size="18" aria-hidden="true" />
                     Examinations</Link
+                >
+                <Link href="/teacher/examinations/scripts" @click="close()"
+                    ><ClipboardCheck :size="18" aria-hidden="true" /> Submitted
+                    scripts</Link
                 >
                 <Link
                     href="/teacher/attendance"

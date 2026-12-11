@@ -5,6 +5,7 @@ namespace App\Models;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use LogicException;
 
 /**
  * @property int $question_index
@@ -18,6 +19,19 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ExaminationAttemptAnswer extends Model
 {
     protected $fillable = ['examination_attempt_id', 'question_index', 'question_type', 'objective_option_key', 'theory_text', 'handwriting_strokes', 'client_sequence', 'server_saved_at'];
+
+    protected static function booted(): void
+    {
+        $assertMutable = static function (ExaminationAttemptAnswer $answer): void {
+            if ($answer->attempt()->value('status') === ExaminationAttempt::STATUS_SUBMITTED) {
+                throw new LogicException('Submitted examination answers are immutable.');
+            }
+        };
+
+        static::creating($assertMutable);
+        static::updating($assertMutable);
+        static::deleting($assertMutable);
+    }
 
     /** @return BelongsTo<ExaminationAttempt, $this> */
     public function attempt(): BelongsTo

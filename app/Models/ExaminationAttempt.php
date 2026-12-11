@@ -6,6 +6,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * @property int $id
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read ExaminationSchedule $schedule
  * @property-read ExaminationApprovedVersion $approvedVersion
  * @property-read StudentRecord $studentRecord
+ * @property-read ExaminationMarkingRun|null $markingRun
  */
 class ExaminationAttempt extends Model
 {
@@ -55,6 +57,12 @@ class ExaminationAttempt extends Model
         return $this->hasMany(ExaminationAttemptAnswer::class);
     }
 
+    /** @return HasMany<ExaminationAttemptEvent, $this> */
+    public function events(): HasMany
+    {
+        return $this->hasMany(ExaminationAttemptEvent::class);
+    }
+
     /** @return HasMany<ExaminationQuestionFlag, $this> */
     public function flags(): HasMany
     {
@@ -65,6 +73,12 @@ class ExaminationAttempt extends Model
     public function problemReports(): HasMany
     {
         return $this->hasMany(ExaminationQuestionProblemReport::class);
+    }
+
+    /** @return HasOne<ExaminationMarkingRun, $this> */
+    public function markingRun(): HasOne
+    {
+        return $this->hasOne(ExaminationMarkingRun::class);
     }
 
     protected function casts(): array

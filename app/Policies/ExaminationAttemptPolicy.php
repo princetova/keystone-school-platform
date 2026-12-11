@@ -4,6 +4,8 @@ namespace App\Policies;
 
 use App\Models\ExaminationAttempt;
 use App\Models\StudentRecord;
+use App\Models\TeacherRecord;
+use App\Models\TeachingAssignment;
 use App\Models\User;
 
 class ExaminationAttemptPolicy
@@ -16,5 +18,24 @@ class ExaminationAttemptPolicy
     public function update(User $user, ExaminationAttempt $attempt): bool
     {
         return $attempt->status === ExaminationAttempt::STATUS_IN_PROGRESS && $this->view($user, $attempt);
+    }
+
+    public function viewTeacherScript(User $user, ExaminationAttempt $attempt): bool
+    {
+        $teacher = TeacherRecord::query()
+            ->where('user_id', $user->id)
+            ->whereNotNull('activated_at')
+            ->whereNull('deactivated_at')
+            ->first();
+
+        return $user->hasVerifiedEmail()
+            && $attempt->status === ExaminationAttempt::STATUS_SUBMITTED
+            && $teacher !== null
+            && TeachingAssignment::query()
+                ->where('teacher_record_id', $teacher->id)
+                ->where('academic_offering_id', $attempt->schedule()->value('academic_offering_id'))
+                ->where('status', TeachingAssignment::STATUS_ASSIGNED)
+                ->where('current_marker', 1)
+                ->exists();
     }
 }

@@ -29,6 +29,7 @@ use App\Http\Controllers\Student\StudentWorkspaceController;
 use App\Http\Controllers\Teacher\AssignmentController as TeacherAssignmentController;
 use App\Http\Controllers\Teacher\ExaminationController;
 use App\Http\Controllers\Teacher\ExaminationImportController;
+use App\Http\Controllers\Teacher\ExaminationScriptController;
 use App\Http\Controllers\Teacher\StaffAttendanceController;
 use App\Http\Controllers\Teacher\TeacherActivationController;
 use App\Http\Controllers\Teacher\TeacherAdministrationController;
@@ -203,6 +204,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('/teacher/examinations')->name('teacher.examinations.')->group(function () {
         Route::get('/', [ExaminationController::class, 'index'])->name('index');
         Route::post('/', [ExaminationController::class, 'store'])->name('store');
+        Route::get('/scripts', [ExaminationScriptController::class, 'index'])->name('scripts.index');
+        Route::get('/scripts/{attempt}', [ExaminationScriptController::class, 'show'])->name('scripts.show');
         Route::get('/{examination}/edit', [ExaminationController::class, 'edit'])->name('edit');
         Route::put('/{examination}', [ExaminationController::class, 'update'])->name('update');
         Route::post('/{examination}/questions', [ExaminationController::class, 'storeQuestion'])->name('questions.store');

@@ -277,6 +277,7 @@ final class ExaminationAttemptService
             'receipt_code' => $attempt->receipt_code ?? (string) Str::uuid(),
             'last_activity_at' => now(),
         ]);
+        app(ExaminationObjectiveMarkingService::class)->mark($attempt);
         $this->event($attempt, $reason === 'deadline' ? 'auto_submitted' : 'submitted', null, ['reason' => $reason]);
 
         return $attempt;
