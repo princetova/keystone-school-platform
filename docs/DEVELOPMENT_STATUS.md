@@ -2,11 +2,20 @@
 
 Last verified: 2026-12-11
 
-Current phase: Phase 03F.1 Unified Administrative Portal
+Current phase: Phase 03B.7 Automatic Objective Marking and Teacher Script Management
 
-Phase status: Phase 03F.1 is implemented locally and verified through application commit `770ef63`; documentation checkpoint: `2805de4`. No remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03B.7 is implemented locally and verified through application commit `6981701`; documentation checkpoint follows this implementation. No remote is configured and nothing is pushed or deployed.
 
-Current review URL: `http://127.0.0.1:8010/admin`; `/login` returns HTTP 200 and unauthenticated `/admin` redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
+Current review URL: `http://127.0.0.1:8010/teacher/examinations/scripts`; `/login` returns HTTP 200 and unauthenticated script access redirects to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
+
+## Phase 03B.7 Automatic Objective Marking and Teacher Script Management — implemented and verified locally
+
+- Finalized CBT attempts now receive server-authoritative objective marks from their exact immutable approved-version snapshot. Fractional allocations, unanswered zero marks, integrity checks, duplicate prevention, failure records and append-only attempt events are covered.
+- Added immutable submitted-answer protection and a teacher-assignment-scoped submitted-script workspace at `/teacher/examinations/scripts` and `/teacher/examinations/scripts/{attempt}`. Theory responses and handwriting are preserved for a future approved marking workflow.
+- Migration `2026_12_11_000025_create_examination_marking_tables.php` is applied locally as batch 20. No existing CBT, authentication, portal or homepage architecture was replaced.
+- Verification passed: focused marking tests 5 / 63; combined CBT/approval/marking regression 26 / 229; complete Laravel suite 228 / 2,382; PHPStan 0; TypeScript; scoped Vite Plus; Pint; production build with 3,761 modules; route/migration/HTTP checks.
+- Authenticated `/staff` and `/admin` browser QA was attempted with isolated fixtures but CDP login synchronization stalled before authenticated rendering. No browser pass is claimed; temporary fixtures and processes were cleaned.
+- Full details: `docs/PHASE_03B7_AUTOMATIC_MARKING_RESULT.md`.
 
 ## Phase 03F.1 Unified Administrative Portal — implemented and verified locally
 

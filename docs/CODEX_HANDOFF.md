@@ -4,6 +4,16 @@ Handoff prepared: 2026-12-11
 
 Current branch: `main`
 
+## Phase 03B.7 Automatic Objective Marking — current checkpoint
+
+Application commit: `6981701` (`feat(cbt): add automatic objective marking`). The existing CBT finalization path now creates an idempotent, approved-version-pinned objective marking run and preserves the original submitted script. Verified active teachers can review only submitted scripts for their exact current teaching assignments at `/teacher/examinations/scripts`; students receive no marking data or answer keys. Migration `000025` is applied locally as batch 20.
+
+Verification: focused marking tests 5/63; CBT/approval/marking regression 26/229; complete Laravel suite 228/2,382; PHPStan 0; TypeScript; scoped Vite Plus; Pint; production build 3,761 modules; route, migration and HTTP checks passed. Repository-wide `npm run check` remains blocked by the preserved unrelated untracked Phase 01L4 preview's invalid `</br>` tag. Authenticated `/staff` and `/admin` browser QA was attempted with isolated temporary fixtures but the CDP login interaction stalled before authenticated rendering; no browser pass is claimed and all temporary data/processes were cleaned.
+
+Result report: `docs/PHASE_03B7_AUTOMATIC_MARKING_RESULT.md`.
+
+Next approved task: resolve the isolated browser-login synchronization blocker and capture authenticated portal evidence, then obtain a separate approved Phase 03B.8 theory-marking/result-release specification. Do not expose examination results or implement manual theory grading yet.
+
 ## Phase 03F.1 Unified Administrative Portal — current checkpoint
 
 Application commit: `770ef63` (`feat(admin): add unified administrative portal`). Documentation checkpoint: `2805de4` (`docs(admin): record phase 03f1 verification`). The protected `/admin` route uses the explicit default-false `can_access_administrative_portal` capability and links only to existing capability-scoped management workflows. No remote is configured, so nothing is pushed or deployed.
