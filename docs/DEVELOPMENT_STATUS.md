@@ -2,11 +2,11 @@
 
 Last verified: 2026-12-11
 
-Current phase: Phase 03B.9 Examination Result Management
+Current phase: Phase 03B.10 Live Examination Monitoring Centre
 
-Phase status: Phase 03B.9 is implemented locally and verified through scoped commits `96fc2f5` and `8834d5e`; no remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03B.10 is implemented locally and verified in checkpoint `3c554b0`; no remote is configured and nothing is pushed or deployed.
 
-Current review URL: `http://127.0.0.1:8010/`; authenticated result routes are `/admin/results` and `/student/results`; `/login` returns HTTP 200 and unauthenticated portal requests redirect to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
+Current review URL: `http://keystone-school-platform.test/`; `/login` and `/` return HTTP 200, while `/admin/examinations/monitoring` redirects unauthenticated visitors to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
 
 ## Phase 03B.9 Examination Result Management — implemented and verified locally
 
@@ -37,7 +37,7 @@ Current review URL: `http://127.0.0.1:8010/`; authenticated result routes are `/
 ## Phase 03F.1 Unified Administrative Portal — implemented and verified locally
 
 - Added the protected `/admin` administrative workspace behind the explicit default-false `can_access_administrative_portal` capability. Existing narrow staff capabilities continue to authorize each linked management route; public registration cannot grant administrative access.
-- Reused existing student, guardian, staff, academic, attendance, examination, website, library and practice-question systems. The overview contains only database-backed counts and bounded unavailable states for finance/fees, advanced reports, role provisioning and examination monitoring.
+- Reused existing student, guardian, staff, academic, attendance, examination, website, library and practice-question systems. The overview contains only database-backed counts and bounded unavailable states for finance/fees, advanced reports and role provisioning; examination monitoring is now an authorized module.
 - Added migration `2026_12_11_000024_add_administrative_portal_capability_to_users_table.php`, applied locally as batch 19. No authentication architecture, homepage, portal workflow or dependency was replaced.
 - Verification passed: focused admin/staff tests 6 / 100; complete Laravel suite 223 / 2,319; PHPStan 0; TypeScript; scoped Vite Plus; Pint; production build with 3,756 modules; migration and route checks; `/login` 200 and unauthenticated `/admin` 302 to `/login`.
 - Isolated authenticated browser QA was attempted with temporary SQLite fixtures and a temporary server/browser, but the harness stalled during login before screenshots/assertions. All temporary fixtures and processes were cleaned; authenticated responsive QA remains explicitly outstanding.
@@ -163,7 +163,7 @@ This classification is based on the actual routes, controllers, models, policies
 | Teacher Portal         | Partially implemented                                | Staff-authorized activation, active teaching assignments, current-session offering/roster workspace, assignment authoring/publishing/review, smart-attendance client, and examination authoring/DOCX import. | Timetable, lesson notes, messaging, broader marking/results, teacher lifecycle administration and approved class subdivisions remain outstanding. |
 | Administrative Portal  | Partially implemented as protected staff tools       | Capability-protected screens exist for student activation, academic catalogue/enrollment, teacher provisioning/assignments, attendance, examination approval/scheduling and website publishing.                        | There is no unified administrative dashboard or final permission administration model; admissions review, delegation/revocation, finance and broader school operations are not implemented.             |
 | Applicant Portal       | Complete for the approved preliminary-interest slice | Applicant-only public registration, email verification, protected account, database-backed draft/save/submit, immutable submitted enquiry and owner isolation are working.                                             | Formal applications, documents, requirements, staff review/decisions, payment, notifications and retention/privacy workflows remain outside the approved slice.                                         |
-| CBT examination system | Partially implemented online vertical slice          | Assignment-scoped teacher authoring, safe template-driven DOCX import, immutable approval snapshots, scheduling/eligibility, objective/typed-theory/handwriting saves, stale-save protection, submission and receipts. | Marking/scoring, annotations, results publication, approved offline synchronization, monitoring/proctoring, question-bank integration, accommodations and cancellation/rescheduling remain outstanding. |
+| CBT examination system | Partially implemented online vertical slice          | Assignment-scoped teacher authoring, safe template-driven DOCX import, immutable approval snapshots, scheduling/eligibility, objective/typed-theory/handwriting saves, stale-save protection, submission/receipts, objective/theory marking, moderated publication and observation-only monitoring. | Approved offline synchronization, invasive proctoring, question-bank integration, accommodations and cancellation/rescheduling remain outstanding. |
 
 ### Recommended next milestone
 
@@ -613,11 +613,20 @@ These results belong to the verified Phase 01A implementation commit `37d33e78f9
 - live admissions application, dates, fees, requirements, contact details, or social links;
 - published school news, event records, alumni profiles, testimonials, or verified facilities claims;
 - approved fee amounts, payment terms, discounts, availability, or an online payment flow;
-- complete student, parent, teacher, administrative, alumni, library or quiz portals beyond the approved vertical slices; the Phase 03B.6 CBT attempt slice does not include offline synchronization, marking, results or monitoring;
+- complete student, parent, teacher, administrative, alumni, library or quiz portals beyond the approved vertical slices; the CBT implementation still does not include approved offline synchronization or invasive proctoring;
 - school business-domain schemas beyond the approved applicant, activation, academic-enrollment, teacher-assignment, attendance and examination-authoring foundations;
 - final identity and authorization model;
 - production database, hosting, deployment, or offline-exam implementation.
 
 ## Next approved task
 
-Phase 03B.6 is ready for user review. Do not add offline examination synchronization, marking/results, monitoring/proctoring, guardian onboarding, a final staff-role model or another module until a separate scope is approved.
+Phase 03B.10 is implemented and locally verified. The Monitoring Centre is observation-only; do not add force-submit, reset, reopening, time-extension, answer inspection, proctoring, WebSocket infrastructure or a separate monitoring role until separately approved.
+
+## Phase 03B.10 — live examination monitoring
+
+- Added `/admin/examinations/monitoring` for explicitly authorized examination administrators.
+- Reused scheduled examinations, eligibility, attempts, server timestamps, deadline finalization and problem reports; no duplicate CBT records or answer payloads were introduced.
+- Added server-derived participation groups, totals, paginated student status rows, controlled polling, stale-data warning and an active-attempt heartbeat.
+- The student CBT page sends a throttled, non-invasive heartbeat that cannot alter answers or deadlines.
+- Focused tests passed: 3 tests / 46 assertions. Full Laravel suite passed: 238 tests / 2,545 assertions with one existing warning. PHPStan, scoped Pint, TypeScript and production build passed.
+- Repository-wide `npm run check` remains blocked by the unrelated untracked Phase 01L.4 malformed preview `</br>` tag; do not modify that user package.

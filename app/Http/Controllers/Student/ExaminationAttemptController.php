@@ -72,6 +72,13 @@ final class ExaminationAttemptController extends Controller
         return response()->json(['acknowledged' => true] + $service->saveAnswer($attempt, $questionIndex, $data));
     }
 
+    public function heartbeat(Request $request, ExaminationAttempt $attempt, ExaminationAttemptService $service): JsonResponse
+    {
+        Gate::authorize('update', $attempt);
+
+        return response()->json(['acknowledged' => true] + $service->heartbeat($attempt));
+    }
+
     public function markForReview(Request $request, ExaminationAttempt $attempt, int $questionIndex, ExaminationAttemptService $service): JsonResponse
     {
         Gate::authorize('update', $attempt);

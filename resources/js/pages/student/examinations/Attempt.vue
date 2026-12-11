@@ -51,6 +51,7 @@ interface Answer {
 }
 type SaveState = 'saved' | 'saving' | 'not_saved';
 interface ServerAcknowledgement {
+    status?: string;
     server_saved_at?: string | null;
     stale?: boolean;
     client_sequence?: number;
@@ -112,6 +113,7 @@ const submitting = ref(false);
 const submissionError = ref('');
 const serverOffset = new Date(props.attempt.server_now).getTime() - Date.now();
 let timer: number | undefined;
+let heartbeatTimer: number | undefined;
 const saveTimers = new Map<number, number>();
 let drawing: Stroke | null = null;
 
@@ -229,6 +231,22 @@ async function sendReport(): Promise<void> {
     } catch (error) {
         reportStatus.value =
             error instanceof Error ? error.message : 'Report not saved.';
+    }
+}
+async function sendHeartbeat(): Promise<void> {
+    if (submitting.value) return;
+    try {
+        const acknowledgement = await request(
+            `/student/examinations/attempts/${props.attempt.id}/heartbeat`,
+            'PUT',
+            {},
+        );
+        if (acknowledgement.status === 'submitted' && !submitting.value) {
+            submitting.value = true;
+            router.reload({ replace: true });
+        }
+    } catch {
+        // A missed heartbeat is intentionally non-blocking; the server remains authoritative.
     }
 }
 
@@ -388,12 +406,14 @@ const beforeUnload = (event: BeforeUnloadEvent): void => {
 onMounted(() => {
     updateTimer();
     timer = window.setInterval(updateTimer, 1000);
+    heartbeatTimer = window.setInterval(() => void sendHeartbeat(), 30000);
     window.addEventListener('beforeunload', beforeUnload);
     window.addEventListener('resize', drawCanvas);
     nextTick(drawCanvas);
 });
 onUnmounted(() => {
     if (timer) window.clearInterval(timer);
+    if (heartbeatTimer) window.clearInterval(heartbeatTimer);
     saveTimers.forEach((value) => window.clearTimeout(value));
     window.removeEventListener('beforeunload', beforeUnload);
     window.removeEventListener('resize', drawCanvas);

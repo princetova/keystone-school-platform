@@ -202,6 +202,22 @@ final class ExaminationAttemptService
         });
     }
 
+    /** @return array{status:string,server_received_at:string} */
+    public function heartbeat(ExaminationAttempt $attempt): array
+    {
+        return DB::transaction(function () use ($attempt): array {
+            $locked = ExaminationAttempt::query()->lockForUpdate()->findOrFail($attempt->id);
+            if ($locked->status === ExaminationAttempt::STATUS_IN_PROGRESS && now()->gte($locked->deadline_at)) {
+                $this->finalizeLocked($locked, 'deadline');
+                $locked = $locked->fresh();
+            } elseif ($locked->status === ExaminationAttempt::STATUS_IN_PROGRESS) {
+                $locked->update(['last_activity_at' => now()]);
+            }
+
+            return ['status' => (string) $locked->status, 'server_received_at' => now()->toIso8601String()];
+        });
+    }
+
     public function finalizeExpiredBatch(): int
     {
         $count = 0;

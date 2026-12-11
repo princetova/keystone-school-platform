@@ -98,7 +98,7 @@ final class AdministrativeWorkspaceService
                 ['key' => 'finance', 'label' => 'Finance and fees', 'reason' => 'No approved financial model or workflow exists.'],
                 ['key' => 'reports', 'label' => 'Advanced reports', 'reason' => 'No approved reporting and retention specification exists.'],
                 ['key' => 'role-provisioning', 'label' => 'Role provisioning', 'reason' => 'Administrator elevation remains an explicitly controlled infrastructure task.'],
-                ['key' => 'exam-monitoring', 'label' => 'Examination monitoring', 'reason' => 'Live monitoring and result-release rules are separate milestones.'],
+                ...($user->can_approve_examinations ? [] : [['key' => 'exam-monitoring', 'label' => 'Examination monitoring', 'reason' => 'Live monitoring requires the explicit examination-approval capability.']]),
             ],
         ];
     }
@@ -151,6 +151,7 @@ final class AdministrativeWorkspaceService
         }
         if ($user->can_approve_examinations) {
             $add('examinations', 'Examination approval', 'Review, decide and schedule submitted papers.', '/staff/examinations');
+            $add('exam-monitoring', 'Examination monitoring', 'Observe eligible participation without exposing answers or changing attempts.', '/admin/examinations/monitoring');
         }
         if ($user->can_review_examination_results) {
             $add('results', 'Results centre', 'Moderate, approve and explicitly publish immutable result snapshots.', '/admin/results');

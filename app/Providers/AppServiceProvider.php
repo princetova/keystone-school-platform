@@ -89,6 +89,12 @@ class AppServiceProvider extends ServiceProvider
                 && $user->can_approve_examination_results,
         );
         Gate::define(
+            'monitor-examinations',
+            fn (User $user): bool => $user->hasVerifiedEmail()
+                && $user->can_access_administrative_portal
+                && $user->can_approve_examinations,
+        );
+        Gate::define(
             'publish-examination-results',
             fn (User $user): bool => $user->hasVerifiedEmail()
                 && $user->can_access_administrative_portal

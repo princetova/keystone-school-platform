@@ -4,6 +4,18 @@ Handoff prepared: 2026-12-11
 
 Current branch: `main`
 
+## Phase 03B.10 Live Examination Monitoring Centre — current checkpoint
+
+Application commit: `3c554b0` (`feat(examinations): add live monitoring centre`). The implementation is present in the actual Laravel application. `/admin/examinations/monitoring` is protected by a verified administrative account plus the explicit examination-approval capability; the student attempt page uses the throttled heartbeat route `/student/examinations/attempts/{attempt}/heartbeat`.
+
+The dashboard reuses scheduled examinations, eligibility, attempts, server timestamps, deadline finalization and problem reports. It shows server-derived upcoming/active/completed/attention groups, paginated student states, controlled polling and stale-data warnings without exposing question content, answer keys, answers or teacher scripts. It provides no force-submit, reset, reopen, time extension or answer-edit controls.
+
+Verification: focused monitoring tests 3/46; complete Laravel suite 238/2,545 with one existing warning; PHPStan 0; scoped Pint passed; TypeScript passed; production build 3,773 modules. Repository-wide `npm run check` remains blocked by the unrelated untracked Phase 01L.4 preview malformed `</br>` tag. Authenticated multi-width browser capture remains a review follow-up because no approved seeded administrator credentials were supplied. No remote is configured, so nothing is pushed or deployed.
+
+Result report: `docs/PHASE_03B10_EXAM_MONITORING_RESULT.md`.
+
+Next approved task: review the monitoring centre with school operations and separately approve any problem-report resolution or exceptional examination-action workflow. Monitoring remains observation-only until then.
+
 ## Phase 03B.9 Examination Result Management — current checkpoint
 
 Application commits: `96fc2f5` (`feat(results): add moderated examination result release`) and `8834d5e` (`fix(results): confirm sensitive release actions`). Implementation is present in the actual Laravel application. The existing CBT marking records now feed an immutable, versioned result snapshot boundary. `/admin/results` is protected by the existing administrative gate plus default-false review/approval/publication capabilities; `/student/results` exposes only published snapshots for the authenticated student; `/parent` exposes only published snapshots for active verified guardian links. No answer keys, submitted answers or teacher annotations are released.
@@ -48,7 +60,7 @@ Verification: focused admin/staff tests 6/100; complete Laravel suite 223/2,319;
 
 Result report: `docs/PHASE_03F1_UNIFIED_ADMIN_PORTAL_RESULT.md`.
 
-Next approved task: repeat authenticated responsive browser QA with an approved local administrator fixture, then review the `/admin` information hierarchy. Do not implement finance, advanced reports, role provisioning or examination monitoring until separately specified and approved.
+Next approved task at that historical checkpoint: repeat authenticated responsive browser QA with an approved local administrator fixture, then review the `/admin` information hierarchy. That boundary is superseded by the Phase 03B.10 checkpoint above; finance, advanced reports and role provisioning remain deferred.
 
 ## Phase 03E.1 Unified Staff Portal — current checkpoint
 
@@ -584,7 +596,7 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 - Phase 02D applicant identity and Phase 03A/03A.1 student activation remain limited slices and do not define the final school access model. Phase 03A.1 adds only the guardian relationship data/policy foundation; guardian onboarding, broader staff roles, alumni, privileged administration, delegation, recovery and wider account-linking remain deferred.
 - Phase 03B.3 adds two provisional default-false capabilities, not a final role/permission administration system. No supported UI for granting those capabilities, teacher deactivation workflow or existing-account/multi-role teacher linking flow has been approved.
 - Real outbound teacher-invitation mail was not sent during verification; notification content/routing was tested with Laravel's notification fake. Revalidate mail transport, delivery failure handling and expiry configuration in the deployment environment.
-- Teacher rosters are grade/session scoped because approved class subdivisions/arms do not yet exist. Timetables, lesson notes, assignments, examination marking/results, full offline synchronization and monitoring remain unimplemented. Phase 03B.3A attendance, Phase 03B.4 authoring/import, Phase 03B.5 approval/scheduling and Phase 03B.6 student attempts are limited implemented slices described above.
+- Teacher rosters are grade/session scoped because approved class subdivisions/arms do not yet exist. Timetables and lesson notes remain unimplemented; full offline synchronization and invasive proctoring remain deferred. Phase 03B.3A attendance, Phase 03B.4 authoring/import, Phase 03B.5 approval/scheduling, Phase 03B.6 attempts, Phase 03B.7/03B.8 marking, Phase 03B.9 results and Phase 03B.10 monitoring are limited implemented slices described above.
 - Phase 03A.1 currently accepts full admission years from 2000 through 2099 so the two-digit registration-year segment is unambiguous. Confirm a century/import policy before supporting historical pre-2000 student records.
 - Phase 03A.1 leaves the original `student_reference` column populated alongside the permanent registration number for compatibility. The new identity columns are nullable only to preserve any previously created Phase 03A records; a deployed database with such records would need an approved remediation/backfill before those accounts use the refined workspace.
 - The production database remains undecided. Re-verify transactions, locking, indexes, mail delivery, and migration behavior against the eventual production database before deployment.
@@ -595,7 +607,17 @@ The following results apply to implementation commit `37d33e78f94313fdebaa593721
 
 ## Next task boundary
 
-Phase 01W is locally checkpointed and the six requested portal areas are audited. The smallest recommended next milestone is Parent/Guardian Account Activation and Minimal Workspace on the existing guardian/link policy foundation. This is a recommendation, not authorization. No parent self-registration, wider portal work, offline examination synchronization, marking/results, production-database change or deployment is authorized by this handoff.
+Phase 03B.10 is locally verified. The smallest recommended next milestone is an explicitly approved operational workflow for resolving examination problem reports, if school operations require it. This is a recommendation, not authorization. Monitoring remains observation-only; no force-submit, reset, reopening, time extension, answer inspection, proctoring or separate monitoring role is authorized by this handoff.
+
+## Phase 03B.10 handoff
+
+- Implementation report: `docs/PHASE_03B10_EXAM_MONITORING_RESULT.md`.
+- Added protected route `/admin/examinations/monitoring` and student heartbeat route `/student/examinations/attempts/{attempt}/heartbeat`.
+- Authorization is verified administrative access plus the explicit `can_approve_examinations` capability through the `monitor-examinations` gate. Unauthenticated, unverified and ordinary staff accounts remain denied.
+- The dashboard derives eligible, started, in-progress, submitted, not-started and attention totals from unique server records. Student rows distinguish not started, recently connected, stale contact, submitted, finalized-by-deadline and requires-attention states.
+- Heartbeats update only server `last_activity_at`; deadline handling remains server-controlled and submitted attempts cannot continue updating monitoring state.
+- Verified on repository HEAD inspected before this milestone: focused 3/46, full 238/2,545 (one existing warning), PHPStan 0, scoped Pint passed, TypeScript passed, production build 3,773 modules. `npm run check` remains blocked by the unrelated untracked malformed preview package documented in the result report.
+- Authenticated browser capture at 1440/768/390 remains a review follow-up because no approved seeded credentials were supplied; automated feature/Inertia tests use synthetic isolated records only.
 
 ## Startup checklist for the next session
 
@@ -605,4 +627,4 @@ Phase 01W is locally checkpointed and the six requested portal areas are audited
 4. Verify `C:\Users\HP\.config\herd\bin\php85\php.exe` before running project commands; do not fall back to the incompatible XAMPP PHP 8.2 executable.
 5. Recheck the canonical Herd host before starting a preview; use `php artisan serve` only as a temporary fallback.
 6. Treat the planning documents as non-authoritative until their decisions are separately accepted.
-7. Wait for a separately approved task before implementing guardian onboarding, any additional portal module, offline examination synchronization, marking/results, monitoring/proctoring, class arms/timetable, identity-architecture changes or deployment.
+7. Wait for a separately approved task before implementing guardian onboarding, any additional portal module, offline examination synchronization, invasive proctoring, class arms/timetable, identity-architecture changes or deployment.

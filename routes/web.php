@@ -11,6 +11,7 @@ use App\Http\Controllers\PublicSchoolLifeController;
 use App\Http\Controllers\Staff\AdministrativeWorkspaceController;
 use App\Http\Controllers\Staff\AttendanceAdministrationController;
 use App\Http\Controllers\Staff\ExaminationApprovalController;
+use App\Http\Controllers\Staff\ExaminationMonitoringController;
 use App\Http\Controllers\Staff\ExaminationResultController;
 use App\Http\Controllers\Staff\LibraryController as StaffLibraryController;
 use App\Http\Controllers\Staff\PracticeQuestionController;
@@ -89,6 +90,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/{result}/return', [ExaminationResultController::class, 'returnForCorrection'])->middleware('can:approve-examination-results')->name('return');
         Route::post('/{result}/withhold', [ExaminationResultController::class, 'withhold'])->middleware('can:approve-examination-results')->name('withhold');
     });
+    Route::get('/admin/examinations/monitoring', ExaminationMonitoringController::class)
+        ->middleware('can:monitor-examinations')
+        ->name('admin.examinations.monitoring');
 
     Route::get('/admissions/account', ApplicantAccountController::class)
         ->name('admissions.account');
@@ -193,6 +197,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/student/examinations/{schedule}/start', [ExaminationAttemptController::class, 'start'])->name('student.examinations.start');
     Route::get('/student/examinations/attempts/{attempt}', [ExaminationAttemptController::class, 'show'])->name('student.examinations.attempts.show');
     Route::put('/student/examinations/attempts/{attempt}/answers/{questionIndex}', [ExaminationAttemptController::class, 'saveAnswer'])->whereNumber('questionIndex')->name('student.examinations.answers.save');
+    Route::put('/student/examinations/attempts/{attempt}/heartbeat', [ExaminationAttemptController::class, 'heartbeat'])->middleware('throttle:30,1')->name('student.examinations.heartbeat');
     Route::put('/student/examinations/attempts/{attempt}/review/{questionIndex}', [ExaminationAttemptController::class, 'markForReview'])->whereNumber('questionIndex')->name('student.examinations.review.save');
     Route::post('/student/examinations/attempts/{attempt}/reports/{questionIndex}', [ExaminationAttemptController::class, 'reportProblem'])->whereNumber('questionIndex')->name('student.examinations.reports.store');
     Route::post('/student/examinations/attempts/{attempt}/submit', [ExaminationAttemptController::class, 'submit'])->name('student.examinations.submit');
