@@ -28,6 +28,7 @@ defineOptions({ layout: [] });
 type StudentArea =
     | 'dashboard'
     | 'academics'
+    | 'timetable'
     | 'assignments'
     | 'examinations'
     | 'results'
@@ -86,9 +87,9 @@ const primaryNavigation: NavigationItem[] = [
 const learningNavigation: NavigationItem[] = [
     {
         label: 'Timetable',
-        href: '/student/academics#timetable',
+        href: '/student/timetable',
         icon: CalendarDays,
-        area: 'academics',
+        area: 'timetable',
     },
     {
         label: 'Learning materials',

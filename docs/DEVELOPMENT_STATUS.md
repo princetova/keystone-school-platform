@@ -2,9 +2,17 @@
 
 Last verified: 2026-12-11
 
-Current phase: Phase 03G.1 Teacher Lesson Management & Student Learning Materials
+Current phase: Phase 03G.2 School Timetable Management
 
-Phase status: Phase 03B.10 is implemented locally and verified in implementation checkpoints `922070d` and `06e8a54`; no remote is configured and nothing is pushed or deployed.
+## Phase 03G.2 School Timetable Management — implemented and verified locally
+
+- Added term-aware, versioned timetable records, configurable school-day blocks, explicit review/publish lifecycle, append-only events and conflict validation. Existing academic sessions, offerings, teacher assignments, verified enrollments, guardian links and portal authorization are reused.
+- Added `/admin/timetables`, `/staff/timetable`, `/student/timetable` and a verified linked-child timetable section in `/parent`. Published reads are scoped to the authorized teacher, current verified enrollment or active guardian link.
+- Added migration `2026_12_11_000030_create_timetable_management_tables.php`, applied locally as batch 25. No room model was invented; room conflicts remain deferred pending an approved facilities model. Examination scheduling and CBT remain separate.
+- Verification passed: focused timetable tests 2/18; complete Laravel suite 247/2,617; PHPStan 0; TypeScript; production build with Herd PHP 8.5 (3,792 modules); scoped Pint. Composer's repository-wide Pint hook remains blocked by unrelated untracked Phase 01N package formatting violations. No browser QA claimed without approved seeded portal credentials.
+- Full details: `docs/PHASE_03G2_TIMETABLE_MANAGEMENT_RESULT.md`.
+
+Phase status: Phase 03G.2 is implemented locally and verified in the current working tree; no remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://keystone-school-platform.test/`; `/login` and `/` return HTTP 200, while `/admin/examinations/monitoring` redirects unauthenticated visitors to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
 

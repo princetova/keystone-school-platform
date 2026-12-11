@@ -48,6 +48,16 @@ interface Subject {
     name: string;
     code: string | null;
 }
+interface TimetableItem {
+    id: number;
+    day: number;
+    label: string;
+    starts_at: string;
+    ends_at: string;
+    subject: string | null;
+    teacher: string | null;
+    block_type: string;
+}
 
 const props = defineProps<{
     guardian: { first_name: string; last_name: string; full_name: string };
@@ -85,6 +95,7 @@ const props = defineProps<{
     notifications: { status: 'not_available'; count: number | null };
     announcements: Announcement[];
     calendar: CalendarItem[];
+    timetable: TimetableItem[];
     status: string | null;
 }>();
 
@@ -266,6 +277,9 @@ const formatDate = (
                 >
                 <a href="#attendance" @click="closeNavigation()"
                     ><Clock3 :size="18" aria-hidden="true" />Attendance</a
+                >
+                <a href="#timetable" @click="closeNavigation()"
+                    ><Clock3 :size="18" aria-hidden="true" />Timetable</a
                 >
                 <a href="#results" @click="closeNavigation()"
                     ><GraduationCap :size="18" aria-hidden="true" />Results</a
@@ -494,6 +508,32 @@ const formatDate = (
                             <strong>No published announcements.</strong>
                             <p>School-published updates will appear here.</p>
                         </div>
+                    </div>
+                </section>
+
+                <section
+                    id="timetable"
+                    class="kpp__panel kpp__panel--wide"
+                    data-parent-reveal
+                    aria-labelledby="timetable-heading"
+                >
+                    <div class="kpp__panel-head">
+                        <div>
+                            <p class="kpp__eyebrow">VERIFIED SCHEDULE</p>
+                            <h2 id="timetable-heading">Weekly timetable</h2>
+                        </div>
+                        <Clock3 :size="22" aria-hidden="true" />
+                    </div>
+                    <div v-if="timetable.length" class="kpp__feed">
+                        <article v-for="item in timetable" :key="item.id">
+                            <time>{{ ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][item.day - 1] }} · {{ item.starts_at }}–{{ item.ends_at }}</time>
+                            <strong>{{ item.subject ?? item.label }}</strong>
+                            <p>{{ item.teacher ?? 'School day block' }}</p>
+                        </article>
+                    </div>
+                    <div v-else class="kpp__empty">
+                        <Clock3 :size="25" aria-hidden="true" />
+                        <div><strong>No published timetable yet.</strong><p>The school will publish the verified schedule for this child here.</p></div>
                     </div>
                 </section>
 

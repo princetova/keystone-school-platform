@@ -12,6 +12,7 @@ use App\Models\StudentEnrollment;
 use App\Models\StudentRecord;
 use App\Models\TeacherRecord;
 use App\Models\TeachingAssignment;
+use App\Models\Timetable;
 use App\Models\User;
 use App\Models\WebsiteContent;
 use Carbon\CarbonImmutable;
@@ -30,6 +31,7 @@ final class AdministrativeWorkspaceService
         $website = $user->can_manage_website_content;
         $library = $user->can_manage_learning_library;
         $practice = $user->can_manage_practice_questions || $user->can_publish_practice_questions;
+        $timetables = $user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables;
         $session = AcademicSession::query()->where('current_marker', 1)->first();
 
         return [
@@ -91,6 +93,12 @@ final class AdministrativeWorkspaceService
                     'primary_label' => $library ? 'Library items in review' : 'Questions in review',
                     'secondary_label' => $practice ? 'Questions in review' : 'Published books',
                 ] : $this->unavailable('Learning-resource information requires a library or practice capability.'),
+                'timetables' => $timetables ? [
+                    'available' => true,
+                    'primary' => Timetable::query()->whereIn('state', [Timetable::DRAFT, Timetable::READY_FOR_REVIEW])->count(),
+                    'secondary' => Timetable::query()->where('state', Timetable::PUBLISHED)->count(),
+                    'primary_label' => 'Schedules in workflow', 'secondary_label' => 'Published schedules',
+                ] : $this->unavailable('Timetable information requires timetable-management authorization.'),
             ],
             'responsibilities' => $this->responsibilities($user),
             'modules' => $this->modules($user),
@@ -123,6 +131,7 @@ final class AdministrativeWorkspaceService
             $user->can_manage_website_content ? 'Public website publishing' : null,
             $user->can_manage_learning_library ? 'Digital Library publishing' : null,
             $user->can_manage_practice_questions || $user->can_publish_practice_questions ? 'Practice-question publishing' : null,
+            $user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables ? 'Timetable management' : null,
         ]));
     }
 
@@ -164,6 +173,9 @@ final class AdministrativeWorkspaceService
         }
         if ($user->can_manage_practice_questions || $user->can_publish_practice_questions) {
             $add('practice', 'Practice questions', 'Author, review and publish separate practice content.', '/staff/practice-questions');
+        }
+        if ($user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables) {
+            $add('timetables', 'Timetable management', 'Configure, review and publish academic schedules.', '/admin/timetables');
         }
         $add('staff-workspace', 'Staff workspace', 'Open the shared staff landing page.', '/staff', $user->can_access_administrative_portal);
 

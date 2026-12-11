@@ -8,6 +8,7 @@ use App\Models\ExaminationResultVersion;
 use App\Models\GuardianRecord;
 use App\Models\StudentEnrollment;
 use App\Models\WebsiteContent;
+use App\Services\TimetableService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
@@ -16,7 +17,7 @@ use Inertia\Response;
 
 final class ParentWorkspaceController extends Controller
 {
-    public function __invoke(Request $request): Response
+    public function __invoke(Request $request, TimetableService $timetables): Response
     {
         $guardian = GuardianRecord::query()
             ->where('user_id', $request->user()->id)
@@ -131,6 +132,7 @@ final class ParentWorkspaceController extends Controller
             'notifications' => ['status' => 'not_available', 'count' => null],
             'announcements' => $this->announcements(),
             'calendar' => $this->calendar(),
+            'timetable' => $timetables->forStudent($student),
             'status' => $request->session()->get('status'),
         ]);
     }

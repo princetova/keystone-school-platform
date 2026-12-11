@@ -3,6 +3,7 @@ import { Link } from '@inertiajs/vue3';
 import {
     ClipboardCheck,
     ClipboardList,
+    CalendarDays,
     Clock3,
     FileText,
     LayoutDashboard,
@@ -18,7 +19,7 @@ defineOptions({ layout: [] });
 
 defineProps<{
     teacher: { first_name: string; full_name: string; email: string };
-    active: 'dashboard' | 'assignments' | 'lessons' | 'examinations' | 'attendance';
+    active: 'dashboard' | 'assignments' | 'lessons' | 'timetable' | 'examinations' | 'attendance';
     pageTitle: string;
 }>();
 
@@ -129,6 +130,13 @@ onUnmounted(() => {
                     @click="close()"
                     ><ClipboardList :size="18" aria-hidden="true" />
                     Lessons</Link
+                >
+                <Link
+                    href="/staff/timetable"
+                    :class="{ 'is-current': active === 'timetable' }"
+                    @click="close()"
+                    ><CalendarDays :size="18" aria-hidden="true" />
+                    Timetable</Link
                 >
                 <Link
                     href="/teacher/examinations"

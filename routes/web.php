@@ -16,7 +16,9 @@ use App\Http\Controllers\Staff\ExaminationResultController;
 use App\Http\Controllers\Staff\LessonController;
 use App\Http\Controllers\Staff\LibraryController as StaffLibraryController;
 use App\Http\Controllers\Staff\PracticeQuestionController;
+use App\Http\Controllers\Staff\StaffTimetableController;
 use App\Http\Controllers\Staff\StaffWorkspaceController;
+use App\Http\Controllers\Staff\TimetableController;
 use App\Http\Controllers\Staff\WebsiteContentController;
 use App\Http\Controllers\Student\AssignmentController as StudentAssignmentController;
 use App\Http\Controllers\Student\ExaminationAttemptController;
@@ -30,6 +32,7 @@ use App\Http\Controllers\Student\StudentActivationAdministrationController;
 use App\Http\Controllers\Student\StudentActivationController;
 use App\Http\Controllers\Student\StudentLessonController;
 use App\Http\Controllers\Student\StudentResultController;
+use App\Http\Controllers\Student\StudentTimetableController;
 use App\Http\Controllers\Student\StudentWorkspaceController;
 use App\Http\Controllers\Teacher\AssignmentController as TeacherAssignmentController;
 use App\Http\Controllers\Teacher\ExaminationController;
@@ -95,6 +98,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/admin/examinations/monitoring', ExaminationMonitoringController::class)
         ->middleware('can:monitor-examinations')
         ->name('admin.examinations.monitoring');
+    Route::prefix('/admin/timetables')->name('admin.timetables.')->middleware('can:access-timetable-management')->group(function () {
+        Route::get('/', [TimetableController::class, 'index'])->name('index');
+        Route::post('/terms', [TimetableController::class, 'storeTerm'])->middleware('can:manage-timetables')->name('terms.store');
+        Route::post('/blocks', [TimetableController::class, 'storeBlock'])->middleware('can:manage-timetables')->name('blocks.store');
+        Route::post('/', [TimetableController::class, 'store'])->middleware('can:manage-timetables')->name('store');
+        Route::get('/{timetable}', [TimetableController::class, 'show'])->name('show');
+        Route::post('/{timetable}/entries', [TimetableController::class, 'addEntry'])->middleware('can:manage-timetables')->name('entries.store');
+        Route::post('/{timetable}/transition/{state}', [TimetableController::class, 'transition'])->name('transition');
+    });
 
     Route::get('/admissions/account', ApplicantAccountController::class)
         ->name('admissions.account');
@@ -157,6 +169,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/student/results', [StudentResultController::class, 'index'])->name('student.results.index');
     Route::get('/student/academics', [StudentAcademicWorkspaceController::class, 'index'])
         ->name('student.academics.index');
+    Route::get('/student/timetable', StudentTimetableController::class)->name('student.timetable');
     Route::get('/student/academics/subjects/{offering}', [StudentAcademicWorkspaceController::class, 'subject'])
         ->name('student.academics.subjects.show');
     Route::prefix('/student/lessons')->name('student.lessons.')->group(function () {
@@ -214,6 +227,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/student/examinations/attempts/{attempt}/submit', [ExaminationAttemptController::class, 'submit'])->name('student.examinations.submit');
     Route::get('/teacher', TeacherWorkspaceController::class)
         ->name('teacher.portal');
+    Route::get('/staff/timetable', StaffTimetableController::class)->name('staff.timetable');
     Route::prefix('/teacher/assignments')->name('teacher.assignments.')->group(function () {
         Route::get('/', [TeacherAssignmentController::class, 'index'])->name('index');
         Route::post('/', [TeacherAssignmentController::class, 'store'])->name('store');

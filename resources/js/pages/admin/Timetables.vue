@@ -1,0 +1,8 @@
+<script setup lang="ts">
+import { Head, Link } from '@inertiajs/vue3';
+import '../../../css/keystone-timetable.css';
+defineOptions({ layout: [] });
+interface Item { id:number; session:string; term:string; grade:string; version:number; state:string; entry_count:number; published_at:string|null }
+const props = defineProps<{timetables:Item[];sessions:Array<{id:number;name:string}>;terms:Array<{id:number;academic_session_id:number;name:string;code:string}>;grades:Array<{id:number;name:string;code:string|null}>}>();
+</script>
+<template><Head title="Timetable management | Keystone British Schools"/><main class="ktimetable"><div class="ktimetable__intro"><div><p class="ktimetable__eyebrow">ADMINISTRATIVE PORTAL</p><h1>Timetable management</h1><p class="ktimetable__muted">Configure school-day blocks, review drafts and publish explicit versioned schedules.</p></div><Link class="button secondary" href="/admin">Back to administration</Link></div><section class="ktimetable__surface"><table class="ktimetable__table"><thead><tr><th>Class</th><th>Session / term</th><th>Version</th><th>Status</th><th>Entries</th><th></th></tr></thead><tbody><tr v-for="item in props.timetables" :key="item.id"><td>{{ item.grade }}</td><td>{{ item.session }} · {{ item.term }}</td><td>v{{ item.version }}</td><td><span class="ktimetable__state">{{ item.state.replaceAll('_',' ') }}</span></td><td>{{ item.entry_count }}</td><td><Link :href="`/admin/timetables/${item.id}`">Open</Link></td></tr><tr v-if="!props.timetables.length"><td colspan="6" class="ktimetable__empty">No timetable versions have been created.</td></tr></tbody></table></section></main></template>

@@ -4,6 +4,16 @@ Handoff prepared: 2026-12-11
 
 Current branch: `main`
 
+## Phase 03G.2 School Timetable Management — current checkpoint
+
+Implementation is present in the actual Laravel application. Migration `2026_12_11_000030_create_timetable_management_tables.php` is applied locally as batch 25. The new `/admin/timetables` workflow supports configurable term blocks, versioned drafts, conflict validation, review and explicit publication. `/staff/timetable`, `/student/timetable` and the verified linked-child parent view expose only published authorized schedules. Examination scheduling and CBT remain separate.
+
+Verification: focused timetable tests 2/18; complete Laravel suite 247/2,617; PHPStan 0; TypeScript passed; production build passed with Herd PHP 8.5 (3,792 modules); scoped Pint passed. The Composer wrapper's repository-wide Pint hook still scans unrelated untracked Phase 01N package files and is not used as a Phase 03G.2 pass claim. No authenticated browser QA was claimed without approved seeded accounts. No remote push or deployment occurred.
+
+Outstanding: room assignment/conflicts require a separately approved facilities model; richer bulk timetable editing and visual QA with school accounts remain future work.
+
+Result report: `docs/PHASE_03G2_TIMETABLE_MANAGEMENT_RESULT.md`.
+
 ## Phase 03G.1 Teacher Lesson Management & Student Learning Materials — current checkpoint
 
 Implementation is present in the actual Laravel application in commits `f792e31` (`feat(lessons): add reviewed lesson learning workflow`) and `8b0de51` (`fix(lessons): preserve completed progress on reopen`). It adds `/staff/lessons` for active teacher scopes and explicit lesson review/publishing capabilities, with versioned lifecycle states, private resources, append-only events and `/student/lessons` for published lessons matching current verified enrollment. Existing assignments, Learning Hub, practice, quiz, CBT, authentication and homepage work are preserved.

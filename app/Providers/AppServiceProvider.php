@@ -127,7 +127,19 @@ class AppServiceProvider extends ServiceProvider
                     || $user->can_publish_examination_results
                     || $user->can_review_lessons
                     || $user->can_publish_lessons
+                    || $user->can_manage_timetables
+                    || $user->can_review_timetables
+                    || $user->can_publish_timetables
                     || $user->can_access_administrative_portal),
+        );
+        Gate::define('manage-timetables', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_timetables);
+        Gate::define('review-timetables', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_review_timetables);
+        Gate::define('publish-timetables', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_publish_timetables);
+        Gate::define(
+            'access-timetable-management',
+            fn (User $user): bool => $user->hasVerifiedEmail()
+                && $user->can_access_administrative_portal
+                && ($user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables),
         );
         Gate::define(
             'manage-staff-attendance',

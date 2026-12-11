@@ -78,6 +78,7 @@ final class StaffWorkspaceService
             $user->can_provision_guardian_accounts ? 'Guardian account administration' : null,
             $user->can_review_lessons ? 'Lesson review' : null,
             $user->can_publish_lessons ? 'Lesson publishing' : null,
+            $user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables ? 'Timetable management' : null,
         ]));
     }
 
@@ -124,6 +125,12 @@ final class StaffWorkspaceService
         }
         if ($isTeacher || $user->can_review_lessons || $user->can_publish_lessons) {
             $add('lessons', 'Lesson management', 'Author, review and publish structured learning materials.', '/staff/lessons');
+        }
+        if ($isTeacher) {
+            $add('timetable', 'My timetable', 'Published teaching schedule for your assigned classes.', '/staff/timetable');
+        }
+        if ($user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables) {
+            $add('timetables', 'Timetable management', 'Configure, review and publish academic schedules.', '/admin/timetables');
         }
 
         return $modules;

@@ -36,6 +36,12 @@ class AcademicSession extends Model
         return $this->hasMany(StudentEnrollment::class);
     }
 
+    /** @return HasMany<SchoolTerm, $this> */
+    public function terms(): HasMany
+    {
+        return $this->hasMany(SchoolTerm::class);
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {
