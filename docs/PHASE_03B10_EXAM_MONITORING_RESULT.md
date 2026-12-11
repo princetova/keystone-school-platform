@@ -35,6 +35,8 @@ No migration was required: `examination_attempts.last_activity_at` already exist
 
 ## Verification
 
+Implementation checkpoints: `922070d` and the eligible-student isolation fix `06e8a54`.
+
 | Check | Result |
 | --- | --- |
 | Focused Pest monitoring test | Passed: 3 tests / 46 assertions |
