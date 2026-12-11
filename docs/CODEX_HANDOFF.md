@@ -6,7 +6,7 @@ Current branch: `main`
 
 ## Phase 03B.10 Live Examination Monitoring Centre — current checkpoint
 
-Application commit: `922070d` (`feat(examinations): add live monitoring centre`). The implementation is present in the actual Laravel application. `/admin/examinations/monitoring` is protected by a verified administrative account plus the explicit examination-approval capability; the student attempt page uses the throttled heartbeat route `/student/examinations/attempts/{attempt}/heartbeat`.
+Application commit: `922070d` (`feat(examinations): add live monitoring centre`). Repository HEAD inspected before this documentation update: `cb43191` on `main`. The implementation is present in the actual Laravel application. `/admin/examinations/monitoring` is protected by a verified administrative account plus the explicit examination-approval capability; the student attempt page uses the throttled heartbeat route `/student/examinations/attempts/{attempt}/heartbeat`.
 
 The dashboard reuses scheduled examinations, eligibility, attempts, server timestamps, deadline finalization and problem reports. It shows server-derived upcoming/active/completed/attention groups, paginated student states, controlled polling and stale-data warnings without exposing question content, answer keys, answers or teacher scripts. It provides no force-submit, reset, reopen, time extension or answer-edit controls.
 
