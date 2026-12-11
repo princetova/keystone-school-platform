@@ -40,6 +40,7 @@ const applyFilters = (event: Event): void => {
 };
 
 const transition = (href: string, reasonRequired = false): void => {
+    if (!reasonRequired && !window.confirm(href.includes('/publish') ? 'Publish this approved result to the authorized student and guardian views?' : 'Approve this result for publication?')) return;
     const reason = reasonRequired ? window.prompt('Enter an audited reason:') : null;
     if (reasonRequired && !reason?.trim()) return;
     router.post(href, reasonRequired ? { reason } : {}, { preserveScroll: true });
