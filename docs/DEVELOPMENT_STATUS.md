@@ -2,7 +2,15 @@
 
 Last verified: 2026-12-12
 
-Current phase: Phase 03G.5 Staff & Administrative Operations Refinement
+Current phase: Phase 03G.6 Unified Portal QA and Readiness Review
+
+## Phase 03G.6 Unified Portal QA — completed locally
+
+- Completed a read-only readiness pass across the public website, applicant, Student, Parent, Staff, Administrative, finance and CBT surfaces. No application code or approved homepage design was changed.
+- Public route/media smoke checks passed; protected portal entry points redirect unauthenticated visitors to `/login`. Existing responsive browser evidence was reviewed for 1440/768/390 widths, no overflow, crest loading, reduced motion and keyboard mobile-menu behavior.
+- Verification: targeted public/portal regression **196/2,362**; complete Laravel suite **259/2,704**; PHPStan **0 errors**; TypeScript passed; production build **3,808 modules**; migrations applied through batch 27.
+- `npm run check` remains blocked by the preserved unrelated untracked Phase 01L4 preview malformed `</br>` tag. `vendor/bin/pint --test` reports pre-existing findings in the untracked Phase 01N package and an existing `routes/web.php` import-order finding; no unrelated files were modified.
+- No P0/P1 application defect was confirmed. Authenticated current browser QA remains a controlled follow-up because no approved browser harness or privileged synthetic fixture exists. Full details: `docs/PHASE_03G6_UNIFIED_QA_RESULT.md`.
 
 ## Phase 03G.5 Staff & Administrative Operations — implemented and verified locally
 

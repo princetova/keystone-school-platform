@@ -4,6 +4,18 @@ Handoff prepared: 2026-12-12
 
 Current branch: `main`
 
+## Phase 03G.6 Unified Portal QA — current checkpoint
+
+The Phase 03G.6 readiness pass is complete locally at HEAD `7be12ac` on `main`. No application code, homepage design, authentication boundary or existing untracked asset/package was changed. Public route/media smoke checks passed and protected portal entry points redirect unauthenticated visitors to `/login`.
+
+Verification: targeted public/portal regression **196 tests / 2,362 assertions**; complete Laravel suite **259 / 2,704**; PHPStan **0 errors**; TypeScript passed; production build passed with Herd PHP 8.5 (3,808 modules); migrations applied through batch 27. Existing responsive browser evidence was reviewed for 1440/768/390 widths, no overflow, crest loading, reduced motion and keyboard menu behavior. A new privileged browser run was not claimed because no approved browser harness or synthetic credential protocol exists.
+
+Known non-blocking checks: `npm run check` is blocked by the preserved untracked Phase 01L4 preview malformed `</br>` tag; Pint reports pre-existing findings in the untracked Phase 01N package and an existing `routes/web.php` import-order finding. The production build repeats the known optional `fontaine` notice and runtime resolution notice for an existing, readable public media path.
+
+Result report: `docs/PHASE_03G6_UNIFIED_QA_RESULT.md`.
+
+Next approved task: approve a safe synthetic browser-fixture protocol and capture current Student, Parent, Staff and Administrative operational views at 1440/768/390. Separately approve CBT pilot hardware/network criteria and finance policy before changing application behavior. No push or deployment is authorized.
+
 ## Phase 03G.5 Staff & Administrative Operations — current checkpoint
 
 Implementation is present in the actual Laravel application on `main`. The existing Staff workspace now exposes teacher-scoped work queues and published timetable-period counts. The existing Administrative workspace now exposes capability-scoped pending actions while preserving existing authorized module routes. Finance adds duplicate-reference protection, separation-of-duties checks and auditable idempotent reversal operations using the already-applied Phase 03G.4 schema.
