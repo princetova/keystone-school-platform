@@ -10,7 +10,7 @@ Implementation is present in the actual Laravel application on `main`. The exist
 
 Verification: focused portal/finance tests **15/137**; complete Laravel suite **259/2,704**; PHPStan **0 errors**; TypeScript passed; production build passed with Herd PHP 8.5 (3,808 modules); scoped Pint passed. Browser QA is not claimed without approved isolated staff/admin/finance accounts. The previously reported Phase 01W media path exists and is readable; Vite still emits its known runtime CSS resolution notice, plus the optional `fontaine` notice.
 
-Current local commit: to be recorded after final review. No remote push or deployment is authorized for this milestone.
+Latest verified implementation commit: `9f084eb` (`feat(operations): refine staff admin workspaces`). No remote push or deployment is authorized for this milestone.
 
 Result report: `docs/PHASE_03G5_PORTAL_OPERATIONS_RESULT.md`.
 

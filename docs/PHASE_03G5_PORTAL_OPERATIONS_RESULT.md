@@ -2,6 +2,7 @@
 
 Date: 2026-12-12
 Branch: `main`
+Verified implementation commit: `9f084eb`
 Scope: local implementation and verification only; no push or deployment.
 
 ## Implemented
