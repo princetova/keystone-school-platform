@@ -41,7 +41,17 @@ const props = defineProps<{
         results: Metric;
         website: Metric;
         resources: Metric;
+        timetables: Metric;
+        announcements: Metric;
+        finance: Metric;
     };
+    pending_actions: Array<{
+        key: string;
+        label: string;
+        count: number;
+        href: string;
+        description: string;
+    }>;
     responsibilities: string[];
     modules: Module[];
     unavailable_modules: Array<{ key: string; label: string; reason: string }>;
@@ -97,6 +107,13 @@ onUnmounted(() => {
 });
 
 const attention = computed(() => {
+    if (props.pending_actions.length) {
+        return props.pending_actions.map((item) => ({
+            label: item.label,
+            detail: `${item.count} item${item.count === 1 ? '' : 's'} · ${item.description}`,
+            href: item.href,
+        }));
+    }
     const items: Array<{ label: string; detail: string; href: string }> = [];
     if (
         props.overview.examinations.available &&

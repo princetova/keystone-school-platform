@@ -3,9 +3,14 @@
 namespace App\Services;
 
 use App\Models\AcademicSession;
+use App\Models\Announcement;
+use App\Models\AssignmentSubmission;
+use App\Models\ExaminationAttempt;
+use App\Models\Lesson;
 use App\Models\StaffAttendanceRecord;
 use App\Models\TeacherRecord;
 use App\Models\TeachingAssignment;
+use App\Models\TimetableEntry;
 use App\Models\User;
 
 final class StaffWorkspaceService
@@ -27,6 +32,10 @@ final class StaffWorkspaceService
                 'session' => $group->first()->academicOffering->academicSession->name,
                 'subjects' => $group->map(fn (TeachingAssignment $assignment): string => $assignment->academicOffering->subject->name)->unique()->values()->all(),
             ])->values()->all();
+
+        /** @var list<int> $assignmentIds */
+        $assignmentIds = array_values($assignments->pluck('id')->map(fn ($id): int => (int) $id)->all());
+        $workQueue = $this->workQueue($user, $teacher?->id, $assignmentIds);
 
         $responsibilities = [];
         if ($teacher !== null) {
@@ -51,8 +60,39 @@ final class StaffWorkspaceService
             ])->values()->all(),
             'classes' => $classes,
             'attendance' => $teacher === null ? null : $this->attendance($teacher),
+            'work_queue' => $workQueue,
+            'teaching_periods' => $teacher === null ? 0 : TimetableEntry::query()
+                ->whereIn('teaching_assignment_id', $assignmentIds)
+                ->whereHas('timetable', fn ($query) => $query->where('state', 'published'))
+                ->count(),
             'modules' => $this->modules($user, $teacher !== null),
         ];
+    }
+
+    /**
+     * @param  list<int>  $assignmentIds
+     * @return list<array{key:string,label:string,count:int,href:string,description:string}>
+     */
+    private function workQueue(User $user, ?int $teacherId, array $assignmentIds): array
+    {
+        if ($teacherId === null) {
+            return [];
+        }
+
+        $add = function (string $key, string $label, int $count, string $href, string $description) use (&$items): void {
+            if ($count > 0) {
+                $items[] = compact('key', 'label', 'count', 'href', 'description');
+            }
+        };
+        $items = [];
+        $add('lesson-corrections', 'Lessons returned for correction', Lesson::query()->where('teacher_record_id', $teacherId)->where('state', Lesson::STATE_RETURNED)->count(), '/staff/lessons', 'Review feedback and prepare the next version.');
+        $add('lesson-drafts', 'Lesson drafts', Lesson::query()->where('teacher_record_id', $teacherId)->where('state', Lesson::STATE_DRAFT)->count(), '/staff/lessons', 'Continue structured lesson work before submission.');
+        $add('assignment-review', 'Assignments needing review', AssignmentSubmission::query()->whereIn('status', [AssignmentSubmission::STATUS_SUBMITTED, AssignmentSubmission::STATUS_UNDER_REVIEW])->whereHas('assignment', fn ($query) => $query->where('teacher_record_id', $teacherId))->count(), '/teacher/assignments', 'Open submissions scoped to your teaching assignments.');
+        $offeringIds = TeachingAssignment::query()->whereKey($assignmentIds)->pluck('academic_offering_id');
+        $add('exam-marking', 'Examination scripts to mark', ExaminationAttempt::query()->where('status', ExaminationAttempt::STATUS_SUBMITTED)->whereHas('schedule', fn ($query) => $query->whereIn('academic_offering_id', $offeringIds))->count(), '/teacher/examinations/scripts', 'Submitted scripts from your authorized subjects.');
+        $add('announcement-drafts', 'Announcement drafts', Announcement::query()->where('author_user_id', $user->id)->whereIn('state', [Announcement::STATE_DRAFT, Announcement::STATE_SUBMITTED, Announcement::STATE_UNDER_REVIEW])->count(), '/staff/announcements', 'Private school notices you have authored.');
+
+        return $items;
     }
 
     /** @return array<string,mixed>|null */

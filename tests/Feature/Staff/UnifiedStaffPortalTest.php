@@ -2,6 +2,7 @@
 
 use App\Models\AcademicOffering;
 use App\Models\AcademicSession;
+use App\Models\Lesson;
 use App\Models\SchoolGrade;
 use App\Models\Subject;
 use App\Models\TeacherRecord;
@@ -114,4 +115,24 @@ it('preserves the existing teacher dashboard route and authorization boundary', 
     $deactivated->update(['deactivated_at' => now()]);
     $this->actingAs($fixture['user'])->get('/staff')->assertForbidden();
     $this->actingAs($fixture['user'])->get('/teacher')->assertForbidden();
+});
+
+it('scopes staff work queues to the active teacher identity', function () {
+    $fixture = unifiedStaffTeacherFixture();
+    $grade = SchoolGrade::query()->create(['name' => 'Queue Grade', 'code' => 'QG1', 'sort_order' => 1, 'created_by_user_id' => $fixture['user']->id]);
+    $subject = Subject::query()->create(['name' => 'Queue Subject', 'code' => 'QUE', 'created_by_user_id' => $fixture['user']->id]);
+    $offering = AcademicOffering::query()->create(['academic_session_id' => $fixture['session']->id, 'school_grade_id' => $grade->id, 'subject_id' => $subject->id, 'created_by_user_id' => $fixture['user']->id]);
+    $assignment = TeachingAssignment::query()->create(['teacher_record_id' => $fixture['teacher']->id, 'academic_offering_id' => $offering->id, 'status' => TeachingAssignment::STATUS_ASSIGNED, 'current_marker' => 1, 'assigned_at' => now(), 'created_by_user_id' => $fixture['user']->id]);
+    $otherUser = User::factory()->create(['email_verified_at' => now()]);
+    $otherTeacher = TeacherRecord::query()->create(['user_id' => $otherUser->id, 'first_name' => 'Other', 'last_name' => 'Teacher', 'email' => $otherUser->email, 'verified_by_user_id' => $fixture['user']->id, 'verified_at' => now(), 'activated_at' => now()]);
+    $otherAssignment = TeachingAssignment::query()->create(['teacher_record_id' => $otherTeacher->id, 'academic_offering_id' => $offering->id, 'status' => TeachingAssignment::STATUS_ASSIGNED, 'current_marker' => 1, 'assigned_at' => now(), 'created_by_user_id' => $fixture['user']->id]);
+    Lesson::query()->create(['teaching_assignment_id' => $assignment->id, 'academic_offering_id' => $offering->id, 'teacher_record_id' => $fixture['teacher']->id, 'term' => 'Term One', 'title' => 'Own lesson', 'topic' => 'Own topic', 'state' => Lesson::STATE_RETURNED, 'created_by_user_id' => $fixture['user']->id, 'updated_by_user_id' => $fixture['user']->id]);
+    Lesson::query()->create(['teaching_assignment_id' => $otherAssignment->id, 'academic_offering_id' => $offering->id, 'teacher_record_id' => $otherTeacher->id, 'term' => 'Term One', 'title' => 'Other lesson', 'topic' => 'Other topic', 'state' => Lesson::STATE_RETURNED, 'created_by_user_id' => $otherUser->id, 'updated_by_user_id' => $otherUser->id]);
+
+    $this->actingAs($fixture['user'])->get('/staff')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('work_queue.0.key', 'lesson-corrections')
+            ->where('work_queue.0.count', 1)
+            ->where('work_queue', fn ($queue) => collect($queue)->sum('count') === 1));
 });

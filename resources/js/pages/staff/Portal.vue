@@ -4,6 +4,7 @@ import {
     ArrowUpRight,
     BookOpen,
     CheckCircle2,
+    ClipboardCheck,
     ChevronRight,
     Clock3,
     GraduationCap,
@@ -29,6 +30,14 @@ const props = defineProps<{
     assignments: Array<{ subject: string; grade: string }>;
     classes: Array<{ grade: string; session: string; subjects: string[] }>;
     attendance: { date: string; status: string; checked_in_at: string } | null;
+    teaching_periods: number;
+    work_queue: Array<{
+        key: string;
+        label: string;
+        count: number;
+        href: string;
+        description: string;
+    }>;
     modules: Array<{
         key: string;
         label: string;
@@ -278,6 +287,48 @@ const initials = (props.staff.first_name || props.staff.name)
                             }}</small>
                         </div>
                     </article>
+                    <article class="ksp__summary ksp__summary--blue">
+                        <span class="ksp__summary-icon"
+                            ><Clock3 :size="19" aria-hidden="true"
+                        /></span>
+                        <div>
+                            <span>Teaching periods</span
+                            ><strong>{{ teaching_periods }}</strong
+                            ><small>Published timetable</small>
+                        </div>
+                    </article>
+                </section>
+
+                <section
+                    class="ksp__panel ksp__panel--queue"
+                    aria-labelledby="queue-heading"
+                >
+                    <div class="ksp__panel-heading">
+                        <div>
+                            <p class="ksp__eyebrow">Work queue</p>
+                            <h2 id="queue-heading">Tasks that need you</h2>
+                        </div>
+                        <span>{{ work_queue.length }} open</span>
+                    </div>
+                    <div v-if="work_queue.length" class="ksp__queue-list">
+                        <Link
+                            v-for="item in work_queue"
+                            :key="item.key"
+                            :href="item.href"
+                            class="ksp__queue-item"
+                        >
+                            <span class="ksp__queue-count">{{ item.count }}</span>
+                            <span><strong>{{ item.label }}</strong><small>{{ item.description }}</small></span>
+                            <ArrowUpRight :size="17" aria-hidden="true" />
+                        </Link>
+                    </div>
+                    <div v-else class="ksp__empty-state">
+                        <ClipboardCheck :size="21" aria-hidden="true" />
+                        <div>
+                            <strong>No open tasks</strong>
+                            <p>New lesson, assignment, examination and announcement work will appear here when it is assigned to you.</p>
+                        </div>
+                    </div>
                 </section>
 
                 <div class="ksp__workspace-grid">

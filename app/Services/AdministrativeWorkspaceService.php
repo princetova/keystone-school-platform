@@ -8,6 +8,8 @@ use App\Models\ExaminationDraft;
 use App\Models\ExaminationResultVersion;
 use App\Models\FeeInvoice;
 use App\Models\FeePayment;
+use App\Models\FinancialAdjustment;
+use App\Models\Lesson;
 use App\Models\LibraryBook;
 use App\Models\PracticeQuestion;
 use App\Models\StaffAttendanceRecord;
@@ -36,6 +38,7 @@ final class AdministrativeWorkspaceService
         $practice = $user->can_manage_practice_questions || $user->can_publish_practice_questions;
         $timetables = $user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables;
         $announcements = $user->can_manage_announcements || $user->can_review_announcements || $user->can_publish_announcements;
+        $lessons = $user->can_review_lessons || $user->can_publish_lessons;
         $finance = $user->can_manage_fee_structures || $user->can_review_fee_structures || $user->can_issue_invoices || $user->can_manage_financial_adjustments || $user->can_record_payments || $user->can_verify_payments || $user->can_view_finance_reports;
         $session = AcademicSession::query()->where('current_marker', 1)->first();
 
@@ -118,6 +121,7 @@ final class AdministrativeWorkspaceService
                 ] : $this->unavailable('Finance information requires an explicit finance capability.'),
             ],
             'responsibilities' => $this->responsibilities($user),
+            'pending_actions' => $this->pendingActions($user, (bool) $lessons, (bool) $timetables, (bool) $announcements, (bool) $finance, (bool) $examinations, (bool) $results),
             'modules' => $this->modules($user),
             'unavailable_modules' => [
                 ...($finance ? [] : [['key' => 'finance', 'label' => 'Finance and fees', 'reason' => 'Finance access requires an explicit capability.']]),
@@ -126,6 +130,38 @@ final class AdministrativeWorkspaceService
                 ...($user->can_approve_examinations ? [] : [['key' => 'exam-monitoring', 'label' => 'Examination monitoring', 'reason' => 'Live monitoring requires the explicit examination-approval capability.']]),
             ],
         ];
+    }
+
+    /** @return list<array{key:string,label:string,count:int,href:string,description:string}> */
+    private function pendingActions(User $user, bool $lessons, bool $timetables, bool $announcements, bool $finance, bool $examinations, bool $results): array
+    {
+        $items = [];
+        $add = function (string $key, string $label, int $count, string $href, string $description) use (&$items): void {
+            if ($count > 0) {
+                $items[] = compact('key', 'label', 'count', 'href', 'description');
+            }
+        };
+        if ($examinations) {
+            $add('examinations', 'Examinations awaiting approval', ExaminationDraft::query()->where('state', ExaminationDraft::STATE_SUBMITTED)->count(), '/staff/examinations', 'Submitted papers requiring an authorized decision.');
+        }
+        if ($results) {
+            $add('results', 'Results awaiting moderation', ExaminationResultVersion::query()->where('status', ExaminationResultVersion::STATUS_AWAITING_ADMIN_REVIEW)->count(), '/admin/results', 'Immutable result snapshots awaiting review.');
+        }
+        if ($lessons) {
+            $add('lessons', 'Lessons awaiting review', Lesson::query()->whereIn('state', [Lesson::STATE_SUBMITTED, Lesson::STATE_UNDER_REVIEW])->count(), '/staff/lessons', 'Structured lesson material in the review workflow.');
+        }
+        if ($timetables) {
+            $add('timetables', 'Timetables awaiting review', Timetable::query()->whereIn('state', [Timetable::DRAFT, Timetable::READY_FOR_REVIEW])->count(), '/admin/timetables', 'Schedule versions that are not yet published.');
+        }
+        if ($announcements) {
+            $add('announcements', 'Announcements in workflow', Announcement::query()->whereIn('state', [Announcement::STATE_DRAFT, Announcement::STATE_SUBMITTED, Announcement::STATE_UNDER_REVIEW])->count(), '/admin/announcements', 'Private notices requiring review or publication.');
+        }
+        if ($finance) {
+            $add('payments', 'Payments awaiting verification', FeePayment::query()->where('state', FeePayment::STATE_PENDING)->count(), '/admin/finance', 'Manual payments remain outside the ledger until verified.');
+            $add('adjustments', 'Financial adjustments awaiting approval', FinancialAdjustment::query()->where('state', FinancialAdjustment::STATE_PENDING)->count(), '/admin/finance', 'Discounts, credits and corrections require an authorized decision.');
+        }
+
+        return $items;
     }
 
     /** @return array{available:bool,primary:null,secondary:null,primary_label:string,secondary_label:string,reason:string} */

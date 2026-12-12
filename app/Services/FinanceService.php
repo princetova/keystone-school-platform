@@ -147,6 +147,7 @@ final class FinanceService
         return DB::transaction(function () use ($actor, $adjustment): FinancialAdjustment {
             $item = FinancialAdjustment::query()->lockForUpdate()->findOrFail($adjustment->id);
             abort_unless($item->state === FinancialAdjustment::STATE_PENDING, 422);
+            abort_unless($item->requested_by_user_id !== $actor->id, 403, 'A financial adjustment must be approved by a different authorized user.');
             $item->update(['state' => FinancialAdjustment::STATE_APPROVED, 'approved_by_user_id' => $actor->id, 'approved_at' => now()]);
             $signed = in_array($item->kind, ['discount', 'credit'], true) ? -$item->amount_minor : $item->amount_minor;
             $this->ledger($item->invoice->student_record_id, $item->fee_invoice_id, null, $item->id, 'adjustment', $signed, 'adjustment:'.$item->id, $actor->id);
@@ -170,7 +171,11 @@ final class FinanceService
                     return $existing;
                 }
             }
-            $payment = FeePayment::query()->create(['payment_reference' => 'KS-PAY-'.now()->format('Ymd').'-'.Str::upper(Str::random(8)), 'student_record_id' => $data['student_record_id'], 'amount_minor' => (int) $data['amount_minor'], 'currency' => self::CURRENCY, 'payment_date' => $data['payment_date'], 'method' => trim((string) $data['method']), 'external_reference' => $data['external_reference'] ?? null, 'evidence_reference' => $data['evidence_reference'] ?? null, 'idempotency_key' => $key, 'recorded_by_user_id' => $actor->id]);
+            $reference = filled($data['payment_reference'] ?? null) ? trim((string) $data['payment_reference']) : 'KS-PAY-'.now()->format('Ymd').'-'.Str::upper(Str::random(8));
+            if (FeePayment::query()->where('payment_reference', $reference)->exists()) {
+                throw ValidationException::withMessages(['payment_reference' => 'That payment reference has already been recorded.']);
+            }
+            $payment = FeePayment::query()->create(['payment_reference' => $reference, 'student_record_id' => $data['student_record_id'], 'amount_minor' => (int) $data['amount_minor'], 'currency' => self::CURRENCY, 'payment_date' => $data['payment_date'], 'method' => trim((string) $data['method']), 'external_reference' => $data['external_reference'] ?? null, 'evidence_reference' => $data['evidence_reference'] ?? null, 'idempotency_key' => $key, 'recorded_by_user_id' => $actor->id]);
             $this->financialEvent($actor, 'payment_recorded', $payment->student_record_id, null, $payment->id, ['amount_minor' => $payment->amount_minor]);
 
             return $payment;
@@ -185,6 +190,7 @@ final class FinanceService
         return DB::transaction(function () use ($actor, $payment, $state, $reason): FeePayment {
             $current = FeePayment::query()->lockForUpdate()->findOrFail($payment->id);
             abort_unless($current->state === FeePayment::STATE_PENDING, 422);
+            abort_unless($current->recorded_by_user_id !== $actor->id, 403, 'A payment must be verified by a different authorized user.');
             $current->update(['state' => $state, 'verified_by_user_id' => $actor->id, 'verified_at' => now(), 'decision_reason' => $reason]);
             $this->financialEvent($actor, 'payment_'.$state, $current->student_record_id, null, $current->id, ['reason' => $reason]);
 
@@ -228,6 +234,47 @@ final class FinanceService
             abort_unless($allocated + $amountMinor <= $p->amount_minor && $amountMinor <= $invoiceBalance, 422);
 
             return FeePaymentAllocation::query()->create(['fee_payment_id' => $p->id, 'fee_invoice_id' => $i->id, 'amount_minor' => $amountMinor, 'allocated_by_user_id' => $actor->id, 'created_at' => now()]);
+        });
+    }
+
+    public function reversePayment(User $actor, FeePayment $payment, string $reason): FeePayment
+    {
+        abort_unless($actor->can_verify_payments, 403);
+        abort_unless(trim($reason) !== '', 422);
+
+        return DB::transaction(function () use ($actor, $payment, $reason): FeePayment {
+            $current = FeePayment::query()->lockForUpdate()->findOrFail($payment->id);
+            if ($current->state === FeePayment::STATE_REVERSED) {
+                return $current->fresh();
+            }
+            abort_unless($current->state === FeePayment::STATE_POSTED, 422);
+            abort_unless($current->recorded_by_user_id !== $actor->id, 403, 'A payment reversal must be completed by a different authorized user.');
+            $current->update(['state' => FeePayment::STATE_REVERSED, 'reversed_at' => now(), 'decision_reason' => trim($reason)]);
+            $this->ledger($current->student_record_id, null, $current->id, null, 'payment_reversal', $current->amount_minor, 'payment:'.$current->id.':reversal', $actor->id);
+            $this->financialEvent($actor, 'payment_reversed', $current->student_record_id, null, $current->id, ['reason' => trim($reason)]);
+
+            return $current->fresh();
+        });
+    }
+
+    public function reverseAdjustment(User $actor, FinancialAdjustment $adjustment, string $reason): FinancialAdjustment
+    {
+        abort_unless($actor->can_manage_financial_adjustments, 403);
+        abort_unless(trim($reason) !== '', 422);
+
+        return DB::transaction(function () use ($actor, $adjustment, $reason): FinancialAdjustment {
+            $current = FinancialAdjustment::query()->lockForUpdate()->findOrFail($adjustment->id);
+            if ($current->state === FinancialAdjustment::STATE_REVERSED) {
+                return $current->fresh();
+            }
+            abort_unless($current->state === FinancialAdjustment::STATE_APPROVED, 422);
+            abort_unless($current->approved_by_user_id !== $actor->id, 403, 'An adjustment reversal must be completed by a different authorized user.');
+            $current->update(['state' => FinancialAdjustment::STATE_REVERSED, 'reversed_at' => now(), 'reason' => trim($current->reason).' | Reversed: '.trim($reason)]);
+            $signed = in_array($current->kind, ['discount', 'credit'], true) ? $current->amount_minor : -$current->amount_minor;
+            $this->ledger($current->invoice->student_record_id, $current->fee_invoice_id, null, $current->id, 'adjustment_reversal', $signed, 'adjustment:'.$current->id.':reversal', $actor->id);
+            $this->financialEvent($actor, 'adjustment_reversed', $current->invoice->student_record_id, $current->fee_invoice_id, null, ['reason' => trim($reason)]);
+
+            return $current->fresh();
         });
     }
 

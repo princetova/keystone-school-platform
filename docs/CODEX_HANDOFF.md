@@ -4,7 +4,19 @@ Handoff prepared: 2026-12-12
 
 Current branch: `main`
 
-## Phase 03G.4 School Fees & Financial Management — current checkpoint
+## Phase 03G.5 Staff & Administrative Operations — current checkpoint
+
+Implementation is present in the actual Laravel application on `main`. The existing Staff workspace now exposes teacher-scoped work queues and published timetable-period counts. The existing Administrative workspace now exposes capability-scoped pending actions while preserving existing authorized module routes. Finance adds duplicate-reference protection, separation-of-duties checks and auditable idempotent reversal operations using the already-applied Phase 03G.4 schema.
+
+Verification: focused portal/finance tests **15/137**; complete Laravel suite **259/2,704**; PHPStan **0 errors**; TypeScript passed; production build passed with Herd PHP 8.5 (3,808 modules); scoped Pint passed. Browser QA is not claimed without approved isolated staff/admin/finance accounts. The previously reported Phase 01W media path exists and is readable; Vite still emits its known runtime CSS resolution notice, plus the optional `fontaine` notice.
+
+Current local commit: to be recorded after final review. No remote push or deployment is authorized for this milestone.
+
+Result report: `docs/PHASE_03G5_PORTAL_OPERATIONS_RESULT.md`.
+
+Next approved task: review the operational queues and finance reversals with approved synthetic accounts at desktop and mobile widths; separately approve any gateway, refund, reconciliation or production-fee policy.
+
+## Phase 03G.4 School Fees & Financial Management — previous checkpoint
 
 Implementation is present in the actual Laravel application. Migration `2026_12_12_000032_create_finance_tables.php` is applied locally as batch 27. The finance domain uses integer NGN minor units, immutable issued invoices, append-only ledger entries and audit events, explicit default-false finance capabilities, manual payment verification/posting and protected guardian-scoped parent statements/receipts. No payment gateway, card collection, bank transfer initiation or automatic reconciliation was introduced.
 

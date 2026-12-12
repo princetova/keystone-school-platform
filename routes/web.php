@@ -124,9 +124,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/invoices', [FinanceController::class, 'issueInvoice'])->middleware('can:issue-invoices')->name('invoices.store');
         Route::post('/invoices/{feeInvoice}/adjustments', [FinanceController::class, 'requestAdjustment'])->middleware('can:manage-financial-adjustments')->name('adjustments.store');
         Route::post('/adjustments/{financialAdjustment}/approve', [FinanceController::class, 'approveAdjustment'])->middleware('can:manage-financial-adjustments')->name('adjustments.approve');
+        Route::post('/adjustments/{financialAdjustment}/reverse', [FinanceController::class, 'reverseAdjustment'])->middleware('can:manage-financial-adjustments')->name('adjustments.reverse');
         Route::post('/payments', [FinanceController::class, 'recordPayment'])->middleware('can:record-payments')->name('payments.store');
         Route::post('/payments/{feePayment}/decision/{state}', [FinanceController::class, 'decidePayment'])->middleware('can:verify-payments')->name('payments.decision');
         Route::post('/payments/{feePayment}/post', [FinanceController::class, 'postPayment'])->middleware('can:verify-payments')->name('payments.post');
+        Route::post('/payments/{feePayment}/reverse', [FinanceController::class, 'reversePayment'])->middleware('can:verify-payments')->name('payments.reverse');
         Route::post('/payments/{feePayment}/allocations', [FinanceController::class, 'allocatePayment'])->middleware('can:verify-payments')->name('payments.allocations.store');
     });
     Route::prefix('/admin/timetables')->name('admin.timetables.')->middleware('can:access-timetable-management')->group(function () {

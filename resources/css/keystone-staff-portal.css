@@ -295,7 +295,7 @@ body {
 }
 .ksp__summary-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 14px;
     margin-top: 28px;
 }
@@ -344,6 +344,58 @@ body {
     grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.9fr);
     gap: 15px;
     margin-top: 15px;
+}
+.ksp__panel--queue {
+    margin-top: 15px;
+    padding: 25px;
+}
+.ksp__queue-list {
+    display: grid;
+    gap: 8px;
+}
+.ksp__queue-item {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    color: var(--ksp-ink);
+    border: 1px solid rgba(18, 52, 87, 0.12);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.58);
+    transition: border-color 180ms ease, transform 180ms ease;
+}
+.ksp__queue-item:hover,
+.ksp__queue-item:focus-visible {
+    border-color: rgba(30, 79, 200, 0.45);
+    transform: translateX(2px);
+    outline: none;
+}
+.ksp__queue-count {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    color: #fff;
+    background: var(--ksp-navy);
+    font: 600 15px Lora, serif;
+}
+.ksp__queue-item strong,
+.ksp__queue-item small {
+    display: block;
+}
+.ksp__queue-item strong {
+    color: var(--ksp-navy);
+    font-size: 13px;
+}
+.ksp__queue-item small {
+    margin-top: 4px;
+    color: var(--ksp-muted);
+    font-size: 11px;
+    line-height: 1.45;
+}
+.ksp__queue-item > svg {
+    color: var(--ksp-blue);
 }
 .ksp__panel {
     border: 1px solid var(--ksp-line);
@@ -580,6 +632,9 @@ body {
     .ksp__workspace-grid {
         grid-template-columns: 1fr;
     }
+    .ksp__summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 @media (max-width: 620px) {
     .ksp__topbar {
@@ -613,7 +668,8 @@ body {
     }
     .ksp__panel--modules,
     .ksp__panel--responsibilities,
-    .ksp__panel--teaching {
+    .ksp__panel--teaching,
+    .ksp__panel--queue {
         padding: 19px;
     }
     .ksp__panel-heading {
@@ -634,10 +690,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .ksp__sidebar,
     .ksp__nav-link,
-    .ksp__module-card {
+    .ksp__module-card,
+    .ksp__queue-item {
         transition: none;
     }
-    .ksp__module-card:hover {
+    .ksp__module-card:hover,
+    .ksp__queue-item:hover {
         transform: none;
     }
 }

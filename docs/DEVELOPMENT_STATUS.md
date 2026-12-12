@@ -2,7 +2,15 @@
 
 Last verified: 2026-12-12
 
-Current phase: Phase 03G.4 School Fees & Financial Management
+Current phase: Phase 03G.5 Staff & Administrative Operations Refinement
+
+## Phase 03G.5 Staff & Administrative Operations — implemented and verified locally
+
+- Extended the existing Staff and Administrative workspaces with teacher-scoped work queues, published teaching-period summaries, capability-scoped administrative pending actions and existing-route quick links. No new portal subsystem or authentication boundary was introduced.
+- Hardened manual finance workflows with duplicate payment-reference protection, separation-of-duties checks and auditable idempotent payment/adjustment reversals. No gateway, production fee schedule or new migration was added.
+- Verified the previously warned Phase 01W admissions media path exists and is readable; no asset replacement was made. Browser QA remains unclaimed without approved isolated accounts.
+- Verification: focused portal/finance tests **15/137**; complete Laravel suite **259/2,704**; PHPStan **0 errors**; TypeScript passed; production build **3,808 modules** with Herd PHP 8.5; scoped Pint passed.
+- Full details: `docs/PHASE_03G5_PORTAL_OPERATIONS_RESULT.md`.
 
 ## Phase 03G.4 School Fees & Financial Management — implemented and verified locally
 

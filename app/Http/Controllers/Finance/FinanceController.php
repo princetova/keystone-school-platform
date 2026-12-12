@@ -64,7 +64,7 @@ final class FinanceController
 
     public function recordPayment(Request $request): RedirectResponse
     {
-        $data = $request->validate(['student_record_id' => ['required', 'integer', 'exists:student_records,id'], 'amount_minor' => ['required', 'integer', 'min:1'], 'payment_date' => ['required', 'date'], 'method' => ['required', 'string', 'max:40'], 'external_reference' => ['nullable', 'string', 'max:120'], 'evidence_reference' => ['nullable', 'string', 'max:255'], 'idempotency_key' => ['nullable', 'string', 'max:120']]);
+        $data = $request->validate(['student_record_id' => ['required', 'integer', 'exists:student_records,id'], 'amount_minor' => ['required', 'integer', 'min:1'], 'payment_date' => ['required', 'date'], 'method' => ['required', 'string', 'max:40'], 'payment_reference' => ['nullable', 'string', 'max:50'], 'external_reference' => ['nullable', 'string', 'max:120'], 'evidence_reference' => ['nullable', 'string', 'max:255'], 'idempotency_key' => ['nullable', 'string', 'max:120']]);
         $this->finance->recordPayment($request->user(), $data);
 
         return back()->with('status', 'Payment recorded and awaiting verification.');
@@ -93,6 +93,14 @@ final class FinanceController
         return back()->with('status', 'Payment allocation recorded.');
     }
 
+    public function reversePayment(Request $request, FeePayment $feePayment): RedirectResponse
+    {
+        $data = $request->validate(['reason' => ['required', 'string', 'min:3', 'max:1000']]);
+        $this->finance->reversePayment($request->user(), $feePayment, $data['reason']);
+
+        return back()->with('status', 'Payment reversed with an auditable ledger entry.');
+    }
+
     public function requestAdjustment(Request $request, FeeInvoice $feeInvoice): RedirectResponse
     {
         $data = $request->validate(['kind' => ['required', 'in:discount,credit,correction'], 'amount_minor' => ['required', 'integer', 'min:1'], 'reason' => ['required', 'string', 'min:3', 'max:2000']]);
@@ -106,5 +114,13 @@ final class FinanceController
         $this->finance->approveAdjustment($request->user(), $financialAdjustment);
 
         return back()->with('status', 'Adjustment approved and recorded in the ledger.');
+    }
+
+    public function reverseAdjustment(Request $request, FinancialAdjustment $financialAdjustment): RedirectResponse
+    {
+        $data = $request->validate(['reason' => ['required', 'string', 'min:3', 'max:1000']]);
+        $this->finance->reverseAdjustment($request->user(), $financialAdjustment, $data['reason']);
+
+        return back()->with('status', 'Adjustment reversed with an auditable ledger entry.');
     }
 }

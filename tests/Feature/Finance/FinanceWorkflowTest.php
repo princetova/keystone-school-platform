@@ -3,6 +3,7 @@
 use App\Models\AcademicSession;
 use App\Models\FeePayment;
 use App\Models\FeeStructure;
+use App\Models\FinancialAdjustment;
 use App\Models\GuardianRecord;
 use App\Models\GuardianStudentLink;
 use App\Models\SchoolGrade;
@@ -27,8 +28,9 @@ function g4Context(): array
     $guardian = GuardianRecord::query()->create(['user_id' => $parent->id, 'first_name' => 'Finance', 'last_name' => 'Parent', 'email' => $parent->email, 'registered_phone' => '08012345678', 'verified_at' => now(), 'verified_by_user_id' => $admin->id, 'activated_at' => now()]);
     $link = GuardianStudentLink::query()->create(['guardian_record_id' => $guardian->id, 'student_record_id' => $student->id, 'authorized_at' => now(), 'authorized_by_user_id' => $admin->id]);
     $outsider = User::factory()->create(['email_verified_at' => now()]);
+    $verifier = User::factory()->create(['email_verified_at' => now(), 'can_verify_payments' => true, 'can_manage_financial_adjustments' => true]);
 
-    return compact('admin', 'session', 'term', 'grade', 'student', 'parent', 'guardian', 'link', 'outsider');
+    return compact('admin', 'verifier', 'session', 'term', 'grade', 'student', 'parent', 'guardian', 'link', 'outsider');
 }
 
 it('requires explicit finance capabilities and keeps fee lifecycle controlled', function () {
@@ -67,9 +69,9 @@ it('posts verified payments exactly once and protects parent access after revoca
     $context = g4Context();
     $service = app(FinanceService::class);
     $payment = $service->recordPayment($context['admin'], ['student_record_id' => $context['student']->id, 'amount_minor' => 5000, 'payment_date' => '2030-09-10', 'method' => 'approved_offline']);
-    $service->verifyPayment($context['admin'], $payment, FeePayment::STATE_VERIFIED);
-    $service->postPayment($context['admin'], $payment);
-    $service->postPayment($context['admin'], $payment->fresh());
+    $service->verifyPayment($context['verifier'], $payment, FeePayment::STATE_VERIFIED);
+    $service->postPayment($context['verifier'], $payment);
+    $service->postPayment($context['verifier'], $payment->fresh());
     expect($payment->fresh()->state)->toBe(FeePayment::STATE_POSTED)->and($payment->receipts()->count())->toBe(1)->and($service->balance($context['student'])['credit_minor'])->toBe(5000);
     $this->actingAs($context['parent'])->get('/parent/fees')->assertOk();
     $context['link']->update(['revoked_at' => now()]);
@@ -81,4 +83,42 @@ it('posts verified payments exactly once and protects parent access after revoca
 it('rejects cross-family financial access', function () {
     $context = g4Context();
     $this->actingAs($context['outsider'])->get('/parent/fees')->assertOk();
+});
+
+it('rejects duplicate payment references and enforces payment separation of duties', function () {
+    $context = g4Context();
+    $service = app(FinanceService::class);
+    $data = ['student_record_id' => $context['student']->id, 'amount_minor' => 7500, 'payment_date' => '2030-09-10', 'method' => 'bank_transfer', 'payment_reference' => 'BANK-REF-001'];
+    $payment = $service->recordPayment($context['admin'], $data);
+    expect(fn () => $service->recordPayment($context['admin'], $data))->toThrow(ValidationException::class);
+    expect(fn () => $service->verifyPayment($context['admin'], $payment, FeePayment::STATE_VERIFIED))->toThrow(HttpException::class);
+});
+
+it('allocates verified payments without over-allocation and reverses posted entries audibly', function () {
+    $context = g4Context();
+    $service = app(FinanceService::class);
+    $structure = FeeStructure::query()->create(['academic_session_id' => $context['session']->id, 'school_term_id' => $context['term']->id, 'school_grade_id' => $context['grade']->id, 'category' => 'Tuition', 'amount_minor' => 10000, 'currency' => 'NGN', 'effective_from' => '2030-09-01', 'state' => FeeStructure::STATE_ACTIVE, 'created_by_user_id' => $context['admin']->id, 'activated_by_user_id' => $context['admin']->id, 'activated_at' => now()]);
+    $invoice = $service->issueInvoice($context['admin'], ['student_record_id' => $context['student']->id, 'academic_session_id' => $context['session']->id, 'school_term_id' => $context['term']->id, 'fee_structure_ids' => [$structure->id]]);
+    $payment = $service->recordPayment($context['admin'], ['student_record_id' => $context['student']->id, 'amount_minor' => 12000, 'payment_date' => '2030-09-10', 'method' => 'bank_transfer']);
+    $service->verifyPayment($context['verifier'], $payment, FeePayment::STATE_VERIFIED);
+    $service->allocatePayment($context['verifier'], $payment, $invoice, 10000);
+    expect(fn () => $service->allocatePayment($context['verifier'], $payment, $invoice, 1))->toThrow(HttpException::class);
+    $service->postPayment($context['verifier'], $payment);
+    $service->reversePayment($context['verifier'], $payment, 'Bank settlement was reversed');
+    expect($payment->fresh()->state)->toBe(FeePayment::STATE_REVERSED)
+        ->and($service->balance($context['student'])['outstanding_minor'])->toBe(10000)
+        ->and($payment->fresh()->reversed_at)->not->toBeNull();
+});
+
+it('requires separate approval and records adjustment reversals', function () {
+    $context = g4Context();
+    $service = app(FinanceService::class);
+    $structure = FeeStructure::query()->create(['academic_session_id' => $context['session']->id, 'school_term_id' => $context['term']->id, 'school_grade_id' => $context['grade']->id, 'category' => 'Tuition', 'amount_minor' => 10000, 'currency' => 'NGN', 'effective_from' => '2030-09-01', 'state' => FeeStructure::STATE_ACTIVE, 'created_by_user_id' => $context['admin']->id, 'activated_by_user_id' => $context['admin']->id, 'activated_at' => now()]);
+    $invoice = $service->issueInvoice($context['admin'], ['student_record_id' => $context['student']->id, 'academic_session_id' => $context['session']->id, 'school_term_id' => $context['term']->id, 'fee_structure_ids' => [$structure->id]]);
+    $adjustment = $service->requestAdjustment($context['admin'], $invoice, ['kind' => 'discount', 'amount_minor' => 1000, 'reason' => 'Approved scholarship']);
+    expect(fn () => $service->approveAdjustment($context['admin'], $adjustment))->toThrow(HttpException::class);
+    $approved = $service->approveAdjustment($context['verifier'], $adjustment);
+    $service->reverseAdjustment($context['admin'], $approved, 'Scholarship withdrawn');
+    expect($approved->fresh()->state)->toBe(FinancialAdjustment::STATE_REVERSED)
+        ->and($service->balance($context['student'])['outstanding_minor'])->toBe(10000);
 });
