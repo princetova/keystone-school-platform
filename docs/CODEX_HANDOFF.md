@@ -4,6 +4,20 @@ Handoff prepared: 2026-12-12
 
 Current branch: `main`
 
+## Phase 03H.1 Authenticated End-to-End Portal Verification — current checkpoint
+
+Phase 03H.1 was verified locally using an explicitly authorized disposable SQLite/browser protocol. Synthetic Student, linked/unlinked Parent, assigned/unassigned Teacher, Administrator and Finance identities were exercised against the real Laravel routes. Student, Parent, Staff/Teacher, Administrative and Finance authorization boundaries behaved as expected; applicant browser capture remains outstanding because the in-app browser session became unavailable before that journey.
+
+Evidence was collected at the available in-app browser viewport of approximately 319 CSS px with no measured horizontal overflow on visited successful pages. Existing stored 1440/768/390 responsive evidence was reviewed, but fresh desktop/tablet captures, console-log capture and keyboard traversal were not claimed because no controllable viewport/CDP capability was exposed.
+
+Verification: complete Laravel suite **259 tests / 2,704 assertions**; PHPStan **0 errors**; TypeScript passed; production build passed with Herd PHP 8.5 (**3,808 modules**); `git diff --check` passed. `npm run check` remains blocked by the preserved untracked Phase 01L4 preview malformed `</br>` tag. Pint reports pre-existing findings in the preserved untracked Phase 01N package and existing `routes/web.php` import ordering.
+
+The temporary QA database, seed script, credential manifest, server and `.env.testing` were removed. No application code, homepage, migration, authentication boundary or pre-existing untracked package was changed. No commit, push or deployment was performed.
+
+Result report: `docs/PHASE_03H1_AUTHENTICATED_BROWSER_QA_RESULT.md`.
+
+Next approved task: run the same synthetic journeys through a maintained Playwright/CDP harness with explicit 1440/768/390 viewport control, screenshots, console logs, keyboard traversal and the applicant journey before closing authenticated browser QA.
+
 ## Phase 03G.6 Unified Portal QA — current checkpoint
 
 The Phase 03G.6 readiness pass is complete locally at HEAD `7be12ac` on `main`. No application code, homepage design, authentication boundary or existing untracked asset/package was changed. Public route/media smoke checks passed and protected portal entry points redirect unauthenticated visitors to `/login`.

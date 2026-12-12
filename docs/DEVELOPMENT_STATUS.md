@@ -2,7 +2,15 @@
 
 Last verified: 2026-12-12
 
-Current phase: Phase 03G.6 Unified Portal QA and Readiness Review
+Current phase: Phase 03H.1 Authenticated End-to-End Portal Verification
+
+## Phase 03H.1 Authenticated Browser QA — completed locally with evidence limits
+
+- Ran an explicitly authorized, isolated QA protocol using fictional Student, Parent, Teacher, Administrator, Finance and Applicant identities against a disposable SQLite database. The temporary database, seed script, credentials manifest, server and `.env.testing` were removed after verification.
+- Browser evidence covered Student routes, linked and unlinked guardian isolation, assigned and unassigned teacher scopes, administrator operations, finance-only access and protected `403` boundaries. The applicant journey remains a browser-evidence gap because the in-app browser session became unavailable; admissions feature tests still cover that workflow.
+- Effective in-app browser viewport was approximately 319 CSS px. Existing stored 1440/768/390 evidence was reviewed, but fresh controllable multi-width screenshots, console-log capture and keyboard traversal were not claimed because no viewport/CDP capability was exposed.
+- Verification: complete Laravel suite **259/2,704**; PHPStan **0 errors**; TypeScript passed; production build **3,808 modules**; `git diff --check` passed. `npm run check` remains blocked by the preserved untracked Phase 01L4 preview malformed `</br>` tag; Pint reports preserved untracked Phase 01N/package and existing routes import-order findings.
+- No P0/P1 application defect was confirmed. No application code, authentication boundary, database migration, homepage or pre-existing untracked asset/package was modified. Full details: `docs/PHASE_03H1_AUTHENTICATED_BROWSER_QA_RESULT.md`.
 
 ## Phase 03G.6 Unified Portal QA — completed locally
 
