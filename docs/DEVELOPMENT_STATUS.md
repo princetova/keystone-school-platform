@@ -1,8 +1,17 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-12-11
+Last verified: 2026-12-12
 
-Current phase: Phase 03G.3 School Announcements & In-App Notifications
+Current phase: Phase 03G.4 School Fees & Financial Management
+
+## Phase 03G.4 School Fees & Financial Management — implemented and verified locally
+
+- Added explicit default-false finance capabilities, controlled fee-structure lifecycle, integer-kobo NGN invoices, immutable invoice items, append-only financial ledger entries and audit events.
+- Added manual payment recording, verification, posting, idempotency protection, partial allocation foundation, receipt issuance and reversal-ready states. Pending/rejected payments do not reduce balances; no live gateway or automatic bank reconciliation was introduced.
+- Added `/admin/finance`, `/parent/fees` and protected receipt access. Parent reads are re-scoped through active, non-revoked guardian links on every request; cross-family access is denied.
+- Migration `2026_12_12_000032_create_finance_tables.php` is applied locally as batch 27. No real fee amounts or production payment data were used.
+- Verification passed: focused finance tests 5/15; complete Laravel suite 255/2,682; PHPStan 0; TypeScript; production build with Herd PHP 8.5 (3,808 modules); scoped Pint. Authenticated browser QA remains unclaimed without approved seeded finance/parent accounts.
+- Full details: `docs/PHASE_03G4_SCHOOL_FEES_RESULT.md`.
 
 ## Phase 03G.3 School Announcements & In-App Notifications — implemented and verified locally
 
@@ -20,7 +29,7 @@ Current phase: Phase 03G.3 School Announcements & In-App Notifications
 - Verification passed: focused timetable tests 2/18; complete Laravel suite 247/2,617; PHPStan 0; TypeScript; production build with Herd PHP 8.5 (3,792 modules); scoped Pint. Composer's repository-wide Pint hook remains blocked by unrelated untracked Phase 01N package formatting violations. No browser QA claimed without approved seeded portal credentials.
 - Full details: `docs/PHASE_03G2_TIMETABLE_MANAGEMENT_RESULT.md`.
 
-Phase status: Phase 03G.3 is implemented locally and verified in the current working tree; no remote is configured and nothing is pushed or deployed.
+Phase status: Phase 03G.4 is implemented locally and verified in the current working tree; no remote is configured and nothing is pushed or deployed.
 
 Current review URL: `http://keystone-school-platform.test/`; `/login` and `/` return HTTP 200, while `/admin/examinations/monitoring` redirects unauthenticated visitors to `/login`. The local preview is served from the verified project with Herd PHP 8.5 on 2026-12-11.
 

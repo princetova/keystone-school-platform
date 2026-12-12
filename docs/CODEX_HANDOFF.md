@@ -1,8 +1,22 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-12-11
+Handoff prepared: 2026-12-12
 
 Current branch: `main`
+
+## Phase 03G.4 School Fees & Financial Management — current checkpoint
+
+Implementation is present in the actual Laravel application. Migration `2026_12_12_000032_create_finance_tables.php` is applied locally as batch 27. The finance domain uses integer NGN minor units, immutable issued invoices, append-only ledger entries and audit events, explicit default-false finance capabilities, manual payment verification/posting and protected guardian-scoped parent statements/receipts. No payment gateway, card collection, bank transfer initiation or automatic reconciliation was introduced.
+
+Routes: `/admin/finance`, `/parent/fees` and `/parent/fees/receipts/{feeReceipt}`. Pending, rejected and investigation payments do not reduce the official ledger balance; posting is idempotent and issues one receipt. Parent access is evaluated against the active non-revoked guardian link on every request.
+
+Verification: focused finance tests 5/15; complete Laravel suite 255/2,682; PHPStan 0; TypeScript passed; production build passed with Herd PHP 8.5 (3,808 modules); scoped Pint passed. Browser QA remains unclaimed without approved seeded finance and parent accounts. The existing Phase 01W runtime media warning and optional `fontaine` build notice remain non-blocking.
+
+Result report: `docs/PHASE_03G4_SCHOOL_FEES_RESULT.md`.
+
+Outstanding: actual school fee rates, payment methods, approval matrix, reconciliation source, refund policy, retention policy and any future gateway provider require operational approval. No production payment transaction is enabled.
+
+Next approved task: review the finance and parent-fees workflows with approved synthetic browser accounts, then separately approve any payment-gateway or refund/reconciliation design.
 
 ## Phase 03G.3 School Announcements & In-App Notifications — current checkpoint
 

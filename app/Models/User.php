@@ -45,6 +45,13 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property bool $can_review_announcements
  * @property bool $can_publish_announcements
  * @property bool $can_author_class_announcements
+ * @property bool $can_manage_fee_structures
+ * @property bool $can_review_fee_structures
+ * @property bool $can_issue_invoices
+ * @property bool $can_manage_financial_adjustments
+ * @property bool $can_record_payments
+ * @property bool $can_verify_payments
+ * @property bool $can_view_finance_reports
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
  * @property CarbonInterface|null $two_factor_confirmed_at
@@ -110,6 +117,13 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'can_review_announcements' => 'boolean',
             'can_publish_announcements' => 'boolean',
             'can_author_class_announcements' => 'boolean',
+            'can_manage_fee_structures' => 'boolean',
+            'can_review_fee_structures' => 'boolean',
+            'can_issue_invoices' => 'boolean',
+            'can_manage_financial_adjustments' => 'boolean',
+            'can_record_payments' => 'boolean',
+            'can_verify_payments' => 'boolean',
+            'can_view_finance_reports' => 'boolean',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];

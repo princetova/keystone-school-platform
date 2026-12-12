@@ -6,6 +6,8 @@ use App\Models\AcademicSession;
 use App\Models\Announcement;
 use App\Models\ExaminationDraft;
 use App\Models\ExaminationResultVersion;
+use App\Models\FeeInvoice;
+use App\Models\FeePayment;
 use App\Models\LibraryBook;
 use App\Models\PracticeQuestion;
 use App\Models\StaffAttendanceRecord;
@@ -34,6 +36,7 @@ final class AdministrativeWorkspaceService
         $practice = $user->can_manage_practice_questions || $user->can_publish_practice_questions;
         $timetables = $user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables;
         $announcements = $user->can_manage_announcements || $user->can_review_announcements || $user->can_publish_announcements;
+        $finance = $user->can_manage_fee_structures || $user->can_review_fee_structures || $user->can_issue_invoices || $user->can_manage_financial_adjustments || $user->can_record_payments || $user->can_verify_payments || $user->can_view_finance_reports;
         $session = AcademicSession::query()->where('current_marker', 1)->first();
 
         return [
@@ -107,11 +110,17 @@ final class AdministrativeWorkspaceService
                     'secondary' => Announcement::query()->whereIn('state', [Announcement::STATE_PUBLISHED, Announcement::STATE_SCHEDULED])->count(),
                     'primary_label' => 'Announcements in workflow', 'secondary_label' => 'Published notices',
                 ] : $this->unavailable('Announcement information requires announcement-management authorization.'),
+                'finance' => $finance ? [
+                    'available' => true,
+                    'primary' => FeeInvoice::query()->where('state', FeeInvoice::STATE_ISSUED)->count(),
+                    'secondary' => FeePayment::query()->where('state', FeePayment::STATE_PENDING)->count(),
+                    'primary_label' => 'Issued invoices', 'secondary_label' => 'Payments awaiting verification',
+                ] : $this->unavailable('Finance information requires an explicit finance capability.'),
             ],
             'responsibilities' => $this->responsibilities($user),
             'modules' => $this->modules($user),
             'unavailable_modules' => [
-                ['key' => 'finance', 'label' => 'Finance and fees', 'reason' => 'No approved financial model or workflow exists.'],
+                ...($finance ? [] : [['key' => 'finance', 'label' => 'Finance and fees', 'reason' => 'Finance access requires an explicit capability.']]),
                 ['key' => 'reports', 'label' => 'Advanced reports', 'reason' => 'No approved reporting and retention specification exists.'],
                 ['key' => 'role-provisioning', 'label' => 'Role provisioning', 'reason' => 'Administrator elevation remains an explicitly controlled infrastructure task.'],
                 ...($user->can_approve_examinations ? [] : [['key' => 'exam-monitoring', 'label' => 'Examination monitoring', 'reason' => 'Live monitoring requires the explicit examination-approval capability.']]),
@@ -129,6 +138,7 @@ final class AdministrativeWorkspaceService
     private function responsibilities(User $user): array
     {
         $announcements = $user->can_manage_announcements || $user->can_review_announcements || $user->can_publish_announcements;
+        $finance = $user->can_manage_fee_structures || $user->can_review_fee_structures || $user->can_issue_invoices || $user->can_manage_financial_adjustments || $user->can_record_payments || $user->can_verify_payments || $user->can_view_finance_reports;
 
         return array_values(array_filter([
             $user->can_manage_academic_enrollment ? 'Academic records and enrollment' : null,
@@ -143,6 +153,7 @@ final class AdministrativeWorkspaceService
             $user->can_manage_practice_questions || $user->can_publish_practice_questions ? 'Practice-question publishing' : null,
             $user->can_manage_timetables || $user->can_review_timetables || $user->can_publish_timetables ? 'Timetable management' : null,
             $announcements ? 'School announcements' : null,
+            $finance ? 'School fees and financial records' : null,
         ]));
     }
 
@@ -151,6 +162,7 @@ final class AdministrativeWorkspaceService
     {
         $modules = [];
         $announcements = $user->can_manage_announcements || $user->can_review_announcements || $user->can_publish_announcements;
+        $finance = $user->can_manage_fee_structures || $user->can_review_fee_structures || $user->can_issue_invoices || $user->can_manage_financial_adjustments || $user->can_record_payments || $user->can_verify_payments || $user->can_view_finance_reports;
         $add = function (string $key, string $label, string $description, string $href, bool $enabled = true) use (&$modules): void {
             $modules[] = compact('key', 'label', 'description', 'href', 'enabled');
         };
@@ -179,6 +191,9 @@ final class AdministrativeWorkspaceService
         }
         if ($user->can_manage_website_content) {
             $add('website', 'Website management', 'Manage approved news, events and school-life publishing.', '/staff/website');
+        }
+        if ($finance) {
+            $add('finance', 'Finance and fees', 'Configure approved schedules, invoices, verified payments and balances.', '/admin/finance');
         }
         if ($user->can_manage_learning_library) {
             $add('library', 'Digital Library', 'Review and publish approved library content.', '/staff/library');

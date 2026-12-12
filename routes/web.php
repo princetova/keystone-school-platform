@@ -6,6 +6,8 @@ use App\Http\Controllers\Admissions\ApplicantAccountController;
 use App\Http\Controllers\Guardian\GuardianActivationController;
 use App\Http\Controllers\Guardian\GuardianAdministrationController;
 use App\Http\Controllers\Guardian\ParentWorkspaceController;
+use App\Http\Controllers\Guardian\ParentFinanceController;
+use App\Http\Controllers\Finance\FinanceController;
 use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\PublicNewsEventsController;
 use App\Http\Controllers\PublicSchoolLifeController;
@@ -114,6 +116,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/{announcement}', [NotificationController::class, 'show'])->name('notifications.show');
     Route::post('/notifications/{announcement}/read', [NotificationController::class, 'read'])->name('notifications.read');
+
+    Route::prefix('/admin/finance')->name('admin.finance.')->middleware('can:access-finance')->group(function () {
+        Route::get('/', [FinanceController::class, 'index'])->name('index');
+        Route::post('/fee-structures', [FinanceController::class, 'storeStructure'])->middleware('can:manage-fee-structures')->name('structures.store');
+        Route::post('/fee-structures/{feeStructure}/transition/{state}', [FinanceController::class, 'transitionStructure'])->name('structures.transition');
+        Route::post('/invoices', [FinanceController::class, 'issueInvoice'])->middleware('can:issue-invoices')->name('invoices.store');
+        Route::post('/invoices/{feeInvoice}/adjustments', [FinanceController::class, 'requestAdjustment'])->middleware('can:manage-financial-adjustments')->name('adjustments.store');
+        Route::post('/adjustments/{financialAdjustment}/approve', [FinanceController::class, 'approveAdjustment'])->middleware('can:manage-financial-adjustments')->name('adjustments.approve');
+        Route::post('/payments', [FinanceController::class, 'recordPayment'])->middleware('can:record-payments')->name('payments.store');
+        Route::post('/payments/{feePayment}/decision/{state}', [FinanceController::class, 'decidePayment'])->middleware('can:verify-payments')->name('payments.decision');
+        Route::post('/payments/{feePayment}/post', [FinanceController::class, 'postPayment'])->middleware('can:verify-payments')->name('payments.post');
+        Route::post('/payments/{feePayment}/allocations', [FinanceController::class, 'allocatePayment'])->middleware('can:verify-payments')->name('payments.allocations.store');
+    });
     Route::prefix('/admin/timetables')->name('admin.timetables.')->middleware('can:access-timetable-management')->group(function () {
         Route::get('/', [TimetableController::class, 'index'])->name('index');
         Route::post('/terms', [TimetableController::class, 'storeTerm'])->middleware('can:manage-timetables')->name('terms.store');
@@ -231,6 +246,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
     Route::get('/parent', ParentWorkspaceController::class)
         ->name('parent.portal');
+    Route::get('/parent/fees', [ParentFinanceController::class, 'index'])->name('parent.fees.index');
+    Route::get('/parent/fees/receipts/{feeReceipt}', [ParentFinanceController::class, 'receipt'])->name('parent.fees.receipt');
     Route::get('/student/examinations', ExaminationWorkspaceController::class)->name('student.examinations.index');
     Route::post('/student/examinations/{schedule}/start', [ExaminationAttemptController::class, 'start'])->name('student.examinations.start');
     Route::get('/student/examinations/attempts/{attempt}', [ExaminationAttemptController::class, 'show'])->name('student.examinations.attempts.show');

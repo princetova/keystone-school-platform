@@ -134,6 +134,13 @@ class AppServiceProvider extends ServiceProvider
                     || $user->can_review_announcements
                     || $user->can_publish_announcements
                     || $user->can_author_class_announcements
+                    || $user->can_manage_fee_structures
+                    || $user->can_review_fee_structures
+                    || $user->can_issue_invoices
+                    || $user->can_manage_financial_adjustments
+                    || $user->can_record_payments
+                    || $user->can_verify_payments
+                    || $user->can_view_finance_reports
                     || $user->can_access_administrative_portal),
         );
         Gate::define('manage-timetables', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_timetables);
@@ -154,6 +161,14 @@ class AppServiceProvider extends ServiceProvider
             fn (User $user): bool => $user->hasVerifiedEmail()
                 && ($user->can_access_administrative_portal || $user->can_manage_announcements || $user->can_author_class_announcements),
         );
+        Gate::define('manage-fee-structures', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_fee_structures);
+        Gate::define('review-fee-structures', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_review_fee_structures);
+        Gate::define('issue-invoices', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_issue_invoices);
+        Gate::define('manage-financial-adjustments', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_financial_adjustments);
+        Gate::define('record-payments', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_record_payments);
+        Gate::define('verify-payments', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_verify_payments);
+        Gate::define('view-finance-reports', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_view_finance_reports);
+        Gate::define('access-finance', fn (User $user): bool => $user->hasVerifiedEmail() && ($user->can_manage_fee_structures || $user->can_review_fee_structures || $user->can_issue_invoices || $user->can_manage_financial_adjustments || $user->can_record_payments || $user->can_verify_payments || $user->can_view_finance_reports));
         Gate::define(
             'manage-staff-attendance',
             fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_staff_attendance,

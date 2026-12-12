@@ -15,6 +15,7 @@ import {
     ShieldCheck,
     UserRound,
     UsersRound,
+    WalletCards,
     X,
 } from '@lucide/vue';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
@@ -287,6 +288,9 @@ const formatDate = (
                 <a href="#announcements" @click="closeNavigation()"
                     ><Bell :size="18" aria-hidden="true" />Announcements</a
                 >
+                    <Link href="/parent/fees" @click="closeNavigation()"
+                        ><WalletCards :size="18" aria-hidden="true" />School fees</Link
+                    >
                 <Link href="/notifications" @click="closeNavigation()"
                     ><Bell :size="18" aria-hidden="true" />Notifications</Link
                 >
