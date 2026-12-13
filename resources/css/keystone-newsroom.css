@@ -312,6 +312,30 @@
     letter-spacing: .13em;
 }
 
+.kw-chronicle-media-fallback {
+    display: flex;
+    min-height: 27rem;
+    padding: 2rem;
+    color: #fff;
+    background: linear-gradient(140deg, #173b8f, #0b214d);
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.kw-chronicle-media-fallback strong {
+    max-width: 26rem;
+    margin-top: auto;
+    font-family: Lora, Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    line-height: 1.05;
+}
+
+.kw-chronicle-media-fallback p {
+    max-width: 24rem;
+    margin: .8rem 0 0;
+    color: rgb(255 255 255 / 72%);
+}
+
 @media (max-width: 760px) {
     .kw-chronicle-intro__grid,
     .kw-chronicle-story__grid {

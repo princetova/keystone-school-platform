@@ -52,6 +52,7 @@ Discovery was additionally captured at 768×1024 and 390×844. All captures exit
 ## Remaining differences and follow-up
 
 - The original handoff contains video references that are not present in this package. The restored pages show truthful fallbacks and do not claim playback.
+- The Micro Tissues section keeps its approved editorial copy but uses a visible media note because a dedicated supplied Micro Tissues photograph is not present in the Laravel public media pack; no unrelated pharmaceutical or stock image is substituted.
 - The live CMS list still depends on authorized Website Management publications; no fabricated news records were inserted.
 - A final side-by-side visual acceptance pass should review the captured renders against the reference package at 1440×900, 768×1024 and 390×844 before deployment. This checkpoint does not deploy or push.
 
