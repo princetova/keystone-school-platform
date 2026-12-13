@@ -1,10 +1,20 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-12-12
+Handoff prepared: 2026-12-13
 
 Current branch: `main`
 
-## Phase 03H.1 Authenticated End-to-End Portal Verification — current checkpoint
+## Phase 03H.2 Final Visual Acceptance & Applicant Journey — current checkpoint
+
+Phase 03H.2 is verified locally on `main` with real browser evidence. Seven public destinations were rendered at 1440/768/390 widths, and an isolated fictional applicant completed registration review, account creation, disposable email verification, login, protected admissions account/interest access and logout. Public and applicant screenshots are in `docs/screenshots/phase03h2/`. One confirmed narrow-mobile hero heading clipping issue was fixed in `resources/css/keystone-phase01w.css`.
+
+Verification: complete Laravel suite **259 tests / 2,704 assertions**; PHPStan **0 errors**; TypeScript passed; production build **3,808 modules**; `git diff --check` passed. `npm run check` remains blocked by the preserved untracked Phase 01L4 malformed `</br>` preview; Pint reports the preserved untracked Phase 01N/package and existing `routes/web.php` import-order findings. No authentication, backend, homepage architecture or user asset package was changed. No push or deployment occurred.
+
+Result report: `docs/PHASE_03H2_VISUAL_ACCEPTANCE_RESULT.md`.
+
+Next approved task: review the captured evidence and, if accepted, separately approve any further visual polish or a maintained browser-harness/recovery-journey milestone.
+
+## Phase 03H.1 Authenticated End-to-End Portal Verification — previous checkpoint
 
 Phase 03H.1 was verified locally using an explicitly authorized disposable SQLite/browser protocol. Synthetic Student, linked/unlinked Parent, assigned/unassigned Teacher, Administrator and Finance identities were exercised against the real Laravel routes. Student, Parent, Staff/Teacher, Administrative and Finance authorization boundaries behaved as expected; applicant browser capture remains outstanding because the in-app browser session became unavailable before that journey.
 

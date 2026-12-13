@@ -1212,7 +1212,9 @@
 
     .kw-page h1 {
         max-width: 100%;
-        font-size: clamp(3.15rem, 15.5vw, 4.6rem);
+        font-size: clamp(2.75rem, 12.5vw, 3.85rem);
+        line-height: 0.98;
+        overflow-wrap: anywhere;
     }
 
     .kw-hero__content {
