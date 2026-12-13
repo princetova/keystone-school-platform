@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Teacher;
 
 use App\Http\Controllers\Controller;
+use App\Models\ExaminationApprovedVersion;
 use App\Models\ExaminationDraft;
 use App\Models\ExaminationDraftRevision;
 use App\Models\ExaminationImportAsset;
@@ -32,7 +33,7 @@ final class ExaminationController extends Controller
         return Inertia::render('teacher/examinations/Index', [
             'teacher' => ['first_name' => $teacher->first_name, 'full_name' => trim($teacher->first_name.' '.$teacher->last_name)],
             'offerings' => $offerings->map(fn ($offering) => ['id' => $offering->id, 'session' => $offering->academicSession->name, 'grade' => $offering->schoolGrade->name, 'subject' => $offering->subject->name, 'subject_code' => $offering->subject->code]),
-            'drafts' => $drafts->map(fn (ExaminationDraft $draft) => ['id' => $draft->id, 'title' => $draft->title, 'type' => $draft->examination_type, 'duration_minutes' => $draft->duration_minutes, 'state' => $draft->state, 'revision_number' => $draft->revision_number, 'session' => $draft->academicOffering->academicSession->name, 'grade' => $draft->academicOffering->schoolGrade->name, 'subject' => $draft->academicOffering->subject->name, 'updated_at' => $draft->updated_at?->toIso8601String()]),
+            'drafts' => $drafts->map(fn (ExaminationDraft $draft) => ['id' => $draft->id, 'title' => $draft->title, 'type' => $draft->examination_type, 'response_mode' => $draft->response_mode ?? ExaminationDraft::RESPONSE_MODE_DIGITAL, 'duration_minutes' => $draft->duration_minutes, 'state' => $draft->state, 'revision_number' => $draft->revision_number, 'session' => $draft->academicOffering->academicSession->name, 'grade' => $draft->academicOffering->schoolGrade->name, 'subject' => $draft->academicOffering->subject->name, 'updated_at' => $draft->updated_at?->toIso8601String()]),
         ]);
     }
 
@@ -53,12 +54,33 @@ final class ExaminationController extends Controller
         return Inertia::render('teacher/examinations/Editor', [
             'status' => $request->session()->get('status'),
             'can_edit' => $request->user()->can('update', $examination),
-            'draft' => ['id' => $examination->id, 'title' => $examination->title, 'examination_type' => $examination->examination_type, 'duration_minutes' => $examination->duration_minutes, 'expected_objective_count' => $examination->expected_objective_count, 'expected_theory_count' => $examination->expected_theory_count, 'expected_total_marks' => $examination->expected_total_marks, 'state' => $examination->state, 'revision_number' => $examination->revision_number, 'submitted_at' => $examination->submitted_at?->toIso8601String(), 'offering' => ['session' => $examination->academicOffering->academicSession->name, 'grade' => $examination->academicOffering->schoolGrade->name, 'subject' => $examination->academicOffering->subject->name]],
+            'draft' => ['id' => $examination->id, 'title' => $examination->title, 'examination_type' => $examination->examination_type, 'response_mode' => $examination->response_mode ?? ExaminationDraft::RESPONSE_MODE_DIGITAL, 'duration_minutes' => $examination->duration_minutes, 'expected_objective_count' => $examination->expected_objective_count, 'expected_theory_count' => $examination->expected_theory_count, 'expected_total_marks' => $examination->expected_total_marks, 'state' => $examination->state, 'revision_number' => $examination->revision_number, 'submitted_at' => $examination->submitted_at?->toIso8601String(), 'offering' => ['session' => $examination->academicOffering->academicSession->name, 'grade' => $examination->academicOffering->schoolGrade->name, 'subject' => $examination->academicOffering->subject->name]],
             'questions' => $examination->questions->map(fn (ExaminationQuestion $question) => ['id' => $question->id, 'parent_question_id' => $question->parent_question_id, 'question_type' => $question->question_type, 'sequence' => $question->sequence, 'number_label' => $question->number_label, 'prompt' => $question->prompt, 'marks' => $question->marks, 'correct_option_key' => $question->correct_option_key, 'source' => $question->source, 'import_warning' => $question->import_warning, 'options' => $question->options->map(fn (ExaminationQuestionOption $option) => ['id' => $option->id, 'option_key' => $option->option_key, 'content' => $option->content])->values()])->values(),
             'imports' => $examination->importJobs->map(fn (ExaminationImportJob $job) => ['id' => $job->id, 'filename' => $job->original_filename, 'status' => $job->status, 'warnings' => $job->warnings ?? [], 'errors' => $job->errors ?? [], 'parsed_questions' => is_array($job->parsed_payload) && is_array($job->parsed_payload['questions'] ?? null) ? $job->parsed_payload['questions'] : [], 'assets' => $job->assets->map(fn (ExaminationImportAsset $asset) => ['name' => $asset->original_name, 'type' => $asset->media_type, 'warning' => $asset->warning ?? 'Review this embedded asset manually.']), 'confirmed_at' => $job->confirmed_at?->toIso8601String()])->values(),
             'validation_errors' => $validation,
             'revisions' => $examination->revisions->take(20)->map(fn (ExaminationDraftRevision $revision) => ['number' => $revision->revision_number, 'reason' => $revision->reason, 'created_at' => $revision->created_at->toIso8601String()])->values(),
             'review_events' => ExaminationReviewEvent::query()->where('examination_draft_id', $examination->id)->latest('created_at')->get()->map(fn (ExaminationReviewEvent $event) => ['action' => $event->action, 'reason' => $event->reason, 'to_state' => $event->to_state, 'created_at' => $event->created_at->toIso8601String()])->values(),
+        ]);
+    }
+
+    public function paperTheory(Request $request, ExaminationDraft $examination): Response
+    {
+        Gate::authorize('view', $examination);
+        $version = ExaminationApprovedVersion::query()->where('examination_draft_id', $examination->id)->latest('version_number')->firstOrFail();
+        $metadata = $version->snapshot['metadata'] ?? [];
+        abort_unless(($metadata['response_mode'] ?? ExaminationDraft::RESPONSE_MODE_DIGITAL) === ExaminationDraft::RESPONSE_MODE_HYBRID, 422, 'Only hybrid examinations have a paper-theory master.');
+        abort_unless(in_array($examination->state, [ExaminationDraft::STATE_APPROVED, ExaminationDraft::STATE_SCHEDULED, ExaminationDraft::STATE_AVAILABLE, ExaminationDraft::STATE_CLOSED], true), 422, 'The examination must be approved before its paper-theory master can be printed.');
+
+        return Inertia::render('teacher/examinations/PaperTheory', [
+            'paper' => [
+                'title' => $metadata['title'] ?? $examination->title,
+                'session' => $examination->academicOffering->academicSession->name,
+                'grade' => $examination->academicOffering->schoolGrade->name,
+                'subject' => $examination->academicOffering->subject->name,
+                'version' => $version->version_number,
+                'instructions' => 'Answer every theory question on the supplied examination paper. Use your registration number and follow the invigilator instructions.',
+                'questions' => collect(is_array($version->snapshot['questions'] ?? null) ? $version->snapshot['questions'] : [])->filter(fn ($question): bool => is_array($question) && ($question['question_type'] ?? null) === 'theory')->map(fn (array $question): array => ['number_label' => (string) ($question['number_label'] ?? ''), 'prompt' => (string) ($question['prompt'] ?? ''), 'marks' => (string) ($question['marks'] ?? '0.00')])->values()->all(),
+            ],
         ]);
     }
 
@@ -119,7 +141,7 @@ final class ExaminationController extends Controller
         return back()->with('status', 'Examination submitted for future administrative approval. It is not published or scheduled.');
     }
 
-    /** @return array{academic_offering_id:int,examination_type:string,title:string,duration_minutes:int,expected_objective_count:int,expected_theory_count:int,expected_total_marks:float} */
+    /** @return array{academic_offering_id:int,examination_type:string,response_mode:string,title:string,duration_minutes:int,expected_objective_count:int,expected_theory_count:int,expected_total_marks:float} */
     private function createMetadata(Request $request): array
     {
         $request->validate(['academic_offering_id' => ['required', 'integer', 'exists:academic_offerings,id']]);
@@ -127,13 +149,14 @@ final class ExaminationController extends Controller
         return ['academic_offering_id' => $request->integer('academic_offering_id')] + $this->metadata($request);
     }
 
-    /** @return array{examination_type:string,title:string,duration_minutes:int,expected_objective_count:int,expected_theory_count:int,expected_total_marks:float} */
+    /** @return array{examination_type:string,response_mode:string,title:string,duration_minutes:int,expected_objective_count:int,expected_theory_count:int,expected_total_marks:float} */
     private function metadata(Request $request): array
     {
-        $data = $request->validate(['examination_type' => ['required', 'string', 'max:40'], 'title' => ['required', 'string', 'max:180'], 'duration_minutes' => ['required', 'integer', 'min:5', 'max:480'], 'expected_objective_count' => ['required', 'integer', 'min:0', 'max:200'], 'expected_theory_count' => ['required', 'integer', 'min:0', 'max:50'], 'expected_total_marks' => ['required', 'numeric', 'min:0.5', 'max:1000']]);
+        $data = $request->validate(['examination_type' => ['required', 'string', 'max:40'], 'response_mode' => ['sometimes', Rule::in([ExaminationDraft::RESPONSE_MODE_DIGITAL, ExaminationDraft::RESPONSE_MODE_HYBRID])], 'title' => ['required', 'string', 'max:180'], 'duration_minutes' => ['required', 'integer', 'min:5', 'max:480'], 'expected_objective_count' => ['required', 'integer', 'min:0', 'max:200'], 'expected_theory_count' => ['required', 'integer', 'min:0', 'max:50'], 'expected_total_marks' => ['required', 'numeric', 'min:0.5', 'max:1000']]);
 
         return [
             'examination_type' => (string) $data['examination_type'],
+            'response_mode' => (string) ($data['response_mode'] ?? ExaminationDraft::RESPONSE_MODE_DIGITAL),
             'title' => (string) $data['title'],
             'duration_minutes' => (int) $data['duration_minutes'],
             'expected_objective_count' => (int) $data['expected_objective_count'],

@@ -26,8 +26,14 @@ final class OfflineExaminationSyncService
             throw ValidationException::withMessages(['attempt' => 'The approved examination version failed integrity verification.']);
         }
 
-        $questionCount = count((array) ($attempt->approvedVersion->snapshot['questions'] ?? []));
-        $questions = collect(range(1, $questionCount))
+        $approvedQuestions = (array) ($attempt->approvedVersion->snapshot['questions'] ?? []);
+        $hybrid = ($attempt->approvedVersion->snapshot['metadata']['response_mode'] ?? 'digital') === 'hybrid';
+        $questionIndexes = collect(range(1, count($approvedQuestions)))->filter(function (int $index) use ($approvedQuestions, $hybrid): bool {
+            $question = $approvedQuestions[$index - 1] ?? null;
+
+            return ! $hybrid || (is_array($question) && ($question['question_type'] ?? null) === 'objective');
+        });
+        $questions = $questionIndexes
             ->map(fn (int $index): array => $this->attempts->studentQuestion($attempt, $index))
             ->values()
             ->all();

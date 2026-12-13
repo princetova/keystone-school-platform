@@ -16,6 +16,7 @@ defineOptions({ layout: [] });
 type Point = { x: number; y: number };
 type Annotation = { id: string; type: string; points?: Point[]; x?: number; y?: number; width?: number; height?: number; text?: string };
 type TheoryDraft = { status: string; awarded_marks: string | number | null; maximum_marks: string | number | null; comments: string; annotations: Annotation[] };
+type PaperTheoryDraft = { status: string; awarded_marks: string | number | null; maximum_marks: string | number | null; teacher_comments: string; exception_reason: string };
 type Tool = 'pen' | 'tick' | 'cross' | 'underline' | 'circle' | 'eraser' | 'comment';
 
 const props = defineProps<{
@@ -24,6 +25,7 @@ const props = defineProps<{
         id: number;
         title: string;
         type: string | null;
+        response_mode: 'digital' | 'hybrid';
         submitted_at: string | null;
         submission_reason: string | null;
         student: { name: string; registration_number: string | null };
@@ -48,6 +50,7 @@ const props = defineProps<{
             marking_outcome: string | null;
             theory_mark: TheoryDraft;
         }>;
+        paper_theory: PaperTheoryDraft | null;
         problem_reports: Array<{
             question_index: number;
             category: string;
@@ -64,6 +67,13 @@ const feedback = ref<string | null>(null);
 const drawing = ref(false);
 const activeStroke = ref<Point[]>([]);
 const redoStack = ref<Annotation[]>([]);
+const paperDraft = reactive<PaperTheoryDraft>({
+    status: props.script.paper_theory?.status ?? 'awaiting_paper_script',
+    awarded_marks: props.script.paper_theory?.awarded_marks ?? null,
+    maximum_marks: props.script.paper_theory?.maximum_marks ?? null,
+    teacher_comments: props.script.paper_theory?.teacher_comments ?? '',
+    exception_reason: props.script.paper_theory?.exception_reason ?? '',
+});
 
 const theoryQuestions = computed(() => props.script.questions.filter((question) => question.question_type === 'theory'));
 const selectedQuestion = computed(() => props.script.questions.find((question) => question.index === selectedIndex.value) ?? null);
@@ -112,6 +122,17 @@ function saveTheory(finalize = false): void {
     } else {
         router.put(url, { awarded_marks: draft.awarded_marks, comments: draft.comments, annotations: draft.annotations }, options);
     }
+}
+
+function savePaperTheory(finalize = false): void {
+    const url = `/teacher/examinations/scripts/${props.script.id}/paper-theory`;
+    const options = {
+        preserveScroll: true,
+        onSuccess: () => { feedback.value = finalize ? 'Paper-theory score finalized.' : 'Paper-theory draft saved securely.'; },
+        onError: (errors: Record<string, string>) => { feedback.value = Object.values(errors)[0] ?? 'The paper-theory assessment could not be saved.'; },
+    };
+    if (finalize) router.post(`${url}/finalize`, {}, options);
+    else router.put(url, { status: paperDraft.status, awarded_marks: paperDraft.awarded_marks, teacher_comments: paperDraft.teacher_comments, exception_reason: paperDraft.exception_reason }, options);
 }
 
 function addShape(type: Annotation['type']): void {
@@ -312,11 +333,23 @@ function date(value: string | null): string {
                             </p>
                             <p v-else class="is-muted">No theory response submitted.</p>
                         </div>
-                        <button class="kescripts__mark-button" type="button" @click="selectQuestion(question.index)">
+                        <button v-if="script.response_mode !== 'hybrid'" class="kescripts__mark-button" type="button" @click="selectQuestion(question.index)">
                             {{ selectedIndex === question.index ? 'Marking this response' : 'Open marking tools' }}
                         </button>
                     </div>
                 </article>
+            </section>
+
+            <section v-if="script.response_mode === 'hybrid' && script.paper_theory" class="kescripts__marking-workspace" aria-labelledby="paper-theory-title">
+                <div class="kescripts__panel-head"><div><p class="kescripts__eyebrow">PAPER THEORY MARKING</p><h2 id="paper-theory-title">Physical script assessment</h2></div><span class="kescripts__confidential"><LockKeyhole :size="15" aria-hidden="true" /> Original paper remains with the school</span></div>
+                <p class="is-muted">Confirm receipt of the paper script before entering the awarded total. The server will block scores outside the approved theory maximum.</p>
+                <div class="kescripts__marking-fields">
+                    <label>Paper-script status<select v-model="paperDraft.status"><option value="paper_script_received">Paper script received</option><option value="marking_in_progress">Marking in progress</option><option value="marked">Marked</option><option value="missing_or_exception">Missing or exceptional</option></select></label>
+                    <label>Theory score <input v-model="paperDraft.awarded_marks" inputmode="decimal" type="number" min="0" :max="paperDraft.maximum_marks ?? 0" step="0.01" /></label><span class="kescripts__maximum">/ {{ paperDraft.maximum_marks }}</span>
+                    <label class="kescripts__comment-field">Teacher comments <textarea v-model="paperDraft.teacher_comments" rows="3" maxlength="5000" /></label>
+                    <label v-if="paperDraft.status === 'missing_or_exception'" class="kescripts__comment-field">Exception reason <textarea v-model="paperDraft.exception_reason" rows="3" maxlength="2000" required /></label>
+                </div>
+                <div class="kescripts__marking-actions"><span class="kescripts__save-state" role="status">{{ feedback ?? paperDraft.status.replaceAll('_', ' ') }}</span><button type="button" class="kescripts__save-button" @click="savePaperTheory(false)">Save paper assessment</button><button type="button" class="kescripts__finalize-button" :disabled="paperDraft.awarded_marks === null || paperDraft.awarded_marks === '' || paperDraft.status === 'missing_or_exception'" @click="savePaperTheory(true)">Finalize paper score</button></div>
             </section>
 
             <section v-if="selectedQuestion" class="kescripts__marking-workspace" aria-labelledby="marking-tools-title">

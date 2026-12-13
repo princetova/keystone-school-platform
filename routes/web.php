@@ -3,11 +3,11 @@
 use App\Http\Controllers\Academics\AcademicManagementController;
 use App\Http\Controllers\Admissions\AdmissionsInterestController;
 use App\Http\Controllers\Admissions\ApplicantAccountController;
+use App\Http\Controllers\Finance\FinanceController;
 use App\Http\Controllers\Guardian\GuardianActivationController;
 use App\Http\Controllers\Guardian\GuardianAdministrationController;
-use App\Http\Controllers\Guardian\ParentWorkspaceController;
 use App\Http\Controllers\Guardian\ParentFinanceController;
-use App\Http\Controllers\Finance\FinanceController;
+use App\Http\Controllers\Guardian\ParentWorkspaceController;
 use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\PublicNewsEventsController;
 use App\Http\Controllers\PublicSchoolLifeController;
@@ -282,8 +282,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/', [ExaminationController::class, 'store'])->name('store');
         Route::get('/scripts', [ExaminationScriptController::class, 'index'])->name('scripts.index');
         Route::get('/scripts/{attempt}', [ExaminationScriptController::class, 'show'])->name('scripts.show');
+        Route::put('/scripts/{attempt}/paper-theory', [ExaminationScriptController::class, 'savePaperTheory'])->name('scripts.paper-theory.save');
+        Route::post('/scripts/{attempt}/paper-theory/finalize', [ExaminationScriptController::class, 'finalizePaperTheory'])->name('scripts.paper-theory.finalize');
         Route::put('/scripts/{attempt}/theory/{questionIndex}', [ExaminationScriptController::class, 'saveTheory'])->whereNumber('questionIndex')->name('scripts.theory.save');
         Route::post('/scripts/{attempt}/theory/{questionIndex}/finalize', [ExaminationScriptController::class, 'finalizeTheory'])->whereNumber('questionIndex')->name('scripts.theory.finalize');
+        Route::get('/{examination}/paper-theory', [ExaminationController::class, 'paperTheory'])->name('paper-theory');
         Route::get('/{examination}/edit', [ExaminationController::class, 'edit'])->name('edit');
         Route::put('/{examination}', [ExaminationController::class, 'update'])->name('update');
         Route::post('/{examination}/questions', [ExaminationController::class, 'storeQuestion'])->name('questions.store');

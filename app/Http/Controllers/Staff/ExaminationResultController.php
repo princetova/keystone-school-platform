@@ -32,8 +32,10 @@ final class ExaminationResultController extends Controller
                 'approvedVersion:id,snapshot,content_hash',
                 'markingRun.objectiveMarks',
                 'theoryMarks',
+                'paperTheoryAssessment',
                 'studentRecord:id,first_name,last_name,registration_number',
                 'resultVersions',
+                'paperTheoryAssessment',
             ])
             ->latest('submitted_at')
             ->paginate(25)
@@ -102,6 +104,9 @@ final class ExaminationResultController extends Controller
             'attempt_id' => $attempt->id,
             'result_id' => $version?->id,
             'status' => $version === null ? ($readiness['status'] ?? ExaminationResultVersion::STATUS_MARKING_IN_PROGRESS) : $version->status,
+            'response_mode' => ($attempt->approvedVersion->snapshot['metadata']['response_mode'] ?? 'digital'),
+            'paper_theory_status' => $attempt->paperTheoryAssessment?->status,
+            'sections' => $version?->snapshotData()['sections'] ?? null,
             'issues' => $version === null ? ($readiness['issues'] ?? []) : [],
             'student' => trim($attempt->studentRecord->first_name.' '.$attempt->studentRecord->last_name),
             'registration_number' => $attempt->studentRecord->registration_number,
@@ -126,6 +131,7 @@ final class ExaminationResultController extends Controller
                 'id' => $result->id,
                 'version_number' => $result->version_number,
                 'status' => $result->status,
+                'response_mode' => $result->snapshotData()['metadata']['response_mode'] ?? 'digital',
                 'student' => trim($result->studentRecord->first_name.' '.$result->studentRecord->last_name),
                 'registration_number' => $result->studentRecord->registration_number,
                 'metadata' => $result->snapshotData()['metadata'] ?? [],

@@ -2,7 +2,17 @@
 
 Last verified: 2026-12-13
 
-Current phase: Phase 03H.2 Final Visual Acceptance & Applicant Journey
+Current phase: Phase 03H.3 Hybrid CBT — online objective + paper theory
+
+## Phase 03H.3 Hybrid CBT — implemented and verified locally
+
+- Added an explicit `digital`/`hybrid` response mode to examination drafts, immutable approved-version snapshots and attempts. Hybrid attempts present objective questions online and keep theory paper-based; existing digital typed/handwritten theory remains unchanged.
+- Added the authorized teacher paper-theory workflow: printable approved theory master without answer keys, paper-script receipt/status, server-validated draft marks, missing/exception accountability, finalization and audit events. Hybrid result readiness remains blocked until paper theory is finalized, then existing moderation/publication combines objective and theory totals.
+- Migration `2026_12_13_000033_add_hybrid_examination_mode.php` is applied locally. No authentication, homepage or unrelated portal architecture changed; untracked user assets/packages remain excluded.
+- Verification: focused hybrid/regression **20 tests / 260 assertions**; complete Laravel suite **261 tests / 2,756 assertions**; PHPStan **0 errors**; TypeScript passed; production build passed with Herd PHP 8.5 (**3,811 modules**); scoped Pint passed; `git diff --check` passed. Composer's parallel Pint wrapper remains environment-blocked by `proc_open(): CreateProcess failed: Access is denied`; direct checks pass.
+- Full details: `docs/PHASE_03H3_HYBRID_CBT_RESULT.md`.
+
+No browser capture was claimed for this milestone without an approved seeded CBT browser fixture. No push or deployment performed.
 
 ## Phase 03H.2 Final Visual Acceptance & Applicant Journey — completed locally
 

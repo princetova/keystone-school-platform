@@ -28,6 +28,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class ExaminationDraft extends Model
 {
+    public const RESPONSE_MODE_DIGITAL = 'digital';
+
+    public const RESPONSE_MODE_HYBRID = 'hybrid';
+
     public const STATE_DRAFT = 'draft';
 
     public const STATE_READY = 'ready_for_review';
@@ -46,7 +50,7 @@ class ExaminationDraft extends Model
 
     public const STATE_CLOSED = 'closed';
 
-    protected $fillable = ['teacher_record_id', 'academic_offering_id', 'examination_type', 'title', 'duration_minutes', 'expected_objective_count', 'expected_theory_count', 'expected_total_marks', 'state', 'revision_number', 'import_reviewed_at', 'ready_for_review_at', 'submitted_at'];
+    protected $fillable = ['teacher_record_id', 'academic_offering_id', 'examination_type', 'response_mode', 'title', 'duration_minutes', 'expected_objective_count', 'expected_theory_count', 'expected_total_marks', 'state', 'revision_number', 'import_reviewed_at', 'ready_for_review_at', 'submitted_at'];
 
     /** @return BelongsTo<TeacherRecord, $this> */
     public function teacherRecord(): BelongsTo

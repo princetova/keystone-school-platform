@@ -21,6 +21,7 @@ interface Draft {
     id: number;
     title: string;
     type: string;
+    response_mode: 'digital' | 'hybrid';
     duration_minutes: number;
     state: string;
     revision_number: number;
@@ -54,6 +55,7 @@ const subjects = computed(() =>
 const form = useForm({
     academic_offering_id: '',
     examination_type: 'Midterm',
+    response_mode: 'digital',
     title: '',
     duration_minutes: 60,
     expected_objective_count: 20,
@@ -207,6 +209,7 @@ function stateLabel(value: string): string {
                                 Use midterm template
                             </button>
                         </div>
+                        <label>Response mode<select v-model="form.response_mode" required><option value="digital">Digital objective + digital theory</option><option value="hybrid">Hybrid objective + paper theory</option></select><small>Hybrid mode keeps theory on approved paper and requires teacher mark entry after the script is received.</small></label>
                         <div class="kex__fields">
                             <label
                                 >Objective count<input
@@ -310,6 +313,7 @@ function stateLabel(value: string): string {
                             </p>
                             <small
                                 >{{ draft.type }} ·
+                                {{ draft.response_mode === 'hybrid' ? 'hybrid paper theory' : 'digital theory' }} ·
                                 {{ draft.duration_minutes }} minutes · revision
                                 {{ draft.revision_number }}</small
                             >

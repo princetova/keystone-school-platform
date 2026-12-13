@@ -45,10 +45,11 @@ final class ExaminationDraftService
         return $teacher;
     }
 
-    /** @param array{academic_offering_id:int, examination_type:string, title:string, duration_minutes:int, expected_objective_count:int, expected_theory_count:int, expected_total_marks:float|int|string} $data */
+    /** @param array{academic_offering_id:int, examination_type:string, response_mode:string, title:string, duration_minutes:int, expected_objective_count:int, expected_theory_count:int, expected_total_marks:float|int|string} $data */
     public function create(User $user, array $data): ExaminationDraft
     {
         $teacher = $this->assertAssigned($user, $data['academic_offering_id']);
+        $this->validateResponseMode($data['response_mode'], (int) $data['expected_objective_count'], (int) $data['expected_theory_count']);
 
         return DB::transaction(function () use ($user, $teacher, $data): ExaminationDraft {
             $draft = ExaminationDraft::query()->create($data + ['teacher_record_id' => $teacher->id, 'state' => ExaminationDraft::STATE_DRAFT]);
@@ -58,9 +59,10 @@ final class ExaminationDraftService
         });
     }
 
-    /** @param array{examination_type:string, title:string, duration_minutes:int, expected_objective_count:int, expected_theory_count:int, expected_total_marks:float|int|string} $data */
+    /** @param array{examination_type:string, response_mode:string, title:string, duration_minutes:int, expected_objective_count:int, expected_theory_count:int, expected_total_marks:float|int|string} $data */
     public function updateMetadata(User $user, ExaminationDraft $draft, array $data): void
     {
+        $this->validateResponseMode($data['response_mode'], (int) $data['expected_objective_count'], (int) $data['expected_theory_count']);
         DB::transaction(function () use ($user, $draft, $data): void {
             $draft->update($data + ['state' => ExaminationDraft::STATE_DRAFT, 'ready_for_review_at' => null]);
             $this->recordRevision($draft, $user, 'Metadata updated');
@@ -188,6 +190,16 @@ final class ExaminationDraftService
         });
     }
 
+    private function validateResponseMode(string $mode, int $objectiveCount, int $theoryCount): void
+    {
+        if (! in_array($mode, [ExaminationDraft::RESPONSE_MODE_DIGITAL, ExaminationDraft::RESPONSE_MODE_HYBRID], true)) {
+            throw ValidationException::withMessages(['response_mode' => 'Choose a supported examination response mode.']);
+        }
+        if ($mode === ExaminationDraft::RESPONSE_MODE_HYBRID && ($objectiveCount < 1 || $theoryCount < 1)) {
+            throw ValidationException::withMessages(['response_mode' => 'Hybrid examinations require at least one objective and one theory question.']);
+        }
+    }
+
     public function submit(User $user, ExaminationDraft $draft): void
     {
         $errors = $this->validationErrors($draft);
@@ -204,7 +216,7 @@ final class ExaminationDraftService
     {
         $draft->refresh()->load('questions.options');
         $number = $draft->revision_number + 1;
-        $snapshot = ['metadata' => $draft->only(['academic_offering_id', 'examination_type', 'title', 'duration_minutes', 'expected_objective_count', 'expected_theory_count', 'expected_total_marks', 'state']), 'questions' => $draft->questions->map(fn (ExaminationQuestion $question): array => $question->only(['id', 'parent_question_id', 'question_type', 'sequence', 'number_label', 'prompt', 'marks', 'correct_option_key', 'source']) + ['options' => $question->options->map->only(['option_key', 'sequence', 'content'])->values()->all()])->values()->all()];
+        $snapshot = ['metadata' => $draft->only(['academic_offering_id', 'examination_type', 'response_mode', 'title', 'duration_minutes', 'expected_objective_count', 'expected_theory_count', 'expected_total_marks', 'state']), 'questions' => $draft->questions->map(fn (ExaminationQuestion $question): array => $question->only(['id', 'parent_question_id', 'question_type', 'sequence', 'number_label', 'prompt', 'marks', 'correct_option_key', 'source']) + ['options' => $question->options->map->only(['option_key', 'sequence', 'content'])->values()->all()])->values()->all()];
         $draft->updateQuietly(['revision_number' => $number]);
         ExaminationDraftRevision::query()->create(['examination_draft_id' => $draft->id, 'revision_number' => $number, 'reason' => $reason, 'snapshot' => $snapshot, 'created_by_user_id' => $user->id, 'created_at' => now()]);
     }

@@ -4,7 +4,19 @@ Handoff prepared: 2026-12-13
 
 Current branch: `main`
 
-## Phase 03H.2 Final Visual Acceptance & Applicant Journey — current checkpoint
+## Phase 03H.3 Hybrid CBT — current checkpoint
+
+Phase 03H.3 is implemented locally on `main`. Examination drafts now carry an explicit `digital` or `hybrid` response mode; approval snapshots and attempts pin that mode. Hybrid students submit objective answers online while authorized teachers manage the approved paper-theory workflow (print master without keys, receive/status, draft marks, missing/exception state and finalization). Existing digital typed/handwritten theory and offline CBT remain supported. Hybrid result readiness is blocked until paper theory is finalized, after which the existing result moderation/publication path combines both components.
+
+Latest verified implementation commit: `3a81639` (`feat(cbt): add hybrid paper theory workflow`) on `main`. Only the Phase 03H.3 application, test and documentation files listed in `docs/PHASE_03H3_HYBRID_CBT_RESULT.md` were committed; preserved untracked assets, ZIPs, preview packages and unrelated files remain unstaged.
+
+Verification: focused hybrid/regression **20 tests / 260 assertions**; complete Laravel suite **261 tests / 2,756 assertions**; PHPStan **0 errors**; TypeScript passed; production build passed with Herd PHP 8.5 (**3,811 modules**); scoped Pint passed; `git diff --check` passed. `composer test` remains unsuitable as a single acceptance command in this environment because its parallel Pint child process fails with `proc_open(): CreateProcess failed: Access is denied`; direct Pest and scoped Pint checks pass. No new authenticated multi-viewport browser capture was claimed without an approved seeded CBT fixture.
+
+Result report: `docs/PHASE_03H3_HYBRID_CBT_RESULT.md`.
+
+Next approved task: review the hybrid teacher paper workflow and student objective-only experience with approved seeded accounts at desktop/tablet/mobile widths, then approve paper-script custody/retention and any later grade/appeal policy. Do not redesign the homepage or remove digital theory.
+
+## Phase 03H.2 Final Visual Acceptance & Applicant Journey — previous checkpoint
 
 Phase 03H.2 is verified locally on `main` with real browser evidence. Seven public destinations were rendered at 1440/768/390 widths, and an isolated fictional applicant completed registration review, account creation, disposable email verification, login, protected admissions account/interest access and logout. Public and applicant screenshots are in `docs/screenshots/phase03h2/`. One confirmed narrow-mobile hero heading clipping issue was fixed in `resources/css/keystone-phase01w.css`.
 

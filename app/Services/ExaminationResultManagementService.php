@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\ExaminationApprovedVersion;
 use App\Models\ExaminationAttempt;
 use App\Models\ExaminationMarkingRun;
+use App\Models\ExaminationPaperTheoryAssessment;
 use App\Models\ExaminationResultEvent;
 use App\Models\ExaminationResultVersion;
 use App\Models\ExaminationTheoryMark;
@@ -85,15 +86,31 @@ final class ExaminationResultManagementService
         }
 
         $theoryMarks = $attempt->theoryMarks->keyBy('question_index');
-        foreach ($theoryQuestions as $index => $maximum) {
-            $mark = $theoryMarks->get($index);
-            if ($mark === null || ! in_array($mark->status, [ExaminationTheoryMark::STATUS_FINALIZED, ExaminationTheoryMark::STATUS_AWAITING_ADMIN], true) || $mark->awarded_marks === null) {
-                $issues[] = "Theory question {$index} has not been finalized.";
-
-                continue;
+        $hybrid = app(HybridExaminationService::class);
+        $isHybrid = $version instanceof ExaminationApprovedVersion && $hybrid->isHybrid($version);
+        $paperAssessment = null;
+        if ($isHybrid) {
+            try {
+                $paperAssessment = $hybrid->ensureAssessment($attempt);
+            } catch (ValidationException $exception) {
+                $issues[] = 'The paper-theory assessment could not be validated.';
             }
-            if ($this->cents($mark->maximum_marks) !== $this->cents($maximum)) {
-                $issues[] = "Theory mark {$index} does not match the approved allocation.";
+            if ($paperAssessment === null || $paperAssessment->status !== ExaminationPaperTheoryAssessment::STATUS_FINALIZED || $paperAssessment->awarded_marks === null) {
+                $issues[] = 'The paper-theory assessment has not been finalized.';
+            } elseif ($this->cents($paperAssessment->theory_maximum) !== $this->sum(array_values($theoryQuestions))) {
+                $issues[] = 'Paper-theory marks do not match the approved allocation.';
+            }
+        } else {
+            foreach ($theoryQuestions as $index => $maximum) {
+                $mark = $theoryMarks->get($index);
+                if ($mark === null || ! in_array($mark->status, [ExaminationTheoryMark::STATUS_FINALIZED, ExaminationTheoryMark::STATUS_AWAITING_ADMIN], true) || $mark->awarded_marks === null) {
+                    $issues[] = "Theory question {$index} has not been finalized.";
+
+                    continue;
+                }
+                if ($this->cents($mark->maximum_marks) !== $this->cents($maximum)) {
+                    $issues[] = "Theory mark {$index} does not match the approved allocation.";
+                }
             }
         }
 
@@ -114,7 +131,9 @@ final class ExaminationResultManagementService
 
         $objectiveObtained = $this->sum(array_map(fn ($mark): string => (string) $mark->awarded_marks, $objectiveMarks->all()));
         $objectiveMaximum = $this->sum(array_values($objectiveQuestions));
-        $theoryObtained = $this->sum(array_map(fn ($index): string => (string) $theoryMarks->get($index)->awarded_marks, array_keys($theoryQuestions)));
+        $theoryObtained = $isHybrid
+            ? $this->sum([(string) $paperAssessment->awarded_marks])
+            : $this->sum(array_map(fn ($index): string => (string) $theoryMarks->get($index)->awarded_marks, array_keys($theoryQuestions)));
         $theoryMaximum = $this->sum(array_values($theoryQuestions));
         $totalObtained = $objectiveObtained + $theoryObtained;
         $totalMaximum = $objectiveMaximum + $theoryMaximum;
@@ -140,11 +159,13 @@ final class ExaminationResultManagementService
                     'maximum_marks' => (string) $mark->maximum_marks,
                     'outcome' => $mark->outcome,
                 ])->values()->all(),
-                'theory' => collect(array_keys($theoryQuestions))->map(fn (int $index): array => [
-                    'question_index' => $index,
-                    'awarded_marks' => (string) $theoryMarks->get($index)->awarded_marks,
-                    'maximum_marks' => (string) $theoryMarks->get($index)->maximum_marks,
-                ])->values()->all(),
+                'theory' => $isHybrid
+                    ? [['awarded_marks' => (string) $paperAssessment->awarded_marks, 'maximum_marks' => (string) $paperAssessment->theory_maximum, 'status' => ExaminationPaperTheoryAssessment::STATUS_FINALIZED]]
+                    : collect(array_keys($theoryQuestions))->map(fn (int $index): array => [
+                        'question_index' => $index,
+                        'awarded_marks' => (string) $theoryMarks->get($index)->awarded_marks,
+                        'maximum_marks' => (string) $theoryMarks->get($index)->maximum_marks,
+                    ])->values()->all(),
             ],
         ];
 

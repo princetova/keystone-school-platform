@@ -151,7 +151,7 @@ final class ExaminationApprovalService
     /** @return array<string, mixed> */
     private function snapshot(ExaminationDraft $draft): array
     {
-        return ['metadata' => $draft->only(['academic_offering_id', 'examination_type', 'title', 'duration_minutes', 'expected_objective_count', 'expected_theory_count', 'expected_total_marks']), 'questions' => $draft->questions->map(fn ($question) => $question->only(['parent_question_id', 'question_type', 'sequence', 'number_label', 'prompt', 'marks', 'correct_option_key']) + ['options' => $question->options->map->only(['option_key', 'sequence', 'content'])->values()->all()])->values()->all()];
+        return ['metadata' => $draft->only(['academic_offering_id', 'examination_type', 'response_mode', 'title', 'duration_minutes', 'expected_objective_count', 'expected_theory_count', 'expected_total_marks']), 'questions' => $draft->questions->map(fn ($question) => $question->only(['parent_question_id', 'question_type', 'sequence', 'number_label', 'prompt', 'marks', 'correct_option_key']) + ['options' => $question->options->map->only(['option_key', 'sequence', 'content'])->values()->all()])->values()->all()];
     }
 
     /** @param array<string, mixed> $context */

@@ -12,6 +12,8 @@ const props = defineProps<{
         submitted_at: string | null;
         submission_reason: string | null;
         receipt_code: string | null;
+        response_mode: 'digital' | 'hybrid';
+        paper_theory_status: string | null;
     };
 }>();
 const submitted = props.attempt.submitted_at
@@ -35,10 +37,15 @@ const submitted = props.attempt.submitted_at
             />
             <p>SERVER-CONFIRMED SUBMISSION</p>
             <CheckCircle2 :size="48" aria-hidden="true" />
-            <h1 id="receipt-title">Your examination is submitted.</h1>
+            <h1 id="receipt-title">
+                {{ attempt.response_mode === 'hybrid' ? 'Your objective examination is submitted.' : 'Your examination is submitted.' }}
+            </h1>
             <p>
                 The server has frozen your last acknowledged answers. This
                 attempt cannot be reopened or changed.
+                <template v-if="attempt.response_mode === 'hybrid'">
+                    Your paper-theory script remains pending teacher assessment.
+                </template>
             </p>
             <dl>
                 <div>
@@ -58,6 +65,10 @@ const submitted = props.attempt.submitted_at
                                 : 'Confirmed by you and the server'
                         }}
                     </dd>
+                </div>
+                <div v-if="attempt.response_mode === 'hybrid'">
+                    <dt>Paper theory</dt>
+                    <dd>{{ attempt.paper_theory_status?.replaceAll('_', ' ') }}</dd>
                 </div>
                 <div>
                     <dt>Receipt</dt>

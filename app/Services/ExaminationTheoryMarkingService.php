@@ -77,6 +77,7 @@ final class ExaminationTheoryMarkingService
     private function theoryQuestion(ExaminationAttempt $attempt, int $questionIndex): array
     {
         abort_if($attempt->status !== ExaminationAttempt::STATUS_SUBMITTED, 422, 'Only submitted examinations may be marked.');
+        abort_if(app(HybridExaminationService::class)->isHybrid($attempt), 422, 'Hybrid examinations use the paper-theory assessment workflow.');
         $question = ($attempt->approvedVersion->snapshot['questions'] ?? [])[$questionIndex - 1] ?? null;
         abort_unless(is_array($question) && ($question['question_type'] ?? null) === 'theory', 422, 'The selected question is not a theory question.');
 

@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Teacher;
 
 use App\Http\Controllers\Controller;
 use App\Models\ExaminationAttempt;
+use App\Models\ExaminationPaperTheoryAssessment;
 use App\Models\ExaminationTheoryMark;
 use App\Models\TeacherRecord;
 use App\Models\TeachingAssignment;
 use App\Services\ExaminationTheoryMarkingService;
+use App\Services\HybridExaminationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -30,6 +32,7 @@ final class ExaminationScriptController extends Controller
                 'markingRun:id,examination_attempt_id,status,objective_total,objective_question_count,marked_question_count,error_code',
                 'answers:id,examination_attempt_id,question_type',
                 'theoryMarks:id,examination_attempt_id,question_index,status,awarded_marks,maximum_marks',
+                'paperTheoryAssessment:id,examination_attempt_id,theory_maximum,awarded_marks,status,received_at,finalized_at',
             ])
             ->where('status', ExaminationAttempt::STATUS_SUBMITTED)
             ->whereHas('schedule', fn ($query) => $query->whereIn('academic_offering_id', $offeringIds))
@@ -56,7 +59,10 @@ final class ExaminationScriptController extends Controller
             'theoryMarks',
             'problemReports',
             'markingRun.objectiveMarks',
+            'paperTheoryAssessment',
         ]);
+        $hybrid = app(HybridExaminationService::class)->isHybrid($attempt->approvedVersion);
+        $paperTheoryStatus = $attempt->paperTheoryAssessment === null ? ExaminationPaperTheoryAssessment::STATUS_AWAITING_SCRIPT : $attempt->paperTheoryAssessment->status;
         $questions = $attempt->approvedVersion->snapshot['questions'] ?? [];
         $answers = $attempt->answers->keyBy('question_index');
         $marks = $attempt->markingRun?->objectiveMarks->keyBy('question_index') ?? collect();
@@ -74,8 +80,8 @@ final class ExaminationScriptController extends Controller
                 'prompt' => is_array($question) ? ($question['prompt'] ?? '') : '',
                 'maximum_marks' => is_array($question) ? ($question['marks'] ?? null) : null,
                 'objective_option_key' => $answer?->objective_option_key,
-                'theory_text' => $answer?->theory_text,
-                'handwriting_strokes' => $answer === null ? [] : ($answer->handwriting_strokes ?? []),
+                'theory_text' => $hybrid ? null : $answer?->theory_text,
+                'handwriting_strokes' => $hybrid || $answer === null ? [] : ($answer->handwriting_strokes ?? []),
                 'awarded_marks' => $mark?->awarded_marks,
                 'marking_outcome' => $mark?->outcome,
                 'theory_mark' => $theoryMark === null ? [
@@ -94,6 +100,7 @@ final class ExaminationScriptController extends Controller
                 'id' => $attempt->id,
                 'title' => $attempt->approvedVersion->snapshot['metadata']['title'] ?? 'Examination script',
                 'type' => $attempt->approvedVersion->snapshot['metadata']['examination_type'] ?? null,
+                'response_mode' => $hybrid ? 'hybrid' : 'digital',
                 'submitted_at' => $attempt->submitted_at?->timezone('Africa/Lagos')->toIso8601String(),
                 'submission_reason' => $attempt->submission_reason,
                 'student' => [
@@ -115,6 +122,13 @@ final class ExaminationScriptController extends Controller
                     'error_code' => $attempt->markingRun->error_code,
                 ],
                 'questions' => $questionProps,
+                'paper_theory' => $hybrid ? [
+                    'status' => $paperTheoryStatus,
+                    'awarded_marks' => $attempt->paperTheoryAssessment?->awarded_marks,
+                    'maximum_marks' => $attempt->paperTheoryAssessment?->theory_maximum,
+                    'teacher_comments' => $attempt->paperTheoryAssessment?->teacher_comments,
+                    'exception_reason' => $attempt->paperTheoryAssessment?->exception_reason,
+                ] : null,
                 'problem_reports' => $attempt->problemReports->map(fn ($report): array => [
                     'question_index' => $report->question_index,
                     'category' => $report->category,
@@ -146,6 +160,28 @@ final class ExaminationScriptController extends Controller
         $mark = $service->finalize($attempt->load('approvedVersion'), $questionIndex, $request->user());
 
         return response()->json(['finalized' => true, 'mark' => $this->markProps($mark)]);
+    }
+
+    public function savePaperTheory(Request $request, ExaminationAttempt $attempt, HybridExaminationService $service): JsonResponse
+    {
+        Gate::authorize('markTeacherScript', $attempt);
+        $validated = $request->validate([
+            'status' => ['nullable', 'string'],
+            'awarded_marks' => ['nullable', 'numeric', 'min:0'],
+            'teacher_comments' => ['nullable', 'string', 'max:5000'],
+            'exception_reason' => ['nullable', 'string', 'max:2000'],
+        ]);
+        $assessment = $service->saveDraft($attempt, $request->user(), $validated);
+
+        return response()->json(['saved' => true, 'paper_theory' => $this->paperProps($assessment)]);
+    }
+
+    public function finalizePaperTheory(Request $request, ExaminationAttempt $attempt, HybridExaminationService $service): JsonResponse
+    {
+        Gate::authorize('markTeacherScript', $attempt);
+        $assessment = $service->finalize($attempt, $request->user());
+
+        return response()->json(['finalized' => true, 'paper_theory' => $this->paperProps($assessment)]);
     }
 
     private function teacher(Request $request): TeacherRecord
@@ -186,6 +222,8 @@ final class ExaminationScriptController extends Controller
         $theoryMarks = $attempt->theoryMarks;
         $theoryFinalized = $theoryMarks->whereIn('status', ['teacher_finalized', 'awaiting_admin_review'])->count();
         $markingRun = $attempt->markingRun;
+        $hybrid = app(HybridExaminationService::class)->isHybrid($attempt->approvedVersion);
+        $paperTheoryStatus = $attempt->paperTheoryAssessment === null ? ExaminationPaperTheoryAssessment::STATUS_AWAITING_SCRIPT : $attempt->paperTheoryAssessment->status;
 
         return [
             'id' => $attempt->id,
@@ -197,9 +235,10 @@ final class ExaminationScriptController extends Controller
             'registration_number' => $attempt->studentRecord->registration_number,
             'submitted_at' => $attempt->submitted_at?->timezone('Africa/Lagos')->toIso8601String(),
             'submission_reason' => $attempt->submission_reason,
+            'response_mode' => $hybrid ? 'hybrid' : 'digital',
             'marking_status' => $markingRun === null ? 'pending' : $markingRun->status,
             'objective_total' => $markingRun?->objective_total,
-            'theory_status' => $theoryCount === 0 ? 'not_applicable' : ($theoryFinalized === $theoryCount ? 'awaiting_admin_review' : ($theoryMarks->isEmpty() ? 'unmarked' : 'draft_saved')),
+            'theory_status' => $hybrid ? $paperTheoryStatus : ($theoryCount === 0 ? 'not_applicable' : ($theoryFinalized === $theoryCount ? 'awaiting_admin_review' : ($theoryMarks->isEmpty() ? 'unmarked' : 'draft_saved'))),
         ];
     }
 
@@ -207,5 +246,11 @@ final class ExaminationScriptController extends Controller
     private function markProps(ExaminationTheoryMark $mark): array
     {
         return ['status' => $mark->status, 'awarded_marks' => $mark->awarded_marks, 'maximum_marks' => $mark->maximum_marks, 'comments' => $mark->comments, 'annotations' => $mark->annotations ?? []];
+    }
+
+    /** @return array<string,mixed> */
+    private function paperProps(ExaminationPaperTheoryAssessment $assessment): array
+    {
+        return ['status' => $assessment->status, 'awarded_marks' => $assessment->awarded_marks, 'maximum_marks' => $assessment->theory_maximum, 'teacher_comments' => $assessment->teacher_comments, 'exception_reason' => $assessment->exception_reason];
     }
 }

@@ -25,7 +25,7 @@ final class ExaminationApprovalController extends Controller
         return Inertia::render('staff/examinations/Index', [
             'status' => $request->session()->get('status'),
             'papers' => $papers->map(fn (ExaminationDraft $paper) => [
-                'id' => $paper->id, 'title' => $paper->title, 'type' => $paper->examination_type, 'state' => $paper->state,
+                'id' => $paper->id, 'title' => $paper->title, 'type' => $paper->examination_type, 'response_mode' => $paper->response_mode ?? 'digital', 'state' => $paper->state,
                 'duration_minutes' => $paper->duration_minutes, 'revision_number' => $paper->revision_number,
                 'expected_total_marks' => $paper->expected_total_marks, 'submitted_at' => $paper->submitted_at?->toIso8601String(),
                 'teacher' => trim($paper->teacherRecord->first_name.' '.$paper->teacherRecord->last_name),

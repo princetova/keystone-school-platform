@@ -78,6 +78,7 @@ const props = defineProps<{
         deadline_at: string;
         server_now: string;
         student: { full_name: string; registration_number: string };
+        response_mode: 'digital' | 'hybrid';
     };
     questions: Question[];
     answers: Record<string, Answer>;
@@ -108,13 +109,14 @@ for (const question of props.questions) {
 
 const currentIndex = ref(1);
 const currentQuestion = computed(() => props.questions[currentIndex.value - 1]);
-const currentAnswer = computed(() => answers[currentIndex.value]);
+const currentQuestionIndex = computed(() => currentQuestion.value?.index ?? currentIndex.value);
+const currentAnswer = computed(() => answers[currentQuestionIndex.value]);
 const reportOpen = ref(false);
 const reportCategory = ref(
-    props.reports[String(currentIndex.value)]?.category ?? 'unclear_question',
+    props.reports[String(currentQuestionIndex.value)]?.category ?? 'unclear_question',
 );
 const reportExplanation = ref(
-    props.reports[String(currentIndex.value)]?.explanation ?? '',
+    props.reports[String(currentQuestionIndex.value)]?.explanation ?? '',
 );
 const reportStatus = ref('');
 const submitDialog = ref<HTMLDialogElement | null>(null);
@@ -265,15 +267,15 @@ async function synchronizePending(batchCount = 0): Promise<void> {
 }
 const chooseOption = (key: string): void => {
     currentAnswer.value.objective_option_key = key;
-    changed(currentIndex.value, true);
+    changed(currentQuestionIndex.value, true);
 };
 const retrySave = (): void => {
-    saveStates[currentIndex.value] = 'saved_locally';
-    void saveAnswer(currentIndex.value);
+    saveStates[currentQuestionIndex.value] = 'saved_locally';
+    void saveAnswer(currentQuestionIndex.value);
 };
 
 async function toggleReview(): Promise<void> {
-    const index = currentIndex.value;
+    const index = currentQuestionIndex.value;
     const next = !flags[index];
     try {
         await request(
@@ -290,7 +292,7 @@ async function sendReport(): Promise<void> {
     reportStatus.value = 'Sending…';
     try {
         await request(
-            `/student/examinations/attempts/${props.attempt.id}/reports/${currentIndex.value}`,
+            `/student/examinations/attempts/${props.attempt.id}/reports/${currentQuestionIndex.value}`,
             'POST',
             {
                 category: reportCategory.value,
@@ -435,7 +437,7 @@ function pointerMove(event: PointerEvent): void {
 function pointerUp(): void {
     if (!drawing) return;
     drawing = null;
-    changed(currentIndex.value);
+    changed(currentQuestionIndex.value);
 }
 function drawCanvas(): void {
     const element = canvas.value;
@@ -475,19 +477,19 @@ function drawCanvas(): void {
 function undoStroke(): void {
     currentAnswer.value.handwriting_strokes.pop();
     drawCanvas();
-    changed(currentIndex.value);
+    changed(currentQuestionIndex.value);
 }
 function clearStrokes(): void {
     if (!window.confirm('Clear all handwriting for this question?')) return;
     currentAnswer.value.handwriting_strokes = [];
     drawCanvas();
-    changed(currentIndex.value);
+    changed(currentQuestionIndex.value);
 }
 
-watch(currentIndex, async (index) => {
+watch(currentIndex, async () => {
     reportCategory.value =
-        props.reports[String(index)]?.category ?? 'unclear_question';
-    reportExplanation.value = props.reports[String(index)]?.explanation ?? '';
+        props.reports[String(currentQuestionIndex.value)]?.category ?? 'unclear_question';
+    reportExplanation.value = props.reports[String(currentQuestionIndex.value)]?.explanation ?? '';
     reportStatus.value = '';
     await nextTick();
     drawCanvas();
@@ -644,6 +646,11 @@ onUnmounted(() => {
             }}</span>
         </section>
 
+        <section v-if="attempt.response_mode === 'hybrid'" class="kcbt-hybrid-notice" role="note">
+            <strong>Hybrid examination</strong>
+            <span>Your objective questions will be answered on Keystone CBT. Your theory examination will be completed on paper and marked by your teacher.</span>
+        </section>
+
         <main id="question-workspace" class="kcbt-attempt__layout">
             <aside class="kcbt-navigator" aria-label="Question navigation">
                 <p>QUESTIONS</p>
@@ -653,17 +660,17 @@ onUnmounted(() => {
                         :key="question.index"
                         type="button"
                         :class="{
-                            current: question.index === currentIndex,
+                            current: question.index === currentQuestionIndex,
                             answered: answered(question.index),
                             flagged: flags[question.index],
                         }"
                         :aria-current="
-                            question.index === currentIndex ? 'step' : undefined
+                            question.index === currentQuestionIndex ? 'step' : undefined
                         "
                         :aria-label="`Question ${question.index}${answered(question.index) ? ', answered' : ''}${flags[question.index] ? ', marked for review' : ''}`"
-                        @click="go(question.index)"
+                        @click="go(questions.findIndex((item) => item.index === question.index) + 1)"
                     >
-                        {{ question.index }}
+                        {{ question.number_label }}
                     </button>
                 </div>
                 <ul>
@@ -689,23 +696,23 @@ onUnmounted(() => {
                     </div>
                     <div
                         class="kcbt-save"
-                        :class="`is-${saveStates[currentIndex]}`"
+                        :class="`is-${saveStates[currentQuestionIndex]}`"
                         role="status"
                         aria-atomic="true"
                     >
                         <Save :size="16" aria-hidden="true" /><span>{{
-                            saveStates[currentIndex] === 'synchronizing'
+                            saveStates[currentQuestionIndex] === 'synchronizing'
                                 ? 'Synchronizing…'
-                                : saveStates[currentIndex] === 'synchronized'
+                                : saveStates[currentQuestionIndex] === 'synchronized'
                                   ? 'Synchronized'
-                                  : saveStates[currentIndex] === 'saved_locally'
+                                  : saveStates[currentQuestionIndex] === 'saved_locally'
                                     ? 'Saved locally'
-                                    : saveStates[currentIndex] === 'conflict'
+                                    : saveStates[currentQuestionIndex] === 'conflict'
                                       ? 'Needs reconciliation'
                                       : 'Not saved'
                         }}</span
                         ><button
-                            v-if="saveStates[currentIndex] === 'not_saved'"
+                            v-if="saveStates[currentQuestionIndex] === 'not_saved'"
                             type="button"
                             @click="retrySave"
                         >
@@ -822,11 +829,11 @@ onUnmounted(() => {
                 <div class="kcbt-question__tools">
                     <button
                         type="button"
-                        :class="{ active: flags[currentIndex] }"
+                        :class="{ active: flags[currentQuestionIndex] }"
                         @click="toggleReview"
                     >
                         <Bookmark :size="17" aria-hidden="true" />{{
-                            flags[currentIndex]
+                            flags[currentQuestionIndex]
                                 ? 'Marked for review'
                                 : 'Mark for review'
                         }}</button

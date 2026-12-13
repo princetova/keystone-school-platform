@@ -8,7 +8,7 @@ defineOptions({ layout: [] });
 const props = defineProps<{
     result: {
         id: number; version_number: number; status: string; student: string; registration_number: string;
-        metadata: Record<string, string | null>; sections: Record<string, { obtained: string; maximum: string }>;
+        metadata: Record<string, string | null>; response_mode: 'digital' | 'hybrid'; paper_theory_status: string | null; sections: Record<string, { obtained: string; maximum: string }>;
         totals: { obtained: string; maximum: string; percentage: string }; questions: Record<string, unknown[]>;
         reason: string | null; events: Array<{ type: string; from: string | null; to: string | null; actor: string; created_at: string; context: Record<string, unknown> | null }>;
     };

@@ -75,6 +75,9 @@ final class ExaminationAttemptService
                     'deadline_at' => $deadline,
                     'last_activity_at' => now(),
                 ]);
+                if (app(HybridExaminationService::class)->isHybrid($version)) {
+                    app(HybridExaminationService::class)->ensureAssessment($attempt);
+                }
                 $this->event($attempt, 'started', null, ['deadline_at' => $deadline->toIso8601String()]);
 
                 return $attempt;
@@ -254,6 +257,9 @@ final class ExaminationAttemptService
         $question = $questions[$questionIndex - 1];
         if (! is_string($question['question_type'] ?? null) || ! is_string($question['number_label'] ?? null) || ! is_string($question['prompt'] ?? null)) {
             throw ValidationException::withMessages(['question' => 'The approved question data is invalid.']);
+        }
+        if ($question['question_type'] === 'theory' && app(HybridExaminationService::class)->isHybrid($attempt)) {
+            throw ValidationException::withMessages(['question' => 'Theory responses for this hybrid examination must be completed on paper.']);
         }
         $options = [];
         foreach ($question['options'] ?? [] as $option) {

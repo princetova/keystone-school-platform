@@ -26,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property-read StudentRecord $studentRecord
  * @property-read ExaminationMarkingRun|null $markingRun
  * @property-read Collection<int, ExaminationTheoryMark> $theoryMarks
+ * @property-read ExaminationPaperTheoryAssessment|null $paperTheoryAssessment
  * @property-read Collection<int, ExaminationResultVersion> $resultVersions
  */
 class ExaminationAttempt extends Model
@@ -88,6 +89,12 @@ class ExaminationAttempt extends Model
     public function theoryMarks(): HasMany
     {
         return $this->hasMany(ExaminationTheoryMark::class)->orderBy('question_index');
+    }
+
+    /** @return HasOne<ExaminationPaperTheoryAssessment, $this> */
+    public function paperTheoryAssessment(): HasOne
+    {
+        return $this->hasOne(ExaminationPaperTheoryAssessment::class);
     }
 
     /** @return HasMany<ExaminationResultVersion, $this> */

@@ -18,6 +18,7 @@ defineProps<{
         registration_number: string | null;
         submitted_at: string | null;
         submission_reason: string | null;
+        response_mode: 'digital' | 'hybrid';
         marking_status: string;
         objective_total: string | null;
         theory_status: string;
@@ -45,8 +46,8 @@ function label(value: string): string {
                     <h1>Read the work. <em>Mark with care.</em></h1>
                     <p>
                         Submitted scripts from your active teaching assignments,
-                        with objective marking status and original theory
-                        responses.
+                        with objective marking status and digital or paper-theory
+                        assessment state.
                     </p>
                 </div>
                 <div class="kescripts__hero-mark" aria-hidden="true">
@@ -59,8 +60,9 @@ function label(value: string): string {
                 <ShieldCheck :size="20" aria-hidden="true" />
                 <p>
                     Objective marks are calculated from the immutable approved
-                    examination version. Open a submitted script to save
-                    question-level theory marks and separate red-pen feedback.
+                    examination version. Digital papers use question-level
+                    theory marking; hybrid papers use a controlled paper-score
+                    assessment.
                 </p>
             </section>
 
@@ -108,6 +110,7 @@ function label(value: string): string {
                                         script.registration_number
                                     }}</small>
                                     <span>{{ script.title }}</span>
+                                    <small>{{ script.response_mode === 'hybrid' ? 'ONLINE OBJECTIVE + PAPER THEORY' : 'DIGITAL OBJECTIVE + THEORY' }}</small>
                                 </td>
                                 <td>
                                     <strong>{{ script.subject }}</strong>

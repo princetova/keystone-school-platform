@@ -63,6 +63,7 @@ const props = defineProps<{
         id: number;
         title: string;
         examination_type: string;
+        response_mode: 'digital' | 'hybrid';
         duration_minutes: number;
         expected_objective_count: number;
         expected_theory_count: number;
@@ -86,6 +87,7 @@ const props = defineProps<{
 
 const metadata = useForm({
     examination_type: props.draft.examination_type,
+    response_mode: props.draft.response_mode,
     title: props.draft.title,
     duration_minutes: props.draft.duration_minutes,
     expected_objective_count: props.draft.expected_objective_count,
@@ -313,6 +315,14 @@ function submitDraft(): void {
             <p v-if="status" class="kex__success" role="status">
                 <CheckCircle2 :size="18" aria-hidden="true" />{{ status }}
             </p>
+            <p
+                v-if="draft.response_mode === 'hybrid' && ['approved', 'scheduled', 'available', 'closed'].includes(draft.state)"
+                class="kex__notice"
+            >
+                <Link :href="`/teacher/examinations/${draft.id}/paper-theory`"
+                    >Open printable paper-theory master</Link
+                >
+            </p>
             <div v-if="!can_edit" class="kex__locked">
                 <ShieldAlert aria-hidden="true" />
                 <div>
@@ -397,6 +407,7 @@ function submitDraft(): void {
                                         :disabled="!can_edit"
                                 /></label>
                             </div>
+                            <label>Response mode<select v-model="metadata.response_mode" :disabled="!can_edit"><option value="digital">Digital objective + digital theory</option><option value="hybrid">Hybrid objective + paper theory</option></select><small>Once submitted and approved, this mode is pinned to every scheduled student attempt.</small></label>
                             <div
                                 v-if="Object.keys(metadata.errors).length"
                                 class="kex__errors"
