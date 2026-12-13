@@ -4,6 +4,15 @@ Last verified: 2026-12-13
 
 Current phase: Phase 03H.3 Hybrid CBT — online objective + paper theory
 
+## Phase 01W-R — public website restoration implemented locally
+
+- Restored the approved Phase 01W public compositions across Discovery, The School, Academics, Student Life, Admissions, News & Events and Alumni without changing Laravel routes, authentication, portal/CBT modules or database structures. Shared navigation no longer exposes the unapproved `Discover` item; existing Website Management and applicant routes remain connected.
+- Added The School long-form sections, interactive academic pathways and subject rail, Student Life’s 81-photo lightbox/reel/spotlights, Admissions’ four-person orbit and approved journey sections, Chronicle editorial stories alongside CMS output, and the restrained Alumni holding page. Missing videos remain truthful fallbacks.
+- Verification: feature suite **260 tests / 2,755 assertions**; unit suite **1 / 1**; PHPStan **0 errors**; TypeScript passed; production build passed with Herd PHP 8.5 (**3,811 modules**); scoped Pint and `git diff --check` passed. `composer test` remains blocked by preserved untracked Phase 01N formatting findings; `npm run check` is blocked by Vite temp-file `EPERM`.
+- Desktop captures were made for all seven public pages; Discovery also has 768×1024 and 390×844 captures. See `docs/PHASE_01WR_PUBLIC_SITE_RESTORATION_RESULT.md` for the exact capture paths and known media limitations.
+
+No remote push or deployment performed. Existing untracked user packages/assets remain unstaged.
+
 ## Phase 03H.3 Hybrid CBT — implemented and verified locally
 
 - Added an explicit `digital`/`hybrid` response mode to examination drafts, immutable approved-version snapshots and attempts. Hybrid attempts present objective questions online and keep theory paper-based; existing digital typed/handwritten theory remains unchanged.

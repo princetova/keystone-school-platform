@@ -41,6 +41,7 @@ defineProps<{
 
 const pageRoot = ref<HTMLElement | null>(null);
 const activePhotoFilter = ref('All');
+const selectedPhoto = ref<Photo | null>(null);
 const photoFilters = ['All', 'Together', 'Learning', 'Outside'];
 const photos = schoolLifePhotos as Photo[];
 const visiblePhotos = computed(() =>
@@ -68,6 +69,12 @@ function photoUrl(photo: Photo): string {
 
 function paginationLabel(label: string): string {
     return label.replace('&laquo;', '').replace('&raquo;', '').trim();
+}
+function openPhoto(photo: Photo): void {
+    selectedPhoto.value = photo;
+}
+function closePhoto(): void {
+    selectedPhoto.value = null;
 }
 
 useCinematicReveal(pageRoot);
@@ -141,13 +148,9 @@ useCinematicReveal(pageRoot);
                     class="kw-photo kw-reveal"
                     :class="{ 'kw-photo--wide': index % 7 === 0 }"
                 >
-                    <img
-                        :src="photoUrl(photo)"
-                        :alt="photo.alt"
-                        :width="photo.width"
-                        :height="photo.height"
-                        loading="lazy"
-                    />
+                    <button class="kw-photo__open" type="button" :aria-label="`View ${photo.caption}`" @click="openPhoto(photo)">
+                        <img :src="photoUrl(photo)" :alt="photo.alt" :width="photo.width" :height="photo.height" loading="lazy" />
+                    </button>
                     <figcaption>
                         <span
                             >{{ String(photo.id).padStart(2, '0') }} /
@@ -156,6 +159,27 @@ useCinematicReveal(pageRoot);
                         <strong>{{ photo.caption }}</strong>
                     </figcaption>
                 </figure>
+            </div>
+
+            <section class="kw-life-reel" aria-labelledby="kw-life-reel-title">
+                <div class="kw-shell kw-editorial-split">
+                    <div class="kw-reveal"><p class="kw-kicker">THE REEL / EVERYDAY CONNECTIONS</p><h2 id="kw-life-reel-title">The moments<br /><em>in between.</em></h2></div>
+                    <p class="kw-lead kw-reveal">A moving line of approved photographs: friendship, learning, celebration and the life around the lesson.</p>
+                </div>
+                <div class="kw-life-reel__track" aria-label="Student life photo reel">
+                    <img v-for="photo in photos.slice(0, 12)" :key="`reel-${photo.id}`" :src="photoUrl(photo)" :alt="photo.alt" loading="lazy" />
+                </div>
+            </section>
+
+            <div class="kw-shell kw-life-spotlight">
+                <article class="kw-life-spotlight__card kw-reveal">
+                    <img src="/media/phase01w/school-life/51-papilo-football-stage.png" alt="Papilo on the world stage" loading="lazy" />
+                    <div><p class="kw-kicker">A KEYSTONE STORY</p><h3>Dreams need room to run.</h3><p>From a school field to the world stage, possibility often starts with one encouraged step.</p></div>
+                </article>
+                <article class="kw-life-spotlight__card kw-reveal">
+                    <img src="/media/phase01w/school-life/67-visiting-day-familiar-faces.png" alt="Families and learners together on Visiting Day" loading="lazy" />
+                    <div><p class="kw-kicker">VISITING DAY</p><h3>The joy of coming together.</h3><p>School life reaches beyond the classroom when familiar faces share the day.</p></div>
+                </article>
             </div>
         </section>
 
@@ -191,6 +215,12 @@ useCinematicReveal(pageRoot);
                 </figure>
             </div>
         </section>
+
+        <div v-if="selectedPhoto" class="kw-lightbox" role="dialog" aria-modal="true" aria-label="Expanded student life photograph" @click.self="closePhoto">
+            <button type="button" class="kw-lightbox__close" aria-label="Close photograph" @click="closePhoto">×</button>
+            <img :src="photoUrl(selectedPhoto)" :alt="selectedPhoto.alt" />
+            <p>{{ selectedPhoto.caption }}</p>
+        </div>
 
         <section class="kw-section kw-published">
             <div class="kw-shell kw-editorial-split">

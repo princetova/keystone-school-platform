@@ -1,9 +1,20 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useCinematicReveal } from '@/composables/useCinematicReveal';
 
 const pageRoot = ref<HTMLElement | null>(null);
+const activePathway = ref(0);
+const subjectTrack = ref<HTMLElement | null>(null);
+const pathways = [
+    { title: 'Junior School', meta: 'GRADES 7–9 · FIND YOUR FOUNDATION', description: 'Explore essential subjects, strengthen understanding and develop the confidence to ask better questions.', image: '/media/phase01w/campus.webp', alt: 'Keystone school campus building' },
+    { title: 'Senior School', meta: 'GRADES 10–12 · THINK FURTHER', description: 'Engage more deeply with disciplines, independent study and preparation for opportunities ahead.', image: '/media/phase01w/students-studio.webp', alt: 'Keystone senior students working together' },
+    { title: 'Digital & Creative Learning', meta: 'IDEAS · TOOLS · REAL WORK', description: 'Translate curiosity into digital skills, design thinking and work students can actually show.', image: '/media/phase01w/digital-learners.webp', alt: 'Keystone learners using digital tools' },
+];
+const selectedPathway = computed(() => pathways[activePathway.value] ?? pathways[0]!);
+function scrollSubjects(direction: number) {
+    subjectTrack.value?.scrollBy({ left: direction * 320, behavior: 'smooth' });
+}
 const subjects = [
     {
         title: 'Science & discovery',
@@ -72,46 +83,19 @@ useCinematicReveal(pageRoot);
                     new challenges with purpose.
                 </p>
             </div>
-            <div class="kw-shell kw-levels">
-                <article class="kw-level kw-reveal">
-                    <img
-                        src="/media/phase01w/science-learners.webp"
-                        alt="Keystone learners exploring science together"
-                        width="1200"
-                        height="900"
-                        loading="lazy"
-                    />
-                    <div>
-                        <span>FOUNDATIONS</span>
-                        <h3>Early Years &amp; Primary</h3>
-                    </div>
-                </article>
-                <article class="kw-level kw-reveal">
-                    <img
-                        src="/media/phase01w/campus.webp"
-                        alt="Keystone campus learning environment"
-                        width="1200"
-                        height="900"
-                        loading="lazy"
-                    />
-                    <div>
-                        <span>DISCOVERY</span>
-                        <h3>Junior Secondary</h3>
-                    </div>
-                </article>
-                <article class="kw-level kw-reveal">
-                    <img
-                        src="/media/phase01w/students-studio.webp"
-                        alt="Keystone students working in a studio setting"
-                        width="1200"
-                        height="900"
-                        loading="lazy"
-                    />
-                    <div>
-                        <span>DIRECTION</span>
-                        <h3>Senior Secondary</h3>
-                    </div>
-                </article>
+            <div class="kw-shell kw-academic-pathways kw-reveal" id="pathways">
+                <div class="kw-academic-pathways__items" aria-label="Explore learning pathways">
+                    <button v-for="(pathway, index) in pathways" :key="pathway.title" type="button" class="kw-academic-pathway" :class="{ 'is-active': activePathway === index }" :aria-pressed="activePathway === index" @click="activePathway = index">
+                        <span>{{ String(index + 1).padStart(2, '0') }}</span>
+                        <strong>{{ pathway.title }}</strong>
+                        <small>{{ pathway.meta }}</small>
+                        <em>{{ pathway.description }}</em>
+                    </button>
+                </div>
+                <figure class="kw-academic-pathways__display">
+                    <img :src="selectedPathway.image" :alt="selectedPathway.alt" width="1600" height="1067" loading="lazy" />
+                    <figcaption><span>PATHWAY {{ String(activePathway + 1).padStart(2, '0') }} / 03</span><strong>{{ selectedPathway.title }}</strong><p>{{ selectedPathway.description }}</p></figcaption>
+                </figure>
             </div>
         </section>
 
@@ -127,7 +111,7 @@ useCinematicReveal(pageRoot);
                     page, the screen and the wider world.
                 </p>
             </div>
-            <div class="kw-shell kw-subject-grid">
+            <div ref="subjectTrack" class="kw-shell kw-subject-grid kw-subject-track" tabindex="0" role="region" aria-label="Academic subject areas, horizontally scrollable">
                 <article
                     v-for="(subject, index) in subjects"
                     :key="subject.title"
@@ -145,6 +129,11 @@ useCinematicReveal(pageRoot);
                         <h3>{{ subject.title }}</h3>
                     </div>
                 </article>
+            </div>
+            <div class="kw-shell kw-subject-controls">
+                <button type="button" aria-label="Scroll subjects left" @click="scrollSubjects(-1)">←</button>
+                <span>SWIPE OR USE THE ARROWS</span>
+                <button type="button" aria-label="Scroll subjects right" @click="scrollSubjects(1)">→</button>
             </div>
         </section>
 

@@ -162,15 +162,11 @@ useCinematicReveal(pageRoot);
             </div>
             <div class="kw-shell kw-contact-wheel kw-reveal" aria-live="polite">
                 <div class="kw-contact-wheel__portrait">
-                    <Transition name="kw-contact" mode="out-in">
-                        <img
-                            :key="selectedContact.name"
-                            :src="selectedContact.portrait"
-                            :alt="`${selectedContact.name}, ${selectedContact.role}`"
-                            width="800"
-                            height="1000"
-                        />
-                    </Transition>
+                    <button v-for="(contact, index) in contacts" :key="contact.name" type="button" class="kw-contact-orbit__person" :class="{ 'is-active': index === activeContact }" :style="{ '--orbit-index': index }" :aria-label="`Show ${contact.name}`" @click="activeContact = index">
+                        <img :src="contact.portrait" :alt="contact.name" width="800" height="1000" />
+                    </button>
+                    <span class="kw-contact-orbit__ring" aria-hidden="true"></span>
+                    <span class="kw-contact-orbit__label" aria-hidden="true">MEET THE PEOPLE<br />BEHIND THE HELLO</span>
                 </div>
                 <div class="kw-contact-wheel__copy">
                     <span>
@@ -222,6 +218,25 @@ useCinematicReveal(pageRoot);
                         {{ contact.name }}
                     </button>
                 </div>
+            </div>
+        </section>
+
+        <section id="learning-pathways" class="kw-section kw-section--paper kw-admissions-pathways">
+            <div class="kw-shell kw-editorial-split">
+                <div class="kw-reveal"><p class="kw-kicker">MANY BEGINNINGS</p><h2>Find the route<br /><em>that fits.</em></h2></div>
+                <p class="kw-lead kw-reveal">Every family starts with a different question. These are the clearest places to begin.</p>
+            </div>
+            <div class="kw-shell kw-admissions-pathways__grid">
+                <Link class="kw-admissions-path" href="/the-school#the-school"><span>01</span><h3>Understand the school</h3><p>See the people, purpose and rhythm behind Keystone.</p><b aria-hidden="true">↗</b></Link>
+                <Link class="kw-admissions-path" href="/academics"><span>02</span><h3>Explore learning</h3><p>Discover the journey from strong foundations to deeper study.</p><b aria-hidden="true">↗</b></Link>
+                <Link class="kw-admissions-path" href="/school-life"><span>03</span><h3>Experience school life</h3><p>Meet the moments that make belonging feel real.</p><b aria-hidden="true">↗</b></Link>
+            </div>
+        </section>
+
+        <section id="questions" class="kw-section kw-section--navy kw-admissions-faq">
+            <div class="kw-shell kw-editorial-split">
+                <div class="kw-reveal"><p class="kw-kicker">GOOD QUESTIONS</p><h2>Clarity is part<br /><em>of the welcome.</em></h2></div>
+                <div class="kw-admissions-faq__copy kw-reveal"><p class="kw-lead">Start with the school, the learning journey or a conversation with the approved contacts above. The secure applicant route is available whenever you are ready.</p><Link href="/register" class="kw-button kw-button--light">Create applicant account <span aria-hidden="true">↗</span></Link></div>
             </div>
         </section>
 

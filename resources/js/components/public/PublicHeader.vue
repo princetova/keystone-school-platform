@@ -11,14 +11,8 @@ type PublicNavigationItem = {
 
 const navigation: PublicNavigationItem[] = [
     {
-        label: 'Discover',
-        href: '/discover-keystone',
-        route: '/discover-keystone',
-        number: '00',
-    },
-    {
         label: 'The School',
-        href: '/the-school',
+        href: '/the-school#the-school',
         route: '/the-school',
         number: '01',
     },
@@ -65,7 +59,7 @@ function synchronizeHeaderState() {
     hasScrolled.value = window.scrollY > 18;
 
     if (['/', '/discover-keystone'].includes(window.location.pathname)) {
-        currentSection.value = '/discover-keystone';
+        currentSection.value = '';
         return;
     }
     const path = window.location.pathname;

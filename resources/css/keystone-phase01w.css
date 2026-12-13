@@ -594,6 +594,62 @@
     object-position: center top;
 }
 
+.kw-contact-orbit__person {
+    position: absolute;
+    z-index: 2;
+    top: calc(50% - 3rem);
+    left: calc(50% - 3rem);
+    width: 6rem;
+    height: 6rem;
+    padding: 0;
+    overflow: hidden;
+    background: #dfe5ef;
+    border: 2px solid rgb(255 255 255 / 48%);
+    border-radius: 50%;
+    transform: rotate(calc(var(--orbit-index) * 90deg)) translateY(-9rem) rotate(calc(var(--orbit-index) * -90deg));
+    transform-origin: 3rem 9rem;
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+    cursor: pointer;
+}
+
+.kw-contact-orbit__person img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.kw-contact-orbit__person.is-active,
+.kw-contact-orbit__person:hover,
+.kw-contact-orbit__person:focus-visible {
+    border-color: var(--kw-orange);
+    box-shadow: 0 0 0 .4rem rgb(229 101 36 / 25%);
+}
+
+.kw-contact-orbit__ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18rem;
+    height: 18rem;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.kw-contact-orbit__label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: rgb(255 255 255 / 74%);
+    font-size: .65rem;
+    line-height: 1.6;
+    letter-spacing: .14em;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
 .kw-contact-wheel__copy {
     display: flex;
     padding: clamp(2rem, 5vw, 4.5rem);
@@ -723,6 +779,61 @@
     margin-bottom: 2rem;
 }
 
+.kw-admissions-pathways__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: rgb(7 23 53 / 18%);
+}
+
+.kw-admissions-path {
+    position: relative;
+    min-height: 16rem;
+    padding: 1.7rem;
+    color: var(--kw-ink);
+    text-decoration: none;
+    background: var(--kw-paper);
+    border-top: 3px solid transparent;
+    transition: background 220ms ease, border-color 220ms ease;
+}
+
+.kw-admissions-path:hover,
+.kw-admissions-path:focus-visible {
+    background: #fff;
+    border-color: var(--kw-orange);
+}
+
+.kw-admissions-path span {
+    color: var(--kw-blue);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+}
+
+.kw-admissions-path h3 {
+    margin: 2.75rem 0 .7rem;
+    font-size: 1.5rem;
+}
+
+.kw-admissions-path p {
+    max-width: 20rem;
+    color: rgb(11 23 49 / 66%);
+    line-height: 1.6;
+}
+
+.kw-admissions-path b {
+    position: absolute;
+    right: 1.7rem;
+    bottom: 1.5rem;
+    color: var(--kw-blue);
+    font-size: 1.3rem;
+}
+
+.kw-admissions-faq__copy .kw-lead {
+    max-width: 32rem;
+    margin-bottom: 2rem;
+}
+
 .kw-photo-controls,
 .kw-cms-filters {
     display: flex;
@@ -828,6 +939,99 @@
 .kw-photo:hover img {
     transform: scale(1.035);
 }
+
+.kw-photo__open {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: zoom-in;
+}
+
+.kw-photo__open:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+
+.kw-life-reel {
+    padding: clamp(4rem, 9vw, 8rem) 0 0;
+    overflow: hidden;
+}
+
+.kw-life-reel__track {
+    display: flex;
+    gap: 1px;
+    width: max-content;
+    margin-top: 2rem;
+    animation: kw-life-reel 48s linear infinite;
+}
+
+.kw-life-reel__track:hover {
+    animation-play-state: paused;
+}
+
+.kw-life-reel__track img {
+    width: clamp(14rem, 25vw, 24rem);
+    height: clamp(11rem, 19vw, 18rem);
+    object-fit: cover;
+}
+
+@keyframes kw-life-reel {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.kw-life-spotlight {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(3rem, 7vw, 7rem);
+    background: rgb(7 23 53 / 18%);
+}
+
+.kw-life-spotlight__card {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    min-height: 20rem;
+    background: var(--kw-paper);
+}
+
+.kw-life-spotlight__card img {
+    width: 100%;
+    height: 100%;
+    min-height: 20rem;
+    object-fit: cover;
+}
+
+.kw-life-spotlight__card > div { padding: 1.7rem; }
+
+.kw-life-spotlight__card h3 {
+    margin: 2.5rem 0 .8rem;
+    font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+}
+
+.kw-life-spotlight__card p:last-child {
+    color: rgb(11 23 49 / 68%);
+    line-height: 1.65;
+}
+
+.kw-lightbox {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    display: grid;
+    padding: 2rem;
+    color: #fff;
+    background: rgb(5 17 42 / 94%);
+    place-items: center;
+}
+
+.kw-lightbox img { width: min(90vw, 72rem); height: min(78vh, 52rem); object-fit: contain; }
+.kw-lightbox p { position: absolute; right: 2rem; bottom: 1.5rem; left: 2rem; text-align: center; }
+.kw-lightbox__close { position: absolute; top: 1rem; right: 1rem; width: 3rem; height: 3rem; color: #fff; font-size: 2rem; background: transparent; border: 1px solid rgb(255 255 255 / 40%); border-radius: 0; cursor: pointer; }
 
 .kw-video-rail {
     display: grid;
@@ -983,7 +1187,7 @@
     display: grid;
     min-height: 100svh;
     color: white;
-    background: var(--kw-navy);
+    background: linear-gradient(135deg, #153fa7, #2559dc 58%, #0c266f);
     isolation: isolate;
     place-items: center;
 }
@@ -993,14 +1197,7 @@
     z-index: -1;
     inset: 0;
     content: '';
-    background:
-        linear-gradient(
-            90deg,
-            rgb(4 13 34 / 95%) 0%,
-            rgb(4 13 34 / 78%) 50%,
-            rgb(4 13 34 / 20%) 100%
-        ),
-        linear-gradient(0deg, rgb(4 13 34 / 72%), transparent 55%);
+    background: radial-gradient(circle at 78% 50%, rgb(255 255 255 / 13%), transparent 34%), linear-gradient(90deg, rgb(8 25 81 / 52%), transparent 78%);
 }
 
 .kw-alumni__image,
@@ -1013,9 +1210,12 @@
 }
 
 .kw-alumni__image img {
-    object-fit: cover;
-    object-position: 70% center;
-    filter: saturate(0.72);
+    width: min(54vw, 44rem);
+    height: auto;
+    inset: 50% 8% auto auto;
+    object-fit: contain;
+    opacity: .17;
+    transform: translateY(-50%);
 }
 
 .kw-alumni__copy {
@@ -1274,5 +1474,296 @@
         opacity: 1;
         filter: none;
         transform: none;
+    }
+}
+
+/* Phase 01W-R: long-form The School composition */
+.kw-school-feature {
+    position: relative;
+    overflow: hidden;
+}
+
+.kw-school-feature--navy {
+    color: #fff;
+    background: var(--kw-navy);
+}
+
+.kw-school-feature--paper {
+    background: var(--kw-paper);
+}
+
+.kw-school-feature__grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 8vw, 8rem);
+    align-items: center;
+}
+
+.kw-school-feature__grid--reverse {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+}
+
+.kw-school-feature__grid--reverse .kw-school-feature__copy {
+    order: 2;
+}
+
+.kw-school-feature__grid--reverse .kw-school-feature__media {
+    order: 1;
+}
+
+.kw-school-feature__copy .kw-lead {
+    max-width: 34rem;
+    margin: 1.8rem 0 2rem;
+}
+
+.kw-school-feature__media {
+    position: relative;
+    min-height: 28rem;
+    margin: 0;
+    overflow: hidden;
+    background: #0b214d;
+}
+
+.kw-school-feature__media::after {
+    position: absolute;
+    inset: 55% 0 0;
+    content: '';
+    background: linear-gradient(0deg, rgb(5 17 42 / 78%), transparent);
+}
+
+.kw-school-feature__media img {
+    width: 100%;
+    height: 100%;
+    min-height: 28rem;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(.2,.7,0,1);
+}
+
+.kw-school-feature__media:hover img {
+    transform: scale(1.035);
+}
+
+.kw-school-feature__media figcaption {
+    position: absolute;
+    z-index: 1;
+    right: 1.3rem;
+    bottom: 1.2rem;
+    left: 1.3rem;
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.kw-academic-pathways {
+    display: grid;
+    grid-template-columns: minmax(16rem, .8fr) minmax(0, 1.2fr);
+    min-height: 29rem;
+    background: #0b214d;
+}
+
+.kw-academic-pathways__items {
+    display: flex;
+    flex-direction: column;
+}
+
+.kw-academic-pathway {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: .35rem 1rem;
+    flex: 1;
+    padding: 1.35rem 1.5rem;
+    color: rgb(255 255 255 / 66%);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.kw-academic-pathway > span {
+    grid-row: span 3;
+    color: var(--kw-orange);
+    font-size: .7rem;
+    letter-spacing: .12em;
+}
+
+.kw-academic-pathway strong {
+    color: #fff;
+    font-family: Lora, Georgia, serif;
+    font-size: 1.25rem;
+}
+
+.kw-academic-pathway small {
+    font-size: .65rem;
+    letter-spacing: .1em;
+}
+
+.kw-academic-pathway em {
+    font-style: normal;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.kw-academic-pathway.is-active,
+.kw-academic-pathway:hover,
+.kw-academic-pathway:focus-visible {
+    color: #fff;
+    background: rgb(37 89 220 / 38%);
+}
+
+.kw-academic-pathways__display {
+    position: relative;
+    min-height: 29rem;
+    margin: 0;
+    overflow: hidden;
+}
+
+.kw-academic-pathways__display::after {
+    position: absolute;
+    inset: 45% 0 0;
+    content: '';
+    background: linear-gradient(0deg, rgb(5 17 42 / 90%), transparent);
+}
+
+.kw-academic-pathways__display img {
+    width: 100%;
+    height: 100%;
+    min-height: 29rem;
+    object-fit: cover;
+    transition: opacity 220ms ease;
+}
+
+.kw-academic-pathways__display figcaption {
+    position: absolute;
+    z-index: 1;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    color: #fff;
+}
+
+.kw-academic-pathways__display figcaption span,
+.kw-academic-pathways__display figcaption strong,
+.kw-academic-pathways__display figcaption p {
+    display: block;
+}
+
+.kw-academic-pathways__display figcaption span {
+    color: #b4c5ff;
+    font-size: .68rem;
+    letter-spacing: .12em;
+}
+
+.kw-academic-pathways__display figcaption strong {
+    margin: .55rem 0 .35rem;
+    font-family: Lora, Georgia, serif;
+    font-size: clamp(1.45rem, 3vw, 2.5rem);
+}
+
+.kw-academic-pathways__display figcaption p {
+    max-width: 30rem;
+    margin: 0;
+    color: rgb(255 255 255 / 76%);
+}
+
+.kw-subject-track {
+    display: flex;
+    grid-template-columns: none;
+    gap: 1px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+}
+
+.kw-subject-track .kw-subject {
+    flex: 0 0 min(26rem, 78vw);
+    scroll-snap-align: start;
+}
+
+.kw-subject-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    color: rgb(255 255 255 / 62%);
+    font-size: .68rem;
+    letter-spacing: .12em;
+}
+
+.kw-subject-controls button {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: #fff;
+    background: rgb(255 255 255 / 8%);
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 0;
+    place-items: center;
+    cursor: pointer;
+}
+
+.kw-subject-controls button:hover,
+.kw-subject-controls button:focus-visible {
+    background: var(--kw-blue);
+}
+
+@media (max-width: 760px) {
+    .kw-school-feature__grid,
+    .kw-school-feature__grid--reverse {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .kw-school-feature__grid--reverse .kw-school-feature__copy,
+    .kw-school-feature__grid--reverse .kw-school-feature__media {
+        order: initial;
+    }
+
+    .kw-school-feature__media,
+    .kw-school-feature__media img {
+        min-height: 22rem;
+    }
+
+    .kw-academic-pathways {
+        grid-template-columns: 1fr;
+    }
+
+    .kw-academic-pathways__display,
+    .kw-academic-pathways__display img {
+        min-height: 22rem;
+    }
+
+    .kw-subject-controls {
+        justify-content: space-between;
+    }
+
+    .kw-life-spotlight {
+        grid-template-columns: 1fr;
+    }
+
+    .kw-life-spotlight__card {
+        grid-template-columns: .9fr 1.1fr;
+    }
+
+    .kw-contact-orbit__person {
+        transform: rotate(calc(var(--orbit-index) * 90deg)) translateY(-7rem) rotate(calc(var(--orbit-index) * -90deg));
+        transform-origin: 3rem 7rem;
+    }
+
+    .kw-contact-orbit__ring {
+        width: 14rem;
+        height: 14rem;
+    }
+
+    .kw-admissions-pathways__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kw-life-reel__track {
+        animation: none;
     }
 }

@@ -4,6 +4,16 @@ Handoff prepared: 2026-12-13
 
 Current branch: `main`
 
+## Phase 01W-R — public website restoration checkpoint
+
+The approved Phase 01W public website has been restored locally in the actual Laravel application. Shared navigation, The School, Academics, Student Life, Admissions, News & Events and Alumni now follow the approved reference compositions while retaining existing CMS publishing, applicant authentication, portal routes and CBT functionality. No backend schema, authentication boundary or unrelated untracked package was changed.
+
+Working-tree implementation files: `resources/js/components/public/PublicHeader.vue`, `resources/js/components/public/PublicFooter.vue`, `resources/js/pages/public/{TheSchool,Academics,SchoolLifeIndex,Admissions,NewsEventsIndex,Alumni}.vue`, `resources/css/keystone-phase01w.css` and `resources/css/keystone-newsroom.css`. Result report: `docs/PHASE_01WR_PUBLIC_SITE_RESTORATION_RESULT.md`.
+
+Verification: feature tests **260 / 2,755 assertions**; unit **1 / 1**; PHPStan 0; TypeScript passed; production build passed with Herd PHP 8.5 (3,811 modules); scoped Pint and `git diff --check` passed. `composer test` remains unsuitable because its repository-wide Pint stage scans preserved untracked Phase 01N package files; `npm run check` hit a Vite temp-file `EPERM`. Headless Chrome captures exist for all seven public routes at 1440×900 and Discovery at 768×1024 / 390×844 under `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\verification`.
+
+Repository HEAD inspected before this checkpoint: `8834495` (`docs(cbt): record hybrid implementation checkpoint`). A local restoration commit is the next checkpoint; do not push or deploy. Preserve all untracked user assets/packages. Next approved task: visual side-by-side acceptance of the seven restored public pages, then any separately approved media or fidelity corrections.
+
 ## Phase 03H.3 Hybrid CBT — current checkpoint
 
 Phase 03H.3 is implemented locally on `main`. Examination drafts now carry an explicit `digital` or `hybrid` response mode; approval snapshots and attempts pin that mode. Hybrid students submit objective answers online while authorized teachers manage the approved paper-theory workflow (print master without keys, receive/status, draft marks, missing/exception state and finalization). Existing digital typed/handwritten theory and offline CBT remain supported. Hybrid result readiness is blocked until paper theory is finalized, after which the existing result moderation/publication path combines both components.

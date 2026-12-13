@@ -227,6 +227,103 @@
     border: 1px solid var(--kn-border);
     background: #fff;
 }
+
+.kw-chronicle-intro {
+    padding: clamp(4.5rem, 10vw, 9rem) 0;
+    background: var(--kw-paper, #f4f0e7);
+}
+
+.kw-chronicle-intro__grid,
+.kw-chronicle-story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, .95fr);
+    gap: clamp(2rem, 8vw, 8rem);
+    align-items: end;
+}
+
+.kw-chronicle-intro h2,
+.kw-chronicle-story h2 {
+    margin: .7rem 0 0;
+    color: var(--kw-ink, #0b1731);
+    font-family: Lora, Georgia, serif;
+    font-size: clamp(2.4rem, 6vw, 5.7rem);
+    line-height: .98;
+}
+
+.kw-chronicle-intro h2 em,
+.kw-chronicle-story h2 em {
+    color: var(--kw-blue, #2559dc);
+    font-weight: 400;
+}
+
+.kw-chronicle-intro__grid > p,
+.kw-chronicle-story__grid > div > p:last-child {
+    max-width: 34rem;
+    color: rgb(11 23 49 / 68%);
+    line-height: 1.75;
+}
+
+.kw-chronicle-story {
+    padding: clamp(4.5rem, 10vw, 9rem) 0;
+    background: var(--kw-paper, #f4f0e7);
+}
+
+.kw-chronicle-story--blue {
+    color: #fff;
+    background: var(--kw-navy, #071735);
+}
+
+.kw-chronicle-story--warm {
+    background: #e7e1d5;
+}
+
+.kw-chronicle-story--blue h2,
+.kw-chronicle-story--blue .kw-chronicle-story__grid > div > p:last-child {
+    color: #fff;
+}
+
+.kw-chronicle-story--blue h2 em { color: #a9beff; }
+
+.kw-chronicle-story__grid--reverse > figure { order: 2; }
+.kw-chronicle-story__grid--reverse > div { order: 1; }
+
+.kw-chronicle-story figure {
+    position: relative;
+    min-height: 27rem;
+    margin: 0;
+    overflow: hidden;
+}
+
+.kw-chronicle-story figure img {
+    width: 100%;
+    height: 100%;
+    min-height: 27rem;
+    object-fit: cover;
+}
+
+.kw-chronicle-story figure figcaption {
+    position: absolute;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+}
+
+@media (max-width: 760px) {
+    .kw-chronicle-intro__grid,
+    .kw-chronicle-story__grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .kw-chronicle-story__grid--reverse > figure,
+    .kw-chronicle-story__grid--reverse > div {
+        order: initial;
+    }
+}
 .kn-empty h3 {
     font:
         700 2rem Lora,

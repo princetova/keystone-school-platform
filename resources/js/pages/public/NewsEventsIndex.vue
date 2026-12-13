@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import { ref } from 'vue';
+import { useCinematicReveal } from '@/composables/useCinematicReveal';
 
 type Entry = {
     title: string;
@@ -33,6 +35,8 @@ const title = computed(() =>
     props.mode === 'news' ? 'News & Announcements' : 'School Events',
 );
 const basePath = computed(() => (props.mode === 'news' ? '/news' : '/events'));
+const pageRoot = ref<HTMLElement | null>(null);
+useCinematicReveal(pageRoot);
 function paginationLabel(label: string): string {
     return label.replace('&laquo;', '').replace('&raquo;', '').trim();
 }
@@ -40,20 +44,17 @@ function paginationLabel(label: string): string {
 
 <template>
     <Head :title="title" />
-    <article class="kn-page">
+    <article ref="pageRoot" class="kn-page kw-page kw-newsroom">
         <header class="kn-hero">
             <div class="kn-shell kn-hero__inner">
-                <p class="kn-eyebrow">KEYSTONE BRITISH SCHOOLS / THE JOURNAL</p>
+                <p class="kn-eyebrow">KEYSTONE BRITISH SCHOOLS / THE CHRONICLE</p>
                 <h1>
-                    {{ mode === 'news' ? 'The latest from' : 'Coming together'
-                    }}<br /><em>{{
-                        mode === 'news' ? 'Keystone.' : 'at Keystone.'
-                    }}</em>
+                    {{ mode === 'news' ? 'Every visit leaves' : 'Coming together' }}<br /><em>{{ mode === 'news' ? 'a lesson.' : 'at Keystone.' }}</em>
                 </h1>
                 <p>
                     {{
                         mode === 'news'
-                            ? 'Official news, announcements and stories published by the school.'
+                            ? 'A living record of the people, places and ideas that shape Keystone British Schools.'
                             : 'School activities and events confirmed for public viewing.'
                     }}
                 </p>
@@ -71,6 +72,23 @@ function paginationLabel(label: string): string {
                 </nav>
             </div>
         </header>
+        <template v-if="mode === 'news'">
+            <section class="kw-chronicle-intro kw-reveal" aria-labelledby="chronicle-intro-title">
+                <div class="kn-shell kw-chronicle-intro__grid">
+                    <div><p class="kn-eyebrow">THE KEYSTONE CHRONICLE / 03 DECEMBER 2026</p><h2 id="chronicle-intro-title">Learning travels<br /><em>farther than the classroom.</em></h2></div>
+                    <p>When Keystone learners step into a paper facility, a pharmaceutical environment or a community visit, curiosity becomes experience. These verified stories hold the moments as they happened.</p>
+                </div>
+            </section>
+            <section id="micro-tissues" class="kw-chronicle-story kw-chronicle-story--blue kw-reveal">
+                <div class="kn-shell kw-chronicle-story__grid"><div><p class="kn-eyebrow">FIELD NOTES / MICRO TISSUES PAPER COMPANY</p><h2>Inside the making<br /><em>of something real.</em></h2><p>On 3 December 2026, Keystone learners visited Micro Tissues Paper Company to look closely at the work, systems and people behind a working facility.</p></div><figure><img src="/media/phase01w/chronicle/pharmaceutical-excursion.webp" alt="Keystone students standing together with staff inside a paper facility" loading="lazy" /><figcaption>01 / A DAY OF QUESTIONS</figcaption></figure></div>
+            </section>
+            <section class="kw-chronicle-story kw-reveal">
+                <div class="kn-shell kw-chronicle-story__grid kw-chronicle-story__grid--reverse"><figure><img src="/media/phase01w/chronicle/orphanage-community-visit.webp" alt="Keystone learners together during an orphanage-home visit" loading="lazy" /></figure><div><p class="kn-eyebrow">COMMUNITY / BEYOND THE GATE</p><h2>Showing up<br /><em>for one another.</em></h2><p>Some lessons are built through presence: meeting people, listening carefully and carrying a little more responsibility back into school life.</p></div></div>
+            </section>
+            <section class="kw-chronicle-story kw-chronicle-story--warm kw-reveal">
+                <div class="kn-shell kw-chronicle-story__grid"><div><p class="kn-eyebrow">EXCURSION / PHARMACEUTICAL INDUSTRY</p><h2>Curiosity meets<br /><em>the working world.</em></h2><p>Protective coats, new environments and a closer look at the disciplines that turn knowledge into practice.</p></div><figure><img src="/media/phase01w/chronicle/pharmacy-excursion.webp" alt="Keystone students wearing protective coats during a pharmaceutical industry excursion" loading="lazy" /><figcaption>03 / LEARNING IN PRACTICE</figcaption></figure></div>
+            </section>
+        </template>
         <section class="kn-shell kn-body" aria-labelledby="kn-list-title">
             <div class="kn-section-head">
                 <div>

@@ -4,17 +4,16 @@ import { Link } from '@inertiajs/vue3';
 const year = new Date().getFullYear();
 type FooterLink = { label: string; href: string };
 const schoolLinks: FooterLink[] = [
-    { label: 'Discover Keystone', href: '/discover-keystone' },
     { label: 'The School', href: '/the-school' },
     { label: 'Academics', href: '/academics' },
     { label: 'Student Life', href: '/school-life' },
-    { label: 'Boarding', href: '/boarding' },
+    { label: 'Campus', href: '/the-school#campus' },
 ];
 const communityLinks: FooterLink[] = [
     { label: 'Admissions', href: '/admissions' },
-    { label: 'Plan Your Visit', href: '/admissions/plan-your-visit' },
     { label: 'News & Events', href: '/news' },
     { label: 'Alumni', href: '/alumni' },
+    { label: 'Digital Learning', href: '/the-school#digital-learning' },
 ];
 </script>
 
