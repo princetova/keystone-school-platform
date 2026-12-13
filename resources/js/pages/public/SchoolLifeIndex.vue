@@ -168,6 +168,7 @@ useCinematicReveal(pageRoot);
                 </div>
                 <div class="kw-life-reel__track" aria-label="Student life photo reel">
                     <img v-for="photo in photos.slice(0, 12)" :key="`reel-${photo.id}`" :src="photoUrl(photo)" :alt="photo.alt" loading="lazy" />
+                    <img v-for="photo in photos.slice(0, 12)" :key="`reel-repeat-${photo.id}`" :src="photoUrl(photo)" alt="" aria-hidden="true" loading="lazy" />
                 </div>
             </section>
 
