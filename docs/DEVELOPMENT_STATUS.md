@@ -1,8 +1,15 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-12-13
+Last verified: 2026-12-15
 
 Current phase: Phase 03H.3 Hybrid CBT — online objective + paper theory
+
+## Phase 01W-F1 — Discovery visual restoration checkpoint (2026-12-15)
+
+- Restored the approved Phase 01W Discovery header presentation at `/` with a root-scoped inset frosted capsule, reference spacing and navy portal action. Existing Discovery panels, photography, motion, responsive behavior and reduced-motion states were preserved; no portal, CBT, authentication, database or non-Discovery route changed.
+- Evidence: `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\phase01w-f1-discovery-review-20261215`. The closing campus panorama remains the later application baseline and is awaiting owner confirmation against the reference package's closing image.
+- Verification: direct Pest 261 / 2,756 assertions; PHPStan 0; TypeScript; production build 3,811 modules; `git diff --check`; public route smoke 200. The composer wrapper remains blocked by preserved untracked Phase 01N Pint findings.
+- No commit, push or deployment. Next action: owner visual review of Discovery evidence.
 
 ## Phase 01W-R — public website restoration implemented locally
 

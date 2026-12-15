@@ -2082,3 +2082,61 @@
         transform: none !important;
     }
 }
+
+/* Phase 01W-F1: restore the approved Discovery navigation frame.
+   PublicHeader remains shared everywhere else; these rules only bring its
+   root Discovery presentation back to the supplied reference composition. */
+.kp-site.kp-discovery-layout > .kp-header {
+    position: fixed !important;
+    top: 18px !important;
+    left: 4.2vw !important;
+    right: 4.2vw !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 14px;
+}
+
+.kp-site.kp-discovery-layout > .kp-header--scrolled {
+    height: 74px;
+}
+
+.kp-site.kp-discovery-layout > .kp-header .kp-portal-link {
+    background: var(--kp-midnight) !important;
+}
+
+@media (max-width: 1023px) {
+    .kp-site.kp-discovery-layout > .kp-header {
+        top: 10px !important;
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .kp-site.kp-discovery-layout > .kp-header .kp-portal-link {
+        display: inline-flex !important;
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .kp-site.kp-discovery-layout > .kp-header .kp-portal-link span:first-child {
+        display: none;
+    }
+
+    .kp-site.kp-discovery-layout > .kp-header .kp-portal-link .kp-arrow {
+        margin: 0;
+    }
+}
+
+/* The supplied Discovery reference keeps the closing panel at 90svh on
+   narrow layouts; retain the later campus image while restoring that rhythm. */
+@media (max-width: 900px) {
+    #kp-discovery .final {
+        height: 90svh;
+    }
+}

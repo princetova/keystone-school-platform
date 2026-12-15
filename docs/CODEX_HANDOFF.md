@@ -1,8 +1,16 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-12-13
+Handoff prepared: 2026-12-15
 
 Current branch: `main`
+
+## Phase 01W-F1 — Discovery visual restoration (local, awaiting owner review)
+
+On 2026-12-15, the existing Discovery experience at `/` received a root-scoped CSS correction restoring the supplied Phase 01W inset frosted navigation capsule, reference spacing and navy portal action. `resources/js/components/public/DiscoveryExperience.vue`, its motion module, shared navigation component, Laravel routes, authentication, portals, CBT and all non-Discovery public pages were preserved. The later-approved closing campus panorama was deliberately not replaced.
+
+Evidence: `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\phase01w-f1-discovery-review-20261215`.
+
+Verification: direct Pest **261 tests / 2,756 assertions**, PHPStan **0**, TypeScript passed, production build **3,811 modules**, `git diff --check` passed, and `/`, `/login`, `/the-school`, `/academics`, `/school-life`, `/admissions`, `/news`, `/alumni` returned 200 locally. The repository composer wrapper still encounters preserved untracked Phase 01N Pint findings. No commit, push or deployment was made. Next approved task: owner review of the Discovery captures, including the closing-panel media difference.
 
 ## Phase 01W-R — public website restoration checkpoint
 
