@@ -1,270 +1,672 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
-import { useCinematicReveal } from '@/composables/useCinematicReveal';
-
-type AdmissionsContact = {
-    name: string;
-    role: string;
-    phone: string;
-    phoneHref: string;
-    email: string;
-    portrait: string;
-};
-
+import { Head } from '@inertiajs/vue3';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { mountReference } from './reference/admissions';
 const pageRoot = ref<HTMLElement | null>(null);
-const activeContact = ref(0);
-const contacts: AdmissionsContact[] = [
-    {
-        name: 'Christine Nzubechi',
-        role: 'Head of Science Department',
-        phone: '+234 802 499 5042',
-        phoneHref: 'tel:+2348024995042',
-        email: 'okorojichristine@gmail.com',
-        portrait: '/media/phase01w/keystone-admissions-people/01-christine.png',
-    },
-    {
-        name: 'Oliver Robert',
-        role: 'Dean of Studies',
-        phone: '+234 903 608 3708',
-        phoneHref: 'tel:+2349036083708',
-        email: 'xaviolivertwist@gmail.com',
-        portrait: '/media/phase01w/keystone-admissions-people/02-oliver.png',
-    },
-    {
-        name: 'Lilian Chigozie',
-        role: 'General Supervisor',
-        phone: '+234 703 532 4622',
-        phoneHref: 'tel:+2347035324622',
-        email: 'lilianchukwudi3@gmail.com',
-        portrait: '/media/phase01w/keystone-admissions-people/03-lilian.png',
-    },
-    {
-        name: 'Anastacia Nwoke',
-        role: 'School Administrator',
-        phone: '+234 814 451 0729',
-        phoneHref: 'tel:+2348144510729',
-        email: 'princetova2009@gmail.com',
-        portrait: '/media/phase01w/keystone-admissions-people/04-anastacia.png',
-    },
-];
-const selectedContact = computed<AdmissionsContact>(
-    () => contacts[activeContact.value] ?? contacts[0]!,
-);
-
-function moveContact(direction: number): void {
-    activeContact.value =
-        (activeContact.value + direction + contacts.length) % contacts.length;
-}
-
-useCinematicReveal(pageRoot);
+let dispose: (() => void) | undefined;
+onMounted(() => {
+    if (pageRoot.value) dispose = mountReference(pageRoot.value);
+});
+onBeforeUnmount(() => dispose?.());
 </script>
-
 <template>
     <Head title="Admissions" />
-    <article ref="pageRoot" class="kw-page kw-admissions">
-        <header class="kw-hero kw-admissions__hero">
-            <picture class="kw-hero__media" aria-hidden="true">
-                <source
-                    media="(max-width: 680px)"
-                    srcset="
-                        /media/phase01w/keystone-admissions-building-mobile.webp
-                    "
-                />
-                <img
-                    src="/media/phase01w/keystone-admissions-building.webp"
-                    alt=""
-                    width="1920"
-                    height="1280"
-                    fetchpriority="high"
-                />
-            </picture>
-            <div class="kw-hero__veil"></div>
-            <div class="kw-shell kw-hero__content">
-                <p class="kw-kicker kw-reveal">ADMISSIONS / YOUR FIRST STEP</p>
-                <h1 class="kw-reveal">It starts<br />with <em>a hello.</em></h1>
-                <p class="kw-hero__intro kw-reveal">
-                    Begin with a clear conversation, meet the people ready to
-                    help, and continue through the existing secure applicant
-                    journey.
+    <article ref="pageRoot" class="ad-page kref-admissions">
+        <section class="ad-hero" aria-labelledby="ad-title">
+            <div class="ad-hero__left">
+                <div class="ad-eyebrow ad-hero__eyebrow">
+                    KEYSTONE / ADMISSIONS
+                </div>
+                <h1 class="ad-serif" id="ad-title">
+                    <span>It starts</span><span>with a <em>hello.</em></span>
+                </h1>
+                <p class="ad-hero__lead">
+                    An education can change a child's future. The first step is
+                    simply getting to know one another. Come discover a school
+                    where learning, character and belonging grow together.
                 </p>
-                <div class="kw-actions kw-reveal">
-                    <Link class="kw-button kw-button--light" href="/register">
-                        Start an application <span aria-hidden="true">↗</span>
-                    </Link>
-                    <Link class="kw-text-link" href="/login">
-                        Applicant sign in <span aria-hidden="true">↗</span>
-                    </Link>
+                <div class="ad-hero__actions">
+                    <a class="ad-btn ad-btn--blue" href="/register" data-portal
+                        >Begin your journey <span aria-hidden="true">↗</span></a
+                    ><a class="ad-btn ad-btn--light" href="#the-journey"
+                        >Explore the process
+                        <span aria-hidden="true">↓</span></a
+                    >
                 </div>
-            </div>
-        </header>
-
-        <section class="kw-section kw-section--paper">
-            <div class="kw-shell kw-editorial-split">
-                <div class="kw-reveal">
-                    <p class="kw-kicker">A SIMPLE JOURNEY</p>
-                    <h2>A clear path.<br /><em>A bright start.</em></h2>
-                </div>
-                <p class="kw-lead kw-reveal">
-                    The public route is intentionally straightforward. School
-                    staff can answer your questions before you create a secure
-                    applicant account.
+                <p class="ad-hero__login">
+                    Already started?
+                    <a href="/login" data-portal
+                        >Sign in to your applicant account →</a
+                    >
                 </p>
             </div>
-            <ol class="kw-shell kw-steps">
-                <li class="kw-reveal">
-                    <span>01</span>
-                    <h3>Explore Keystone.</h3>
-                    <p>
-                        Understand the school, academics and life beyond
-                        lessons.
-                    </p>
+            <div
+                class="ad-hero__right ad-hero__right--building"
+                aria-label="Keystone British Schools campus building"
+            >
+                <figure
+                    class="ad-hero__campus"
+                    aria-label="Keystone British Schools' multi-storey school building"
+                >
+                    <picture>
+                        <source
+                            media="(max-width: 650px)"
+                            srcset="
+                                /media/phase01w/keystone-admissions-building-mobile.webp
+                            "
+                            type="image/webp"
+                        />
+                        <img
+                            src="/media/phase01w/keystone-admissions-building.webp"
+                            width="1152"
+                            height="2048"
+                            alt="Keystone British Schools campus building, with its distinctive balconies, arches and tall grey façade"
+                            fetchpriority="high"
+                            decoding="async"
+                        />
+                    </picture>
+                </figure>
+                <div class="ad-hero__seal" aria-hidden="true">
+                    A WARMER<br />WELCOME
+                </div>
+                <div class="ad-hero__index" aria-hidden="true">
+                    WELCOME / KEYSTONE
+                </div>
+                <div class="ad-hero__caption">A PLACE TO BEGIN.</div>
+            </div>
+        </section>
+        <div class="ad-strip" aria-hidden="true">
+            <div class="ad-strip__track">
+                <span>DISCOVER</span><span>✳</span><span>CONNECT</span
+                ><span>✳</span><span>APPLY</span><span>✳</span><span>GROW</span
+                ><span>✳</span><span>BELONG</span><span>✳</span
+                ><span>DISCOVER</span><span>✳</span><span>CONNECT</span
+                ><span>✳</span><span>APPLY</span><span>✳</span><span>GROW</span
+                ><span>✳</span><span>BELONG</span><span>✳</span>
+            </div>
+        </div>
+        <section
+            class="ad-section ad-container ad-intro"
+            id="the-journey"
+            aria-labelledby="ad-journey-title"
+        >
+            <div class="ad-reveal">
+                <p class="ad-eyebrow" style="margin-bottom: 28px">
+                    01 / YOUR JOURNEY
+                </p>
+                <h2 class="ad-heading" id="ad-journey-title">
+                    A clear path.<br /><em>A bright start.</em>
+                </h2>
+                <p class="ad-intro__copy">
+                    Admissions should feel like the beginning of a relationship,
+                    not a maze. Start by exploring Keystone, then use your
+                    private applicant account when you're ready to take the next
+                    step.
+                </p>
+            </div>
+            <ol class="ad-steps">
+                <li class="ad-step">
+                    <span class="ad-step__no">01</span>
+                    <div>
+                        <h3>Explore Keystone.</h3>
+                        <p>
+                            Get to know our values, classrooms and life beyond
+                            the timetable. See what makes our community yours to
+                            discover.
+                        </p>
+                    </div>
+                    <span class="ad-step__arrow">↗</span>
                 </li>
-                <li class="kw-reveal">
-                    <span>02</span>
-                    <h3>Begin the conversation.</h3>
-                    <p>
-                        Speak with an approved school contact when you need
-                        clarity.
-                    </p>
+                <li class="ad-step">
+                    <span class="ad-step__no">02</span>
+                    <div>
+                        <h3>Begin the conversation.</h3>
+                        <p>
+                            Create your applicant account and verify your email
+                            to start your private admission journey.
+                        </p>
+                    </div>
+                    <span class="ad-step__arrow">↗</span>
                 </li>
-                <li class="kw-reveal">
-                    <span>03</span>
-                    <h3>Share your details.</h3>
-                    <p>
-                        Create and verify an applicant account before private
-                        access.
-                    </p>
+                <li class="ad-step">
+                    <span class="ad-step__no">03</span>
+                    <div>
+                        <h3>Share your details.</h3>
+                        <p>
+                            Tell the school about the child and level of study
+                            you have in mind. The admissions team can guide you
+                            on the next requirements.
+                        </p>
+                    </div>
+                    <span class="ad-step__arrow">↗</span>
                 </li>
-                <li class="kw-reveal">
-                    <span>04</span>
-                    <h3>Stay connected.</h3>
-                    <p>
-                        Save or submit your preliminary interest through the
-                        secure dashboard.
-                    </p>
+                <li class="ad-step">
+                    <span class="ad-step__no">04</span>
+                    <div>
+                        <h3>Stay connected.</h3>
+                        <p>
+                            Return to your secure account to continue the
+                            process and follow the information provided by the
+                            school.
+                        </p>
+                    </div>
+                    <span class="ad-step__arrow">↗</span>
                 </li>
             </ol>
         </section>
 
-        <section class="kw-section kw-section--navy kw-contacts">
-            <div class="kw-shell kw-editorial-split">
-                <div class="kw-reveal">
-                    <p class="kw-kicker">PEOPLE BEFORE PAPERWORK</p>
-                    <h2>
-                        Before the paperwork,<br /><em>there are people.</em>
+        <section
+            class="ad-people ad-people--wheel"
+            id="our-people"
+            aria-labelledby="ad-people-title"
+        >
+            <div class="kw-pin" id="kw-pin">
+                <header class="kw-head">
+                    <div class="kw-headline">
+                        <span class="ad-eyebrow kw-eyebrow"
+                            >02 / THE PEOPLE OF KEYSTONE</span
+                        >
+                        <h2 id="ad-people-title">
+                            Before the paperwork,<br /><em
+                                >there are people.</em
+                            >
+                        </h2>
+                    </div>
+                    <p>Four people. Four perspectives. One community.</p>
+                </header>
+                <div class="kw-stage">
+                    <div
+                        class="kw-wheel"
+                        id="kw-wheel"
+                        aria-label="Rotating wheel of four Keystone staff portraits"
+                    >
+                        <div class="kw-wheel-backdrop" aria-hidden="true">
+                            <div
+                                class="kw-wheel-ring kw-wheel-ring--outer"
+                            ></div>
+                            <div
+                                class="kw-wheel-ring kw-wheel-ring--inner"
+                            ></div>
+                            <div class="kw-wheel-spokes" id="kw-wheel-spokes">
+                                <span></span><span></span><span></span
+                                ><span></span>
+                            </div>
+                            <div class="kw-hub">
+                                <span>KEYSTONE<br />PEOPLE</span
+                                ><strong>04</strong>
+                            </div>
+                            <div
+                                class="kw-wheel-spark kw-wheel-spark--one"
+                            ></div>
+                            <div
+                                class="kw-wheel-spark kw-wheel-spark--two"
+                            ></div>
+                        </div>
+                        <div class="kw-wheel-portraits" id="kw-wheel-portraits">
+                            <figure
+                                class="kw-person"
+                                data-person="0"
+                                style="--z-index: 10"
+                                aria-hidden="true"
+                            >
+                                <img
+                                    src="/media/phase01w/keystone-admissions-people/01-christine.png"
+                                    alt=""
+                                    draggable="false"
+                                    loading="eager"
+                                    decoding="async"
+                                />
+                                <figcaption>01</figcaption>
+                            </figure>
+                            <figure
+                                class="kw-person"
+                                data-person="1"
+                                style="--z-index: 11"
+                                aria-hidden="true"
+                            >
+                                <img
+                                    src="/media/phase01w/keystone-admissions-people/02-oliver.png"
+                                    alt=""
+                                    draggable="false"
+                                    loading="eager"
+                                    decoding="async"
+                                />
+                                <figcaption>02</figcaption>
+                            </figure>
+                            <figure
+                                class="kw-person"
+                                data-person="2"
+                                style="--z-index: 12"
+                                aria-hidden="true"
+                            >
+                                <img
+                                    src="/media/phase01w/keystone-admissions-people/03-lilian.png"
+                                    alt=""
+                                    draggable="false"
+                                    loading="eager"
+                                    decoding="async"
+                                />
+                                <figcaption>03</figcaption>
+                            </figure>
+                            <figure
+                                class="kw-person"
+                                data-person="3"
+                                style="--z-index: 13"
+                                aria-hidden="true"
+                            >
+                                <img
+                                    src="/media/phase01w/keystone-admissions-people/04-anastacia.png"
+                                    alt=""
+                                    draggable="false"
+                                    loading="eager"
+                                    decoding="async"
+                                />
+                                <figcaption>04</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="kw-bio-column">
+                        <span class="kw-bio-eyebrow"
+                            >MEET THE PEOPLE BEHIND THE EXPERIENCE
+                            <span aria-hidden="true">↗</span></span
+                        >
+                        <div class="kw-bios" id="kw-bios">
+                            <article
+                                class="kw-bio"
+                                data-bio="0"
+                                data-active="true"
+                                aria-label="Head Of Science Department: Christine Nzubechi"
+                            >
+                                <div class="kw-index">
+                                    <span>01</span><i></i><span>04</span>
+                                </div>
+                                <p class="kw-role">
+                                    HEAD OF SCIENCE DEPARTMENT
+                                </p>
+                                <h3>CHRISTINE<br /><em>NZUBECHI</em></h3>
+                                <p class="kw-description">
+                                    Encouraging inquiry, curiosity and
+                                    discovery.
+                                </p>
+                                <div
+                                    class="kw-contacts"
+                                    aria-label="Contact options for Christine Nzubechi"
+                                >
+                                    <a
+                                        class="kw-contact kw-contact--phone"
+                                        href="tel:+2348024995042"
+                                        aria-label="Call Christine Nzubechi"
+                                        ><span
+                                            class="kw-contact-icon"
+                                            aria-hidden="true"
+                                            >↗</span
+                                        ><span>PHONE</span></a
+                                    ><a
+                                        class="kw-contact kw-contact--email"
+                                        href="mailto:okorojichristine@gmail.com"
+                                        aria-label="Email Christine Nzubechi"
+                                        ><span
+                                            class="kw-contact-icon"
+                                            aria-hidden="true"
+                                            >↗</span
+                                        ><span>EMAIL</span></a
+                                    >
+                                </div>
+                            </article>
+                            <article
+                                class="kw-bio"
+                                data-bio="1"
+                                inert
+                                aria-label="Dean Of Studies: Oliver Robert"
+                            >
+                                <div class="kw-index">
+                                    <span>02</span><i></i><span>04</span>
+                                </div>
+                                <p class="kw-role">DEAN OF STUDIES</p>
+                                <h3>OLIVER<br /><em>ROBERT</em></h3>
+                                <p class="kw-description">
+                                    Supporting a purposeful, well-rounded
+                                    academic experience.
+                                </p>
+                                <div
+                                    class="kw-contacts"
+                                    aria-label="Contact options for Oliver Robert"
+                                >
+                                    <a
+                                        class="kw-contact kw-contact--phone"
+                                        href="tel:+2349036083708"
+                                        aria-label="Call Oliver Robert"
+                                        ><span
+                                            class="kw-contact-icon"
+                                            aria-hidden="true"
+                                            >↗</span
+                                        ><span>PHONE</span></a
+                                    ><a
+                                        class="kw-contact kw-contact--email"
+                                        href="mailto:xaviolivertwist@gmail.com"
+                                        aria-label="Email Oliver Robert"
+                                        ><span
+                                            class="kw-contact-icon"
+                                            aria-hidden="true"
+                                            >↗</span
+                                        ><span>EMAIL</span></a
+                                    >
+                                </div>
+                            </article>
+                            <article
+                                class="kw-bio"
+                                data-bio="2"
+                                inert
+                                aria-label="General Supervisor: Lilian Chigozie"
+                            >
+                                <div class="kw-index">
+                                    <span>03</span><i></i><span>04</span>
+                                </div>
+                                <p class="kw-role">GENERAL SUPERVISOR</p>
+                                <h3>LILIAN<br /><em>CHIGOZIE</em></h3>
+                                <p class="kw-description">
+                                    Helping the school day run with care and
+                                    consistency.
+                                </p>
+                                <div
+                                    class="kw-contacts"
+                                    aria-label="Contact options for Lilian Chigozie"
+                                >
+                                    <a
+                                        class="kw-contact kw-contact--phone"
+                                        href="tel:+2347035324622"
+                                        aria-label="Call Lilian Chigozie"
+                                        ><span
+                                            class="kw-contact-icon"
+                                            aria-hidden="true"
+                                            >↗</span
+                                        ><span>PHONE</span></a
+                                    ><a
+                                        class="kw-contact kw-contact--email"
+                                        href="mailto:lilianchukwudi3@gmail.com"
+                                        aria-label="Email Lilian Chigozie"
+                                        ><span
+                                            class="kw-contact-icon"
+                                            aria-hidden="true"
+                                            >↗</span
+                                        ><span>EMAIL</span></a
+                                    >
+                                </div>
+                            </article>
+                            <article
+                                class="kw-bio"
+                                data-bio="3"
+                                inert
+                                aria-label="School Administrator: Anastacia Nwoke"
+                            >
+                                <div class="kw-index">
+                                    <span>04</span><i></i><span>04</span>
+                                </div>
+                                <p class="kw-role">SCHOOL ADMINISTRATOR</p>
+                                <h3>ANASTACIA<br /><em>NWOKE</em></h3>
+                                <p class="kw-description">
+                                    Helping families find their way into the
+                                    Keystone community.
+                                </p>
+                                <div
+                                    class="kw-contacts"
+                                    aria-label="Contact options for Anastacia Nwoke"
+                                >
+                                    <a
+                                        class="kw-contact kw-contact--phone"
+                                        href="tel:+2348144510729"
+                                        aria-label="Call Anastacia Nwoke"
+                                        ><span
+                                            class="kw-contact-icon"
+                                            aria-hidden="true"
+                                            >↗</span
+                                        ><span>PHONE</span></a
+                                    ><a
+                                        class="kw-contact kw-contact--email"
+                                        href="mailto:princetova2009@gmail.com"
+                                        aria-label="Email Anastacia Nwoke"
+                                        ><span
+                                            class="kw-contact-icon"
+                                            aria-hidden="true"
+                                            >↗</span
+                                        ><span>EMAIL</span></a
+                                    >
+                                </div>
+                            </article>
+                        </div>
+                        <div
+                            class="kw-controls"
+                            aria-label="Staff profile navigation"
+                        >
+                            <button
+                                type="button"
+                                id="kw-prev"
+                                aria-label="Previous staff member"
+                            >
+                                ←
+                            </button>
+                            <span class="kw-controls-line"></span>
+                            <span
+                                class="kw-live-index"
+                                id="kw-live-index"
+                                aria-live="polite"
+                                >01 / 04</span
+                            >
+                            <span class="kw-controls-line"></span>
+                            <button
+                                type="button"
+                                id="kw-next"
+                                aria-label="Next staff member"
+                            >
+                                →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <footer class="kw-foot">
+                    <span
+                        >KEystone / OUR PEOPLE
+                        <span class="kw-foot-arrow" aria-hidden="true">✳</span>
+                        GET TO KNOW US</span
+                    >
+                    <div
+                        class="kw-progress"
+                        role="progressbar"
+                        aria-label="Staff wheel progress"
+                        aria-valuemin="1"
+                        aria-valuemax="4"
+                        aria-valuenow="1"
+                        id="kw-progress"
+                    >
+                        <span id="kw-fill"></span>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+        <section
+            class="ad-section ad-container ad-paths"
+            id="learning-pathways"
+            aria-labelledby="ad-paths-title"
+        >
+            <div class="ad-paths__intro">
+                <div class="ad-reveal">
+                    <p class="ad-eyebrow" style="margin-bottom: 23px">
+                        03 / FIND YOUR PLACE
+                    </p>
+                    <h2 class="ad-heading" id="ad-paths-title">
+                        Many beginnings.<br /><em>One Keystone.</em>
                     </h2>
                 </div>
-                <p class="kw-lead kw-reveal">
-                    Choose a member of the admissions support team. The details
-                    shown here come from the approved school reference.
+                <p class="ad-reveal">
+                    Every stage of learning deserves thoughtful guidance.
+                    Discover the pathways, then ask about the right entry point
+                    for your child.
                 </p>
             </div>
-            <div class="kw-shell kw-contact-wheel kw-reveal" aria-live="polite">
-                <div class="kw-contact-wheel__portrait">
-                    <button v-for="(contact, index) in contacts" :key="contact.name" type="button" class="kw-contact-orbit__person" :class="{ 'is-active': index === activeContact }" :style="{ '--orbit-index': index }" :aria-label="`Show ${contact.name}`" @click="activeContact = index">
-                        <img :src="contact.portrait" :alt="contact.name" width="800" height="1000" />
-                    </button>
-                    <span class="kw-contact-orbit__ring" aria-hidden="true"></span>
-                    <span class="kw-contact-orbit__label" aria-hidden="true">MEET THE PEOPLE<br />BEHIND THE HELLO</span>
-                </div>
-                <div class="kw-contact-wheel__copy">
-                    <span>
-                        {{ String(activeContact + 1).padStart(2, '0') }} /
-                        {{ String(contacts.length).padStart(2, '0') }}
-                    </span>
-                    <Transition name="kw-contact" mode="out-in">
-                        <div :key="selectedContact.name">
-                            <h3>{{ selectedContact.name }}</h3>
-                            <p>{{ selectedContact.role }}</p>
-                            <a :href="selectedContact.phoneHref">{{
-                                selectedContact.phone
-                            }}</a>
-                            <a :href="`mailto:${selectedContact.email}`">{{
-                                selectedContact.email
-                            }}</a>
-                        </div>
-                    </Transition>
-                    <div class="kw-contact-wheel__controls">
-                        <button
-                            type="button"
-                            aria-label="Previous admissions contact"
-                            @click="moveContact(-1)"
-                        >
-                            ←
-                        </button>
-                        <button
-                            type="button"
-                            aria-label="Next admissions contact"
-                            @click="moveContact(1)"
-                        >
-                            →
-                        </button>
+            <div class="ad-paths__grid">
+                <a class="ad-path ad-reveal" href="#questions"
+                    ><span class="ad-path__no">01 / BUILD THE FOUNDATION</span>
+                    <div class="ad-path__orb"></div>
+                    <div>
+                        <h3>Early Years<br />&amp; Primary</h3>
+                        <p>
+                            Where curiosity, confidence and the joy of discovery
+                            begin.
+                        </p>
                     </div>
-                </div>
-                <div
-                    class="kw-contact-wheel__list"
-                    aria-label="Admissions contacts"
+                    <span class="ad-path__arrow" aria-hidden="true">↗</span></a
                 >
-                    <button
-                        v-for="(contact, index) in contacts"
-                        :key="contact.name"
-                        type="button"
-                        :class="{ 'is-active': index === activeContact }"
-                        :aria-pressed="index === activeContact"
-                        @click="activeContact = index"
+                <a class="ad-path ad-reveal" href="/academics"
+                    ><span class="ad-path__no">02 / FIND YOUR VOICE</span>
+                    <div class="ad-path__orb"></div>
+                    <div>
+                        <h3>Junior<br />Secondary</h3>
+                        <p>
+                            A time to question boldly, learn widely and grow in
+                            independence.
+                        </p>
+                    </div>
+                    <span class="ad-path__arrow" aria-hidden="true">↗</span></a
+                >
+                <a class="ad-path ad-reveal" href="/academics"
+                    ><span class="ad-path__no">03 / MOVE WITH PURPOSE</span>
+                    <div class="ad-path__orb"></div>
+                    <div>
+                        <h3>Senior<br />Secondary</h3>
+                        <p>
+                            Depth, responsibility and preparation for what comes
+                            next.
+                        </p>
+                    </div>
+                    <span class="ad-path__arrow" aria-hidden="true">↗</span></a
+                >
+            </div>
+        </section>
+        <section class="ad-quote" aria-label="The Keystone promise">
+            <div class="ad-quote__words">
+                <p class="ad-eyebrow ad-reveal" style="color: #ffba79">
+                    LEARNING / CHARACTER / COMMUNITY
+                </p>
+                <blockquote class="ad-reveal">
+                    The school your child joins today should help shape
+                    <em>who they become tomorrow.</em>
+                </blockquote>
+                <span
+                    style="
+                        font-size: 12px;
+                        letter-spacing: 0.15em;
+                        color: #bfcde5;
+                        margin-top: 29px;
+                    "
+                    class="ad-reveal"
+                    >NURTURING EXCELLENT CHILDREN FOR SOCIETY &amp;
+                    HEAVEN.</span
+                >
+            </div>
+            <div class="ad-quote__image">
+                <img
+                    src="/media/phase01w/students-studio.webp"
+                    alt="Keystone students learning together"
+                    loading="lazy"
+                />
+            </div>
+        </section>
+        <section
+            class="ad-section ad-container ad-faq"
+            id="questions"
+            aria-labelledby="ad-faq-title"
+        >
+            <div class="ad-reveal">
+                <p class="ad-eyebrow" style="margin-bottom: 24px">
+                    04 / BEFORE YOU BEGIN
+                </p>
+                <h2 class="ad-heading" id="ad-faq-title">
+                    Good questions.<br /><em>Clear answers.</em>
+                </h2>
+                <p class="ad-intro__copy">
+                    The details matter. Here are a few useful starting points as
+                    you explore admission to Keystone.
+                </p>
+            </div>
+            <div class="ad-faq__answers ad-reveal">
+                <details>
+                    <summary>How do I get started?</summary>
+                    <p>
+                        Select “Begin your journey” to open the secure Applicant
+                        Portal, create an account and verify your email. You can
+                        then continue the admission process in your private
+                        space.
+                    </p>
+                </details>
+                <details>
+                    <summary>Can I enquire before applying?</summary>
+                    <p>
+                        Yes. Explore the school website and contact the
+                        admissions team with questions about the intended grade,
+                        entry requirements or available places before you begin.
+                    </p>
+                </details>
+                <details>
+                    <summary>What are the fees and required documents?</summary>
+                    <p>
+                        Ask the school for the current fee schedule and
+                        requirements for your child's intended grade. Fees and
+                        admission requirements may differ by level and session.
+                    </p>
+                </details>
+                <details>
+                    <summary>Do you offer boarding?</summary>
+                    <p>
+                        Keystone has boarding arrangements. Please confirm
+                        availability and the current boarding requirements
+                        directly with the school for your child's level.
+                    </p>
+                </details>
+                <details>
+                    <summary>
+                        Does creating an account guarantee admission?
+                    </summary>
+                    <p>
+                        No. An applicant account starts the process; admission
+                        is subject to the school's requirements and decisions.
+                    </p>
+                </details>
+            </div>
+        </section>
+        <section class="ad-final" id="apply" aria-labelledby="ad-final-title">
+            <div class="ad-container ad-final__row">
+                <div class="ad-reveal">
+                    <p
+                        class="ad-eyebrow"
+                        style="color: #f4b777; margin-bottom: 26px"
                     >
-                        <span>{{ String(index + 1).padStart(2, '0') }}</span>
-                        {{ contact.name }}
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section id="learning-pathways" class="kw-section kw-section--paper kw-admissions-pathways">
-            <div class="kw-shell kw-editorial-split">
-                <div class="kw-reveal"><p class="kw-kicker">MANY BEGINNINGS</p><h2>Find the route<br /><em>that fits.</em></h2></div>
-                <p class="kw-lead kw-reveal">Every family starts with a different question. These are the clearest places to begin.</p>
-            </div>
-            <div class="kw-shell kw-admissions-pathways__grid">
-                <Link class="kw-admissions-path" href="/the-school#the-school"><span>01</span><h3>Understand the school</h3><p>See the people, purpose and rhythm behind Keystone.</p><b aria-hidden="true">↗</b></Link>
-                <Link class="kw-admissions-path" href="/academics"><span>02</span><h3>Explore learning</h3><p>Discover the journey from strong foundations to deeper study.</p><b aria-hidden="true">↗</b></Link>
-                <Link class="kw-admissions-path" href="/school-life"><span>03</span><h3>Experience school life</h3><p>Meet the moments that make belonging feel real.</p><b aria-hidden="true">↗</b></Link>
-            </div>
-        </section>
-
-        <section id="questions" class="kw-section kw-section--navy kw-admissions-faq">
-            <div class="kw-shell kw-editorial-split">
-                <div class="kw-reveal"><p class="kw-kicker">GOOD QUESTIONS</p><h2>Clarity is part<br /><em>of the welcome.</em></h2></div>
-                <div class="kw-admissions-faq__copy kw-reveal"><p class="kw-lead">Start with the school, the learning journey or a conversation with the approved contacts above. The secure applicant route is available whenever you are ready.</p><Link href="/register" class="kw-button kw-button--light">Create applicant account <span aria-hidden="true">↗</span></Link></div>
-            </div>
-        </section>
-
-        <section class="kw-section kw-admissions__close">
-            <div class="kw-shell kw-admissions__close-grid">
-                <div class="kw-reveal">
-                    <p class="kw-kicker">YOUR NEXT CHAPTER</p>
-                    <h2>
-                        Your child’s next chapter<br /><em
-                            >starts with hello.</em
-                        >
+                        THIS COULD BE YOUR BEGINNING
+                    </p>
+                    <h2 class="ad-heading" id="ad-final-title">
+                        Your child's next chapter<br />starts with
+                        <em>hello.</em>
                     </h2>
                 </div>
-                <div class="kw-reveal">
-                    <p class="kw-lead">
-                        New applicants can create a public applicant account.
-                        Existing applicants can return to their secure space.
+                <div class="ad-final__actions ad-reveal">
+                    <a href="/register" data-portal class="ad-btn ad-btn--light"
+                        >Open Applicant Portal
+                        <span aria-hidden="true">↗</span></a
+                    ><a
+                        href="/login"
+                        data-portal
+                        class="ad-btn"
+                        style="border: 1px solid #fff8; color: #fff"
+                        >Continue an application
+                        <span aria-hidden="true">↗</span></a
+                    >
+                    <p class="ad-micro" style="color: #c8d6e8">
+                        Create an applicant account or sign in to continue your
+                        application.
                     </p>
-                    <div class="kw-actions">
-                        <Link class="kw-button" href="/register"
-                            >Create applicant account ↗</Link
-                        >
-                        <Link class="kw-button kw-button--outline" href="/login"
-                            >Applicant sign in ↗</Link
-                        >
-                    </div>
                 </div>
             </div>
         </section>
     </article>
 </template>
+<style src="../../../css/keystone-reference-admissions.css"></style>

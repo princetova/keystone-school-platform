@@ -2,7 +2,35 @@
 
 Last verified: 2026-12-15
 
-Current phase: Phase 03H.3 Hybrid CBT — online objective + paper theory
+Current phase: owner-approved Phase 01W website checkpoint, followed by authorized Phase 03H.4 hands-on hybrid CBT test preparation.
+
+## Owner acceptance and checkpoint — 2026-12-15
+
+The owner has personally approved all seven restored public pages. Their appearance is frozen as the accepted baseline under KSP-041. The scoped local checkpoint includes only the restoration implementation, its approved media and continuity reports; unrelated untracked packages, assets and preview files remain excluded. No push or deployment is authorized. Phase 03H.4 preparation is authorized only against an isolated local synthetic database; owner hands-on workflow testing remains pending.
+
+## Phase 01W — direct source reintegration (2026-12-15, visual review pending)
+
+The exact ZIP in `C:\Users\HP\Music` now supplies the Academics, Student Life, Admissions, Chronicle and Alumni page compositions. This supersedes the shortened/inaccurate preceding Academics implementation. Original media/interactions were retained, existing applicant and publishing connections preserved, and 18 referenced video players repaired using matching local supplemental media. The admissions wheel's scroll-sticky wrapper issue was corrected and visibly verified.
+
+Checks: complete Pest **261 / 2,756 assertions**, TypeScript passed, build **3,825 modules**, scoped format/lint passed, browser checks at 1440/768/390 showed no overflow or broken visible images. Individual playback passed for all 11 Student Life videos; classroom and six Chronicle videos also played. Evidence: `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\exact-restoration-review`. Detailed file/media record: `docs/PHASE_01W_EXACT_SOURCE_REINTEGRATION_RESULT.md`.
+
+Branch `main`, HEAD `45017f0`; changes remain uncommitted. No push/deployment. Visual acceptance is pending; prior restoration claims are not owner approval.
+
+## Phase 01W-F3 — Academics restoration (owner review pending)
+
+- Restored `/academics` from the approved Phase 01W reference: hero, approach, pathways, learning-in-action, disciplines rail, learning-life and closing transition. Video remains an honest poster fallback because no approved school video is available.
+- Added `resources/css/keystone-academics-reference.css`, connected pathway/subject interactions, and extended `useCinematicReveal` for `ka-*` reveals. The shared manifesto now follows the verified WilliamsLarry duplicated-track marquee pattern.
+- Evidence: `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\phase01w-f3-academics-review`.
+- Verification: TypeScript passed; production build **3,813 modules**; Academics browser QA passed; no responsive horizontal overflow; `git diff --check` passed. Owner acceptance is pending; no commit, push or deployment.
+
+## Phase 01W-F2 — The School visual restoration (owner review pending)
+
+- Replaced the shortened `/the-school` composition with the approved Phase 01W long-form page: hero/manifesto, Our School philosophy, vision/mission, leadership, Academics, Digital Learning, Student Life, Admissions and Alumni previews. Existing Vue components and the shared public layout were reused; no backend, portal, CBT or Discovery implementation was changed.
+- Added `resources/css/keystone-the-school.css` for the original foundation/leadership presentation and extended `useHomepageReveal` for those sections. The current Director/Proprietress media remains the verified project asset.
+- After owner review, tightened the manifesto strip scale and added a subtle diagonal self-drift with an explicit reduced-motion fallback in `resources/css/keystone-public.css`.
+- Evidence: `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\phase01w-f2-the-school-review` contains full-page and section side-by-side comparisons at desktop/tablet/mobile widths plus interaction QA output.
+- Verification: Pest **261 / 2,756 assertions**; PHPStan **0**; TypeScript passed; production build **3,812 modules**; scoped Pint and `git diff --check` passed. Responsive captures report no horizontal overflow at 1440, 768 or 390 CSS px.
+- Owner acceptance remains pending. F2 application changes are uncommitted; no push/deployment. Approved F1 Discovery checkpoint is `45017f0`.
 
 ## Phase 01W-F1 — Discovery visual restoration checkpoint (2026-12-15)
 

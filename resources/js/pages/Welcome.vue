@@ -292,12 +292,13 @@ onSchoolMounted(async () => {
         </section>
 
         <section class="kp-manifesto" aria-label="School philosophy">
-            <div class="kp-manifesto__line">
-                <span>CURIOUS MINDS</span
-                ><span class="kp-manifesto__star" aria-hidden="true">✳</span
-                ><span>STRONG CHARACTER</span
-                ><span class="kp-manifesto__star" aria-hidden="true">✳</span
-                ><span>LASTING PURPOSE</span>
+            <div class="kp-manifesto__viewport">
+                <div class="kp-manifesto__line" aria-hidden="true">
+                    <span>CURIOUS MINDS</span><span class="kp-manifesto__star">✳</span><span>STRONG CHARACTER</span><span class="kp-manifesto__star">✳</span><span>LASTING PURPOSE</span><span>CURIOUS MINDS</span><span class="kp-manifesto__star">✳</span><span>STRONG CHARACTER</span><span class="kp-manifesto__star">✳</span><span>LASTING PURPOSE</span>
+                </div>
+                <div class="kp-manifesto__line">
+                    <span>CURIOUS MINDS</span><span class="kp-manifesto__star">✳</span><span>STRONG CHARACTER</span><span class="kp-manifesto__star">✳</span><span>LASTING PURPOSE</span><span>CURIOUS MINDS</span><span class="kp-manifesto__star">✳</span><span>STRONG CHARACTER</span><span class="kp-manifesto__star">✳</span><span>LASTING PURPOSE</span>
+                </div>
             </div>
         </section>
 

@@ -1,0 +1,622 @@
+.kp-site:has(.kref-alumni) {
+    --paper: #f6f4ee;
+    --white: #fcfbf8;
+    --navy: #102546;
+    --deep: #0c2248;
+    --blue: #2455ca;
+    --orange: #e68c4e;
+    --ink: #1b2637;
+    --muted: #52637c;
+    --serif: 'Lora', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+.kp-site:has(.kref-alumni) * {
+    box-sizing: border-box;
+}
+.kp-site:has(.kref-alumni) {
+    scroll-behavior: smooth;
+}
+.kp-site:has(.kref-alumni) {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+.kp-site:has(.kref-alumni) a {
+    color: inherit;
+    text-decoration: none;
+}
+.kp-site:has(.kref-alumni) button {
+    font: inherit;
+}
+.kp-site:has(.kref-alumni) .kp-header .kp-portal-link {
+    background: #0b1d3b;
+    color: #fff;
+}
+.kp-site:has(.kref-alumni) img {
+    display: block;
+    max-width: 100%;
+}
+.kp-site:has(.kref-alumni) ::selection {
+    background: #f5ba88;
+    color: #0e2141;
+}
+.kp-site:has(.kref-alumni) .skip {
+    position: absolute;
+    transform: translateY(-200%);
+    top: 10px;
+    left: 12px;
+    z-index: 50;
+    padding: 12px 18px;
+    background: var(--deep);
+    color: white;
+}
+.kp-site:has(.kref-alumni) .skip:focus {
+    transform: none;
+}
+.kp-site:has(.kref-alumni) .navbar {
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    padding: 16px clamp(12px, 1.4vw, 24px) 0;
+    pointer-events: none;
+}
+.kp-site:has(.kref-alumni) .nav-shell {
+    pointer-events: auto;
+    max-width: 1850px;
+    margin: auto;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(17px, 3vw, 46px);
+    gap: 22px;
+    background: rgba(244, 247, 250, 0.83);
+    backdrop-filter: blur(24px) saturate(1.2);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.76);
+    box-shadow: 0 15px 46px rgba(19, 35, 70, 0.12);
+    border-radius: 14px;
+}
+.kp-site:has(.kref-alumni) .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 238px;
+}
+.kp-site:has(.kref-alumni) .brand img {
+    width: 54px;
+    height: 57px;
+    object-fit: contain;
+}
+.kp-site:has(.kref-alumni) .brand strong {
+    display: block;
+    letter-spacing: -0.045em;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 23px;
+    line-height: 1.1;
+}
+.kp-site:has(.kref-alumni) .brand span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.19em;
+    font-weight: 800;
+    margin-top: 3px;
+}
+.kp-site:has(.kref-alumni) .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(12px, 1.5vw, 26px);
+    margin-left: auto;
+}
+.kp-site:has(.kref-alumni) .nav-links a {
+    font-size: 13px;
+    white-space: nowrap;
+    font-weight: 700;
+    transition: color 0.2s;
+}
+.kp-site:has(.kref-alumni) .nav-links a:hover,
+.kp-site:has(.kref-alumni) .nav-links a[aria-current] {
+    color: var(--blue);
+}
+.kp-site:has(.kref-alumni) .portal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    white-space: nowrap;
+    margin-left: 11px;
+    background: #0b1d3b;
+    color: #fff;
+    padding: 19px 22px;
+    font-weight: 800;
+    font-size: 12px;
+    min-width: 155px;
+    min-height: 50px;
+    transition: background 0.25s;
+}
+.kp-site:has(.kref-alumni) .portal:hover {
+    background: #2449a5;
+}
+.kp-site:has(.kref-alumni) .portal span {
+    font-size: 17px;
+}
+.kp-site:has(.kref-alumni) .menu-toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #cad1dd;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--deep);
+    font-size: 24px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.kp-site:has(.kref-alumni) .mobile-menu {
+    display: none;
+}
+.kp-site:has(.kref-alumni) .hero {
+    max-width: 1850px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    min-height: min(780px, calc(100svh - 106px));
+    padding: 0 clamp(22px, 6vw, 108px) clamp(55px, 5vw, 90px);
+    align-items: center;
+    gap: clamp(20px, 4vw, 70px);
+}
+.kp-site:has(.kref-alumni) .kicker {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.23em;
+    font-size: 11px;
+    font-weight: 800;
+    color: #22478e;
+}
+.kp-site:has(.kref-alumni) .kicker:before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: var(--orange);
+}
+.kp-site:has(.kref-alumni) h1,
+.kp-site:has(.kref-alumni) h2,
+.kp-site:has(.kref-alumni) p {
+    margin: 0;
+}
+.kp-site:has(.kref-alumni) h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    color: #0f1f38;
+    font-size: clamp(57px, 6.15vw, 111px);
+    line-height: 1.06;
+    letter-spacing: -0.085em;
+    margin: 31px 0 28px;
+    max-width: 900px;
+}
+.kp-site:has(.kref-alumni) h1 em {
+    font-weight: 700;
+    color: var(--blue);
+    font-style: italic;
+}
+.kp-site:has(.kref-alumni) h1 .break {
+    display: block;
+}
+.kp-site:has(.kref-alumni) .hero .lead {
+    max-width: 590px;
+    font-size: clamp(17px, 1.28vw, 21px);
+    line-height: 1.8;
+    color: var(--muted);
+}
+.kp-site:has(.kref-alumni) .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 38px;
+}
+.kp-site:has(.kref-alumni) .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 20px 24px;
+    background: #112a59;
+    color: white;
+    font-size: 12px;
+    min-width: 218px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    transition:
+        transform 0.25s,
+        background 0.25s;
+}
+.kp-site:has(.kref-alumni) .btn:hover {
+    background: #234fbe;
+    transform: translateY(-3px);
+}
+.kp-site:has(.kref-alumni) .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 2px;
+    color: #183463;
+    font-size: 12px;
+    font-weight: 800;
+    border-bottom: 1px solid #8c9bb8;
+}
+.kp-site:has(.kref-alumni) .link:hover {
+    color: var(--blue);
+}
+.kp-site:has(.kref-alumni) .art {
+    isolation: isolate;
+    position: relative;
+    min-height: clamp(400px, 41vw, 665px);
+    height: 100%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at 65% 30%,
+        #2a4d8f 0%,
+        #17356b 35%,
+        #0c244e 75%,
+        #091a3a 100%
+    );
+}
+.kp-site:has(.kref-alumni) .art:before {
+    content: '';
+    position: absolute;
+    width: 84%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(237, 176, 117, 0.58);
+    top: 8%;
+    left: 11%;
+    box-shadow:
+        0 0 0 54px rgba(242, 246, 255, 0.025),
+        0 0 0 152px rgba(242, 246, 255, 0.02);
+    transform: rotate(-16deg);
+}
+.kp-site:has(.kref-alumni) .art:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        145deg,
+        transparent 36%,
+        rgba(251, 176, 91, 0.12) 80%
+    );
+    pointer-events: none;
+}
+.kp-site:has(.kref-alumni) .art .watermark {
+    width: clamp(215px, 27vw, 420px);
+    opacity: 0.18;
+    filter: grayscale(1) brightness(2.4);
+    object-fit: contain;
+    transform: translateY(-16px);
+}
+.kp-site:has(.kref-alumni) .art .vertical {
+    position: absolute;
+    right: 23px;
+    top: 32px;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.27em;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    font-weight: 800;
+}
+.kp-site:has(.kref-alumni) .art .caption {
+    position: absolute;
+    bottom: 37px;
+    left: 33px;
+    right: 33px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    gap: 25px;
+    justify-content: space-between;
+    padding-top: 20px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.17em;
+}
+.kp-site:has(.kref-alumni) .art .spark {
+    position: absolute;
+    z-index: 2;
+    top: 34%;
+    right: 11%;
+    width: 100px;
+    height: 100px;
+    border-right: 3px solid white;
+    border-top: 3px solid white;
+    transform: rotate(40deg);
+    opacity: 0.92;
+}
+.kp-site:has(.kref-alumni) .notice-wrap {
+    background: #e6ebef;
+    padding: clamp(68px, 8vw, 118px) clamp(22px, 6vw, 108px);
+    position: relative;
+}
+.kp-site:has(.kref-alumni) .notice-wrap:before {
+    content: 'ALUMNI';
+    font: 700 clamp(100px, 24vw, 390px)/1 var(--serif);
+    position: absolute;
+    left: -0.06em;
+    bottom: -0.25em;
+    letter-spacing: -0.08em;
+    color: rgba(16, 39, 75, 0.026);
+    pointer-events: none;
+    white-space: nowrap;
+}
+.kp-site:has(.kref-alumni) .notice {
+    position: relative;
+    z-index: 1;
+    max-width: 1010px;
+    margin: auto;
+    text-align: center;
+}
+.kp-site:has(.kref-alumni) .notice .eyebrow {
+    color: #c76a33;
+    text-transform: uppercase;
+    letter-spacing: 0.23em;
+    font-size: 11px;
+    font-weight: 800;
+}
+.kp-site:has(.kref-alumni) .notice h2 {
+    font: 700 clamp(37px, 4.1vw, 66px)/1.16 var(--serif);
+    letter-spacing: -0.06em;
+    color: #0c254f;
+    max-width: 760px;
+    margin: 25px auto;
+}
+.kp-site:has(.kref-alumni) .notice p {
+    max-width: 660px;
+    margin: auto;
+    color: #4f627a;
+    line-height: 1.8;
+    font-size: clamp(16px, 1.2vw, 19px);
+}
+.kp-site:has(.kref-alumni) .notice .fine {
+    font-size: 12px;
+    margin-top: 35px;
+    color: #607189;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 800;
+}
+.kp-site:has(.kref-alumni) .footer {
+    background: #0b203f;
+    color: #edf3ff;
+    padding: 45px clamp(22px, 6vw, 108px) 0;
+}
+.kp-site:has(.kref-alumni) .footer-inner {
+    max-width: 1650px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 22px;
+    align-items: center;
+    padding-bottom: 38px;
+}
+.kp-site:has(.kref-alumni) .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+.kp-site:has(.kref-alumni) .footer-brand img {
+    width: 65px;
+    height: 70px;
+    object-fit: contain;
+}
+.kp-site:has(.kref-alumni) .footer-brand strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 23px;
+}
+.kp-site:has(.kref-alumni) .footer-brand small {
+    display: block;
+    letter-spacing: 0.13em;
+    font-size: 10px;
+    color: #c0cce1;
+    margin-top: 4px;
+}
+.kp-site:has(.kref-alumni) .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #d7e1ed;
+    font-weight: 700;
+    font-size: 12px;
+}
+.kp-site:has(.kref-alumni) .footer-links a:hover {
+    color: #ffb078;
+}
+.kp-site:has(.kref-alumni) .footer-bottom {
+    max-width: 1650px;
+    margin: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 20px 0 27px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 12px;
+    color: #b1c0d9;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .kp-site:has(.kref-alumni) .reveal {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(40px);
+        transition:
+            opacity 900ms cubic-bezier(0.2, 0.72, 0.2, 1),
+            filter 900ms cubic-bezier(0.2, 0.72, 0.2, 1),
+            transform 1100ms cubic-bezier(0.2, 0.72, 0.2, 1);
+    }
+    .kp-site:has(.kref-alumni) .reveal.visible {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+    .kp-site:has(.kref-alumni) .art:before {
+        animation: drift 15s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+        to {
+            transform: translate(22px, 8px) rotate(10deg);
+        }
+    }
+}
+@media (max-width: 1160px) {
+    .kp-site:has(.kref-alumni) .nav-links {
+        gap: 12px;
+    }
+    .kp-site:has(.kref-alumni) .nav-links a {
+        font-size: 11px;
+    }
+    .kp-site:has(.kref-alumni) .brand {
+        min-width: 183px;
+    }
+    .kp-site:has(.kref-alumni) .brand strong {
+        font-size: 20px;
+    }
+    .kp-site:has(.kref-alumni) .portal {
+        min-width: auto;
+        padding: 16px 14px;
+    }
+    .kp-site:has(.kref-alumni) .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+    .kp-site:has(.kref-alumni) h1 {
+        font-size: clamp(55px, 6vw, 84px);
+    }
+}
+@media (max-width: 900px) {
+    .kp-site:has(.kref-alumni) .navbar {
+        padding: 10px 10px 0;
+    }
+    .kp-site:has(.kref-alumni) .nav-shell {
+        height: 72px;
+        padding: 0 16px;
+    }
+    .kp-site:has(.kref-alumni) .brand img {
+        width: 45px;
+        height: 49px;
+    }
+    .kp-site:has(.kref-alumni) .brand {
+        min-width: 0;
+    }
+    .kp-site:has(.kref-alumni) .nav-links,
+    .kp-site:has(.kref-alumni) .portal {
+        display: none;
+    }
+    .kp-site:has(.kref-alumni) .menu-toggle {
+        display: inline-flex;
+        margin-left: auto;
+    }
+    .kp-site:has(.kref-alumni) .mobile-menu {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        top: 88px;
+        display: none;
+        background: #f7f7f6;
+        border: 1px solid #d4d9df;
+        box-shadow: 0 20px 45px #10254624;
+        padding: 16px 24px 26px;
+    }
+    .kp-site:has(.kref-alumni) .mobile-menu.open {
+        display: block;
+    }
+    .kp-site:has(.kref-alumni) .mobile-menu a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 4px;
+        border-bottom: 1px solid #dde2e6;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    .kp-site:has(.kref-alumni) .mobile-menu a[aria-current] {
+        color: var(--blue);
+    }
+    .kp-site:has(.kref-alumni) .hero {
+        padding: 56px 24px 50px;
+        grid-template-columns: 1fr;
+        min-height: 0;
+        gap: 45px;
+    }
+    .kp-site:has(.kref-alumni) .hero h1 {
+        font-size: clamp(52px, 10vw, 85px);
+    }
+    .kp-site:has(.kref-alumni) .art {
+        min-height: 450px;
+    }
+    .kp-site:has(.kref-alumni) .art .watermark {
+        width: 330px;
+    }
+    .kp-site:has(.kref-alumni) .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.kp-site:has(.kref-alumni) {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+}
+@media (max-width: 520px) {
+    .kp-site:has(.kref-alumni) .brand strong {
+        font-size: 18px;
+    }
+    .kp-site:has(.kref-alumni) .brand span {
+        font-size: 7px;
+    }
+    .kp-site:has(.kref-alumni) .hero {
+        padding: 52px 21px 44px;
+    }
+    .kp-site:has(.kref-alumni) .hero h1 {
+        font-size: clamp(49px, 12.2vw, 65px);
+    }
+    .kp-site:has(.kref-alumni) .lead {
+        font-size: 16px;
+    }
+    .kp-site:has(.kref-alumni) .art {
+        min-height: 330px;
+    }
+    .kp-site:has(.kref-alumni) .art .watermark {
+        width: 210px;
+    }
+    .kp-site:has(.kref-alumni) .art .spark {
+        width: 48px;
+        height: 48px;
+    }
+    .kp-site:has(.kref-alumni) .art .caption {
+        bottom: 22px;
+        left: 22px;
+        right: 22px;
+        font-size: 8px;
+    }
+    .kp-site:has(.kref-alumni) .art .vertical {
+        font-size: 8px;
+    }
+    .kp-site:has(.kref-alumni) .notice-wrap {
+        padding: 80px 22px;
+    }
+    .kp-site:has(.kref-alumni) .notice h2 {
+        font-size: 38px;
+    }
+    .kp-site:has(.kref-alumni) .footer {
+        padding: 43px 22px 0;
+    }
+    .kp-site:has(.kref-alumni) .footer-bottom {
+        flex-direction: column;
+    }
+}

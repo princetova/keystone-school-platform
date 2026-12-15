@@ -587,24 +587,36 @@
 /* No cards: horizontal manifesto and an editorial directory with sectional anchors. */
 .kp-manifesto {
     background: #e8ebeb;
-    padding: 26px clamp(24px, 4.8vw, 82px);
+    padding: 0;
     overflow: hidden;
 }
-.kp-manifesto__line {
-    max-width: 1500px;
-    margin: auto;
+.kp-manifesto__viewport {
     display: flex;
-    justify-content: space-between;
+    width: max-content;
+    transform: rotate(-0.9deg) scale(1.02);
+    transform-origin: center;
+    animation: kp-manifesto-marquee 36s linear infinite;
+    will-change: transform;
+}
+.kp-manifesto__line {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-start;
     align-items: center;
     gap: 24px;
     white-space: nowrap;
     color: var(--kp-midnight);
-    font: 700 clamp(12px, 1.3vw, 19px) var(--kp-serif);
+    font: 700 clamp(11px, 1.08vw, 16px) var(--kp-serif);
     letter-spacing: -0.035em;
+    padding: 18px 34px 18px 0;
 }
 .kp-manifesto__star {
     color: var(--kp-orange);
-    font: 400 18px var(--kp-sans);
+    font: 400 clamp(14px, 1.15vw, 17px) var(--kp-sans);
+}
+@keyframes kp-manifesto-marquee {
+    from { transform: translate3d(0, 0, 0) rotate(-0.9deg) scale(1.02); }
+    to { transform: translate3d(-50%, 0, 0) rotate(-0.9deg) scale(1.02); }
 }
 .kp-chapters {
     max-width: 1660px;
@@ -926,15 +938,11 @@
         font-size: 17px;
     }
     .kp-manifesto {
-        padding: 22px 20px;
+        padding: 0;
     }
     .kp-manifesto__line {
-        justify-content: center;
         gap: 16px;
-        font-size: 12px;
-    }
-    .kp-manifesto__line span:nth-child(n + 4) {
-        display: none;
+        font-size: 11px;
     }
     .kp-chapters {
         padding: 90px 20px;
@@ -991,7 +999,7 @@
         padding: 11px;
     }
     .kp-manifesto__line {
-        font-size: 10px;
+        font-size: 9px;
     }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1004,6 +1012,10 @@
         scroll-behavior: auto !important;
     }
     .kp-field__art {
+        transform: none !important;
+    }
+    .kp-manifesto__viewport {
+        animation: none !important;
         transform: none !important;
     }
 }

@@ -1,43 +1,70 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import { ref } from 'vue';
-import { useCinematicReveal } from '@/composables/useCinematicReveal';
-
+import { Head } from '@inertiajs/vue3';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { mountReference } from './reference/alumni';
 const pageRoot = ref<HTMLElement | null>(null);
-useCinematicReveal(pageRoot);
+let dispose: (() => void) | undefined;
+onMounted(() => {
+    if (pageRoot.value) dispose = mountReference(pageRoot.value);
+});
+onBeforeUnmount(() => dispose?.());
 </script>
-
 <template>
     <Head title="Alumni" />
-    <article ref="pageRoot" class="kw-page kw-alumni">
-        <header class="kw-alumni__hero">
-            <div class="kw-alumni__image" aria-hidden="true"><img src="/media/branding/keystone-crest.png" alt="" width="311" height="328" fetchpriority="high" /></div>
-            <div class="kw-shell kw-alumni__copy">
-                <p class="kw-kicker kw-reveal">
-                    ALUMNI / A LIFELONG CONNECTION
-                </p>
-                <h1 class="kw-reveal">
-                    Once a Keystone.<br /><em>Always a Keystone.</em>
+    <article ref="pageRoot" class="kref-alumni">
+        <section class="hero" aria-labelledby="alumni-heading">
+            <div class="hero-content">
+                <p class="kicker reveal">KEYSTONE BRITISH SCHOOLS / ALUMNI</p>
+                <h1 id="alumni-heading" class="reveal">
+                    Once a Keystone.<span class="break"
+                        ><em>Always</em> a Keystone.</span
+                    >
                 </h1>
-                <p class="kw-lead kw-reveal">The stories are coming together. This space is being held quietly until an approved alumni programme, content and publishing process are ready.</p>
-                <div class="kw-actions kw-reveal">
-                    <Link class="kw-button" href="/the-school">Return to The School ↗</Link>
-                    <Link class="kw-button kw-button--outline" href="/school-life">Explore Student Life ↗</Link>
+                <p class="lead reveal">
+                    The lessons, friendships and memories we carry do not end at
+                    graduation. They become part of every journey that follows.
+                </p>
+                <div class="actions reveal">
+                    <a href="/the-school#the-school" class="btn"
+                        >Return to The School
+                        <span aria-hidden="true">↗</span></a
+                    ><a href="/school-life" class="link"
+                        >Explore Student Life
+                        <span aria-hidden="true">↗</span></a
+                    >
                 </div>
             </div>
-        </header>
-        <section class="kw-section kw-section--navy kw-alumni__note">
-            <div class="kw-shell kw-editorial-split">
-                <div class="kw-reveal">
-                    <p class="kw-kicker">A CONSIDERED BEGINNING</p>
-                    <h2>The stories are<br /><em>coming together.</em></h2>
+            <div
+                class="art"
+                aria-label="Decorative Keystone school crest on a royal-blue background"
+                role="img"
+            >
+                <img
+                    class="watermark"
+                    src="/media/phase01w/reference-76451c105d996842.webp"
+                    alt=""
+                />
+                <div class="spark" aria-hidden="true"></div>
+                <div class="vertical">THE KEYSTONE CONNECTION</div>
+                <div class="caption">
+                    <span>A STORY STILL UNFOLDING</span
+                    ><span>THE JOURNEY CONTINUES ↗</span>
                 </div>
-                <p class="kw-lead kw-reveal">
-                    No profiles, membership claims, galleries or separate alumni
-                    accounts have been invented. Future additions will follow
-                    verified school information and approved privacy boundaries.
+            </div>
+        </section>
+        <section class="notice-wrap" aria-labelledby="coming-heading">
+            <div class="notice reveal">
+                <p class="eyebrow">A new chapter / in preparation</p>
+                <h2 id="coming-heading">The stories are coming together.</h2>
+                <p>
+                    We're preparing a space for the voices, memories and
+                    journeys of former Keystone students. Alumni features will
+                    appear here as their stories are gathered and approved for
+                    sharing.
                 </p>
+                <p class="fine">For now, the connection remains.</p>
             </div>
         </section>
     </article>
 </template>
+<style src="../../../css/keystone-reference-alumni.css"></style>

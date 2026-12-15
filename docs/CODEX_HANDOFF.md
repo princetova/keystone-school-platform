@@ -4,6 +4,40 @@ Handoff prepared: 2026-12-15
 
 Current branch: `main`
 
+## Owner-approved public website checkpoint — 2026-12-15
+
+The owner has personally accepted the restored seven-page Phase 01W public website. Its current appearance is now protected by KSP-041. Historical pending-review statements below describe earlier milestones and are superseded by this acceptance. A scoped local checkpoint is authorized; no push/deployment. Preserve unrelated untracked assets/packages. Next authorized task: Phase 03H.4 preparation of an isolated synthetic hybrid CBT environment, with normal database and public website untouched. Do not claim the owner's complete browser examination workflow passed before their manual session.
+
+## Latest — Phase 01W exact-source reintegration, awaiting owner review
+
+Use `docs/PHASE_01W_EXACT_SOURCE_REINTEGRATION_RESULT.md` as the current public-page implementation report. The authority is the exact archive in `C:\Users\HP\Music`, SHA-256 `6D65CC02C3E42A92750DBBDF56EC94F9B3B41483946C8D980686BCD197261388`. Academics, Student Life, Admissions, Chronicle and Alumni now use its original main-page markup/styles/interactions in Vue. The prior invented Academics panel was removed. Shared public layout, existing applicant links and server-published listing/filter/detail functionality remain connected.
+
+The earlier video-unavailable assessment was incomplete. Matching supplied supplemental videos existed locally and are now connected: 18 referenced players verified, including all 11 Student Life videos and both full presentation parts. Original embedded Chronicle image/video bytes were preserved as hash-named media. The wrapper overflow integration issue that prevented the admissions wheel from staying visible during scroll was corrected and visually verified.
+
+Verification: Pest **261 / 2,756 assertions**, TypeScript passed, production build **3,825 modules**, scoped format/lint passed, `git diff --check` passed. Five-page 1440/768/390 captures and playback/interaction evidence are in `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\exact-restoration-review`. Original/current comparisons put the source on the left, Laravel on the right. These are review evidence; owner visual acceptance remains pending.
+
+HEAD inspected/latest local checkpoint remains `45017f0` on `main`; all reintegration changes/media are uncommitted. Preserve unrelated user assets and previous changes. No backend/authentication/database/portal/CBT changes, remote push or deployment occurred. Next action: owner review of the integrated public pages. Historical entries below must not be read as current visual approval.
+
+## Phase 01W-F3 — Academics restoration (local, awaiting owner review)
+
+`/academics` now follows the approved Phase 01W reference composition: hero, approach statement, learning pathways, learning-in-action poster fallback, disciplines rail, learning-life panel and closing transition. Pathway selection, subject arrows, reduced motion, responsive layout and keyboard focus are wired in Vue/Inertia. The shared manifesto ticker now uses a duplicated 36-second linear track with a slight diagonal rotation, matching the verified WilliamsLarry pattern. No backend, authentication, portal, CBT or database code changed.
+
+Evidence: `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\phase01w-f3-academics-review`.
+
+Verification: TypeScript passed; production build **3,813 modules** with Herd PHP 8.5; Academics browser QA passed; no horizontal overflow at desktop/tablet/mobile; `git diff --check` passed. Owner acceptance is **pending**. No commit, push or deployment was made.
+
+Next action: owner visual review of the Academics captures. Do not begin Student Life until this review is accepted.
+
+## Phase 01W-F2 — The School visual restoration (local, awaiting owner review)
+
+The School route now composes the approved Phase 01W long-form experience: original hero/manifesto, Our School philosophy canvas, vision/mission, leadership, Academics subject explorer, Digital Learning reader, Student Life, Admissions and Alumni previews. After owner review, the manifesto strip was tightened and given a subtle diagonal self-drift with a reduced-motion fallback. `resources/js/pages/public/TheSchool.vue`, `resources/css/keystone-the-school.css`, `resources/css/keystone-public.css` and the existing homepage reveal composable are the only application areas changed for F2. Shared navigation, Discovery, authentication, portals, CBT, routes and database structures were preserved.
+
+Evidence: `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\phase01w-f2-the-school-review` (full-page and section side-by-side captures at 1440×900, 768×1024 and 390×844, plus browser interaction QA).
+
+Verification: direct Pest **261 tests / 2,756 assertions**, PHPStan **0**, TypeScript passed, production build **3,812 modules**, scoped Pint passed, `git diff --check` passed, no responsive horizontal overflow. The build retains the existing optional `fontaine` and admissions media-resolution notices. Owner acceptance is **pending**; no F2 commit, push or deployment was made.
+
+Approved F1 Discovery checkpoint: `45017f0` (`feat(public): checkpoint approved Discovery restoration`). Next action: owner visual review of The School evidence; do not begin Academics as a separate page milestone until acceptance.
+
 ## Phase 01W-F1 — Discovery visual restoration (local, awaiting owner review)
 
 On 2026-12-15, the existing Discovery experience at `/` received a root-scoped CSS correction restoring the supplied Phase 01W inset frosted navigation capsule, reference spacing and navy portal action. `resources/js/components/public/DiscoveryExperience.vue`, its motion module, shared navigation component, Laravel routes, authentication, portals, CBT and all non-Discovery public pages were preserved. The later-approved closing campus panorama was deliberately not replaced.

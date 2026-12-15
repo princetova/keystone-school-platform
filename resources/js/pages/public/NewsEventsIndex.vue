@@ -1,249 +1,382 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import { computed } from 'vue';
-import { ref } from 'vue';
-import { useCinematicReveal } from '@/composables/useCinematicReveal';
-
-type Entry = {
-    title: string;
-    slug: string;
-    excerpt: string | null;
-    published_at: string | null;
-    published_label: string | null;
-    event_starts_at: string | null;
-    event_date_label: string | null;
-    event_location: string | null;
-    category: { name: string; slug: string } | null;
-    featured_media: { url: string; alt_text: string } | null;
-};
-type Category = { name: string; slug: string; count: number };
-type PaginationLink = { url: string | null; label: string; active: boolean };
-const props = defineProps<{
-    mode: 'news' | 'events';
-    entries: {
-        data: Entry[];
-        links: PaginationLink[];
-        from: number | null;
-        to: number | null;
-        total: number;
-    };
-    categories: Category[];
-    active_category: string | null;
-    active_view: 'upcoming' | 'past' | null;
-}>();
-const title = computed(() =>
-    props.mode === 'news' ? 'News & Announcements' : 'School Events',
-);
-const basePath = computed(() => (props.mode === 'news' ? '/news' : '/events'));
+import { Head } from '@inertiajs/vue3';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { mountReference } from './reference/news-events';
+import PublishedNews from './reference/PublishedNews.vue';
 const pageRoot = ref<HTMLElement | null>(null);
-useCinematicReveal(pageRoot);
-function paginationLabel(label: string): string {
-    return label.replace('&laquo;', '').replace('&raquo;', '').trim();
-}
+let dispose: (() => void) | undefined;
+onMounted(() => {
+    if (pageRoot.value) dispose = mountReference(pageRoot.value);
+});
+onBeforeUnmount(() => dispose?.());
 </script>
-
 <template>
-    <Head :title="title" />
-    <article ref="pageRoot" class="kn-page kw-page kw-newsroom">
-        <header class="kn-hero">
-            <div class="kn-shell kn-hero__inner">
-                <p class="kn-eyebrow">KEYSTONE BRITISH SCHOOLS / THE CHRONICLE</p>
-                <h1>
-                    {{ mode === 'news' ? 'Every visit leaves' : 'Coming together' }}<br /><em>{{ mode === 'news' ? 'a lesson.' : 'at Keystone.' }}</em>
-                </h1>
-                <p>
-                    {{
-                        mode === 'news'
-                            ? 'A living record of the people, places and ideas that shape Keystone British Schools.'
-                            : 'School activities and events confirmed for public viewing.'
-                    }}
-                </p>
-                <nav class="kn-switch" aria-label="Newsroom sections">
-                    <Link
-                        href="/news"
-                        :aria-current="mode === 'news' ? 'page' : undefined"
-                        >News & Announcements ↗</Link
+    <Head title="News & Events" />
+    <article
+        v-if="$attrs.mode !== 'events'"
+        ref="pageRoot"
+        class="kc2-page kref-news-events"
+        tabindex="-1"
+    >
+        <section aria-labelledby="chronicle-heading" class="kc2-hero">
+            <div class="kc2-container kc2-hero__shell">
+                <div class="kc2-hero__top">
+                    <span class="kc2-smallline"
+                        ><b></b> KEYSTONE BRITISH SCHOOLS / NEWS &amp;
+                        EVENTS</span
+                    ><span class="kc2-issue"
+                        >THE CHRONICLE <span>— 02</span></span
                     >
-                    <Link
-                        href="/events"
-                        :aria-current="mode === 'events' ? 'page' : undefined"
-                        >School Events ↗</Link
-                    >
-                </nav>
-            </div>
-        </header>
-        <template v-if="mode === 'news'">
-            <section class="kw-chronicle-intro kw-reveal" aria-labelledby="chronicle-intro-title">
-                <div class="kn-shell kw-chronicle-intro__grid">
-                    <div><p class="kn-eyebrow">THE KEYSTONE CHRONICLE / 03 DECEMBER 2026</p><h2 id="chronicle-intro-title">Learning travels<br /><em>farther than the classroom.</em></h2></div>
-                    <p>When Keystone learners step into a paper facility, a pharmaceutical environment or a community visit, curiosity becomes experience. These verified stories hold the moments as they happened.</p>
                 </div>
-            </section>
-            <section id="micro-tissues" class="kw-chronicle-story kw-chronicle-story--blue kw-reveal">
-                <div class="kn-shell kw-chronicle-story__grid"><div><p class="kn-eyebrow">FIELD NOTES / MICRO TISSUES PAPER COMPANY</p><h2>Inside the making<br /><em>of something real.</em></h2><p>On 3 December 2026, Keystone learners visited Micro Tissues Paper Company to look closely at the work, systems and people behind a working facility.</p></div><figure class="kw-chronicle-media-fallback"><span class="kn-eyebrow">MEDIA NOTE</span><strong>Approved Micro Tissues imagery remains tied to the original reference package.</strong><p>No substitute photograph or fabricated footage is shown here.</p></figure></div>
-            </section>
-            <section class="kw-chronicle-story kw-reveal">
-                <div class="kn-shell kw-chronicle-story__grid kw-chronicle-story__grid--reverse"><figure><img src="/media/phase01w/chronicle/orphanage-community-visit.webp" alt="Keystone learners together during an orphanage-home visit" loading="lazy" /></figure><div><p class="kn-eyebrow">COMMUNITY / BEYOND THE GATE</p><h2>Showing up<br /><em>for one another.</em></h2><p>Some lessons are built through presence: meeting people, listening carefully and carrying a little more responsibility back into school life.</p></div></div>
-            </section>
-            <section class="kw-chronicle-story kw-chronicle-story--warm kw-reveal">
-                <div class="kn-shell kw-chronicle-story__grid"><div><p class="kn-eyebrow">EXCURSION / PHARMACEUTICAL INDUSTRY</p><h2>Curiosity meets<br /><em>the working world.</em></h2><p>Protective coats, new environments and a closer look at the disciplines that turn knowledge into practice.</p></div><figure><img src="/media/phase01w/chronicle/pharmacy-excursion.webp" alt="Keystone students wearing protective coats during a pharmaceutical industry excursion" loading="lazy" /><figcaption>03 / LEARNING IN PRACTICE</figcaption></figure></div>
-            </section>
-        </template>
-        <section class="kn-shell kn-body" aria-labelledby="kn-list-title">
-            <div class="kn-section-head">
-                <div>
-                    <p class="kn-eyebrow">OFFICIALLY PUBLISHED</p>
-                    <h2 id="kn-list-title">{{ title }}</h2>
-                </div>
-                <span v-if="entries.total"
-                    >{{ entries.from }}–{{ entries.to }} of
-                    {{ entries.total }}</span
-                >
-            </div>
-            <nav
-                v-if="mode === 'news' && categories.length"
-                class="kn-filters"
-                aria-label="Filter news by category"
-            >
-                <Link
-                    href="/news"
-                    :aria-current="
-                        active_category === null ? 'page' : undefined
-                    "
-                    >All news</Link
-                >
-                <Link
-                    v-for="category in categories"
-                    :key="category.slug"
-                    :href="`/news?category=${encodeURIComponent(category.slug)}`"
-                    :aria-current="
-                        active_category === category.slug ? 'page' : undefined
-                    "
-                    >{{ category.name }} <span>{{ category.count }}</span></Link
-                >
-            </nav>
-            <nav
-                v-if="mode === 'events'"
-                class="kn-filters"
-                aria-label="Filter school events"
-            >
-                <Link
-                    href="/events"
-                    :aria-current="
-                        active_view === 'upcoming' ? 'page' : undefined
-                    "
-                    >Upcoming & ongoing</Link
-                >
-                <Link
-                    href="/events?view=past"
-                    :aria-current="active_view === 'past' ? 'page' : undefined"
-                    >Past events</Link
-                >
-            </nav>
-            <div v-if="entries.data.length" class="kn-grid">
-                <article
-                    v-for="entry in entries.data"
-                    :key="entry.slug"
-                    class="kn-card"
-                >
-                    <Link
-                        :href="`${basePath}/${entry.slug}`"
-                        class="kn-card__media"
-                        :aria-label="`Read ${entry.title}`"
-                    >
-                        <img
-                            v-if="entry.featured_media"
-                            :src="entry.featured_media.url"
-                            :alt="entry.featured_media.alt_text"
-                            loading="lazy"
-                        />
-                        <div
-                            v-else
-                            class="kn-card__placeholder"
-                            aria-hidden="true"
-                        >
-                            <span>KS</span><small>THE KEYSTONE JOURNAL</small>
-                        </div>
-                    </Link>
-                    <div class="kn-card__copy">
-                        <p class="kn-card__meta">
-                            <span>{{
-                                entry.category?.name ??
-                                (mode === 'news'
-                                    ? 'School News'
-                                    : 'School Event')
-                            }}</span
-                            ><time
-                                v-if="mode === 'news' && entry.published_at"
-                                :datetime="entry.published_at"
-                                >{{ entry.published_label }}</time
-                            ><time
-                                v-else-if="entry.event_starts_at"
-                                :datetime="entry.event_starts_at"
-                                >{{ entry.event_date_label }}</time
-                            >
+                <div class="kc2-hero__body">
+                    <div class="kc2-hero__title kc2-rise">
+                        <h1 id="chronicle-heading">
+                            Every visit<br />leaves <em>a lesson.</em>
+                        </h1>
+                    </div>
+                    <div class="kc2-hero__aside kc2-rise">
+                        <span aria-hidden="true" class="kc2-star">✳</span>
+                        <p>
+                            A fresh look at learning beyond the classroom.
+                            Follow our latest industry excursion, alongside
+                            moments of care and discovery from the Keystone
+                            community.
                         </p>
-                        <h3>
-                            <Link :href="`${basePath}/${entry.slug}`">{{
-                                entry.title
-                            }}</Link>
-                        </h3>
-                        <p v-if="entry.excerpt">{{ entry.excerpt }}</p>
-                        <p
-                            v-if="mode === 'events' && entry.event_location"
-                            class="kn-card__location"
-                        >
-                            Venue: {{ entry.event_location }}
-                        </p>
-                        <Link
-                            :href="`${basePath}/${entry.slug}`"
-                            class="kn-read"
-                            >{{
-                                mode === 'events'
-                                    ? 'Event details'
-                                    : 'Read article'
-                            }}
-                            <span aria-hidden="true">↗</span></Link
+                        <a class="kc2-textlink" href="#micro-tissues"
+                            >Explore our latest story
+                            <span aria-hidden="true">↘</span></a
                         >
                     </div>
-                </article>
+                </div>
+                <div class="kc2-hero__bottom">
+                    <span>REAL EXPERIENCES. REAL PEOPLE.</span
+                    ><span class="kc2-scrollhint">SCROLL TO DISCOVER ↓</span>
+                </div>
             </div>
-            <div v-else class="kn-empty" role="status">
-                <p class="kn-eyebrow">PUBLICATION NOTICE</p>
-                <h3>
-                    {{
-                        mode === 'events'
-                            ? 'No events in this view yet.'
-                            : 'News is being prepared.'
-                    }}
-                </h3>
-                <p>
-                    Only verified school information is shown here. Please check
-                    again after an authorized update.
-                </p>
-                <Link href="/">Return to the homepage ↗</Link>
+        </section>
+        <div aria-hidden="true" class="kc2-rail">
+            <div class="kc2-rail__inside">
+                CURIOSITY <span>✳</span> COMPASSION <span>✳</span> CONNECTION
+                <span>✳</span> GROWTH <span>✳</span> CURIOSITY
+                <span>✳</span> COMPASSION <span>✳</span> CONNECTION
+                <span>✳</span> GROWTH <span>✳</span>
             </div>
-            <nav
-                v-if="entries.links.length > 3"
-                class="kn-pagination"
-                aria-label="Newsroom pages"
-            >
-                <template
-                    v-for="link in entries.links"
-                    :key="`${link.label}-${link.url}`"
+        </div>
+        <section
+            aria-labelledby="km-title"
+            class="km-excursion"
+            id="micro-tissues"
+        >
+            <div class="kc2-container">
+                <div class="km-topline kc2-rise">
+                    <span class="km-rule"></span
+                    ><span>01 / THE LATEST FROM KEYSTONE</span
+                    ><time datetime="2026-12-03">03 DECEMBER 2026</time>
+                </div>
+                <div class="km-intro">
+                    <div class="kc2-rise">
+                        <div class="km-eyebrow">
+                            FIELD TRIP · REAL EXPERIENCES
+                        </div>
+                        <h2 id="km-title">A day inside <em>the making.</em></h2>
+                    </div>
+                    <div class="km-dek kc2-rise">
+                        <h3>Our visit to Micro Tissues Paper Company</h3>
+                        <p>
+                            On 3 December 2026, Keystone students visited Micro
+                            Tissues Paper Company for their termly excursion.
+                            Beyond the classroom, they encountered an industrial
+                            setting, saw equipment and materials up close, and
+                            shared a memorable experience of learning together.
+                        </p>
+                        <a class="km-jumplink" href="#km-film"
+                            >Watch moments from the visit
+                            <span aria-hidden="true">↘</span></a
+                        >
+                    </div>
+                </div>
+                <div
+                    aria-label="Photographs from the Micro Tissues excursion"
+                    class="km-photo-grid"
                 >
-                    <Link
-                        v-if="link.url"
-                        :href="link.url"
-                        :aria-current="link.active ? 'page' : undefined"
-                        >{{ paginationLabel(link.label) }}</Link
+                    <figure class="km-photo km-photo--large kc2-rise">
+                        <img
+                            alt="Keystone students standing together with staff inside the Micro Tissues paper facility"
+                            decoding="async"
+                            height="1080"
+                            loading="eager"
+                            src="/media/phase01w/reference-ab6dd0a616d475ee.webp"
+                            width="810"
+                        />
+                        <figcaption>
+                            <span>01 / AT THE FACILITY</span
+                            ><span>Micro Tissues · 03.12.2026</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="km-photo km-photo--small kc2-rise">
+                        <img
+                            alt="Keystone students gathered in another area of the paper facility"
+                            decoding="async"
+                            height="960"
+                            loading="lazy"
+                            src="/media/phase01w/reference-d1cbfc63ff0c981e.webp"
+                            width="540"
+                        />
+                        <figcaption>
+                            <span>02 / THE EXPERIENCE</span
+                            ><span>Learning beyond the classroom</span>
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="km-footer-phrase kc2-rise">
+                    <span>BEYOND THE CLASSROOM</span
+                    ><strong>Curiosity doesn't stop at the school gate.</strong
+                    ><span>THE KEYSTONE CHRONICLE / 2026</span>
+                </div>
+            </div>
+            <div class="km-film" id="km-film">
+                <div class="kc2-container">
+                    <div class="km-film-head kc2-rise">
+                        <div>
+                            <p class="km-film-tag">
+                                THE VIDEO JOURNAL · FIVE ORIGINAL CLIPS
+                            </p>
+                            <h3>The day, <em>in motion.</em></h3>
+                            <p>
+                                Five full-length clips from the excursion,
+                                preserved in the original recording order.
+                            </p>
+                        </div>
+                        <div class="km-film-counter">01 <span>—</span> 05</div>
+                    </div>
+
+                    <div class="km-video-grid">
+                        <article class="km-video-card kc2-rise">
+                            <div class="km-video-card-top">
+                                <span>01 / 05</span><span>03:10</span>
+                            </div>
+                            <video
+                                aria-label="Inside the facility. Original excursion video 1 of 5"
+                                controls
+                                data-video-name="Vid 20261203 120604.mp4"
+                                playsinline
+                                poster="/media/phase01w/reference-88bbdc9ada039625.webp"
+                                preload="none"
+                                src="/media/phase01w/chronicle/micro-tissues-01.mp4"
+                            ></video>
+                            <div class="km-video-card-bottom">
+                                <h4>Inside the facility</h4>
+                                <span>MICRO TISSUES EXCURSION</span>
+                            </div>
+                        </article>
+                        <article class="km-video-card kc2-rise">
+                            <div class="km-video-card-top">
+                                <span>02 / 05</span><span>03:15</span>
+                            </div>
+                            <video
+                                aria-label="A closer look at the equipment. Original excursion video 2 of 5"
+                                controls
+                                data-video-name="Vid2 20261203 120604.mp4"
+                                playsinline
+                                poster="/media/phase01w/reference-4a6e87c3877dbfdf.webp"
+                                preload="none"
+                                src="/media/phase01w/chronicle/micro-tissues-02.mp4"
+                            ></video>
+                            <div class="km-video-card-bottom">
+                                <h4>A closer look at the equipment</h4>
+                                <span>MICRO TISSUES EXCURSION</span>
+                            </div>
+                        </article>
+                        <article class="km-video-card kc2-rise">
+                            <div class="km-video-card-top">
+                                <span>03 / 05</span><span>00:05</span>
+                            </div>
+                            <video
+                                aria-label="A closer look. Original excursion video 3 of 5"
+                                controls
+                                data-video-name="Vid3 20261203 120141.mp4"
+                                playsinline
+                                poster="/media/phase01w/reference-da9112636ec7855c.webp"
+                                preload="none"
+                                src="/media/phase01w/chronicle/micro-tissues-03.mp4"
+                            ></video>
+                            <div class="km-video-card-bottom">
+                                <h4>A closer look</h4>
+                                <span>MICRO TISSUES EXCURSION</span>
+                            </div>
+                        </article>
+                        <article class="km-video-card kc2-rise">
+                            <div class="km-video-card-top">
+                                <span>04 / 05</span><span>02:30</span>
+                            </div>
+                            <video
+                                aria-label="Observing the production environment. Original excursion video 4 of 5"
+                                controls
+                                data-video-name="Vid4 20261203 120141.mp4"
+                                playsinline
+                                poster="/media/phase01w/reference-7457b1343c61d1e5.webp"
+                                preload="none"
+                                src="/media/phase01w/chronicle/micro-tissues-04.mp4"
+                            ></video>
+                            <div class="km-video-card-bottom">
+                                <h4>Observing the production environment</h4>
+                                <span>MICRO TISSUES EXCURSION</span>
+                            </div>
+                        </article>
+                        <article class="km-video-card kc2-rise">
+                            <div class="km-video-card-top">
+                                <span>05 / 05</span><span>00:30</span>
+                            </div>
+                            <video
+                                aria-label="Behind the scenes. Original excursion video 5 of 5"
+                                controls
+                                data-video-name="Vid5 20261203 121347.mp4"
+                                playsinline
+                                poster="/media/phase01w/reference-f6bc09e853a04b06.webp"
+                                preload="none"
+                                src="/media/phase01w/chronicle/micro-tissues-05.mp4"
+                            ></video>
+                            <div class="km-video-card-bottom">
+                                <h4>Behind the scenes</h4>
+                                <span>MICRO TISSUES EXCURSION</span>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="km-film-note">
+                        Web-ready versions of all five clips are available in
+                        the video package. The original recordings are
+                        unchanged. If opening only this HTML file, use Choose
+                        video files to play the originals from your device.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section
+            aria-labelledby="community-title"
+            class="kc2-story kc2-story--one"
+            id="stories"
+        >
+            <div class="kc2-container kc2-story__grid">
+                <div class="kc2-media kc2-rise">
+                    <div aria-hidden="true" class="kc2-media__corner"></div>
+                    <figure>
+                        <img
+                            alt="A group of children together during Keystone's orphanage-home visit"
+                            decoding="async"
+                            height="658"
+                            loading="eager"
+                            src="/media/phase01w/reference-a5b5ed2c63272add.webp"
+                            width="904"
+                        />
+                        <figcaption>
+                            <span>02</span> A VISIT THAT MATTERS
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="kc2-story__copy kc2-rise">
+                    <p class="kc2-kicker">
+                        <span>02 / COMMUNITY &amp; CARE</span
+                        ><span class="kc2-rule"></span> FROM OUR ARCHIVE
+                    </p>
+                    <h2 id="community-title">
+                        Where kindness<br />becomes <em>a lesson.</em>
+                    </h2>
+                    <p class="kc2-lead">
+                        Our visit to an orphanage home reminds us that growing
+                        up is about more than what we learn in books.
+                    </p>
+                    <p>
+                        Meeting people, sharing time and seeing life from
+                        another perspective are experiences that stay with
+                        students beyond the school day. This moment is part of
+                        Keystone's story of community and care.
+                    </p>
+                    <a class="kc2-forward" href="#pharmacy-excursion"
+                        >Discover the next story
+                        <span aria-hidden="true">↗</span></a
                     >
-                    <span v-else aria-disabled="true">{{
-                        paginationLabel(link.label)
-                    }}</span>
-                </template>
-            </nav>
+                </div>
+            </div>
+        </section>
+        <section
+            aria-labelledby="excursion-title"
+            class="kc2-story kc2-story--two"
+            id="pharmacy-excursion"
+        >
+            <div class="kc2-container kc2-story__grid">
+                <div class="kc2-story__copy kc2-rise">
+                    <p class="kc2-kicker">
+                        <span>03 / EXCURSION &amp; DISCOVERY</span
+                        ><span class="kc2-rule"></span> FROM OUR ARCHIVE
+                    </p>
+                    <h2 id="excursion-title">
+                        Curiosity,<br /><em>out in the world.</em>
+                    </h2>
+                    <p class="kc2-lead">
+                        A closer look at the pharmaceutical industry gave
+                        students a chance to encounter learning beyond the
+                        classroom.
+                    </p>
+                    <p>
+                        In their laboratory coats and hair coverings, our
+                        learners explored a professional setting connected to
+                        science and health. It is one of the experiences that
+                        makes learning memorable.
+                    </p>
+                    <div class="kc2-video-intro">
+                        <span aria-hidden="true" class="kc2-video-dot"></span>
+                        <div>
+                            <strong>A moment from the excursion</strong
+                            ><span>Short original video · 7 seconds</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="kc2-media kc2-media--pharma kc2-rise">
+                    <figure>
+                        <img
+                            alt="Keystone students wearing protective coats and blue hair coverings during a pharmaceutical industry excursion"
+                            decoding="async"
+                            height="768"
+                            loading="lazy"
+                            src="/media/phase01w/reference-450c4d9e02993242.webp"
+                            width="1020"
+                        />
+                        <figcaption>
+                            <span>03</span> LEARNING BEYOND THE CLASSROOM
+                        </figcaption>
+                    </figure>
+                    <div class="kc2-video">
+                        <video
+                            aria-label="Brief video from the pharmaceutical excursion"
+                            controls
+                            playsinline
+                            poster="/media/phase01w/reference-c28f833ba32e8cdc.webp"
+                            preload="metadata"
+                        >
+                            <source
+                                src="/media/phase01w/reference-4ecc3fbf8ce3a772.mp4"
+                                type="video/mp4"
+                            />
+                            Your browser does not support video playback.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="kc2-closing">
+            <div class="kc2-container kc2-closing__inner">
+                <span>THE KEYSTONE CHRONICLE</span>
+                <p>
+                    Every picture has a story.<br /><em
+                        >Every experience, a purpose.</em
+                    >
+                </p>
+                <a href="/school-life"
+                    >Discover student life <span aria-hidden="true">↗</span></a
+                >
+            </div>
         </section>
     </article>
+    <PublishedNews v-bind="$attrs as any" />
 </template>
-<style src="../../../css/keystone-newsroom.css"></style>
+<style src="../../../css/keystone-reference-news-events.css"></style>

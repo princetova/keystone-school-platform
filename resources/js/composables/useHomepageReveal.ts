@@ -3,6 +3,10 @@ import { onBeforeUnmount, onMounted } from 'vue';
 const revealSelectors = [
     '.kp-school__story',
     '.kp-school__canvas',
+    '.kp-values__heading',
+    '.kp-values__grid',
+    '.kp-proprietress__portrait',
+    '.kp-proprietress__copy',
     '.kp-acad__intro',
     '.kp-acad__lab',
     '.kp-digital__copy',

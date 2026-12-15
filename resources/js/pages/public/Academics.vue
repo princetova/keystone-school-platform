@@ -1,172 +1,403 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
-import { useCinematicReveal } from '@/composables/useCinematicReveal';
-
+import { Head } from '@inertiajs/vue3';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { mountReference } from './reference/academics';
 const pageRoot = ref<HTMLElement | null>(null);
-const activePathway = ref(0);
-const subjectTrack = ref<HTMLElement | null>(null);
-const pathways = [
-    { title: 'Junior School', meta: 'GRADES 7–9 · FIND YOUR FOUNDATION', description: 'Explore essential subjects, strengthen understanding and develop the confidence to ask better questions.', image: '/media/phase01w/campus.webp', alt: 'Keystone school campus building' },
-    { title: 'Senior School', meta: 'GRADES 10–12 · THINK FURTHER', description: 'Engage more deeply with disciplines, independent study and preparation for opportunities ahead.', image: '/media/phase01w/students-studio.webp', alt: 'Keystone senior students working together' },
-    { title: 'Digital & Creative Learning', meta: 'IDEAS · TOOLS · REAL WORK', description: 'Translate curiosity into digital skills, design thinking and work students can actually show.', image: '/media/phase01w/digital-learners.webp', alt: 'Keystone learners using digital tools' },
-];
-const selectedPathway = computed(() => pathways[activePathway.value] ?? pathways[0]!);
-function scrollSubjects(direction: number) {
-    subjectTrack.value?.scrollBy({ left: direction * 320, behavior: 'smooth' });
-}
-const subjects = [
-    {
-        title: 'Science & discovery',
-        image: '/media/phase01w/subjects/01-science-discovery.png',
-    },
-    {
-        title: 'Mathematics & logic',
-        image: '/media/phase01w/subjects/02-mathematics-logic.png',
-    },
-    {
-        title: 'Language & literature',
-        image: '/media/phase01w/subjects/03-language-literature.png',
-    },
-    {
-        title: 'Digital technology',
-        image: '/media/phase01w/subjects/04-digital-technology.png',
-    },
-    {
-        title: 'People & society',
-        image: '/media/phase01w/subjects/05-people-society.png',
-    },
-    {
-        title: 'Arts & design',
-        image: '/media/phase01w/subjects/06-arts-design.png',
-    },
-];
-
-useCinematicReveal(pageRoot);
+let dispose: (() => void) | undefined;
+onMounted(() => {
+    if (pageRoot.value) dispose = mountReference(pageRoot.value);
+});
+onBeforeUnmount(() => dispose?.());
 </script>
-
 <template>
     <Head title="Academics" />
-    <article ref="pageRoot" class="kw-page kw-academics">
-        <header class="kw-hero kw-academics__hero">
-            <div class="kw-hero__media" aria-hidden="true">
-                <img
-                    src="/media/phase01w/digital-learners.webp"
-                    alt=""
-                    width="1920"
-                    height="1280"
-                    fetchpriority="high"
-                />
-            </div>
-            <div class="kw-hero__veil"></div>
-            <div class="kw-shell kw-hero__content">
-                <p class="kw-kicker kw-reveal">
-                    ACADEMICS / A LIVING CURRICULUM
+    <article ref="pageRoot" class="ka-page kref-academics">
+        <section
+            class="ka-hero"
+            aria-labelledby="academics-heading"
+            id="academics-top"
+        >
+            <div class="ka-hero__copy">
+                <p class="ka-kicker ka-reveal">
+                    <span class="ka-kicker__dash"></span> KEYSTONE BRITISH
+                    SCHOOLS <span class="ka-slash">/</span> ACADEMICS
                 </p>
-                <h1 class="kw-reveal">A mind<br /><em>in motion.</em></h1>
-                <p class="kw-hero__intro kw-reveal">
-                    Great learning does not stand still. It asks, tests, creates
-                    and keeps moving forward.
+                <h1 class="ka-hero__title ka-reveal" id="academics-heading">
+                    A mind<br />in <em>motion.</em>
+                </h1>
+                <p class="ka-hero__lead ka-reveal">
+                    An education built around curiosity, character and the
+                    courage to try. Here, learning is something students
+                    <strong>do</strong>—not simply something they watch.
                 </p>
-            </div>
-        </header>
-
-        <section class="kw-section kw-section--paper">
-            <div class="kw-shell kw-editorial-split">
-                <div class="kw-reveal">
-                    <p class="kw-kicker">THE LEARNING JOURNEY</p>
-                    <h2>Growing minds.<br /><em>New horizons.</em></h2>
+                <div class="ka-hero__buttons ka-reveal">
+                    <a class="ka-button ka-button--blue" href="#pathways"
+                        >Discover our learning pathways
+                        <span aria-hidden="true">↗</span></a
+                    ><a class="ka-button-text" href="#learning-in-action"
+                        >See learning in action
+                        <span aria-hidden="true">↘</span></a
+                    >
                 </div>
-                <p class="kw-lead kw-reveal">
-                    From strong foundations to greater independence, each stage
-                    is designed to help learners think with confidence and meet
-                    new challenges with purpose.
-                </p>
+                <div class="ka-hero__bottom ka-reveal">
+                    <span>THE ACADEMIC EXPERIENCE</span
+                    ><span>07 — 12 &nbsp; / &nbsp; JUNIOR & SENIOR SCHOOL</span>
+                </div>
             </div>
-            <div class="kw-shell kw-academic-pathways kw-reveal" id="pathways">
-                <div class="kw-academic-pathways__items" aria-label="Explore learning pathways">
-                    <button v-for="(pathway, index) in pathways" :key="pathway.title" type="button" class="kw-academic-pathway" :class="{ 'is-active': activePathway === index }" :aria-pressed="activePathway === index" @click="activePathway = index">
-                        <span>{{ String(index + 1).padStart(2, '0') }}</span>
-                        <strong>{{ pathway.title }}</strong>
-                        <small>{{ pathway.meta }}</small>
-                        <em>{{ pathway.description }}</em>
+            <div
+                class="ka-hero__visual"
+                aria-label="Keystone students together"
+            >
+                <div class="ka-hero__image-wrap">
+                    <img
+                        src="/media/phase01w/students-studio.webp"
+                        alt="Group of Keystone students in their red, black and white school outfits"
+                        width="2048"
+                        height="1365"
+                        fetchpriority="high"
+                        decoding="async"
+                    />
+                </div>
+                <div class="ka-hero__corner">
+                    <span class="ka-hero__circle" aria-hidden="true">↗</span>
+                    <div>
+                        <strong>EVERY STUDENT.</strong
+                        ><span>MORE ROOM TO GROW.</span>
+                    </div>
+                </div>
+                <div class="ka-hero__vertical">
+                    THE POWER OF POSSIBILITY &nbsp;—&nbsp; 01 / 04
+                </div>
+            </div>
+            <div class="ka-scroll-cue">
+                <span>KEEP EXPLORING</span
+                ><span class="ka-scroll-cue__line" aria-hidden="true"></span
+                ><span>SCROLL TO EXPERIENCE <b aria-hidden="true">↓</b></span>
+            </div>
+        </section>
+
+        <section class="ka-statement" aria-labelledby="statement-heading">
+            <div class="ka-statement__aside ka-reveal">
+                <span class="ka-section-num">01 — THE APPROACH</span>
+                <div class="ka-statement__mark" aria-hidden="true">✳</div>
+            </div>
+            <div class="ka-statement__main">
+                <h2 id="statement-heading" class="ka-reveal">
+                    Great learning<br />doesn't stand <em>still.</em>
+                </h2>
+                <div class="ka-statement__row">
+                    <p class="ka-reveal">
+                        At Keystone, meaningful learning joins a strong academic
+                        foundation with the confidence to ask, explore, make,
+                        reflect and begin again.
+                    </p>
+                    <p class="ka-reveal">
+                        Our approach makes room for subject knowledge, practical
+                        skills and the personal growth that shapes young people
+                        beyond the classroom.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="ka-pathways"
+            id="pathways"
+            aria-labelledby="pathways-heading"
+        >
+            <div class="ka-pathways__top">
+                <p class="ka-label ka-reveal">02 / THE JOURNEY</p>
+                <div class="ka-pathways__head">
+                    <h2 class="ka-reveal" id="pathways-heading">
+                        Growing minds.<br /><em>New horizons.</em>
+                    </h2>
+                    <p class="ka-reveal">
+                        From confident foundations to deeper exploration, each
+                        stage of learning opens the next door.
+                    </p>
+                </div>
+            </div>
+            <div class="ka-pathways__grid">
+                <div
+                    class="ka-pathways__items"
+                    aria-label="Explore learning pathways"
+                >
+                    <button
+                        class="ka-pathway is-active"
+                        type="button"
+                        data-pathway="junior"
+                        aria-pressed="true"
+                    >
+                        <span class="ka-pathway__number">01</span
+                        ><span class="ka-pathway__body"
+                            ><strong>Junior School</strong
+                            ><small>GRADES 7–9 · FIND YOUR FOUNDATION</small
+                            ><span class="ka-pathway__description"
+                                >Explore essential subjects, strengthen
+                                understanding and develop the confidence to ask
+                                better questions.</span
+                            ></span
+                        ><span class="ka-pathway__arrow" aria-hidden="true"
+                            >↗</span
+                        >
+                    </button>
+                    <button
+                        class="ka-pathway"
+                        type="button"
+                        data-pathway="senior"
+                        aria-pressed="false"
+                    >
+                        <span class="ka-pathway__number">02</span
+                        ><span class="ka-pathway__body"
+                            ><strong>Senior School</strong
+                            ><small>GRADES 10–12 · THINK FURTHER</small
+                            ><span class="ka-pathway__description"
+                                >Engage more deeply with disciplines,
+                                independent study and preparation for
+                                opportunities ahead.</span
+                            ></span
+                        ><span class="ka-pathway__arrow" aria-hidden="true"
+                            >↗</span
+                        >
+                    </button>
+                    <button
+                        class="ka-pathway"
+                        type="button"
+                        data-pathway="digital"
+                        aria-pressed="false"
+                    >
+                        <span class="ka-pathway__number">03</span
+                        ><span class="ka-pathway__body"
+                            ><strong>Digital & Creative Learning</strong
+                            ><small>IDEAS · TOOLS · REAL WORK</small
+                            ><span class="ka-pathway__description"
+                                >Translate curiosity into digital skills, design
+                                thinking and work students can actually
+                                show.</span
+                            ></span
+                        ><span class="ka-pathway__arrow" aria-hidden="true"
+                            >↗</span
+                        >
                     </button>
                 </div>
-                <figure class="kw-academic-pathways__display">
-                    <img :src="selectedPathway.image" :alt="selectedPathway.alt" width="1600" height="1067" loading="lazy" />
-                    <figcaption><span>PATHWAY {{ String(activePathway + 1).padStart(2, '0') }} / 03</span><strong>{{ selectedPathway.title }}</strong><p>{{ selectedPathway.description }}</p></figcaption>
-                </figure>
+                <div class="ka-pathways__display" aria-live="polite">
+                    <div class="ka-pathways__photo">
+                        <img
+                            id="pathway-image"
+                            src="/media/phase01w/campus.webp"
+                            alt="Keystone school campus building"
+                            width="2048"
+                            height="1152"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="ka-pathways__overlay">
+                        <span id="pathway-index">PATHWAY 01 / 03</span>
+                        <div>
+                            <strong id="pathway-heading"
+                                >Where strong foundations begin.</strong
+                            >
+                            <p id="pathway-text">
+                                A balanced beginning: core learning, growing
+                                confidence and a willingness to explore.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="ka-pathways__progress">
+                        <span id="pathway-progress"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="ka-pathways__bottom">
+                <span>THREE PERSPECTIVES. ONE SHARED PURPOSE.</span
+                ><span
+                    >CLICK A PATHWAY TO EXPLORE
+                    <b aria-hidden="true">↗</b></span
+                >
             </div>
         </section>
 
-        <section class="kw-section kw-section--navy">
-            <div class="kw-shell kw-editorial-split">
-                <div class="kw-reveal">
-                    <p class="kw-kicker">A BROADER VIEW</p>
-                    <h2>Many subjects.<br /><em>One bigger picture.</em></h2>
-                </div>
-                <p class="kw-lead kw-reveal">
-                    Disciplines connect. Learners build knowledge while
-                    discovering how ideas travel between the laboratory, the
-                    page, the screen and the wider world.
+        <section
+            class="ka-video-section"
+            id="learning-in-action"
+            aria-labelledby="video-heading"
+        >
+            <div class="ka-video-section__header">
+                <p class="ka-label ka-label--dark ka-reveal">
+                    03 / ACADEMICS IN ACTION
+                </p>
+                <h2 class="ka-reveal" id="video-heading">
+                    Less watching.<br /><em>More making.</em>
+                </h2>
+                <p class="ka-reveal">
+                    Learning comes alive when students have the space to
+                    practise. Watch a real moment of students working with
+                    digital tools at Keystone.
                 </p>
             </div>
-            <div ref="subjectTrack" class="kw-shell kw-subject-grid kw-subject-track" tabindex="0" role="region" aria-label="Academic subject areas, horizontally scrollable">
-                <article
-                    v-for="(subject, index) in subjects"
-                    :key="subject.title"
-                    class="kw-subject kw-reveal"
-                >
-                    <img
-                        :src="subject.image"
-                        :alt="`${subject.title} at Keystone British Schools`"
-                        width="960"
-                        height="720"
-                        loading="lazy"
-                    />
-                    <div>
-                        <span>0{{ index + 1 }}</span>
-                        <h3>{{ subject.title }}</h3>
+            <div class="ka-film-shell ka-reveal">
+                <div class="ka-film-glow" aria-hidden="true"></div>
+                <div class="ka-film">
+                    <video
+                        id="academicsFilm"
+                        poster="/media/phase01w/film-poster.jpg"
+                        preload="metadata"
+                        playsinline
+                        muted
+                        loop
+                        aria-label="Real Keystone students practising digital skills on their laptops"
+                    >
+                        <source
+                            src="/media/phase01w/keystone-classroom-film.mp4"
+                            type="video/mp4"
+                        />
+                        Your browser does not support embedded video.
+                    </video>
+                    <div class="ka-film__top">
+                        <span
+                            ><i class="ka-rec-dot" aria-hidden="true"></i>
+                            KEYSTONE / LEARNING LAB</span
+                        ><span>ACTUAL SCHOOL FOOTAGE</span>
                     </div>
-                </article>
+                    <button
+                        class="ka-film__play"
+                        type="button"
+                        id="filmToggle"
+                        aria-label="Play video"
+                    >
+                        <span class="ka-film__icon" aria-hidden="true">▶</span
+                        ><span class="ka-film__word">PLAY FILM</span>
+                    </button>
+                    <div class="ka-film__bottom">
+                        <span>WHEN IDEAS BECOME SKILLS</span
+                        ><span>HD FILM · DESIGNED FOR CLARITY</span>
+                    </div>
+                </div>
             </div>
-            <div class="kw-shell kw-subject-controls">
-                <button type="button" aria-label="Scroll subjects left" @click="scrollSubjects(-1)">←</button>
-                <span>SWIPE OR USE THE ARROWS</span>
-                <button type="button" aria-label="Scroll subjects right" @click="scrollSubjects(1)">→</button>
+            <div class="ka-film-footnote">
+                <span>REAL MOMENTS, REAL STUDENTS.</span
+                ><span>FILMED AT KEYSTONE BRITISH SCHOOLS.</span>
             </div>
         </section>
 
-        <section class="kw-section kw-film">
-            <div class="kw-shell kw-film__grid">
-                <div class="kw-film__poster kw-reveal">
-                    <img
-                        src="/media/phase01w/film-poster.jpg"
-                        alt="Keystone classroom film poster"
-                        width="1280"
-                        height="720"
-                        loading="lazy"
-                    />
-                    <div class="kw-media-notice">
-                        <span aria-hidden="true">▶</span>
-                        <p>
-                            <strong>Classroom film</strong>
-                            <small>Approved video is not yet available.</small>
-                        </p>
+        <section
+            class="ka-disciplines"
+            id="disciplines"
+            aria-labelledby="disciplines-heading"
+        >
+            <div class="ka-disciplines__header">
+                <div>
+                    <p class="ka-label ka-label--dark ka-reveal">
+                        04 / WHERE CURIOSITY LEADS
+                    </p>
+                    <h2 class="ka-reveal" id="disciplines-heading">
+                        Many subjects.<br /><em>One bigger picture.</em>
+                    </h2>
+                </div>
+                <div class="ka-disciplines__nav">
+                    <p>
+                        Move across the subjects that shape a well-rounded
+                        education.
+                    </p>
+                    <div>
+                        <button
+                            type="button"
+                            id="subjectsPrev"
+                            aria-label="Scroll subjects left"
+                        >
+                            ←</button
+                        ><button
+                            type="button"
+                            id="subjectsNext"
+                            aria-label="Scroll subjects right"
+                        >
+                            →
+                        </button>
                     </div>
                 </div>
-                <div class="kw-reveal">
-                    <p class="kw-kicker">SEE LEARNING IN PRACTICE</p>
-                    <h2>Less watching.<br /><em>More making.</em></h2>
-                    <p class="kw-lead">
-                        The page is ready for the approved school film when it
-                        is supplied. No substitute footage has been used.
-                    </p>
-                    <Link class="kw-button" href="/admissions">
-                        Explore admissions <span aria-hidden="true">↗</span>
-                    </Link>
-                </div>
             </div>
+            <div
+                class="ka-subject-track"
+                id="subjectTrack"
+                tabindex="0"
+                role="region"
+                aria-label="Academic subject areas, horizontally scrollable"
+            >
+                <article class="ka-subject ka-subject--science">
+                    <img
+                        class="ka-subject__art"
+                        src="/media/phase01w/subjects/01-science-discovery.png"
+                        alt="Science & Discovery. Observe. Question. Experiment."
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </article>
+                <article class="ka-subject ka-subject--math">
+                    <img
+                        class="ka-subject__art"
+                        src="/media/phase01w/subjects/02-mathematics-logic.png"
+                        alt="Mathematics & Logic. Make sense of complex ideas."
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </article>
+                <article class="ka-subject ka-subject--language">
+                    <img
+                        class="ka-subject__art"
+                        src="/media/phase01w/subjects/03-language-literature.png"
+                        alt="Language & Literature. Find your voice and use it well."
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </article>
+                <article class="ka-subject ka-subject--digital">
+                    <img
+                        class="ka-subject__art"
+                        src="/media/phase01w/subjects/04-digital-technology.png"
+                        alt="Digital Technology. Think, build and communicate digitally."
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </article>
+                <article class="ka-subject ka-subject--human">
+                    <img
+                        class="ka-subject__art"
+                        src="/media/phase01w/subjects/05-people-society.png"
+                        alt="People & Society. See the world with perspective."
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </article>
+                <article class="ka-subject ka-subject--art">
+                    <img
+                        class="ka-subject__art"
+                        src="/media/phase01w/subjects/06-arts-design.png"
+                        alt="Arts & Design. Put imagination to work."
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </article>
+            </div>
+            <div class="ka-subject-caption">
+                <span>SWIPE OR USE THE ARROWS <b aria-hidden="true">↗</b></span
+                ><span id="subjectCounter">01 — 06</span>
+            </div>
+        </section>
+
+        <section class="ka-next" aria-labelledby="next-heading">
+            <p class="ka-label ka-label--dark">THE JOURNEY CONTINUES</p>
+            <h2 id="next-heading">
+                See the school<br /><em>behind the learning.</em>
+            </h2>
+            <div class="ka-next__buttons">
+                <a class="ka-button ka-button--blue" href="/the-school"
+                    >Enter The School <span aria-hidden="true">↗</span></a
+                ><a class="ka-button-text" href="/"
+                    >Return to Discovery <span aria-hidden="true">↑</span></a
+                >
+            </div>
+            <div class="ka-next__ghost" aria-hidden="true">KEYSTONE</div>
         </section>
     </article>
 </template>
+<style src="../../../css/keystone-reference-academics.css"></style>

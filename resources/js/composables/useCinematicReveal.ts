@@ -9,7 +9,7 @@ export function useCinematicReveal(root: Ref<HTMLElement | null>): void {
         if (!element) return;
 
         const reveals = Array.from(
-            element.querySelectorAll<HTMLElement>('.kw-reveal'),
+            element.querySelectorAll<HTMLElement>('.kw-reveal, .ka-reveal'),
         );
         const reducedMotion = window.matchMedia(
             '(prefers-reduced-motion: reduce)',
