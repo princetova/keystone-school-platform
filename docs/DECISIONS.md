@@ -2,6 +2,10 @@
 
 Only decisions marked **Accepted** authorize implementation. Proposed or deferred items require review.
 
+## Public-only Release 0 preparation — 2026-12-16 (KSP-044)
+
+Accepted by the owner's Release 0 directive: prepare an isolated candidate from the approved public/CBT checkpoint, excluding unapproved Sprint 01 and unmerged theory selection. Preserve all public appearance/media. Use a server-side public-only boundary to close private workflows and suppress the operational CBT scheduler for this release; retain existing authentication/authorization and CMS publication filtering. Owner reports Namecheap Stellar Hosting and PositiveSSL. Assess that account before choosing additional hosting. For the shared-hosting candidate, explicitly disable the optional Node SSR service while preserving Laravel HTML/Inertia/Vue client rendering; no full SSR or hosted verification is claimed. Preview protection, backups/restoration, actual target compatibility and owner staging acceptance precede any live cutover. Keep nameservers/email/WordPress intact. Future releases follow Develop → Test → Stage → Owner Review → Release → Monitor. This decision authorizes local preparation, not a live deployment or DNS change.
+
 ## Owner acceptance — 2026-12-15 (KSP-041)
 
 Accepted: the owner personally reviewed and approved all seven restored Phase 01W public pages. Their current appearance is the accepted visual baseline. Preserve it without redesign, simplification or substitution. A local scoped Git checkpoint is authorized; push and deployment are not. Phase 03H.4 may prepare an isolated synthetic hybrid-CBT manual testing environment using the existing authentication and authorization rules, without changing the normal database or claiming owner workflow acceptance before hands-on testing.
