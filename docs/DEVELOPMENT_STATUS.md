@@ -1,14 +1,30 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-12-15
+Last verified: 2026-12-16
+
+## Latest verification — submission incident, 2026-12-16
+
+Fixed two reproduced Phase 03H.4 defects: reactive Vue answer data caused IndexedDB `DataCloneError`, blocking autosave and submission; laptop viewport heights clipped the existing Submit button below the screen because the recovery/hybrid banners were not included in the layout calculation. Changes are limited to the offline answer composable, CBT layout CSS and two browser regression tests, plus continuity documentation. The approved public source, backend, authentication, schemas, owner attempt/deadline and port-8144 theory-selection preview are unchanged. No merge, push, deployment or commit.
+
+Verification: focused **18 tests / 166 assertions**, full main-application Pest **261 / 2,756 assertions**, TypeScript/build passed, scoped format/lint passed. Four browser viewport/keyboard cases passed. Final isolated submission receipt: **`7eeb4be1-6207-4c4c-b477-46fca55c5531`**, with three acknowledged objectives, no digital theory and the same receipt on retry. The original attempt was last observed in progress with no server-saved answers or receipt; it retains its original **02:59:48 Africa/Lagos** deadline and actual **45-minute** schedule. Owner continuation and evidence: `docs/PHASE_03H4_SUBMISSION_INCIDENT_RESULT.md`. Prior entries below remain historical snapshots.
 
 Current phase: owner-approved Phase 01W website checkpoint, followed by authorized Phase 03H.4 hands-on hybrid CBT test preparation.
+
+## Current — Phase 03H.4 local testing environment prepared
+
+Public website checkpoint completed locally: **`9a003ba38872228aaec742fb8075f9a18acdb3c8`**, branch `main`, 59 approved restoration/media/documentation files. No push/deployment. The approved appearance is unchanged. Tracked/index clean immediately after checkpoint; 23 unrelated untracked items preserved. Subsequent test preparation changes only this status, the handoff and the new preparation report in the repository; the harness and credentials are outside Git.
+
+The owner's isolated testing URL is **http://127.0.0.1:8134/login**. External runtime: `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\phase03h4-hybrid-cbt`. Fictional Admin/Teacher/Student/Parent plus a different-class student, current enrollment/assignment links, an available hybrid examination, and a separate subject for Word-import practice are prepared. No attempts, marks, results or successful attendance are prefilled. The server remains running for manual testing; start/stop instructions are in `OWNER_TESTING_GUIDE.md` in that folder.
+
+Checks: complete Pest **261 passed / 2,756 assertions**, TypeScript passed, production build **3,825 modules**, staged diff check passed; **64** real-auth HTTP checks and **12** fixture/isolation checks passed. Existing 45 migrations applied only to synthetic SQLite. Normal database hash matched through isolated checks, then differed after a normal `/login` request that can write a database-backed guest session. Byte-for-byte normal database preservation is not claimed; no normal migrations/seeding/school-record writes were performed. Normal `/login` (8123) and isolated `/login` (8134) returned 200. Word parser: 4 questions, zero errors/warnings; visual DOCX render unavailable because LibreOffice is absent.
+
+Audit: teacher targeting, verified enrollment, examination eligibility, submitted teacher scripts, automatic objective marking, paper-score entry/finalization, combined calculation and admin moderation/publication exist with automated coverage. Faulty-question reports are visible to assigned teachers after submission, but a report-resolution workflow/separate notification is missing; reports block readiness. Staff attendance software exists, while physical verifier deployment/coverage remains unverified and enforcement disabled. Full owner browser workflow, mobile/device/offline QA and onsite attendance acceptance remain pending. Detailed evidence and boundaries: `docs/PHASE_03H4_HANDS_ON_HYBRID_CBT_PREPARATION_RESULT.md`.
 
 ## Owner acceptance and checkpoint — 2026-12-15
 
 The owner has personally approved all seven restored public pages. Their appearance is frozen as the accepted baseline under KSP-041. The scoped local checkpoint includes only the restoration implementation, its approved media and continuity reports; unrelated untracked packages, assets and preview files remain excluded. No push or deployment is authorized. Phase 03H.4 preparation is authorized only against an isolated local synthetic database; owner hands-on workflow testing remains pending.
 
-## Phase 01W — direct source reintegration (2026-12-15, visual review pending)
+## Historical — Phase 01W direct source reintegration before owner acceptance
 
 The exact ZIP in `C:\Users\HP\Music` now supplies the Academics, Student Life, Admissions, Chronicle and Alumni page compositions. This supersedes the shortened/inaccurate preceding Academics implementation. Original media/interactions were retained, existing applicant and publishing connections preserved, and 18 referenced video players repaired using matching local supplemental media. The admissions wheel's scroll-sticky wrapper issue was corrected and visibly verified.
 

@@ -1,14 +1,34 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-12-15
+Handoff prepared: 2026-12-16
 
 Current branch: `main`
+
+## Current — Phase 03H.4 submission incident, 2026-12-16
+
+Two confirmed defects were corrected without merging the theory-selection worktree or touching port 8144: (1) Vue reactive answer/stroke objects could not be cloned into IndexedDB, leaving autosave unacknowledged and preventing the submission request; (2) the desktop CBT viewport subtracted only its header height, ignoring recovery/hybrid banners, and clipped the Submit button at laptop/short-window sizes. `useOfflineExam.ts` now snapshots plain answer data before the transaction; CBT CSS uses a flex column and a remaining-height scroll panel. The existing submit endpoint, deadline, receipt, idempotency, paper-theory workflow, authentication and approved public source are unchanged.
+
+Owner attempt 1 was observed in progress, with no answer rows or receipt, starting 2026-12-16 01:14:48 UTC and due 01:59:48 UTC (**02:59:48 Africa/Lagos**). The actual schedule is **45 minutes**, despite the reported 60. No timer, answer, enrollment, schedule or original attempt record was altered to force success. The owner closed Chrome; instructions are to reopen the same `/student/examinations/attempts/1`, re-enter unsynchronized choices, wait for server synchronization, then use Submit examination / Confirm final submission. The server timer continues while the browser is closed; normal deadline finalization remains authoritative.
+
+Read `docs/PHASE_03H4_SUBMISSION_INCIDENT_RESULT.md`. Final isolated port-8154 browser verification saved three objective answers, no digital theory answer, and received **`7eeb4be1-6207-4c4c-b477-46fca55c5531`**; repeated submission returned the same receipt. This is a diagnostic-copy receipt, not the owner's original receipt. Four viewport/keyboard cases passed. Main baseline Pest **261 tests / 2,756 assertions** and focused **18 / 166 assertions** passed; TypeScript, production build (3,825 modules), scoped formatting/lint and diff checks passed. No push, deployment, merge or commit. Existing uncommitted documentation/assets remain preserved.
+
+## Current — owner-approved checkpoint and Phase 03H.4 testing preparation
+
+Repository HEAD and latest verified implementation checkpoint: **`9a003ba38872228aaec742fb8075f9a18acdb3c8`** (`feat(public): checkpoint owner-approved Phase 01W restoration`). Pre-checkpoint HEAD inspected: `45017f0a977ef083fe7eaaabbb8ad996c08ad654`. The local commit contains 59 scoped restoration/media/documentation files; no push/deployment. Tracked files and index were clean immediately after committing; 23 unrelated untracked items were preserved. Two approved original videos exceed 100 MB; remote media handling requires review before any future push.
+
+Phase 03H.4 preparation is ready at **http://127.0.0.1:8134/login**, running the same application against an external synthetic database, storage/cache and distinct session cookie. Runtime folder: `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\phase03h4-hybrid-cbt`. Owner instructions: `OWNER_TESTING_GUIDE.md`; private credentials: `private\ACCOUNT_ACCESS.txt`; sample: `Sample_Hybrid_English_Examination.docx`. Start/stop scripts are in that folder. Server is left running; restart preserves attempts/deadlines. The ready-made paper closes 2026-12-22 at 18:06 Africa/Lagos.
+
+Verification this assignment: full Pest **261 passed / 2,756 assertions**, TypeScript passed, build **3,825 modules**, staged diff check passed; **64** genuine Fortify/CSRF/role/asset/eligibility HTTP checks and **12** isolated environment/policy checks passed. Sample parser: 4 questions, no errors/warnings. All 45 existing migrations applied only to the new synthetic SQLite file. The normal database hash matched its baseline through isolated setup/checks, but the final hash changed after a normal port-8123 `/login` readiness request (the normal app uses database-backed sessions). See the preparation report: byte-for-byte normal-database preservation cannot be claimed. No normal migrations, seeding or school-record writes were performed. Both login pages returned 200; do not repeat normal-server checks that create sessions.
+
+Read `docs/PHASE_03H4_HANDS_ON_HYBRID_CBT_PREPARATION_RESULT.md` for the capability audit and limits. Attendance infrastructure/coverage is unverified and enforcement remains off. Question reports reach submitted teacher scripts, but no resolution workflow or separate teacher notification was found; unresolved reports block result readiness. Keep reporting tests separate from the clean publication run. DOCX visual rendering is unavailable because LibreOffice is absent; actual parser verification passed. No owner examination attempt/results have been prefilled or browser workflow accepted.
+
+The three preparation/continuity documents are intentionally uncommitted after the public checkpoint. No application, route, authentication, schema, dependency or approved public frontend changes were made during test preparation. Normal database session-write caveat is recorded above. Next approved action: owner hands-on testing, then report observations. Do not add features, resolve report-handling gaps, alter public appearance, push or deploy without a new authorized task.
 
 ## Owner-approved public website checkpoint — 2026-12-15
 
 The owner has personally accepted the restored seven-page Phase 01W public website. Its current appearance is now protected by KSP-041. Historical pending-review statements below describe earlier milestones and are superseded by this acceptance. A scoped local checkpoint is authorized; no push/deployment. Preserve unrelated untracked assets/packages. Next authorized task: Phase 03H.4 preparation of an isolated synthetic hybrid CBT environment, with normal database and public website untouched. Do not claim the owner's complete browser examination workflow passed before their manual session.
 
-## Latest — Phase 01W exact-source reintegration, awaiting owner review
+## Historical — Phase 01W exact-source reintegration, before owner acceptance
 
 Use `docs/PHASE_01W_EXACT_SOURCE_REINTEGRATION_RESULT.md` as the current public-page implementation report. The authority is the exact archive in `C:\Users\HP\Music`, SHA-256 `6D65CC02C3E42A92750DBBDF56EC94F9B3B41483946C8D980686BCD197261388`. Academics, Student Life, Admissions, Chronicle and Alumni now use its original main-page markup/styles/interactions in Vue. The prior invented Academics panel was removed. Shared public layout, existing applicant links and server-published listing/filter/detail functionality remain connected.
 

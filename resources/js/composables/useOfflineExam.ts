@@ -173,9 +173,20 @@ export const useOfflineExam = (attemptId: number) => {
         answer: OfflineAnswer,
     ): Promise<string> => {
         const opId = operationId();
+        // IndexedDB cannot clone Vue proxies, including nested stroke arrays.
+        // Capture one detached answer revision before awaiting the transaction.
+        const snapshot = JSON.parse(
+            JSON.stringify({
+                objective_option_key: answer.objective_option_key,
+                theory_text: answer.theory_text,
+                handwriting_strokes: answer.handwriting_strokes,
+                client_sequence: answer.client_sequence,
+                server_saved_at: answer.server_saved_at,
+            }),
+        ) as OfflineAnswer;
         await transaction(['answers', 'operations'], 'readwrite', (tx) => {
             tx.objectStore('answers').put({
-                ...answer,
+                ...snapshot,
                 answerKey: `${key}:${questionIndex}`,
                 attemptId,
                 questionIndex,
@@ -186,10 +197,10 @@ export const useOfflineExam = (attemptId: number) => {
                 attemptId,
                 questionIndex,
                 approvedVersionId: 0,
-                clientSequence: answer.client_sequence,
-                objectiveOptionKey: answer.objective_option_key,
-                theoryText: answer.theory_text,
-                handwritingStrokes: answer.handwriting_strokes,
+                clientSequence: snapshot.client_sequence,
+                objectiveOptionKey: snapshot.objective_option_key,
+                theoryText: snapshot.theory_text,
+                handwritingStrokes: snapshot.handwriting_strokes,
                 state: 'pending',
             } satisfies StoredOperation);
         });
