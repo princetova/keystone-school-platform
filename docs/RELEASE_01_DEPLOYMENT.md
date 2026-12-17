@@ -1,5 +1,7 @@
 # Release 0.1 deployment and rollback
 
+**Live deployment verified:** read `RELEASE_01_LIVE_DEPLOYMENT_RESULT.md` for deployed commit 68aeacac89705a52c53f055cbfe8cd843392aec2, actual MySQL/email/browser checks and recovery instructions. Earlier pending states below describe the pre-deploy checkpoint.
+
 Current contact behavior is **KSP-047 click-to-chat**, documented in `RELEASE_01_CLICK_TO_CHAT_CONTRACT.md` and its result report. Meta API setup/approval is not a deployment prerequisite. The parent presses Send in WhatsApp; both recipient actions carry the complete saved enquiry. API flags must remain inactive under the fixed click-to-chat mode. Preserve enquiry/email outboxes, records and the approved website.
 
 The owner has authorized deployment to https://keystonebritish.org after verification. This runbook does not itself establish that deployment occurred. Check `RELEASE_01_ADMISSIONS_RESULT.md` for the actual state and evidence.

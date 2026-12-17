@@ -1,5 +1,7 @@
 # Release 0.1 — Admissions and Enquiry Management
 
+**Live deployment verified:** read `RELEASE_01_LIVE_DEPLOYMENT_RESULT.md` for deployed commit 68aeacac89705a52c53f055cbfe8cd843392aec2, actual MySQL/email/browser checks and recovery instructions. Earlier pending states below describe the pre-deploy checkpoint.
+
 **Current delivery:** KSP-047 / `RELEASE_01_CLICK_TO_CHAT_RESULT.md` supersede the API-only and reference-only receipt statements in this historical report. The current release saves the enquiry, independently processes email and opens a complete parent-sent WhatsApp draft. No Meta approval is required. Current commit/package identifiers are in the external release manifest.
 
 Historical checkpoint scope: `ae9a6ccf43f96e57ede51567ec7380c058b87021`. The owner's subsequent full-detail automatic WhatsApp refinement supersedes this report's reference-only template and initial migration/test counts. Read `RELEASE_01_WHATSAPP_RESULT.md` and `RELEASE_01_WHATSAPP_SETUP.md` for the current refinement, exact checks and confirmed absence of a Meta sending account/token. Neither checkpoint is claimed deployed or handset-delivery verified.

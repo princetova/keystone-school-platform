@@ -1,5 +1,7 @@
 # Release 0.1 click-to-chat result
 
+**Live deployment verified:** read `RELEASE_01_LIVE_DEPLOYMENT_RESULT.md` for deployed commit 68aeacac89705a52c53f055cbfe8cd843392aec2, actual MySQL/email/browser checks and recovery instructions. Earlier pending states below describe the pre-deploy checkpoint.
+
 Owner-approved KSP-047, 17 December 2026. Inspected baseline: 9283e3eba106a707987ae43e4cf10a267cfdaf37, branch codex/release01-admissions. Exact checkpoint hash follows in the external deployment manifest.
 
 ## Implemented

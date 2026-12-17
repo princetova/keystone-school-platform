@@ -1,0 +1,8 @@
+--- public_html/.htaccess (Release 0 hosting adaptation)
++++ public_html/.htaccess (Release 0.1 hosting adaptation)
+@@
+-Header always set Referrer-Policy "strict-origin-when-cross-origin"
++Header always set Referrer-Policy "no-referrer"
+@@
+-Header always set X-Keystone-Release "bb8541bc29ee8e33903c21b10975a6d4df366bd7"
++Header always set X-Keystone-Release "68aeacac89705a52c53f055cbfe8cd843392aec2"

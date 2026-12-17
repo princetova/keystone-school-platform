@@ -1,5 +1,18 @@
 # Keystone School Platform — Development Status
 
+## Release 0.1 LIVE - verified 17 December 2026
+
+Read `RELEASE_01_LIVE_DEPLOYMENT_RESULT.md` first. Deployed implementation **68aeacac89705a52c53f055cbfe8cd843392aec2**, branch **codex/release01-admissions**, private app `/home/keysdhsd/keystone-preview`, live enquiry https://keystonebritish.org/admissions/enquiry. The final documentation checkpoint is separate from the deployed application commit. No push. Source/build hash verification: 289 files, zero mismatches; additive migrations passed on production MySQL, 44 -> 46. The partial-DDL/index correction preserved the foreign key without resetting data.
+
+Live flow: encrypted saved enquiry/reference, independent real sendmail email to Keystone Gmail, automatic full Line 1 draft and separate Line 2 draft; parents press Send separately. No Meta API prerequisite or delivery claim. Three labelled synthetic enquiries remain, three email outboxes accepted, six WhatsApp rows manual_required, zero production users. Google's recipient server accepted all enquiry emails; inbox placement and WhatsApp handset receipt were not inspected. Staff onboarding awaits an identified authorized recipient; never invent an account or bypass verification.
+
+Final local checks: 339 Pest tests / 3388 assertions; PHPStan zero errors; Pint, TypeScript, frontend lint/format, production build and four Node tests passed. Live checks: 20 routes, 10 handoff assertions, seven rejection checks and 434 media/build URLs passed. Desktop/tablet/mobile enquiry and keyboard navigation/copy/back/refresh verified. Approved public appearance/media remain intact; unreleased portals/registration/CBT remain closed. Hosting no-referrer privacy adaptation and deployed release header are recorded in RELEASE_01_HOSTING_HEADERS.patch.
+
+Private verified recovery `/home/keysdhsd/keystone-release01-recovery-20261217T155411Z`; guarded rollback --check passed (169 saved files), no rollback executed. Preserve captured enquiries/additive tables on code rollback. WordPress recovery `/home/keysdhsd/keystone-release0-recovery-20261216T214616Z` remains intact. DNS, email routing, certificates, canonical uncommitted Sprint 01 work and other branches were not changed. Do not regenerate or re-upload the 990 MB archive. Next task requires the owner's direction; no portal release follows automatically.
+
+Earlier entries below are historical checkpoints, including now-superseded hosting-access and Meta prerequisites.
+
+
 ## Current — click-to-chat adopted; local verification (2026-12-17)
 
 KSP-047 supersedes the automatic Meta API requirement. Enquiries are saved, email is independently processed to `keystonebritish@gmail.com`, and the receipt opens a complete WhatsApp draft for 08032200728. A separate full-draft action targets 07072055517. Parents must press Send; sending to both lines requires two conversations. Draft/accepted/submitted/delivered states are not conflated. The approved `click_to_chat` mode performs no Meta API requests and needs no Meta approval or Zapier subscription. Parent session isolation, reference-only loop marker, encrypted private history, mail-failure recovery, staff permissions and public appearance are preserved.
