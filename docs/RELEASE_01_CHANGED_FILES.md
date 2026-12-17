@@ -47,11 +47,14 @@ This list includes the feature, its tests, the exact hosted migration-identifier
 - `docs/RELEASE_01_ADMISSIONS_CONTRACT.md`
 - `docs/RELEASE_01_ADMISSIONS_RESULT.md`
 - `docs/RELEASE_01_CHANGED_FILES.md`
+- `docs/RELEASE_01_CLICK_TO_CHAT_CONTRACT.md`
+- `docs/RELEASE_01_CLICK_TO_CHAT_RESULT.md`
 - `docs/RELEASE_01_DEPLOYMENT.md`
 - `docs/RELEASE_01_WHATSAPP_RESULT.md`
 - `docs/RELEASE_01_WHATSAPP_SETUP.md`
 - `docs/whatsapp/admission-enquiry-details.template.json`
 - `resources/css/keystone-enquiries.css`
+- `resources/js/lib/admissionEnquiryHandoff.ts`
 - `resources/js/lib/admissionsContacts.ts`
 - `resources/js/pages/public/Admissions.vue`
 - `resources/js/pages/public/EditorialPage.vue`
@@ -64,3 +67,4 @@ This list includes the feature, its tests, the exact hosted migration-identifier
 - `routes/console.php`
 - `routes/web.php`
 - `tests/Feature/Admissions/PublicAdmissionEnquiryTest.php`
+- `tests/Frontend/admission-enquiry-handoff.test.mjs`

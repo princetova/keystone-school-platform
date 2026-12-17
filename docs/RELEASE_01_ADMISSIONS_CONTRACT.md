@@ -1,5 +1,7 @@
 # Release 0.1 admissions contract
 
+**Superseded WhatsApp/receipt portions:** KSP-047 now accepts saved enquiry/email plus parent-sent click-to-chat. `RELEASE_01_CLICK_TO_CHAT_CONTRACT.md` is the current authority for the full same-session draft, manual WhatsApp delivery, loop prevention and private redirect routes. Reference-only receipt and automatic API template statements below describe historical revisions. Validation, permissions, durable storage and independent email requirements continue to apply.
+
 Accepted scope: owner request of 17 December 2026. Public admission enquiries and a narrowly authorized staff register; online applicant registration and all other private school services remain unreleased. No admissions requirements or school-place decisions are inferred.
 
 ## Public submission

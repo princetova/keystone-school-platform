@@ -1,5 +1,13 @@
 # Keystone School Platform — Decision Log
 
+## Enquiry email plus WhatsApp click-to-chat — 2026-12-17 (KSP-047)
+
+**Accepted by explicit owner instruction:** adopt the saved-enquiry/email plus prefilled WhatsApp journey used on WilliamsLarry. This supersedes KSP-046's later requirement for automatic API delivery without a parent redirect. The parent submits once, the backend saves and independently processes email to Keystone's official Gmail, then the website opens a full-detail WhatsApp draft. The parent must press Send. Line 1 (08032200728) is the default opening; Line 2 (07072055517) is available separately. One click-to-chat link cannot deliver to two conversations; never imply both phones have received a message without actual confirmation.
+
+The owner's Meta test webhook reported 131031 / Business Account locked, and Business Support Home explicitly required business verification. That setup is no longer a prerequisite for Release 0.1. Preserve historical API preparation, account records and migrations; do not delete external accounts or switch on API requests. The approved runtime mode is fixed to `click_to_chat`, with WhatsApp records labelled `manual_required` and no automated Meta calls even if legacy credentials exist.
+
+Preserve the existing Laravel mail/outbox and actual submission reference. No new email provider or WilliamsLarry credentials/recipient are assumed. Privacy wording must disclose the full-detail WhatsApp handoff; the same-session receipt may contain the parent's own review/copy draft with private headers and encrypted browser history. Protect both fixed-recipient redirect routes against session leakage and arbitrary destinations. Guard back/refresh against reopening loops. Retain enquiry/email-failure recovery and all existing portal restrictions. Deployment authorization remains in force after successful checks and private hosting access; do not push remotely.
+
 ## Public admissions and enquiry management — 2026-12-17 (KSP-046)
 
 **Owner refinement, accepted:** automatically send the full enquiry to both school WhatsApp numbers when the form is submitted, without requiring a parent WhatsApp redirect. Full-detail approved templates and durable per-recipient numbered parts supersede the initial reference-only template policy. The owner subsequently confirmed no Meta Cloud API account/token exists and requested setup assistance. Additive part metadata and deferred provider calls reuse the existing outbox; account verification, provider template approval, private credentials and real-phone verification remain required. Optional direct-contact links remain available separately.

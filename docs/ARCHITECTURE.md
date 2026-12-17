@@ -1,5 +1,9 @@
 # Keystone School Platform — Architecture
 
+## Current Release 0.1 contact journey — KSP-047
+
+The owner has replaced automatic Meta API delivery with **saved enquiry + independent email + parent-sent WhatsApp click-to-chat**. The backend creates a reference and durable email outbox, then a session-bound receipt opens the full draft for official Line 1 and offers Line 2 separately. The parent presses Send in each chosen conversation. WhatsApp notification metadata is `manual_required`; API calls are disabled by the approved fixed mode. Full details are reviewed only in the submitting session, with private headers/encrypted Inertia history, and a one-time browser marker prevents back/refresh loops. No new package, table or authentication system is introduced. Meta approval and Zapier are not release dependencies. See `RELEASE_01_CLICK_TO_CHAT_CONTRACT.md` and `RELEASE_01_CLICK_TO_CHAT_RESULT.md`; the API-only sections below are historical and superseded for this release.
+
 ## Release 0.1 public admissions increment — 17 December 2026
 
 The accepted WhatsApp refinement sends complete enquiry details to both fixed school recipients from the server after the normal receipt response, with independently retried numbered parts for long messages. Two additive notification metadata columns preserve per-part uniqueness and failure recovery; no new provider or authentication system is introduced. The old reference-only template contract is superseded. Meta setup/approval and live delivery remain unverified; see `RELEASE_01_WHATSAPP_SETUP.md`.

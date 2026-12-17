@@ -193,9 +193,11 @@ function save() {
                                 delivery.recipient
                             }}</span
                             ><br /><span>{{
-                                delivery.status === 'unconfigured'
-                                    ? 'API configuration required'
-                                    : delivery.status
+                                delivery.status === 'manual_required'
+                                    ? 'Parent sends in WhatsApp · delivery not tracked'
+                                    : delivery.status === 'unconfigured'
+                                      ? 'Historical API configuration required'
+                                      : delivery.status
                             }}</span>
                             <p v-if="delivery.last_error">
                                 {{ delivery.last_error }}

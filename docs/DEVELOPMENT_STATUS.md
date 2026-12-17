@@ -1,5 +1,13 @@
 # Keystone School Platform — Development Status
 
+## Current — click-to-chat adopted; local verification (2026-12-17)
+
+KSP-047 supersedes the automatic Meta API requirement. Enquiries are saved, email is independently processed to `keystonebritish@gmail.com`, and the receipt opens a complete WhatsApp draft for 08032200728. A separate full-draft action targets 07072055517. Parents must press Send; sending to both lines requires two conversations. Draft/accepted/submitted/delivered states are not conflated. The approved `click_to_chat` mode performs no Meta API requests and needs no Meta approval or Zapier subscription. Parent session isolation, reference-only loop marker, encrypted private history, mail-failure recovery, staff permissions and public appearance are preserved.
+
+Inspected baseline **9283e3eba106a707987ae43e4cf10a267cfdaf37**, branch `codex/release01-admissions`; the result report records current checks. No additional database migration or dependency is introduced. Existing Release 0.1 additive migrations remain in the package; records are not dropped. Meta test setup is historical: the owner created a test account but no test message was received; the webhook failed with 131031 and the support screen required business verification. No Meta account is deleted or bypassed.
+
+**Not yet deployed or phone-delivery accepted.** Real production email delivery remains unverified; no Resend account, verified sender or credentials are assumed from the WilliamsLarry example. The owner restored private cPanel access. Read-only preflight confirms the existing Release 0 database and log mailer. Deployment is already authorized. Next: take private recovery copies, configure/verify real mail, deploy the small delta/additive migrations, test HTTPS submission and the two owner phone handoffs, and preserve all public/private boundaries. Do not push.
+
 ## Full-detail automatic WhatsApp refinement — 2026-12-17
 
 Owner requirement: sending the admission enquiry must automatically send its complete details to both 07072055517 and 08032200728, without a WhatsApp redirect. The sender now uses full-detail approved-template parameters, independent recipient/part outboxes, no truncation of long/Unicode enquiries, partial retry without resending accepted parts, and provider work deferred until after the website receipt. Privacy wording and staff part labels are updated; public designs and unrelated portals are preserved. Two additive notification columns are included in migration `2026_12_17_000035_add_parts_to_admission_enquiry_notifications.php`.

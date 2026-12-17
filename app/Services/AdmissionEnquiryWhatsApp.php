@@ -6,6 +6,37 @@ use App\Models\AdmissionEnquiry;
 
 class AdmissionEnquiryWhatsApp
 {
+    public function clickToChatMessage(AdmissionEnquiry $enquiry): string
+    {
+        $preference = match ($enquiry->boarding_preference) {
+            'day' => 'Day', 'boarding' => 'Boarding', default => 'Not sure yet',
+        };
+
+        return implode("\n", [
+            'KEYSTONE BRITISH SCHOOLS', 'ADMISSION ENQUIRY', '',
+            'Reference: '.$enquiry->reference,
+            'Received (Lagos): '.$enquiry->created_at->timezone('Africa/Lagos')->format('Y-m-d H:i:s'), '',
+            'Parent/guardian: '.$enquiry->parent_name, 'Phone: '.$enquiry->phone,
+            'Email: '.$enquiry->email, 'Intended grade: '.$enquiry->intended_grade,
+            'Preference: '.$preference, '', 'Message:', $enquiry->message,
+        ]);
+    }
+
+    public function clickToChatUrl(AdmissionEnquiry $enquiry, string $line): string
+    {
+        $numbers = ['1' => '2348032200728', '2' => '2347072055517'];
+        abort_unless(isset($numbers[$line]), 404);
+
+        $message = $this->clickToChatMessage($enquiry);
+        // The public wa.me redirect normalized supplementary Unicode to U+FFFD
+        // in verification. Its public share page preserves the original text.
+        if (preg_match('/[\x{10000}-\x{10FFFF}]/u', $message) === 1) {
+            return 'https://api.whatsapp.com/send?phone='.$numbers[$line].'&text='.rawurlencode($message);
+        }
+
+        return 'https://wa.me/'.$numbers[$line].'?text='.rawurlencode($message);
+    }
+
     public const TEMPLATE_BODY = "New Keystone admission enquiry {{1}}. Part {{2}}.\nDetails: {{3}}\nConfidential school notification. Please follow up with the parent or guardian.";
 
     /** @return list<string> */

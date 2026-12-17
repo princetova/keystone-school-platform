@@ -16,7 +16,8 @@ class AdmissionEnquiryDelivery
 {
     public function whatsappConfigured(): bool
     {
-        return (bool) config('admissions.whatsapp.enabled')
+        return config('admissions.whatsapp.mode') === 'cloud_api'
+            && (bool) config('admissions.whatsapp.enabled')
             && filled(config('admissions.whatsapp.access_token'))
             && preg_match('/^[0-9]+$/D', (string) config('admissions.whatsapp.phone_number_id')) === 1
             && preg_match('/^v[0-9]+\.0$/D', (string) config('admissions.whatsapp.graph_version')) === 1
@@ -41,6 +42,11 @@ class AdmissionEnquiryDelivery
         $claim = DB::transaction(function () use ($notification): ?AdmissionEnquiryNotification {
             $row = AdmissionEnquiryNotification::query()->lockForUpdate()->findOrFail($notification->id);
             if ($row->status === 'accepted' || $row->attempts >= 5 || ($row->leased_until?->isFuture() ?? false) || ($row->available_at?->isFuture() ?? false)) {
+                return null;
+            }
+            if ($row->channel === 'whatsapp' && config('admissions.whatsapp.mode') === 'click_to_chat') {
+                $row->update(['status' => 'manual_required', 'leased_until' => null, 'last_error' => 'The parent must press Send in WhatsApp. Delivery is not tracked by click-to-chat.']);
+
                 return null;
             }
             if ($row->channel === 'whatsapp' && ! $this->whatsappConfigured()) {

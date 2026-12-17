@@ -1,5 +1,7 @@
 # Automatic full-enquiry WhatsApp alerts
 
+**Historical / superseded by KSP-047:** the owner has chosen email plus parent-sent click-to-chat. Meta account approval, sender registration, templates and API credentials are not prerequisites for the current release. The test account was created by the owner but failed with 131031 and a business-verification restriction; no successful phone delivery is claimed. Do not follow this older setup to activate API sending. Read `RELEASE_01_CLICK_TO_CHAT_CONTRACT.md` and its result report instead.
+
 Owner refinement, 17 December 2026: pressing **Send admission enquiry** must automatically notify **07072055517** and **08032200728** with the complete enquiry. It must not require the parent to open WhatsApp. This supersedes the initial reference-only notification payload. The owner confirmed that Keystone has **no Meta Cloud API account/token yet** and requested setup assistance.
 
 ## Implemented flow

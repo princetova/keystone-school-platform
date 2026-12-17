@@ -213,8 +213,10 @@ function submit() {
                         <p>
                             We use these details to respond to your admission
                             enquiry. They are stored securely and shared with
-                            authorized admissions staff by email and through the
-                            school’s two WhatsApp lines to handle your enquiry.
+                            authorized admissions staff by email. After saving,
+                            WhatsApp opens with your full enquiry ready for you
+                            to review and press Send. You can send it separately
+                            to either of the school’s two WhatsApp lines.
                             Submitting this form does not create an applicant
                             account or guarantee a school place.
                         </p>
@@ -243,11 +245,17 @@ function submit() {
                             {{ form.errors.privacy_acknowledged }}
                         </p>
                     </div>
+                    <p id="whatsapp-next-step" class="ke-enquiry__hint">
+                        After saving, we’ll open WhatsApp Line 1 (08032200728)
+                        with your full enquiry. Press Send there. Line 2 is also
+                        available on your saved confirmation page.
+                    </p>
                     <div class="ke-enquiry__actions">
                         <button
                             class="ke-enquiry__button"
                             type="submit"
                             :disabled="form.processing"
+                            aria-describedby="whatsapp-next-step"
                         >
                             {{
                                 form.processing

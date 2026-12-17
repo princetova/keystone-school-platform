@@ -1,5 +1,7 @@
 # Release 0.1 deployment and rollback
 
+Current contact behavior is **KSP-047 click-to-chat**, documented in `RELEASE_01_CLICK_TO_CHAT_CONTRACT.md` and its result report. Meta API setup/approval is not a deployment prerequisite. The parent presses Send in WhatsApp; both recipient actions carry the complete saved enquiry. API flags must remain inactive under the fixed click-to-chat mode. Preserve enquiry/email outboxes, records and the approved website.
+
 The owner has authorized deployment to https://keystonebritish.org after verification. This runbook does not itself establish that deployment occurred. Check `RELEASE_01_ADMISSIONS_RESULT.md` for the actual state and evidence.
 
 ## Source and package
@@ -20,7 +22,7 @@ It contains changed source and the final production Vite build with a per-file S
 2. Confirm `/home/keysdhsd/keystone-preview` is the active private Laravel application, `/home/keysdhsd/public_html` is the live document root, and the application still uses **keysdhsd_ksp0_prod**, never the WordPress database. Inspect current migration status and any records created since Release 0. Never overwrite `.env`, APP_KEY or database contents from the package.
 3. Confirm CLI and web PHP 8.5.13 and required extensions, the existing Laravel/public index adaptation, HTTPS handler, certificates and Release 0 restrictions. Inspect the current Composer loader and source drift. Record the pre-deploy manifest and source hashes. Verify the thirteen existing migration files against the hosted compatibility patch, rather than re-running their migrations.
 4. Inspect mail configuration without printing credentials. The Release 0 `log` mailer is unsuitable. Select the hosting account's existing real mail transport and an authorized school-domain From address; deliver enquiry notifications to `keystonebritish@gmail.com`. Do not spoof Gmail as the sender. Verify SMTP/sendmail support, current SPF/DKIM and actual delivery evidence without changing DNS or school email settings. If real delivery cannot be established, keep this increment disabled and report the concrete blocker.
-5. Inspect only the presence/completeness of official WhatsApp settings. If unavailable, leave `ADMISSIONS_WHATSAPP_ENABLED=false` and release direct WhatsApp links plus working email; never invent credentials or claim handset delivery from a test double.
+5. Leave legacy `ADMISSIONS_WHATSAPP_ENABLED=false`; no Meta token/template or Zapier is needed. Confirm `admissions.whatsapp.mode=click_to_chat`. Verify session-bound, full-detail drafts for both official numbers, the default Line 1 opening, manual Send wording and no reopening loop. Opening a draft is not handset delivery.
 
 ## Reversible installation
 
@@ -39,7 +41,7 @@ cd /home/keysdhsd/keystone-preview
 /opt/alt/php85/usr/bin/php artisan migrate:status
 ```
 
-The migrations add three enquiry/outbox/audit tables, a default-false staff capability, and two notification-part metadata columns with a per-part unique index. They perform no school-record backfill or role grant. Never run `migrate:fresh`, `db:wipe`, seeding or migration rollback in production. Review `RELEASE_01_WHATSAPP_SETUP.md` for the full-detail template refinement; a reference-only template is no longer used.
+The migrations add three enquiry/outbox/audit tables, a default-false staff capability, and two notification-part metadata columns with a per-part unique index. They perform no school-record backfill or role grant. Never run `migrate:fresh`, `db:wipe`, seeding or migration rollback in production. The current click-to-chat refinement requires no additional schema or Meta template. Read `RELEASE_01_CLICK_TO_CHAT_CONTRACT.md`.
 
 Privately merge the verified environment values: `ADMISSIONS_ENQUIRIES_ENABLED=true`, `ADMISSIONS_NOTIFICATION_EMAIL=keystonebritish@gmail.com`, the real mail transport/authorized From address, and WhatsApp disabled if unconfigured. Preserve APP_KEY, database credentials, APP_URL, production settings, HTTPS, secure cookies, `RELEASE_PUBLIC_ONLY=true`, `RELEASE_NOINDEX=false` and SSR disabled. No unrelated portal is released.
 
@@ -77,7 +79,7 @@ That is a placeholder, not an issued account. The recipient privately sets their
 
 Verify all seven public pages, approved photos/video availability, navbar/footer, admissions interactions and responsive widths. Submit one clearly labelled synthetic enquiry through the real HTTPS form, inspect its committed encrypted row/reference, duplicate replay behavior and separate outbox states. Verify the real message at the school mailbox or obtain final recipient-server delivery evidence, recording which observation was made. SMTP acceptance alone is not an inbox receipt. Test invalid input, missing CSRF, rate limiting, no-store/noindex private responses and anonymous management denial without flooding the mail transport.
 
-Confirm `/register`, student, parent, teacher, staff, general administrator, applicant-account, finance and CBT routes still return the restricted-release response. `/login` is intentionally available only for the new admissions staff capability; other accounts cannot use it to enter closed services. Never claim automatic WhatsApp delivery without valid configuration and real delivery evidence. Keep all synthetic records labelled and preserve them as verification evidence until the owner approves retention/disposal.
+Confirm `/register`, student, parent, teacher, staff, general administrator, applicant-account, finance and CBT routes still return the restricted-release response. `/login` is intentionally available only for the new admissions staff capability; other accounts cannot use it to enter closed services. Verify complete drafts for both numbers and explain that the parent presses Send. Opening a draft is not handset delivery. Keep all synthetic records labelled and preserve them as verification evidence until the owner approves retention/disposal.
 
 ## Rollback
 

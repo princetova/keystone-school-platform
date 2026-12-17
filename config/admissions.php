@@ -7,6 +7,8 @@ return [
     'form_lifetime_seconds' => 7200,
     'whatsapp_numbers' => ['2348032200728', '2347072055517'],
     'whatsapp' => [
+        // Current owner-approved flow; legacy API flags cannot activate it.
+        'mode' => 'click_to_chat',
         'enabled' => env('ADMISSIONS_WHATSAPP_ENABLED', false),
         'access_token' => env('WHATSAPP_ACCESS_TOKEN'),
         'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),

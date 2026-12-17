@@ -4,6 +4,7 @@ use App\Models\AdmissionEnquiry;
 use App\Models\AdmissionEnquiryActivity;
 use App\Models\AdmissionEnquiryNotification;
 use App\Models\User;
+use App\Services\AdmissionEnquiryDelivery;
 use App\Services\AdmissionEnquiryWhatsApp;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Crypt;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
+use Inertia\Inertia;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -45,7 +47,7 @@ it('receives an enquiry with a unique reference encrypted contacts and durable n
     $this->assertDatabaseCount('users', 0);
     $this->assertDatabaseCount('admission_enquiry_notifications', 3);
     $this->assertDatabaseHas('admission_enquiry_notifications', ['channel' => 'email', 'status' => 'accepted', 'attempts' => 1]);
-    expect(AdmissionEnquiryNotification::where('status', 'unconfigured')->count())->toBe(2);
+    expect(AdmissionEnquiryNotification::where('status', 'manual_required')->count())->toBe(2);
     $this->get('/admissions/enquiry/received')->assertInertia(fn (Assert $page) => $page->component('public/admissions/EnquiryReceived')
         ->where('reference', $record->reference)->missing('enquiry')->missing('email')->missing('message'));
 });
@@ -199,6 +201,7 @@ it('keeps all unrelated portals registration and CBT unavailable', function (str
 })->with(['/register', '/student', '/parent', '/teacher', '/staff', '/admin', '/admissions/account', '/student/examinations/attempts/1', '/admin/finance']);
 
 it('prepares official WhatsApp template notifications independently for both approved numbers', function () {
+    config(['admissions.whatsapp.mode' => 'cloud_api']);
     config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => 'keystone_enquiry_received']);
     Http::fake(['graph.facebook.com/*' => Http::response(['messages' => [['id' => 'wamid.synthetic']]])]);
     $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
@@ -218,6 +221,7 @@ it('prepares official WhatsApp template notifications independently for both app
 });
 
 it('retains email and enquiry success when the WhatsApp provider fails and retries only a bounded batch', function () {
+    config(['admissions.whatsapp.mode' => 'cloud_api']);
     config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => 'keystone_enquiry_received']);
     Http::fake(['graph.facebook.com/*' => Http::sequence()
         ->push(['error' => 'synthetic provider outage'], 503)
@@ -233,6 +237,7 @@ it('retains email and enquiry success when the WhatsApp provider fails and retri
 });
 
 it('sends every long enquiry character in bounded numbered parts to both school phones', function (string $message) {
+    config(['admissions.whatsapp.mode' => 'cloud_api']);
     config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => 'keystone_admission_enquiry_details']);
     Http::fake(['graph.facebook.com/*' => Http::response(['messages' => [['id' => 'wamid.synthetic-part']]])]);
     $payload = [...release01Payload($this), 'message' => $message];
@@ -259,6 +264,7 @@ it('sends every long enquiry character in bounded numbered parts to both school 
 })->with([str_repeat('A', 4000), str_repeat('😀', 4000)]);
 
 it('retries only failed WhatsApp parts and preserves the received enquiry', function () {
+    config(['admissions.whatsapp.mode' => 'cloud_api']);
     config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => 'keystone_admission_enquiry_details']);
     $calls = [];
     Http::fake(function ($request) use (&$calls) {
@@ -294,10 +300,10 @@ it('retains all enquiry text while making provider variables single line', funct
     }
 });
 
-it('keeps automatic delivery pending configuration instead of requiring a parent WhatsApp redirect', function () {
+it('uses manual WhatsApp handoff without requiring Meta configuration', function () {
     config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => null]);
     $this->post('/admissions/enquiry', release01Payload($this))->assertRedirect('/admissions/enquiry/received');
-    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->where('status', 'unconfigured')->count())->toBe(2);
+    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->where('status', 'manual_required')->count())->toBe(2);
     Http::assertNothingSent();
 });
 
@@ -305,4 +311,81 @@ it('uniquely constrains each notification recipient and message part', function 
     $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
     $notification = AdmissionEnquiryNotification::where('channel', 'whatsapp')->firstOrFail();
     expect(fn () => $notification->replicate()->save())->toThrow(QueryException::class);
+});
+
+it('returns both complete click-to-chat drafts only to the submitting session', function () {
+    $payload = [...release01Payload($this), 'message' => "A full enquiry & punctuation?\n第二行 😀 with + and # symbols"];
+    $this->post('/admissions/enquiry', $payload)->assertRedirect('/admissions/enquiry/received');
+    $record = AdmissionEnquiry::firstOrFail();
+    foreach (['1' => '2348032200728', '2' => '2347072055517'] as $line => $phone) {
+        $response = $this->get('/admissions/enquiry/whatsapp/'.$line)->assertStatus(303)->assertHeader('Referrer-Policy', 'no-referrer')->assertHeaderContains('Cache-Control', 'no-store');
+        $url = $response->headers->get('Location');
+        expect(parse_url($url, PHP_URL_SCHEME))->toBe('https');
+        expect(parse_url($url, PHP_URL_HOST))->toBe('api.whatsapp.com');
+        expect(parse_url($url, PHP_URL_PATH))->toBe('/send');
+        parse_str(parse_url($url, PHP_URL_QUERY), $query);
+        expect($query['phone'])->toBe($phone);
+        expect($query['text'])->toContain($record->reference, $payload['parent_name'], $payload['phone'], $payload['email'], $payload['intended_grade'], 'Not sure yet', $payload['message']);
+    }
+    $this->flushSession();
+    $this->get('/admissions/enquiry/whatsapp/1?reference='.$record->reference)->assertRedirect('/admissions/enquiry');
+    $this->get('/admissions/enquiry/received?reference='.$record->reference)->assertRedirect('/admissions/enquiry');
+});
+
+it('offers automatic opening only once after a newly saved interactive form', function () {
+    $payload = release01Payload($this);
+    $this->post('/admissions/enquiry', $payload)->assertRedirect('/admissions/enquiry/received');
+    $this->get('/admissions/enquiry/received')->assertInertia(fn (Assert $page) => $page->where('whatsapp.auto_open', true)
+        ->where('whatsapp.primary_href', '/admissions/enquiry/whatsapp/1')->where('whatsapp.secondary_href', '/admissions/enquiry/whatsapp/2'));
+    $this->get('/admissions/enquiry/received')->assertInertia(fn (Assert $page) => $page->where('whatsapp.auto_open', false));
+    $this->post('/admissions/enquiry', $payload)->assertRedirect('/admissions/enquiry/received');
+    $this->get('/admissions/enquiry/received')->assertInertia(fn (Assert $page) => $page->where('whatsapp.auto_open', false));
+    $this->assertDatabaseCount('admission_enquiries', 1);
+    expect(AdmissionEnquiryNotification::where('channel', 'email')->firstOrFail()->attempts)->toBe(1);
+});
+
+it('preserves full long Unicode drafts without truncating click-to-chat text', function () {
+    $message = str_repeat('😀', 4000);
+    $this->postJson('/admissions/enquiry', [...release01Payload($this), 'message' => $message])->assertCreated();
+    $response = $this->get('/admissions/enquiry/whatsapp/1')->assertStatus(303);
+    expect(parse_url($response->headers->get('Location'), PHP_URL_HOST))->toBe('api.whatsapp.com');
+    parse_str(parse_url($response->headers->get('Location'), PHP_URL_QUERY), $query);
+    expect($query['text'])->toContain($message);
+    expect(mb_substr($query['text'], -4000))->toBe($message);
+    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->count())->toBe(2);
+});
+
+it('ignores arbitrary recipient and redirect query overrides', function () {
+    $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
+    $response = $this->get('/admissions/enquiry/whatsapp/1?phone=99999999999&url=https://untrusted.example.test')->assertStatus(303);
+    expect(parse_url($response->headers->get('Location'), PHP_URL_HOST))->toBe('wa.me');
+    expect(parse_url($response->headers->get('Location'), PHP_URL_PATH))->toBe('/2348032200728');
+    $this->get('/admissions/enquiry/whatsapp/3')->assertStatus(503);
+    $this->post('/admissions/enquiry/whatsapp/1')->assertStatus(503);
+});
+
+it('retains a usable full draft and receipt when email fails', function () {
+    Mail::shouldReceive('to')->andThrow(new RuntimeException('Synthetic transport failure'));
+    $payload = release01Payload($this);
+    $this->post('/admissions/enquiry', $payload)->assertRedirect('/admissions/enquiry/received');
+    $this->assertDatabaseHas('admission_enquiry_notifications', ['channel' => 'email', 'status' => 'failed']);
+    $this->get('/admissions/enquiry/received')->assertInertia(fn (Assert $page) => $page->where('whatsapp.auto_open', true));
+    $this->get('/admissions/enquiry/whatsapp/2')->assertStatus(303);
+    $this->assertDatabaseCount('admission_enquiries', 1);
+});
+
+it('does not call the Meta API or claim delivery in approved click-to-chat mode', function () {
+    config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-unused-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => 'synthetic_unused_template']);
+    $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
+    expect(app(AdmissionEnquiryDelivery::class)->whatsappConfigured())->toBeFalse();
+    $this->artisan('admissions:deliver-notifications')->assertSuccessful();
+    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->where('status', 'manual_required')->count())->toBe(2);
+    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->sum('attempts'))->toBe(0);
+    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->whereNotNull('accepted_at')->count())->toBe(0);
+    Http::assertNothingSent();
+});
+
+it('encrypts browser history for the private same-session enquiry draft', function () {
+    $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
+    $this->get('/admissions/enquiry/received', ['X-Inertia' => 'true', 'X-Inertia-Version' => Inertia::getVersion()])->assertOk()->assertJsonPath('encryptHistory', true)->assertHeaderContains('Cache-Control', 'no-store');
 });

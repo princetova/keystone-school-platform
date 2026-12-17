@@ -1,5 +1,7 @@
 # Release 0.1 — full-detail automatic WhatsApp refinement
 
+**Historical checkpoint 9283e3e; superseded by KSP-047.** The owner subsequently selected email plus click-to-chat, with the parent pressing Send. The Meta test account failed with 131031 and the support screen required business verification; setup is no longer required for release. Current implementation/checks are in `RELEASE_01_CLICK_TO_CHAT_RESULT.md`. This older API test evidence does not prove the current handoff or real delivery.
+
 17 December 2026. **Implemented and verified locally; not enabled or deployed.** The owner confirmed that a Meta Cloud API account/token does not exist and requested setup help. No actual WhatsApp transmission or phone delivery has occurred. The previously expired cPanel session also remains a deployment prerequisite.
 
 ## Accepted behavior and implementation

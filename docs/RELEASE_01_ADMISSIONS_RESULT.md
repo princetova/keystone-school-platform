@@ -1,5 +1,7 @@
 # Release 0.1 — Admissions and Enquiry Management
 
+**Current delivery:** KSP-047 / `RELEASE_01_CLICK_TO_CHAT_RESULT.md` supersede the API-only and reference-only receipt statements in this historical report. The current release saves the enquiry, independently processes email and opens a complete parent-sent WhatsApp draft. No Meta approval is required. Current commit/package identifiers are in the external release manifest.
+
 Historical checkpoint scope: `ae9a6ccf43f96e57ede51567ec7380c058b87021`. The owner's subsequent full-detail automatic WhatsApp refinement supersedes this report's reference-only template and initial migration/test counts. Read `RELEASE_01_WHATSAPP_RESULT.md` and `RELEASE_01_WHATSAPP_SETUP.md` for the current refinement, exact checks and confirmed absence of a Meta sending account/token. Neither checkpoint is claimed deployed or handset-delivery verified.
 
 Date: 17 December 2026. **Implemented and verified locally; not deployed.** The existing cPanel session has expired and private owner sign-in is pending. Production, DNS, school email, certificates, records and WordPress have not been modified during this increment. Release 0 remains the last verified live release.

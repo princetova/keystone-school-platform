@@ -7,6 +7,7 @@ use App\Models\AdmissionEnquiry;
 use App\Services\AdmissionEnquiryDelivery;
 use App\Services\AdmissionEnquiryFormToken;
 use App\Services\AdmissionEnquiryService;
+use App\Services\AdmissionEnquiryWhatsApp;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -57,6 +58,9 @@ class PublicEnquiryController extends Controller
         ]);
         $created = $enquiry->wasRecentlyCreated;
         $request->session()->put('admission_enquiry_reference', $enquiry->reference);
+        if ($created && ! $request->wantsJson() && config('admissions.whatsapp.mode') === 'click_to_chat') {
+            $request->session()->put('admission_enquiry_auto_whatsapp', true);
+        }
         // This runs only after the database transaction commits. Delivery errors
         // are isolated by the outbox service and never invalidate receipt.
         defer(fn () => $delivery->forEnquiry($enquiry), 'admission-enquiry-'.$enquiry->id);
@@ -66,14 +70,42 @@ class PublicEnquiryController extends Controller
             : redirect()->route('admissions.enquiry.received', status: 303);
     }
 
-    public function received(Request $request): Response|RedirectResponse
+    public function received(Request $request, AdmissionEnquiryWhatsApp $whatsapp): Response|RedirectResponse
     {
         abort_unless(config('admissions.enabled'), 404);
-        $reference = $request->session()->get('admission_enquiry_reference');
-        if (! is_string($reference) || ! AdmissionEnquiry::query()->where('reference', $reference)->exists()) {
+        $enquiry = $this->sessionEnquiry($request);
+        if ($enquiry === null) {
             return redirect()->route('admissions.enquiry.create');
         }
 
-        return Inertia::render('public/admissions/EnquiryReceived', ['reference' => $reference]);
+        Inertia::encryptHistory();
+
+        return Inertia::render('public/admissions/EnquiryReceived', [
+            'reference' => $enquiry->reference,
+            'whatsapp' => [
+                'message' => $whatsapp->clickToChatMessage($enquiry),
+                'primary_href' => route('admissions.enquiry.whatsapp', ['line' => '1'], absolute: false),
+                'secondary_href' => route('admissions.enquiry.whatsapp', ['line' => '2'], absolute: false),
+                'auto_open' => (bool) $request->session()->pull('admission_enquiry_auto_whatsapp', false),
+            ],
+        ]);
+    }
+
+    public function whatsapp(Request $request, string $line, AdmissionEnquiryWhatsApp $whatsapp): RedirectResponse
+    {
+        abort_unless(config('admissions.enabled'), 404);
+        $enquiry = $this->sessionEnquiry($request);
+        if ($enquiry === null) {
+            return redirect()->route('admissions.enquiry.create');
+        }
+
+        return redirect()->away($whatsapp->clickToChatUrl($enquiry, $line), 303)->header('Referrer-Policy', 'no-referrer');
+    }
+
+    private function sessionEnquiry(Request $request): ?AdmissionEnquiry
+    {
+        $reference = $request->session()->get('admission_enquiry_reference');
+
+        return is_string($reference) ? AdmissionEnquiry::query()->where('reference', $reference)->first() : null;
     }
 }

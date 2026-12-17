@@ -55,6 +55,7 @@ Route::get('/', [PublicNewsEventsController::class, 'home'])->name('home');
 Route::get('/admissions/enquiry', [PublicEnquiryController::class, 'create'])->name('admissions.enquiry.create');
 Route::post('/admissions/enquiry', [PublicEnquiryController::class, 'store'])->middleware('throttle:admission-enquiries')->name('admissions.enquiry.store');
 Route::get('/admissions/enquiry/received', [PublicEnquiryController::class, 'received'])->name('admissions.enquiry.received');
+Route::get('/admissions/enquiry/whatsapp/{line}', [PublicEnquiryController::class, 'whatsapp'])->whereIn('line', ['1', '2'])->name('admissions.enquiry.whatsapp');
 Route::prefix('/admin/admission-enquiries')->name('admissions.manage.')->middleware(['auth', 'verified', 'can:manage-admission-enquiries'])->group(function () {
     Route::get('/', [EnquiryManagementController::class, 'index'])->name('index');
     Route::get('/{enquiry}', [EnquiryManagementController::class, 'show'])->whereNumber('enquiry')->name('show');

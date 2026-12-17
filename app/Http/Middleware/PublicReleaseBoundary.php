@@ -29,6 +29,7 @@ class PublicReleaseBoundary
             $read = in_array($method, ['GET', 'HEAD'], true);
             $enquiryAccess = ($path === '/admissions/enquiry' && ($read || $method === 'POST'))
                 || ($read && $path === '/admissions/enquiry/received')
+                || ($read && preg_match('~^/admissions/enquiry/whatsapp/[12]$~D', $path) === 1)
                 || ($read && preg_match('~^/admin/admission-enquiries(?:/[1-9][0-9]*)?$~D', $path) === 1)
                 || ($method === 'PATCH' && preg_match('~^/admin/admission-enquiries/[1-9][0-9]*$~D', $path) === 1)
                 || ($method === 'POST' && preg_match('~^/admin/admission-enquiries/[1-9][0-9]*/notifications/retry$~D', $path) === 1)
@@ -48,7 +49,7 @@ class PublicReleaseBoundary
         }
 
         $response->headers->set('X-Content-Type-Options', 'nosniff');
-        $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $response->headers->set('Referrer-Policy', $enquiryAccess ? 'no-referrer' : 'strict-origin-when-cross-origin');
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
         if ($enquiryAccess) {
             $response->headers->set('Cache-Control', 'no-store, private');
