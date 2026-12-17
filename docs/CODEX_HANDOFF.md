@@ -1,5 +1,10 @@
 # Keystone School Platform — Codex Handoff
 
+## SS3 JAMB announcement - local integration
+
+Owner requested the separate JAMB preparatory website in News & Events. Read SS3_JAMB_NEWS_RESULT.md. Only the NewsEventsIndex.vue announcement and its namespaced CSS change; existing public stories, media, authentication, private CBT and admissions flow remain intact. HTTPS destination rendered with Keystone branding and account access, without creating accounts or testing the external examination engine. TypeScript, scoped lint/format and 339 Pest tests / 3388 assertions passed. Responsive/build/live acceptance is recorded in the result report when completed; do not infer deployment from this local entry. No push.
+
+
 ## Public refinement LIVE - verified 17 December 2026
 
 Deployed application **24287c6a05084e7806b449730c0f89f9d9075d5a**, branch **codex/public-polish-performance**. Read PUBLIC_REFINEMENT_PERFORMANCE_RESULT.md and KSP-048. The School's 07/08 sections are removed, dedicated Admissions/Alumni retained, blue surfaces refined, and 11 lossless images are 46.27 percent smaller. The School renders at 8017px height at 1440px, versus 10879px before. Original photos/videos, enquiry/email/WhatsApp, authentication and release restrictions are preserved. Immutable caching applies only to versioned static build files; enquiry responses remain private/no-store.

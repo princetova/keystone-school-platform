@@ -63,6 +63,39 @@ onBeforeUnmount(() => dispose?.());
             </div>
         </div>
         <section
+            id="ss3-jamb-preparation"
+            class="kc2-jamb"
+            aria-labelledby="jamb-preparation-title"
+        >
+            <div class="kc2-container kc2-jamb__inner">
+                <div class="kc2-jamb__copy">
+                    <p class="kc2-jamb__eyebrow">SS3 / JAMB PREPARATION</p>
+                    <h2 id="jamb-preparation-title">
+                        Prepare with purpose. <em>Practise with confidence.</em>
+                    </h2>
+                    <p>
+                        SS3 students can now visit Keystone's JAMB preparatory
+                        website for focused study and computer-based practice.
+                    </p>
+                </div>
+                <div class="kc2-jamb__action">
+                    <a
+                        href="https://keystonebritishjambcbt.infinityfree.io/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-describedby="jamb-link-note"
+                        class="kc2-jamb__link"
+                    >
+                        Open JAMB Practice <span aria-hidden="true">↗</span>
+                    </a>
+                    <p id="jamb-link-note">
+                        Separate JAMB preparation website.<br />Opens in a new
+                        tab.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section
             aria-labelledby="km-title"
             class="km-excursion"
             id="micro-tissues"
