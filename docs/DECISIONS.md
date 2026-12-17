@@ -1,5 +1,12 @@
 # Keystone School Platform — Decision Log
 
+## Owner public-page refinement and performance - 2026-12-17 (KSP-048)
+
+Accepted by explicit owner request: remove the long 07 / Admissions and 08 / Alumni sections shown at the end of The School page, retaining both dedicated pages and public navigation. These screenshots identify The School overview, not the distinct Discovery landing experience. Refine selected flat blue public buttons and panels with restrained, readable glass treatments while preserving sharp edges, typography, photographs, original videos, section layouts and existing interaction design. No wholesale redesign or private portal release is authorized.
+
+Improve performance through measured, reversible frontend/static delivery changes: retain all original media, use verified lossless WebP delivery copies, defer offscreen images, select the existing mobile Discovery artwork in HTML without a duplicate desktop fetch, skip the repeat Discovery introduction in the same browser session, and pause its animation loop in hidden tabs. Scope long-lived immutable caching to fingerprinted files inside public/build; never apply shared caching to enquiry/private responses. Preserve the deployed enquiry/email/WhatsApp flow, database, authentication, release restrictions, DNS/email/certificates and existing recovery copies. Develop and verify locally before the scoped reversible live update. No remote Git push.
+
+
 ## Enquiry email plus WhatsApp click-to-chat — 2026-12-17 (KSP-047)
 
 **Accepted by explicit owner instruction:** adopt the saved-enquiry/email plus prefilled WhatsApp journey used on WilliamsLarry. This supersedes KSP-046's later requirement for automatic API delivery without a parent redirect. The parent submits once, the backend saves and independently processes email to Keystone's official Gmail, then the website opens a full-detail WhatsApp draft. The parent must press Send. Line 1 (08032200728) is the default opening; Line 2 (07072055517) is available separately. One click-to-chat link cannot deliver to two conversations; never imply both phones have received a message without actual confirmation.

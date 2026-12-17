@@ -136,7 +136,7 @@
     background: #102756;
     color: white;
 }
-#kp-discovery .hero > img,
+#kp-discovery .hero > picture > img,
 #kp-discovery .final > img {
     height: 100%;
     width: 100%;
@@ -961,7 +961,7 @@
         height: 100svh;
         min-height: 620px;
     }
-    #kp-discovery .hero > img {
+    #kp-discovery .hero > picture > img {
         object-position: 49% 45%;
     }
     #kp-discovery .hero-content {
@@ -1167,7 +1167,7 @@
 #kp-discovery .hero {
     isolation: isolate;
 }
-#kp-discovery .hero > img {
+#kp-discovery .hero > picture > img {
     object-position: 50% 50%;
     transform: scale(var(--hero-scale, 1.025)) translateX(var(--hero-pan, 0px));
     will-change: transform;
@@ -1592,7 +1592,7 @@
         width: 43px;
         height: 43px;
     }
-    #kp-discovery .hero > img {
+    #kp-discovery .hero > picture > img {
         object-position: center;
         transform: none;
     }
@@ -1728,7 +1728,7 @@
     #kp-discovery .reel-inner,
     #kp-discovery .student,
     #kp-discovery .portrait-stage img,
-    #kp-discovery .hero > img,
+    #kp-discovery .hero > picture > img,
     #kp-discovery .final > img {
         transform: none !important;
     }
@@ -1737,7 +1737,7 @@
     }
 }
 @media (max-width: 900px) {
-    #kp-discovery .hero > img {
+    #kp-discovery .hero > picture > img {
         object-position: center;
         object-fit: cover;
     }
@@ -1782,7 +1782,7 @@
 #kp-discovery .reel-group img[alt^='friends '] {
     object-position: center 20%;
 }
-#kp-discovery .hero > img {
+#kp-discovery .hero > picture > img {
     object-position: center;
 }
 #kp-discovery .hero h1 {
@@ -1847,7 +1847,7 @@
         min-height: 520px;
         min-width: 0 !important;
     }
-    #kp-discovery .hero > img {
+    #kp-discovery .hero > picture > img {
         object-position: 50% 50%;
     }
     #kp-discovery .hero-content {
@@ -2006,7 +2006,7 @@
         bottom: 1.8vh;
         left: 4.6vw;
     }
-    #kp-discovery .hero > img {
+    #kp-discovery .hero > picture > img {
         object-position: center center;
     }
     #kp-discovery .header.over-photo {
@@ -2021,7 +2021,7 @@
     }
 }
 @media (max-width: 900px) {
-    #kp-discovery .hero > img {
+    #kp-discovery .hero > picture > img {
         object-position: center center;
     }
     #kp-discovery .hero-content {
@@ -2139,4 +2139,8 @@
     #kp-discovery .final {
         height: 90svh;
     }
+}
+
+#kp-discovery .discovery-hero-picture {
+    display: contents;
 }

@@ -1,0 +1,29 @@
+# Scoped public refinement files
+
+- `docs/CODEX_HANDOFF.md`
+- `docs/DECISIONS.md`
+- `docs/DEVELOPMENT_STATUS.md`
+- `docs/PUBLIC_REFINEMENT_CHANGED_FILES.md`
+- `docs/PUBLIC_REFINEMENT_IMAGE_MANIFEST.json`
+- `docs/PUBLIC_REFINEMENT_PERFORMANCE_RESULT.md`
+- `docs/deployment/public-build.htaccess`
+- `public/media/optimized/phase01w/keystone-admissions-people/01-christine.webp`
+- `public/media/optimized/phase01w/keystone-admissions-people/02-oliver.webp`
+- `public/media/optimized/phase01w/keystone-admissions-people/03-lilian.webp`
+- `public/media/optimized/phase01w/keystone-admissions-people/04-anastacia.webp`
+- `public/media/optimized/phase01w/student-life-editorial-hero.webp`
+- `public/media/optimized/phase01w/subjects/01-science-discovery.webp`
+- `public/media/optimized/phase01w/subjects/02-mathematics-logic.webp`
+- `public/media/optimized/phase01w/subjects/03-language-literature.webp`
+- `public/media/optimized/phase01w/subjects/04-digital-technology.webp`
+- `public/media/optimized/phase01w/subjects/05-people-society.webp`
+- `public/media/optimized/phase01w/subjects/06-arts-design.webp`
+- `resources/css/keystone-discovery-v5.css`
+- `resources/css/keystone-public-polish.css`
+- `resources/js/components/public/DiscoveryExperience.vue`
+- `resources/js/components/public/discovery-motion.mjs`
+- `resources/js/layouts/public/PublicLayout.vue`
+- `resources/js/pages/public/Academics.vue`
+- `resources/js/pages/public/Admissions.vue`
+- `resources/js/pages/public/SchoolLifeIndex.vue`
+- `resources/js/pages/public/TheSchool.vue`

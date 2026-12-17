@@ -1,0 +1,123 @@
+[
+  {
+    "original": "/media/phase01w/subjects/01-science-discovery.png",
+    "optimized": "/media/optimized/phase01w/subjects/01-science-discovery.webp",
+    "original_bytes": 2924350,
+    "optimized_bytes": 1480202,
+    "width": 1216,
+    "height": 1293,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "954fc1f2c1053c6dd4ac89aeeb0b7c0e1f8bcbf4a1881e4beb94888ec83881ee",
+    "optimized_sha256": "ba032f11b51748967f1f040e78074b77433ed863109ec276ad6351e6724d24db"
+  },
+  {
+    "original": "/media/phase01w/subjects/02-mathematics-logic.png",
+    "optimized": "/media/optimized/phase01w/subjects/02-mathematics-logic.webp",
+    "original_bytes": 2992360,
+    "optimized_bytes": 1473722,
+    "width": 1199,
+    "height": 1312,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "188593c0a52b8852a7271b671726e1ce317bd310087e150240288ae88dfdba86",
+    "optimized_sha256": "75b94e7392559b6fc689c48a33bd987bdd98695937710611960701bba267baa7"
+  },
+  {
+    "original": "/media/phase01w/subjects/03-language-literature.png",
+    "optimized": "/media/optimized/phase01w/subjects/03-language-literature.webp",
+    "original_bytes": 2933982,
+    "optimized_bytes": 1463420,
+    "width": 1199,
+    "height": 1312,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "ac1950fc1c8aad745fb5974a6e48a218a1823adf55063591446f1ba951e1f375",
+    "optimized_sha256": "3f1f6fc77fd3c2fbf03e66b83bf77684da48fd7ce8fd6be935b3e2d221ca1125"
+  },
+  {
+    "original": "/media/phase01w/subjects/04-digital-technology.png",
+    "optimized": "/media/optimized/phase01w/subjects/04-digital-technology.webp",
+    "original_bytes": 2907174,
+    "optimized_bytes": 1417892,
+    "width": 1199,
+    "height": 1312,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "ebc44f01e2ba3e5f3cfeac4cfa6ff97d70bc894b1c5d1993f587b06c3fb9276a",
+    "optimized_sha256": "a01600cc9773d4824bb4a7ccc89d63c38a6e60d2787c1651ac026e6f07a4569b"
+  },
+  {
+    "original": "/media/phase01w/subjects/05-people-society.png",
+    "optimized": "/media/optimized/phase01w/subjects/05-people-society.webp",
+    "original_bytes": 3496815,
+    "optimized_bytes": 1910292,
+    "width": 1199,
+    "height": 1312,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "981c6de8a3f8ede93d8cfa347f5263c11d1493c681676bb935130a19149a8840",
+    "optimized_sha256": "31becb3bf3a37582d066e1a87815cb0a69437a3cfc80b8b686d134ce03744afb"
+  },
+  {
+    "original": "/media/phase01w/subjects/06-arts-design.png",
+    "optimized": "/media/optimized/phase01w/subjects/06-arts-design.webp",
+    "original_bytes": 3159308,
+    "optimized_bytes": 1555572,
+    "width": 1118,
+    "height": 1407,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "eb12a72130b63f35591c32fe4f5d315f9e2f0b6489287ea3ec5f0ccd7c8daf31",
+    "optimized_sha256": "fd8d984986530496778dc9c2d3b7fc61ec2504a1dd2e16214932aa986f706267"
+  },
+  {
+    "original": "/media/phase01w/keystone-admissions-people/01-christine.png",
+    "optimized": "/media/optimized/phase01w/keystone-admissions-people/01-christine.webp",
+    "original_bytes": 2244510,
+    "optimized_bytes": 1233278,
+    "width": 1086,
+    "height": 1448,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "2bcbdefd5b2dde84d21233e2d02a8ec71d428af14f2ae1c728a613f15da33443",
+    "optimized_sha256": "278c568e15397a460040521b4f56155cafb7e0975319f612f5eb459c5ac7db3e"
+  },
+  {
+    "original": "/media/phase01w/keystone-admissions-people/02-oliver.png",
+    "optimized": "/media/optimized/phase01w/keystone-admissions-people/02-oliver.webp",
+    "original_bytes": 2383758,
+    "optimized_bytes": 1352508,
+    "width": 1020,
+    "height": 1541,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "ec4450e740ec90df3402907b4d5678164edfd5ea4cf71105d15d09428be3aacf",
+    "optimized_sha256": "6d78e32547eba90778dd62ed706d25ed487812b3fde07317a60284048548ad57"
+  },
+  {
+    "original": "/media/phase01w/keystone-admissions-people/03-lilian.png",
+    "optimized": "/media/optimized/phase01w/keystone-admissions-people/03-lilian.webp",
+    "original_bytes": 2272011,
+    "optimized_bytes": 1276744,
+    "width": 1088,
+    "height": 1445,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "59b4bee3857e8aa2f0fbc9283ffb59832207cb54a2d411827842f3e9729ec66d",
+    "optimized_sha256": "6f4c8886d1dc78c37e26f7ec790d671e51c0db5f81aae35b34eaba33b244b5a3"
+  },
+  {
+    "original": "/media/phase01w/keystone-admissions-people/04-anastacia.png",
+    "optimized": "/media/optimized/phase01w/keystone-admissions-people/04-anastacia.webp",
+    "original_bytes": 1876129,
+    "optimized_bytes": 1017238,
+    "width": 1087,
+    "height": 1446,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "e6dc3cbd3e1909e5790191a0e7a8af4c0500517e6845271fb365a3184171d2ac",
+    "optimized_sha256": "79270294f08fdca50facd4308113bc094d0a5fd2d4c77839d02aefec92ea5e8a"
+  },
+  {
+    "original": "/media/phase01w/student-life-editorial-hero.png",
+    "optimized": "/media/optimized/phase01w/student-life-editorial-hero.webp",
+    "original_bytes": 1731550,
+    "optimized_bytes": 1358254,
+    "width": 1672,
+    "height": 941,
+    "all_visible_pixels_identical": true,
+    "original_sha256": "14ebdbf0570419bda40013de53b07c46d2638aae17fe945e9e6da86aba80c7f9",
+    "optimized_sha256": "eca45c531a0ef929b7b883f6257f88a7665e1dbab049ee797c98061e3ce90d74"
+  }
+]

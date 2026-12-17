@@ -20,7 +20,7 @@ onBeforeUnmount(() => dispose?.());
             <picture class="sl-hero-editorial__picture">
                 <img
                     class="sl-hero-editorial__image"
-                    src="/media/phase01w/student-life-editorial-hero.png"
+                    src="/media/optimized/phase01w/student-life-editorial-hero.webp"
                     width="1672"
                     height="941"
                     loading="eager"

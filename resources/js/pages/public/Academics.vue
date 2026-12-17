@@ -326,7 +326,7 @@ onBeforeUnmount(() => dispose?.());
                 <article class="ka-subject ka-subject--science">
                     <img
                         class="ka-subject__art"
-                        src="/media/phase01w/subjects/01-science-discovery.png"
+                        src="/media/optimized/phase01w/subjects/01-science-discovery.webp"
                         alt="Science & Discovery. Observe. Question. Experiment."
                         loading="lazy"
                         decoding="async"
@@ -335,7 +335,7 @@ onBeforeUnmount(() => dispose?.());
                 <article class="ka-subject ka-subject--math">
                     <img
                         class="ka-subject__art"
-                        src="/media/phase01w/subjects/02-mathematics-logic.png"
+                        src="/media/optimized/phase01w/subjects/02-mathematics-logic.webp"
                         alt="Mathematics & Logic. Make sense of complex ideas."
                         loading="lazy"
                         decoding="async"
@@ -344,7 +344,7 @@ onBeforeUnmount(() => dispose?.());
                 <article class="ka-subject ka-subject--language">
                     <img
                         class="ka-subject__art"
-                        src="/media/phase01w/subjects/03-language-literature.png"
+                        src="/media/optimized/phase01w/subjects/03-language-literature.webp"
                         alt="Language & Literature. Find your voice and use it well."
                         loading="lazy"
                         decoding="async"
@@ -353,7 +353,7 @@ onBeforeUnmount(() => dispose?.());
                 <article class="ka-subject ka-subject--digital">
                     <img
                         class="ka-subject__art"
-                        src="/media/phase01w/subjects/04-digital-technology.png"
+                        src="/media/optimized/phase01w/subjects/04-digital-technology.webp"
                         alt="Digital Technology. Think, build and communicate digitally."
                         loading="lazy"
                         decoding="async"
@@ -362,7 +362,7 @@ onBeforeUnmount(() => dispose?.());
                 <article class="ka-subject ka-subject--human">
                     <img
                         class="ka-subject__art"
-                        src="/media/phase01w/subjects/05-people-society.png"
+                        src="/media/optimized/phase01w/subjects/05-people-society.webp"
                         alt="People & Society. See the world with perspective."
                         loading="lazy"
                         decoding="async"
@@ -371,7 +371,7 @@ onBeforeUnmount(() => dispose?.());
                 <article class="ka-subject ka-subject--art">
                     <img
                         class="ka-subject__art"
-                        src="/media/phase01w/subjects/06-arts-design.png"
+                        src="/media/optimized/phase01w/subjects/06-arts-design.webp"
                         alt="Arts & Design. Put imagination to work."
                         loading="lazy"
                         decoding="async"

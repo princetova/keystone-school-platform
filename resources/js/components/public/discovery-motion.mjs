@@ -48,18 +48,6 @@ export function mountDiscovery(root) {
         'vision-cutout': '/media/discovery-v5/vision-cutout.webp',
         'campus-panorama': '/media/discovery-v5/campus-panorama.webp',
     };
-    root.querySelectorAll('img[data-photo]').forEach((im) => {
-        im.src = media[im.dataset.photo];
-    });
-    const openingImage = document.querySelector('.hero>img');
-    function artDirection() {
-        let desired = matchMedia('(max-width:900px)').matches
-            ? media['hero-mobile']
-            : media.hero;
-        if (openingImage.src !== desired) openingImage.src = desired;
-    }
-    artDirection();
-    window.addEventListener('resize', artDirection, { passive: true, signal });
     function custom(el, k, v) {
         if (!el._css) el._css = {};
         if (el._css[k] !== v) {
@@ -109,6 +97,7 @@ export function mountDiscovery(root) {
             if (pass) group.setAttribute('aria-hidden', 'true');
             for (let name of names) {
                 let im = document.createElement('img');
+                im.loading = 'lazy';
                 im.src = media[name];
                 im.alt = pass
                     ? ''
@@ -244,6 +233,8 @@ export function mountDiscovery(root) {
         () => {
             vis = !document.hidden;
             prevT = 0;
+            cancelAnimationFrame(frame);
+            if (vis && !disposed) frame = requestAnimationFrame(loop);
         },
         { signal },
     );
@@ -427,7 +418,15 @@ export function mountDiscovery(root) {
         later(() => root.classList.remove('opening-in'), 1250);
     }
     $('#skipSplash').onclick = dismiss;
-    later(dismiss, reduced.matches ? 0 : 1550);
+    let introductionSeen = false;
+    try {
+        introductionSeen =
+            sessionStorage.getItem('keystone:discovery-intro') === 'seen';
+        sessionStorage.setItem('keystone:discovery-intro', 'seen');
+    } catch {
+        // Storage may be unavailable; the accessible Skip button remains usable.
+    }
+    later(dismiss, reduced.matches || introductionSeen ? 0 : 1550);
     root.classList.add('js-motion');
     reset();
     frame = requestAnimationFrame(loop);
@@ -438,7 +437,9 @@ export function mountDiscovery(root) {
         } catch {
             id = '';
         }
-        if (
+        if (id === 'admissions' || id === 'alumni') {
+            location.replace('/' + id);
+        } else if (
             [
                 'the-school',
                 'academics',

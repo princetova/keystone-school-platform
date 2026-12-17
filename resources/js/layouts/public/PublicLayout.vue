@@ -32,6 +32,7 @@ const discoveryLayout = discoveryComputed(
 <style src="../../../css/keystone-refurbishment.css"></style>
 <style src="../../../css/keystone-glass-recovery.css"></style>
 <style src="../../../css/keystone-phase01w.css"></style>
+<style src="../../../css/keystone-public-polish.css"></style>
 
 <style>
 @media (max-width: 480px) {

@@ -1,5 +1,12 @@
 # Keystone School Platform — Codex Handoff
 
+## Owner public refinement - locally verified, live install next
+
+Branch **codex/public-polish-performance**, inspected HEAD **c59784d0eb15a2c6920ae63f099a2e95396fe6e4**; live application baseline **68aeacac89705a52c53f055cbfe8cd843392aec2**. Read KSP-048 and PUBLIC_REFINEMENT_PERFORMANCE_RESULT.md. The School's duplicate 07/08 sections are removed, dedicated pages retained, selected blue surfaces refined, and 11 lossless image copies save 13.38 MB (46.27 percent). Original media and video remain unchanged. Public static caching is scoped to hashed build files; private enquiry responses remain no-store. No database/authentication/portal change or push.
+
+Checks: 339 Pest tests / 3388 assertions; PHPStan zero errors; TypeScript, build and scoped lint/format passed. Full frontend check has 82 unchanged-file formatting issues, explicitly recorded. Local enquiry regression 11/11 passed; all seven pages inspected at desktop/tablet/mobile widths without horizontal overflow. Live deployment is not yet established by this checkpoint. Continue the authorized backed-up frontend/static delta installation and actual live verification; preserve production enquiry records and Release 0.1 mail/WhatsApp functionality. No migration or new credential/account is needed.
+
+
 ## Release 0.1 LIVE - verified 17 December 2026
 
 Read `RELEASE_01_LIVE_DEPLOYMENT_RESULT.md` first. Deployed implementation **68aeacac89705a52c53f055cbfe8cd843392aec2**, branch **codex/release01-admissions**, private app `/home/keysdhsd/keystone-preview`, live enquiry https://keystonebritish.org/admissions/enquiry. The final documentation checkpoint is separate from the deployed application commit. No push. Source/build hash verification: 289 files, zero mismatches; additive migrations passed on production MySQL, 44 -> 46. The partial-DDL/index correction preserved the foreign key without resetting data.

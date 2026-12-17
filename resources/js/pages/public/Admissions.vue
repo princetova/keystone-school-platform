@@ -212,10 +212,10 @@ onBeforeUnmount(() => dispose?.());
                                 aria-hidden="true"
                             >
                                 <img
-                                    src="/media/phase01w/keystone-admissions-people/01-christine.png"
+                                    src="/media/optimized/phase01w/keystone-admissions-people/01-christine.webp"
                                     alt=""
                                     draggable="false"
-                                    loading="eager"
+                                    loading="lazy"
                                     decoding="async"
                                 />
                                 <figcaption>01</figcaption>
@@ -227,10 +227,10 @@ onBeforeUnmount(() => dispose?.());
                                 aria-hidden="true"
                             >
                                 <img
-                                    src="/media/phase01w/keystone-admissions-people/02-oliver.png"
+                                    src="/media/optimized/phase01w/keystone-admissions-people/02-oliver.webp"
                                     alt=""
                                     draggable="false"
-                                    loading="eager"
+                                    loading="lazy"
                                     decoding="async"
                                 />
                                 <figcaption>02</figcaption>
@@ -242,10 +242,10 @@ onBeforeUnmount(() => dispose?.());
                                 aria-hidden="true"
                             >
                                 <img
-                                    src="/media/phase01w/keystone-admissions-people/03-lilian.png"
+                                    src="/media/optimized/phase01w/keystone-admissions-people/03-lilian.webp"
                                     alt=""
                                     draggable="false"
-                                    loading="eager"
+                                    loading="lazy"
                                     decoding="async"
                                 />
                                 <figcaption>03</figcaption>
@@ -257,10 +257,10 @@ onBeforeUnmount(() => dispose?.());
                                 aria-hidden="true"
                             >
                                 <img
-                                    src="/media/phase01w/keystone-admissions-people/04-anastacia.png"
+                                    src="/media/optimized/phase01w/keystone-admissions-people/04-anastacia.webp"
                                     alt=""
                                     draggable="false"
-                                    loading="eager"
+                                    loading="lazy"
                                     decoding="async"
                                 />
                                 <figcaption>04</figcaption>

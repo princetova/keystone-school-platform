@@ -39,12 +39,19 @@ onBeforeUnmount(() => dispose?.());
                         data-chapter="Discover"
                         id="opening"
                     >
-                        <img
-                            alt="AI-assisted editorial illustration of five Keystone students in aspirational outfits"
-                            data-photo="hero"
-                            decoding="async"
-                            src="/media/discovery-v5/hero.webp"
-                        />
+                        <picture class="discovery-hero-picture">
+                            <source
+                                media="(max-width: 900px)"
+                                srcset="/media/discovery-v5/hero-mobile.webp"
+                            />
+                            <img
+                                fetchpriority="high"
+                                alt="AI-assisted editorial illustration of five Keystone students in aspirational outfits"
+                                data-photo="hero"
+                                decoding="async"
+                                src="/media/discovery-v5/hero.webp"
+                            />
+                        </picture>
                         <div class="hero-content">
                             <div>
                                 <div class="eyebrow">A place to become</div>
@@ -98,6 +105,7 @@ onBeforeUnmount(() => dispose?.());
                         ><span aria-hidden="true" class="stage-base"></span
                         ><span class="stage-word">Confidence / Character</span
                         ><img
+                            loading="lazy"
                             alt="AI-assisted studio portrait of a smiling Keystone student in black top and red tartan skirt"
                             data-photo="welcome-cutout"
                             decoding="async"
@@ -114,6 +122,7 @@ onBeforeUnmount(() => dispose?.());
                         <div class="school-grid">
                             <article class="school-card reveal">
                                 <img
+                                    loading="lazy"
                                     alt="Two smiling students in matching blue school uniforms"
                                     data-photo="friends"
                                     decoding="async"
@@ -135,6 +144,7 @@ onBeforeUnmount(() => dispose?.());
                             </article>
                             <article class="school-card reveal">
                                 <img
+                                    loading="lazy"
                                     alt="Students exploring science with a microscope"
                                     data-photo="science"
                                     decoding="async"
@@ -155,6 +165,7 @@ onBeforeUnmount(() => dispose?.());
                             </article>
                             <article class="school-card reveal">
                                 <img
+                                    loading="lazy"
                                     alt="Student carrying books"
                                     data-photo="books"
                                     decoding="async"
@@ -262,6 +273,7 @@ onBeforeUnmount(() => dispose?.());
                             </div>
                         </div>
                         <img
+                            loading="lazy"
                             alt="AI-assisted studio concept of a Keystone student carrying textbooks"
                             class="student"
                             data-photo="academics-cutout"
@@ -302,6 +314,7 @@ onBeforeUnmount(() => dispose?.());
                             </div>
                         </div>
                         <img
+                            loading="lazy"
                             alt="AI-assisted costume concept of a student in a blue and ivory dance costume"
                             class="student"
                             data-photo="arts-costume-concept"
@@ -340,6 +353,7 @@ onBeforeUnmount(() => dispose?.());
                             </div>
                         </div>
                         <img
+                            loading="lazy"
                             alt="AI-assisted portrait concept of the approved student in a white Real Madrid football kit with a ball"
                             class="student"
                             data-photo="sports-costume-concept"
@@ -366,6 +380,7 @@ onBeforeUnmount(() => dispose?.());
                                 <strong>01.</strong>
                                 <div class="fact-frame">
                                     <img
+                                        loading="lazy"
                                         alt="Students working together in a science lesson"
                                         data-photo="science"
                                         decoding="async"
@@ -382,6 +397,7 @@ onBeforeUnmount(() => dispose?.());
                                 <strong>02.</strong>
                                 <div class="fact-frame">
                                     <img
+                                        loading="lazy"
                                         alt="Student expressing herself through movement"
                                         data-photo="dance"
                                         decoding="async"
@@ -398,6 +414,7 @@ onBeforeUnmount(() => dispose?.());
                                 <strong>03.</strong>
                                 <div class="fact-frame">
                                     <img
+                                        loading="lazy"
                                         alt="Keystone students celebrating together"
                                         data-photo="community"
                                         decoding="async"
@@ -418,6 +435,7 @@ onBeforeUnmount(() => dispose?.());
                         ><span aria-hidden="true" class="stage-base"></span
                         ><span class="stage-word">Purpose / Wisdom</span
                         ><img
+                            loading="lazy"
                             alt="AI-assisted studio portrait of a Keystone student in black top and red tartan skirt"
                             data-photo="vision-cutout"
                             decoding="async"
@@ -451,6 +469,7 @@ onBeforeUnmount(() => dispose?.());
                         id="next"
                     >
                         <img
+                            loading="lazy"
                             alt="Actual Keystone British Schools campus panorama"
                             data-photo="campus-panorama"
                             decoding="async"
