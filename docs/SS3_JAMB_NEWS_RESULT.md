@@ -1,5 +1,26 @@
 # SS3 JAMB preparation announcement
 
+## LIVE acceptance
+
+Deployed implementation **bb1c9842a4a01fb01c4131f72961f8864837cd0a**, branch **codex/public-polish-performance**. The announcement is live at https://keystonebritish.org/news#ss3-jamb-preparation. Earlier local/pending statements below are historical.
+
+- Final production build: **3839 modules / 24.96 seconds**. Scoped checks and **339 Pest tests / 3388 assertions** passed. No PHP source changed, so PHPStan was not rerun for this content/CSS-only increment. UI skill searches found no exact external-link match; general accessibility defaults and existing approved styles were used.
+- Actual rendered live checks at **1440 and 390px**, local checks at **1440/768/390px**: no horizontal overflow, correct link/heading, mobile stacking, glass CTA computed blur(12px) saturate(1.2). Keyboard Tab reached the CTA with a visible focus outline and 56.6px target height. **Enter on the real live link opened a new tab** rendering Keystone JAMB CBT Community over HTTPS. Its account/practice workflows were not tested or changed.
+- **20/20 HTTP route/access checks passed**, including seven public pages, enquiry and private-service restrictions. All **226 deployed file hashes** matched. External real GET bodies for main JS plus News JS/CSS matched their tested hashes and retained immutable static caching. Existing stories, photographs and videos were preserved.
+- Package **Keystone_News_JAMB_bb1c984.zip**, **1139774 bytes**, SHA-256 **77a7c1b6af72c105799a2be375b8043a7c3512ea1fd0d0453cb8aa9cad1f2032**. Only two application source files plus generated build assets were uploaded; no media, dependencies, .env, credentials or private data. Baseline source/manifest drift checks passed. Old hashed assets remain; manifest switched last. Root .htaccess changed only its release marker.
+- Recovery **/home/keysdhsd/keystone-news-jamb-recovery-20261217T212319Z**; rollback-check passed for **151 saved files**, no rollback performed. Production remained **46 migrations / 4 enquiries**, public-only restrictions, enquiries enabled and sendmail; private .env hash unchanged; **zero deployment database writes or migrations**. DNS, email, certificates, admissions, authentication and private portals remain untouched.
+- An initial browser navigation timed out; fresh observation confirmed the hydrated announcement, followed by successful actual link activation. No captured browser-console error. This is not a site-speed benchmark.
+
+Rollback only if needed:
+
+```bash
+python3 /home/keysdhsd/deploy_news_jamb.py rollback-check
+python3 /home/keysdhsd/deploy_news_jamb.py rollback
+```
+
+Evidence: C:/Users/HP/Documents/ChatGPT/KeystoneBritishSchools/release03-jamb-evidence. Package/helper: sibling release03-jamb-deployment folder. Final documentation-only HEAD is recorded separately in LIVE_CHECKPOINT.json. No Git push or additional feature work.
+
+
 17 December 2026. Owner requested a link to the school's separate JAMB preparation website in News & Events. Inspected repository HEAD c25c0df51710bc189bc160b3b349d2490bb6bccd, branch codex/public-polish-performance; existing live implementation 24287c6a05084e7806b449730c0f89f9d9075d5a. Existing unrelated work and approved pages remain preserved.
 
 ## Implementation

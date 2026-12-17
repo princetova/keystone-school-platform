@@ -1,5 +1,12 @@
 # Keystone School Platform — Codex Handoff
 
+## SS3 JAMB announcement LIVE - 17 December 2026
+
+Deployed implementation **bb1c9842a4a01fb01c4131f72961f8864837cd0a**, branch codex/public-polish-performance. Live: https://keystonebritish.org/news#ss3-jamb-preparation. Read SS3_JAMB_NEWS_RESULT.md. Real keyboard activation opened the separate HTTPS JAMB website in a new tab and rendered its Keystone programme/account interface. No student account or external examination workflow was tested or changed.
+
+339 Pest tests / 3388 assertions; TypeScript, scoped lint/format and production build passed. Local 1440/768/390 and live 1440/390 checks found no horizontal overflow. 20/20 live route/access checks passed. All 226 deployed files matched; real main JS and News JS/CSS GET hashes matched. Recovery /home/keysdhsd/keystone-news-jamb-recovery-20261217T212319Z, rollback-check passed for 151 saved files. Production remains 46 migrations / 4 enquiries, private .env unchanged, zero deployment database writes. Existing media, enquiry/mail flow and private-service restrictions remain intact. Final documentation HEAD is separate from deployed code and recorded in release03-jamb-deployment/LIVE_CHECKPOINT.json. No push; await owner direction. Earlier local/pending entries below are historical.
+
+
 ## SS3 JAMB announcement - local integration
 
 Owner requested the separate JAMB preparatory website in News & Events. Read SS3_JAMB_NEWS_RESULT.md. Only the NewsEventsIndex.vue announcement and its namespaced CSS change; existing public stories, media, authentication, private CBT and admissions flow remain intact. HTTPS destination rendered with Keystone branding and account access, without creating accounts or testing the external examination engine. TypeScript, scoped lint/format and 339 Pest tests / 3388 assertions passed. Responsive/build/live acceptance is recorded in the result report when completed; do not infer deployment from this local entry. No push.
