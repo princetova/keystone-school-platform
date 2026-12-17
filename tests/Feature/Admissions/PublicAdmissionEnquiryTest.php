@@ -7,11 +7,13 @@ use App\Models\User;
 use App\Services\AdmissionEnquiryDelivery;
 use App\Services\AdmissionEnquiryWhatsApp;
 use Illuminate\Database\QueryException;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -20,6 +22,27 @@ beforeEach(function () {
     config(['admissions.enabled' => true, 'admissions.minimum_form_seconds' => 0,
         'release.public_only' => true, 'fortify.home' => '/admin/admission-enquiries', 'mail.default' => 'array']);
     Http::preventStrayRequests();
+});
+
+it('resumes partial notification metadata DDL without losing saved enquiries or notifications', function () {
+    Mail::fake();
+    $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
+    $enquiries = DB::table('admission_enquiries')->count();
+    $notifications = DB::table('admission_enquiry_notifications')->count();
+    $migration = require database_path('migrations/2026_12_17_000035_add_parts_to_admission_enquiry_notifications.php');
+    $migration->down();
+    Schema::table('admission_enquiry_notifications', function (Blueprint $table) {
+        $table->unsignedSmallInteger('part_index')->default(1);
+    });
+    $migration->up();
+    $migration->up();
+
+    expect(Schema::hasColumn('admission_enquiry_notifications', 'part_count'))->toBeTrue()
+        ->and(Schema::hasIndex('admission_enquiry_notifications', 'enquiry_recipient_part_unique'))->toBeTrue()
+        ->and(Schema::hasIndex('admission_enquiry_notifications', 'enquiry_notification_recipient_unique'))->toBeFalse()
+        ->and(DB::table('admission_enquiries')->count())->toBe($enquiries)
+        ->and(DB::table('admission_enquiry_notifications')->count())->toBe($notifications)
+        ->and(DB::table('admission_enquiry_notifications')->where('part_index', 1)->where('part_count', 1)->count())->toBe($notifications);
 });
 
 function release01Payload(TestCase $test): array

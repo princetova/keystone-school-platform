@@ -10,7 +10,7 @@ Unicode and message newlines remain intact. A real wa.me redirect probe replaced
 
 ## Verification
 
-- Final complete Pest: **338 passed, 3380 assertions**, 32.516 seconds.
+- Final complete Pest: **339 passed, 3388 assertions**, 34.065 seconds.
 - Final PHPStan: **0 errors**.
 - Laravel Pint passed; final changed PHP files also passed formatting.
 - TypeScript passed; production Vite build passed, **3838 modules**. The later Unicode fallback changed PHP/tests only.
@@ -28,3 +28,10 @@ No new migration/dependency for this refinement. The cumulative package retains 
 ## Hosting state at checkpoint
 
 Private cPanel access is restored. Read-only preflight confirms PHP 8.5.13, keysdhsd_ksp0_prod, 44 migrations, zero users, no enquiry table, log mailer, sendmail availability and existing WordPress recovery. **Deployment and real email/WhatsApp receipt are not yet verified.** Continue authorized backups, real mail configuration, small-delta installation and live QA. Never reuse WilliamsLarry credentials or recipient. Staff onboarding awaits an owner-identified authorized email. No push.
+
+
+## Hosting migration correction
+
+The backed-up installation reached 45 migrations, then MySQL error 1553 prevented dropping enquiry_notification_recipient_unique while it supported the existing enquiry foreign key. No enquiry records existed and the form remained disabled. Migration 000035 now creates the replacement index before dropping the old one and resumes safely when MySQL has already created one or both metadata columns. Its reverse order also preserves foreign-key support. A regression preserves saved enquiry/notification rows while resuming partial metadata DDL and rerunning up(). The final complete suite is 339 tests / 3388 assertions; PHPStan is clean. Actual hosted MySQL retry is recorded separately after execution. No table reset, foreign-key disablement or database rollback is used.
+
+The synthetic mail preflight succeeded through Namecheap sendmail. cPanel recorded success for admissions@keystonebritish.org to keystonebritish@gmail.com via dkim_remote_smtp, recipient host gmail-smtp-in.l.google.com, Result Accepted, Exim ID 1xeDoJ-0000000G18i-1onF. This is remote recipient-server evidence, not a claim of inbox placement. SPF, DKIM, DMARC and PTR were reported valid without changing DNS. Private recovery: /home/keysdhsd/keystone-release01-recovery-20261217T155411Z.
