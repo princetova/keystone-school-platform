@@ -1,5 +1,16 @@
 # Keystone School Platform — Codex Handoff
 
+## Public refinement LIVE - verified 17 December 2026
+
+Deployed application **24287c6a05084e7806b449730c0f89f9d9075d5a**, branch **codex/public-polish-performance**. Read PUBLIC_REFINEMENT_PERFORMANCE_RESULT.md and KSP-048. The School's 07/08 sections are removed, dedicated Admissions/Alumni retained, blue surfaces refined, and 11 lossless images are 46.27 percent smaller. The School renders at 8017px height at 1440px, versus 10879px before. Original photos/videos, enquiry/email/WhatsApp, authentication and release restrictions are preserved. Immutable caching applies only to versioned static build files; enquiry responses remain private/no-store.
+
+Live acceptance: 251 deployed file hashes; 20 routes; 255 asset/cache/video checks; critical JS/CSS GET bodies; live School desktop/mobile/keyboard and Academics/Admissions mobile rendering. Student Life rendered after a delayed browser navigation. All seven pages were verified locally at 1440/768/390. Whole-page speed percentage is not claimed: external connection timing varied and a DNS retry was needed. Hosting-side diagnostic returned the page first byte in about 31ms; image-byte savings and caching are independently verified.
+
+Production remains 46 migrations / 4 enquiries; .env hash unchanged; no database writes, migrations, new accounts, DNS/email/certificate or backend/auth changes. Recovery **/home/keysdhsd/keystone-public-refinement-recovery-20261217T204347Z**, rollback-check passed for 153 saved files, no rollback executed. The 16.75MB package and checksum are in release02-deployment; the original 990MB archive was not rebuilt/uploaded. Local checks: 339 Pest tests / 3388 assertions, PHPStan 0, TypeScript/build/scoped lint+format passed; full frontend check has 82 unchanged-file formatting issues. Final documentation HEAD differs from deployed code and is recorded in the external deployment checkpoint. No push. Await the owner's next task; do not broaden scope.
+
+Earlier local-pending entries below are historical.
+
+
 ## Owner public refinement - locally verified, live install next
 
 Branch **codex/public-polish-performance**, inspected HEAD **c59784d0eb15a2c6920ae63f099a2e95396fe6e4**; live application baseline **68aeacac89705a52c53f055cbfe8cd843392aec2**. Read KSP-048 and PUBLIC_REFINEMENT_PERFORMANCE_RESULT.md. The School's duplicate 07/08 sections are removed, dedicated pages retained, selected blue surfaces refined, and 11 lossless image copies save 13.38 MB (46.27 percent). Original media and video remain unchanged. Public static caching is scoped to hashed build files; private enquiry responses remain no-store. No database/authentication/portal change or push.

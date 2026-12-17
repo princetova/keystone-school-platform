@@ -27,3 +27,5 @@
 - `resources/js/pages/public/Admissions.vue`
 - `resources/js/pages/public/SchoolLifeIndex.vue`
 - `resources/js/pages/public/TheSchool.vue`
+
+- `docs/ARCHITECTURE.md` (final continuity clarification)

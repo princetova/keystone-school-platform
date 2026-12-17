@@ -1,5 +1,42 @@
 # Owner-requested public refinement and performance
 
+## LIVE deployment and acceptance - 17 December 2026
+
+The verified implementation **24287c6a05084e7806b449730c0f89f9d9075d5a** is now deployed at https://keystonebritish.org. The School page is https://keystonebritish.org/the-school. Source branch **codex/public-polish-performance**. The final documentation checkpoint is separate from that deployed application commit; no push was performed.
+
+Delta: **16750082 bytes**, SHA-256 **ce1e1def51e9f4386495dbc89561a360dcc4df55ae5a854a0431b72552a4cf11**. Guarded extraction checked archive integrity, the exact file list, each file hash, paths/symlinks, the current live manifest and changed source hashes. All **251 deployed files** matched after installation. The original PNG hashes also matched the verified originals. No original archive or video was uploaded again.
+
+Recovery: **/home/keysdhsd/keystone-public-refinement-recovery-20261217T204347Z**. Contains saved source/build files, original public .htaccess, staging, hashes and baseline state. Rollback-check passed: **153 saved files**, no database restore. Use the retained helper only if rollback is needed:
+
+```bash
+python3 /home/keysdhsd/deploy_public_refinement.py rollback-check
+# Restore prior frontend/manifest/cache config only if required:
+python3 /home/keysdhsd/deploy_public_refinement.py rollback
+```
+
+New assets remain unreferenced on rollback; a newly introduced build-cache file is moved into private recovery rather than deleted. Original media, database records and the existing Release 0/0.1 recovery directories are preserved. A real rollback was not executed.
+
+The baseline and post-install checks both showed **46 migrations / 4 enquiries**, production database keysdhsd_ksp0_prod, public-only restrictions, enquiries enabled and sendmail. **Zero database writes or migrations** were performed by this deployment, and the private .env hash was unchanged. Root hosting .htaccess changed only its X-Keystone-Release marker to the deployed commit. Static cache rules were installed separately inside public/build. DNS, email routing, certificates, authentication and other portals were not changed.
+
+Live acceptance actually executed:
+
+- **20/20 HTTP route checks passed**: seven public pages, enquiry, narrow staff login/anonymous management denial and private-service restrictions. An initial attempt hit a client DNS lookup failure; its retry passed.
+- **255/255 asset checks passed**, with no asset retries required: current build assets, all **11 optimized images**, and valid 206 byte ranges for **all 21 original MP4 files**, including the 18 page videos. No full video downloads were needed.
+- Static JS/CSS/font responses now return **public, max-age=31536000, immutable**. Manifest revalidation remains enabled. Enquiry responses still return **no-store, private**, **noindex, nofollow, noarchive**, and no-referrer. Ordinary page HTML remains no-cache/private.
+- Real GET bodies for the served main JS, The School JS and CSS matched their deployment hashes and correct MIME types, beyond merely checking HEAD status.
+- The clean /the-school URL rendered its actual Vue page. At 1440px its height is **8017px**, removed section count is zero, and its admissions link targets /admissions. The glass CTA computed style is **blur(12px) saturate(1.25)**. At 390px there is no horizontal overflow; keyboard activation changed the hero state correctly, and Enter/Escape opened/closed navigation.
+- Live 390px Academics and Admissions rendered their headings, all six/four optimized image references and glass CTA styles without horizontal overflow. Student Life rendered its actual live heading/hero after a delayed navigation; do not confuse intermittent browser-control/navigation timeouts with a completed check. The other public routes/assets passed HTTP checks, and all seven pages had already been rendered locally at all three breakpoints as recorded below.
+- The same production bundle rendered correctly locally and live. Browser inspection intermittently stalled during navigation, with no captured console error; follow-up observations confirmed the rendered pages. No unsupported claim of a Lighthouse or real-user paint score is made.
+
+Performance evidence: the first post-release external timing sample was variable (about 6-10 seconds for HTML and included a separate DNS failure), so it does **not** prove a whole-page speed percentage. A subsequent hosting-side request measured **21ms** total; curl measured about **31ms to first byte / 31.4ms total**, DNS 0.3ms and TLS 6.3ms. The hosting-side full 201161-byte main JavaScript GET completed in about **6.9ms**. These are single diagnostic samples, not user-network promises. The reproducible improvements are the 13.38MB lossless image saving, deferred offscreen requests, direct mobile art selection, repeat-intro skip and long-lived versioned asset caching.
+
+Live screenshots and JSON evidence are retained outside Git in C:/Users/HP/Documents/ChatGPT/KeystoneBritishSchools/release02-evidence. The production enquiry flow was not needlessly re-submitted or emailed during this frontend release: its full isolated 11-check regression passed, unchanged backend source was preserved, and live privacy/availability checks passed. The owner's preceding confirmation established real email receipt for Release 0.1.
+
+The broad formatting check remains the documented limitation: 82 existing issues in unchanged files, zero modified files in its failure list. Scoped checks, TypeScript, production build, 339-test suite and PHPStan passed as recorded below. No additional feature work, portal release or remote push follows automatically.
+
+Earlier local-checkpoint deployment statements below are historical and superseded by this acceptance section.
+
+
 17 December 2026. Branch codex/public-polish-performance, forked from documentation HEAD c59784d0eb15a2c6920ae63f099a2e95396fe6e4. Last verified live application baseline: 68aeacac89705a52c53f055cbfe8cd843392aec2. KSP-048 records the exact owner authority; the selected public design remains the baseline outside these scoped refinements.
 
 ## Implementation
