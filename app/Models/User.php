@@ -22,6 +22,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property CarbonInterface|null $email_verified_at
  * @property string $password
  * @property bool $can_issue_student_activations
+ * @property bool $can_manage_admission_enquiries
  * @property bool $can_manage_academic_enrollment
  * @property bool $can_provision_teacher_accounts
  * @property bool $can_manage_teaching_assignments
@@ -93,6 +94,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return [
             'email_verified_at' => 'datetime',
+            'can_manage_admission_enquiries' => 'boolean',
             'can_issue_student_activations' => 'boolean',
             'can_manage_academic_enrollment' => 'boolean',
             'can_provision_teacher_accounts' => 'boolean',

@@ -1,0 +1,224 @@
+<?php
+
+use App\Models\AdmissionEnquiry;
+use App\Models\AdmissionEnquiryActivity;
+use App\Models\AdmissionEnquiryNotification;
+use App\Models\User;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
+use Inertia\Testing\AssertableInertia as Assert;
+use Tests\TestCase;
+
+beforeEach(function () {
+    config(['admissions.enabled' => true, 'admissions.minimum_form_seconds' => 0,
+        'release.public_only' => true, 'fortify.home' => '/admin/admission-enquiries', 'mail.default' => 'array']);
+    Http::preventStrayRequests();
+});
+
+function release01Payload(TestCase $test): array
+{
+    $token = $test->getJson('/admissions/enquiry')->assertOk()->json('submission_token');
+
+    return ['parent_name' => 'Synthetic Enquiry Parent', 'phone' => '08000000001', 'email' => 'synthetic-parent@example.test',
+        'intended_grade' => 'Owner-specified intended grade', 'boarding_preference' => 'not_sure',
+        'message' => 'Synthetic verification enquiry. No real school records.', 'privacy_acknowledged' => true,
+        'website' => '', 'submission_token' => $token];
+}
+
+function release01Manager(bool $verified = true): User
+{
+    return User::factory()->create(['email_verified_at' => $verified ? now() : null, 'can_manage_admission_enquiries' => true]);
+}
+
+it('receives an enquiry with a unique reference encrypted contacts and durable notifications', function () {
+    $response = $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated()->assertJson(['received' => true]);
+    expect($response->json('reference'))->toMatch('/^KSE-[0-9]{6}-[A-Z0-9]{10}$/');
+    $record = AdmissionEnquiry::firstOrFail();
+    expect($record->parent_name)->toBe('Synthetic Enquiry Parent');
+    expect(DB::table('admission_enquiries')->value('parent_name'))->not->toContain('Synthetic');
+    expect(DB::table('admission_enquiries')->value('email'))->not->toContain('example.test');
+    $this->assertDatabaseCount('users', 0);
+    $this->assertDatabaseCount('admission_enquiry_notifications', 3);
+    $this->assertDatabaseHas('admission_enquiry_notifications', ['channel' => 'email', 'status' => 'accepted', 'attempts' => 1]);
+    expect(AdmissionEnquiryNotification::where('status', 'unconfigured')->count())->toBe(2);
+    $this->get('/admissions/enquiry/received')->assertInertia(fn (Assert $page) => $page->component('public/admissions/EnquiryReceived')
+        ->where('reference', $record->reference)->missing('enquiry')->missing('email')->missing('message'));
+});
+
+it('makes duplicate submissions idempotent without sending the accepted notification again', function () {
+    $payload = release01Payload($this);
+    $first = $this->postJson('/admissions/enquiry', $payload)->assertCreated()->json('reference');
+    $this->postJson('/admissions/enquiry', $payload)->assertOk()->assertJson(['reference' => $first]);
+    $this->assertDatabaseCount('admission_enquiries', 1);
+    $this->assertDatabaseCount('admission_enquiry_activities', 1);
+    expect(AdmissionEnquiryNotification::where('channel', 'email')->firstOrFail()->attempts)->toBe(1);
+});
+
+it('rejects changing an already used submission rather than overwriting the enquiry', function () {
+    $payload = release01Payload($this);
+    $this->postJson('/admissions/enquiry', $payload)->assertCreated();
+    $this->postJson('/admissions/enquiry', [...$payload, 'message' => 'Changed after successful receipt'])->assertConflict();
+    expect(AdmissionEnquiry::firstOrFail()->message)->toBe($payload['message']);
+});
+
+it('retains a received enquiry when the mail transport fails', function () {
+    Mail::shouldReceive('to')->andThrow(new RuntimeException('PRIVATE_TRANSPORT_DIAGNOSTIC'));
+    $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated()->assertDontSee('PRIVATE_TRANSPORT_DIAGNOSTIC');
+    $this->assertDatabaseCount('admission_enquiries', 1);
+    $this->assertDatabaseHas('admission_enquiry_notifications', ['channel' => 'email', 'status' => 'failed']);
+    $this->get('/admissions/enquiry/received')->assertOk();
+});
+
+it('never reports production logging or log-fallback mail as real provider acceptance', function (string $mailer) {
+    app()->detectEnvironment(fn () => 'production');
+    config(['mail.default' => $mailer]);
+    $payload = release01Payload($this);
+    $this->withSession(['_token' => 'synthetic-csrf-token'])->postJson('/admissions/enquiry', [...$payload, '_token' => 'synthetic-csrf-token'])->assertCreated();
+    $this->assertDatabaseCount('admission_enquiries', 1);
+    $this->assertDatabaseHas('admission_enquiry_notifications', ['channel' => 'email', 'status' => 'failed']);
+})->with(['log', 'array', 'failover']);
+
+it('validates the required fields and never creates accounts from an enquiry', function (string $field, mixed $value) {
+    $this->postJson('/admissions/enquiry', [...release01Payload($this), $field => $value])->assertUnprocessable()->assertJsonValidationErrors($field);
+    $this->assertDatabaseCount('admission_enquiries', 0);
+    $this->assertDatabaseCount('users', 0);
+})->with([['parent_name', ''], ['phone', 'student-id'], ['email', 'not-an-email'], ['intended_grade', ''],
+    ['boarding_preference', 'automatic_admission'], ['message', str_repeat('x', 4001)], ['privacy_acknowledged', false], ['website', 'https://spam.example.test']]);
+
+it('normalizes common phone formatting and ignores privilege and status injection', function () {
+    $this->postJson('/admissions/enquiry', [...release01Payload($this), 'phone' => '0800 000 0001', 'status' => 'resolved', 'can_manage_admission_enquiries' => true])->assertCreated();
+    $record = AdmissionEnquiry::firstOrFail();
+    expect($record->phone)->toBe('08000000001')->and($record->status)->toBe('new');
+    $this->assertDatabaseCount('users', 0);
+});
+
+it('rejects tampered expired and cross-session form tokens', function () {
+    $payload = release01Payload($this);
+    $this->postJson('/admissions/enquiry', [...$payload, 'submission_token' => $payload['submission_token'].'tamper'])->assertJsonValidationErrors('submission_token');
+    $this->withSession(['admission_enquiry_owner' => 'different-session'])->postJson('/admissions/enquiry', $payload)->assertJsonValidationErrors('submission_token');
+    $payload = release01Payload($this);
+    $this->travel(3)->hours();
+    $this->postJson('/admissions/enquiry', $payload)->assertJsonValidationErrors('submission_token');
+    $this->assertDatabaseCount('admission_enquiries', 0);
+});
+
+it('enforces server-controlled minimum form time and rejects future tokens', function () {
+    config(['admissions.minimum_form_seconds' => 2]);
+    $payload = release01Payload($this);
+    $this->postJson('/admissions/enquiry', $payload)->assertJsonValidationErrors('submission_token');
+    $this->travel(3)->seconds();
+    $this->postJson('/admissions/enquiry', $payload)->assertCreated();
+    $future = release01Payload($this);
+    $this->travel(-10)->seconds();
+    $this->postJson('/admissions/enquiry', $future)->assertJsonValidationErrors('submission_token');
+});
+
+it('rate limits repeated form submissions', function () {
+    for ($i = 0; $i < 5; $i++) {
+        $this->postJson('/admissions/enquiry', [])->assertUnprocessable();
+    }
+    $this->postJson('/admissions/enquiry', [])->assertTooManyRequests();
+    $this->assertDatabaseCount('admission_enquiries', 0);
+});
+
+it('never exposes an enquiry receipt from an unrelated session', function () {
+    $this->get('/admissions/enquiry/received')->assertRedirect('/admissions/enquiry');
+    $this->get('/admissions/enquiry/received?reference=guessed')->assertRedirect('/admissions/enquiry');
+});
+
+it('prevents caching and indexing of enquiry and staff responses in production', function () {
+    config(['release.noindex' => false]);
+    $this->get('/admissions/enquiry')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow, noarchive')->assertHeaderContains('Cache-Control', 'no-store');
+    $this->actingAs(release01Manager())->get('/admin/admission-enquiries')->assertOk()->assertHeaderContains('Cache-Control', 'no-store');
+});
+
+it('uses verified default-deny admissions capability for the private register', function () {
+    $this->get('/admin/admission-enquiries')->assertRedirect('/login');
+    $this->actingAs(User::factory()->create())->get('/admin/admission-enquiries')->assertForbidden();
+    $this->actingAs(release01Manager(false))->get('/admin/admission-enquiries')->assertRedirect(route('verification.notice'));
+    $this->actingAs(release01Manager())->get('/admin/admission-enquiries')->assertOk();
+});
+
+it('records authorized follow-up with an audit trail without changing submitted details', function () {
+    $payload = release01Payload($this);
+    $this->postJson('/admissions/enquiry', $payload)->assertCreated();
+    $enquiry = AdmissionEnquiry::firstOrFail();
+    $manager = release01Manager();
+    foreach (['contacted', 'follow_up_required', 'resolved', 'new'] as $status) {
+        $this->actingAs($manager)->patch('/admin/admission-enquiries/'.$enquiry->id, ['status' => $status, 'note' => 'Synthetic private follow-up', 'message' => 'overwrite'])->assertRedirect();
+        expect($enquiry->fresh()->status)->toBe($status);
+    }
+    expect($enquiry->fresh()->message)->toBe($payload['message']);
+    expect(AdmissionEnquiryActivity::where('event', 'status_updated')->count())->toBe(4);
+    expect(DB::table('admission_enquiry_activities')->where('event', 'status_updated')->value('note'))->not->toContain('Synthetic');
+    $this->get('/admin/admission-enquiries/'.$enquiry->id)->assertOk()->assertInertia(fn (Assert $page) => $page->component('public/admissions/EnquiryRecord')->where('enquiry.reference', $enquiry->reference));
+    $this->get('/admin/admission-enquiries?status=resolved')->assertInertia(fn (Assert $page) => $page->where('entries.total', 0));
+});
+
+it('rejects unauthorized reads updates and retry requests', function () {
+    $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
+    $id = AdmissionEnquiry::firstOrFail()->id;
+    $this->actingAs(User::factory()->create());
+    $this->get('/admin/admission-enquiries/'.$id)->assertForbidden();
+    $this->patch('/admin/admission-enquiries/'.$id, ['status' => 'resolved'])->assertForbidden();
+    $this->post('/admin/admission-enquiries/'.$id.'/notifications/retry')->assertForbidden();
+});
+
+it('allows only admissions-capable password sign-in during the public release', function () {
+    $user = User::factory()->create();
+    $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertSessionHasErrors('email');
+    $this->assertGuest();
+    $staff = release01Manager();
+    $this->post('/login', ['email' => $staff->email, 'password' => 'password'])->assertRedirect('/admin/admission-enquiries');
+    $this->assertAuthenticatedAs($staff);
+});
+
+it('keeps non-staff password recovery from sending private-portal emails', function () {
+    Notification::fake();
+    $user = User::factory()->create();
+    $this->post('/forgot-password', ['email' => $user->email])->assertSessionHas('status');
+    Notification::assertNothingSent();
+});
+
+it('preserves Fortify MFA and recovery-code sign-in for authorized staff', function () {
+    $staff = release01Manager();
+    $staff->forceFill(['two_factor_secret' => Crypt::encrypt('JBSWY3DPEHPK3PXP'), 'two_factor_recovery_codes' => Crypt::encrypt(json_encode(['synthetic-recovery-code'])), 'two_factor_confirmed_at' => now()])->save();
+    $this->post('/login', ['email' => $staff->email, 'password' => 'password'])->assertRedirect('/two-factor-challenge');
+    $this->assertGuest();
+    $this->post('/two-factor-challenge', ['recovery_code' => 'synthetic-recovery-code'])->assertRedirect('/admin/admission-enquiries');
+    $this->assertAuthenticatedAs($staff);
+});
+
+it('keeps all unrelated portals registration and CBT unavailable', function (string $path) {
+    $this->get($path)->assertStatus(503);
+})->with(['/register', '/student', '/parent', '/teacher', '/staff', '/admin', '/admissions/account', '/student/examinations/attempts/1', '/admin/finance']);
+
+it('prepares official WhatsApp template notifications independently for both approved numbers', function () {
+    config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => 'keystone_enquiry_received']);
+    Http::fake(['graph.facebook.com/*' => Http::response(['messages' => [['id' => 'wamid.synthetic']]])]);
+    $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
+    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->where('status', 'accepted')->count())->toBe(2);
+    foreach (['2348032200728', '2347072055517'] as $number) {
+        Http::assertSent(fn ($request) => $request['to'] === $number && $request['type'] === 'template'
+            && $request['template']['components'][0]['parameters'][0]['text'] === AdmissionEnquiry::firstOrFail()->reference);
+    }
+    Http::assertSentCount(2);
+});
+
+it('retains email and enquiry success when the WhatsApp provider fails and retries only a bounded batch', function () {
+    config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => 'keystone_enquiry_received']);
+    Http::fake(['graph.facebook.com/*' => Http::sequence()
+        ->push(['error' => 'synthetic provider outage'], 503)
+        ->push(['error' => 'synthetic provider outage'], 503)
+        ->push(['messages' => [['id' => 'wamid.retry']]])]);
+    $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
+    $this->assertDatabaseHas('admission_enquiry_notifications', ['channel' => 'email', 'status' => 'accepted']);
+    expect(AdmissionEnquiryNotification::where('status', 'failed')->count())->toBe(2);
+    AdmissionEnquiryNotification::where('status', 'failed')->update(['available_at' => now()->subMinute()]);
+    $this->artisan('admissions:deliver-notifications', ['--limit' => 1])->assertSuccessful();
+    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->where('status', 'accepted')->count())->toBe(1);
+    expect(AdmissionEnquiryNotification::where('status', 'failed')->count())->toBe(1);
+});

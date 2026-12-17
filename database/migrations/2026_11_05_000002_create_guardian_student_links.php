@@ -28,7 +28,7 @@ return new class extends Migration
             $table->timestamp('revoked_at')->nullable();
             $table->timestamps();
 
-            $table->unique(['guardian_record_id', 'student_record_id']);
+            $table->unique(['guardian_record_id', 'student_record_id'], 'guardian_student_links_guardian_record_id_stu_99c07b5bd3');
             $table->index(['student_record_id', 'revoked_at']);
         });
     }

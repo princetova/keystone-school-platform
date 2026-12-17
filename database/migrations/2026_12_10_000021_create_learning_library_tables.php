@@ -75,7 +75,7 @@ return new class extends Migration
             $table->timestamp('completed_at')->nullable();
             $table->timestamps();
 
-            $table->unique(['student_record_id', 'library_book_id']);
+            $table->unique(['student_record_id', 'library_book_id'], 'library_reading_progress_student_record_id_li_ae9ea2ed6d');
             $table->index(['student_record_id', 'last_read_at']);
         });
 
@@ -88,7 +88,7 @@ return new class extends Migration
             $table->string('label', 120)->nullable();
             $table->timestamps();
 
-            $table->unique(['student_record_id', 'library_chapter_id', 'position']);
+            $table->unique(['student_record_id', 'library_chapter_id', 'position'], 'library_bookmarks_student_record_id_library_c_5b5d44f18a');
             $table->index(['student_record_id', 'library_book_id']);
         });
 

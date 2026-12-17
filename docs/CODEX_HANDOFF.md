@@ -1,8 +1,35 @@
 # Keystone School Platform — Codex Handoff
 
-Handoff prepared: 2026-12-16
+## Release 0.1 local implementation checkpoint — 2026-12-17
 
-Current branch: `main`
+Read `RELEASE_01_ADMISSIONS_RESULT.md`, `RELEASE_01_ADMISSIONS_CONTRACT.md` and `RELEASE_01_DEPLOYMENT.md` first. The active release worktree is `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\release00-public` on **codex/release01-admissions** (the directory name is historical). Inspected/fork base HEAD: **bb8541bc29ee8e33903c21b10975a6d4df366bd7**. The verified Release 0.1 implementation is the scoped commit containing this entry, titled `feat(admissions): implement Release 0.1 enquiry management`; its exact immutable hash is recorded after commit in the external deployment package's `release-manifest.json` and the delivery reply. Do not confuse the original Release 0 branch with this new increment, or a prepared package with an actual deployment.
+
+Canonical `C:\Users\HP\Herd\keystone-school-platform` remains on `main` at **5fd27f3** with unrelated uncommitted Sprint 01 and user assets preserved. Existing installed dependencies were reused without installation or version changes; its application source/database were not modified. Do not merge the theory-selection branch or disturb existing CBT test servers.
+
+New functionality: public `/admissions/enquiry`, session-bound reference receipt, encrypted enquiry contacts, durable notification outbox, narrow verified-staff `/admin/admission-enquiries` register/status/audit, existing Fortify password/passkey/MFA boundaries, console-only staff invitation and bounded delivery retry. No default production staff account or known password is issued. Actual Gmail/WhatsApp receipt is not established by array-mail/HTTP stand-ins. Approved public layouts/media/motion remain intact; only admissions-related actions/copy and an editorial enquiry destination are corrected. The exact thirteen-file hosted MySQL identifier patch is reconciled in source; the new additive migration was applied only to synthetic SQLite.
+
+**Deployment blocker:** cPanel currently shows Login; private owner sign-in is pending. No Release 0.1 hosting, production database, DNS/email/certificate or WordPress changes have been made. Last verified live implementation remains Release 0 (`bb8541b` plus documented identifier patch). Do not claim Release 0.1 is live or email works until actual server/recipient evidence is obtained.
+
+Local isolated QA: `http://127.0.0.1:8181/admissions/enquiry`; runtime `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\release01-qa`, evidence in sibling `release01-evidence`, private synthetic credentials outside Git. The normal database is not used. Resume authorized reversible deployment when hosting access returns, preserving private APP_KEY, existing records, old build assets and WordPress recovery copies. Configure and test real mail; leave automatic WhatsApp disabled if unavailable. Record exact deployed commit, recovery path and actual verification. Do not push remotely.
+
+## Live Release 0 handoff — 2026-12-17
+
+**Live:** https://keystonebritish.org/. **Approved source:** `codex/release00-public` at **bb8541bc29ee8e33903c21b10975a6d4df366bd7**. No Git commit/push/merge was made by deployment; these continuity documents are uncommitted. Canonical development and the theory-selection worktree were preserved.
+
+Read `docs/RELEASE_00_LIVE_DEPLOYMENT_RESULT.md` before operating the server. The existing extracted `/home/keysdhsd/keystone-preview` now holds the private production Laravel application; `/home/keysdhsd/public_html` contains only its public files. Do not rerun the staging extractor/initial installer or overwrite the private `.env`. Production uses PHP 8.5.13 and a new isolated database, `keysdhsd_ksp0_prod`, with no school/test accounts or records. Credentials are server-only. Public-only remains true, noindex false, debug false and SSR false.
+
+**Hosted deviation:** 17 automatically generated MySQL identifiers exceeded 64 characters. Only their explicit names were shortened in 13 existing migrations. Exact patch SHA-256: `9d0feef15388c070a9273120a6e9a2bb02b04f1aba2ed0aa544d356a6f24b6fe`. Local/server copies match. The local source branch's application code remains unchanged; separately review/checkpoint this patch before a future release. An initial failed empty database was preserved and a new empty schema used without bypassing Laravel's production destructive-command safeguard.
+
+**Verified:** 44 migrations / 0 pending; production preflight/caches; seven public 200 routes; private 503 boundary; 211 media, 214 build assets, 21 MP4 range/seek checks; 18 distinct actual browser video playbacks; desktop/mobile page checks and mobile Escape/menu/FAQ interactions; 13 external HTTP/Inertia checks. No new application errors appeared in the final post-cutover log inspection. Earlier package Pest/PHPStan/TypeScript/build results are identified separately in the report, not represented as production test execution.
+
+**Recovery:** `/home/keysdhsd/keystone-release0-recovery-20261216T214616Z` contains `wordpress-live-root`, `wordpress-files`, fresh verified `wordpress-database.sql.gz`, host/config snapshots, the patch/verification evidence and `ROLLBACK_TO_WORDPRESS.py`. The original WordPress database remains untouched. The report gives the guarded rollback command; it was not executed as a live drill because critical cutover checks passed. DNS, email, certificates and domain document-root paths were not changed.
+
+**Local evidence:** `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\release00-live-evidence`. Public appearance, photos, videos and original interactions are preserved. The owner may inspect the live website. No additional feature, private-portal opening, mail rollout, source push or deployment is authorized by this handoff. Historical entries below retain their original context.
+
+
+Handoff prepared: 2026-12-17
+
+Current deployment source branch: `codex/release00-public` (base HEAD `bb8541bc29ee8e33903c21b10975a6d4df366bd7`; documentation updates uncommitted).
 
 ## Current — Phase 03H.4 submission incident, 2026-12-16
 

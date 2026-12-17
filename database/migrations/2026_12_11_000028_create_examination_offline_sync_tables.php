@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('examination_answer_sync_operations', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('examination_attempt_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('examination_attempt_id')->constrained(indexName: 'examination_answer_sync_operations_examinatio_73757e1bb7')->cascadeOnDelete();
             $table->uuid('operation_id');
             $table->unsignedSmallInteger('question_index');
             $table->unsignedBigInteger('client_sequence');

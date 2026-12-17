@@ -41,7 +41,7 @@ return new class extends Migration
             $table->timestamp('superseded_at')->nullable();
             $table->timestamp('archived_at')->nullable();
             $table->timestamps();
-            $table->index(['academic_session_id', 'school_term_id', 'school_grade_id']);
+            $table->index(['academic_session_id', 'school_term_id', 'school_grade_id'], 'fee_structures_academic_session_id_school_ter_cc1d7d7db2');
             $table->index(['state', 'effective_from']);
         });
 
@@ -74,7 +74,7 @@ return new class extends Migration
             $table->timestamp('voided_at')->nullable();
             $table->text('void_reason')->nullable();
             $table->timestamps();
-            $table->index(['student_record_id', 'academic_session_id', 'school_term_id']);
+            $table->index(['student_record_id', 'academic_session_id', 'school_term_id'], 'fee_invoices_student_record_id_academic_sessi_b6ab6567c1');
         });
 
         Schema::create('fee_invoice_items', function (Blueprint $table): void {

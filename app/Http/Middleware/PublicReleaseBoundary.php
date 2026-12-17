@@ -23,7 +23,23 @@ class PublicReleaseBoundary
         $publishedResource = preg_match('~^/(?:news|events|school-life)/[a-zA-Z0-9][a-zA-Z0-9_-]*$~D', $path) === 1
             || preg_match('~^/(?:news-events|school-life)/media/[0-9]+$~D', $path) === 1;
 
-        if (! in_array($request->method(), ['GET', 'HEAD'], true) || (! in_array($path, $pages, true) && ! $publishedResource)) {
+        $enquiryAccess = false;
+        if (config('admissions.enabled')) {
+            $method = $request->method();
+            $read = in_array($method, ['GET', 'HEAD'], true);
+            $enquiryAccess = ($path === '/admissions/enquiry' && ($read || $method === 'POST'))
+                || ($read && $path === '/admissions/enquiry/received')
+                || ($read && preg_match('~^/admin/admission-enquiries(?:/[1-9][0-9]*)?$~D', $path) === 1)
+                || ($method === 'PATCH' && preg_match('~^/admin/admission-enquiries/[1-9][0-9]*$~D', $path) === 1)
+                || ($method === 'POST' && preg_match('~^/admin/admission-enquiries/[1-9][0-9]*/notifications/retry$~D', $path) === 1)
+                || (($read || $method === 'POST') && in_array($path, ['/login', '/forgot-password', '/two-factor-challenge'], true))
+                || ($method === 'POST' && in_array($path, ['/logout', '/reset-password', '/email/verification-notification', '/passkeys/login'], true))
+                || ($read && in_array($path, ['/email/verify', '/passkeys/login/options'], true))
+                || ($read && preg_match('~^/reset-password/[a-zA-Z0-9_-]{20,128}$~D', $path) === 1)
+                || ($read && preg_match('~^/email/verify/[1-9][0-9]*/[a-f0-9]{40}$~D', $path) === 1);
+        }
+
+        if (! $enquiryAccess && (! in_array($request->method(), ['GET', 'HEAD'], true) || (! in_array($path, $pages, true) && ! $publishedResource))) {
             $response = response('Private school services are not available in this public website release.', 503)
                 ->header('Content-Type', 'text/plain; charset=UTF-8')
                 ->header('Cache-Control', 'no-store, private');
@@ -34,6 +50,10 @@ class PublicReleaseBoundary
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        if ($enquiryAccess) {
+            $response->headers->set('Cache-Control', 'no-store, private');
+            $response->headers->set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+        }
         if (config('release.noindex')) {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow, noarchive');
         }

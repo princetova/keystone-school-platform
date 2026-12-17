@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('issued_by_user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
 
-            $table->index(['student_record_id', 'used_at', 'revoked_at']);
+            $table->index(['student_record_id', 'used_at', 'revoked_at'], 'student_activation_credentials_student_record_3c7c10a76a');
         });
     }
 

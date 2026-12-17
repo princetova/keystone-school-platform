@@ -30,7 +30,7 @@ return new class extends Migration
         Schema::create('examination_objective_marks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('examination_marking_run_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('examination_attempt_answer_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('examination_attempt_answer_id')->nullable()->constrained(indexName: 'examination_objective_marks_examination_attem_9d0d75f559')->nullOnDelete();
             $table->unsignedSmallInteger('question_index');
             $table->string('answer_option_key', 8)->nullable();
             $table->string('correct_option_key', 8);

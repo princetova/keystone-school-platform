@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignId('examination_attempt_id')->constrained()->restrictOnDelete();
             $table->foreignId('student_record_id')->constrained()->restrictOnDelete();
             $table->foreignId('examination_schedule_id')->constrained()->restrictOnDelete();
-            $table->foreignId('examination_approved_version_id')->constrained()->restrictOnDelete();
+            $table->foreignId('examination_approved_version_id')->constrained(indexName: 'examination_result_versions_examination_appro_615f8c9069')->restrictOnDelete();
             $table->unsignedSmallInteger('version_number');
             $table->string('status', 32);
             $table->decimal('objective_obtained', 10, 2);

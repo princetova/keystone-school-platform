@@ -55,7 +55,7 @@ return new class extends Migration
 
         Schema::create('examination_schedule_eligibilities', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('examination_schedule_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('examination_schedule_id')->constrained(indexName: 'examination_schedule_eligibilities_examinatio_3846367dcd')->cascadeOnDelete();
             $table->foreignId('student_record_id')->constrained()->restrictOnDelete();
             $table->foreignId('student_enrollment_id')->nullable()->constrained()->nullOnDelete();
             $table->string('status', 16);

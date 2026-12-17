@@ -73,7 +73,7 @@ return new class extends Migration
             $table->foreignId('teaching_assignment_id')->nullable()->constrained()->restrictOnDelete();
             $table->string('title', 160)->nullable();
             $table->timestamps();
-            $table->index(['timetable_block_id', 'teaching_assignment_id']);
+            $table->index(['timetable_block_id', 'teaching_assignment_id'], 'timetable_entries_timetable_block_id_teaching_fa4b4f0b09');
         });
 
         Schema::create('timetable_events', function (Blueprint $table): void {

@@ -44,6 +44,9 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (config('release.public_only') && config('admissions.enabled')) {
+            config(['fortify.home' => '/admin/admission-enquiries']);
+        }
         $this->configureActions();
         $this->configureAuthentication();
         $this->configureViews();
@@ -81,6 +84,10 @@ class FortifyServiceProvider extends ServiceProvider
                     : null;
             }
 
+            if (config('release.public_only') && config('admissions.enabled') && ($user === null || ! $user->can_manage_admission_enquiries)) {
+                return null;
+            }
+
             return $user !== null && Hash::check((string) $request->input('password'), $user->password)
                 ? $user
                 : null;
@@ -92,7 +99,7 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureViews(): void
     {
-        Fortify::loginView(fn (Request $request) => Inertia::render('auth/Login', [
+        Fortify::loginView(fn (Request $request) => Inertia::render(config('release.public_only') && config('admissions.enabled') ? 'public/admissions/StaffLogin' : 'auth/Login', [
             'canResetPassword' => Features::enabled(Features::resetPasswords()),
             'status' => $request->session()->get('status'),
         ]));
@@ -125,6 +132,10 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureRateLimiting(): void
     {
+        RateLimiter::for('admission-enquiries', fn (Request $request) => [
+            Limit::perMinute(5)->by('minute:'.hash_hmac('sha256', (string) $request->ip(), (string) config('app.key'))),
+            Limit::perHour(20)->by('hour:'.hash_hmac('sha256', (string) $request->ip(), (string) config('app.key'))),
+        ]);
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });

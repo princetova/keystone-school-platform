@@ -13,6 +13,13 @@ class KeystoneLoginResponse implements LoginResponse
 {
     public function toResponse($request)
     {
+        if (config('release.public_only') && config('admissions.enabled')) {
+            abort_unless($request->user()->can_manage_admission_enquiries, 403);
+
+            return $request->wantsJson()
+                ? response()->json(['two_factor' => false, 'redirect' => '/admin/admission-enquiries'])
+                : redirect('/admin/admission-enquiries');
+        }
         if ($request->wantsJson()) {
             return response()->json(['two_factor' => false]);
         }

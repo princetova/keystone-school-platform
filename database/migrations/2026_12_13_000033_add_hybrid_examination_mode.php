@@ -15,7 +15,7 @@ return new class extends Migration
 
         Schema::create('examination_paper_theory_assessments', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('examination_attempt_id')->unique()->constrained()->cascadeOnDelete();
+            $table->foreignId('examination_attempt_id')->unique('examination_paper_theory_assessments_examinat_c7dc169041')->constrained(indexName: 'examination_paper_theory_assessments_examinat_8a1d4e8ff1')->cascadeOnDelete();
             $table->decimal('theory_maximum', 10, 2);
             $table->decimal('awarded_marks', 10, 2)->nullable();
             $table->string('status', 32)->default('awaiting_paper_script');
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->timestamp('received_at')->nullable();
             $table->foreignId('teacher_user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('draft_saved_at')->nullable();
-            $table->foreignId('finalized_by_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('finalized_by_user_id')->nullable()->constrained('users', indexName: 'examination_paper_theory_assessments_finalize_b3ac0ee614')->nullOnDelete();
             $table->timestamp('finalized_at')->nullable();
             $table->text('exception_reason')->nullable();
             $table->timestamps();

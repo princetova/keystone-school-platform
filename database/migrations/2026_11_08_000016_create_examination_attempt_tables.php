@@ -54,7 +54,7 @@ return new class extends Migration
 
         Schema::create('examination_question_problem_reports', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('examination_attempt_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('examination_attempt_id')->constrained(indexName: 'examination_question_problem_reports_examinat_513782a83f')->cascadeOnDelete();
             $table->unsignedSmallInteger('question_index');
             $table->string('category', 40);
             $table->text('explanation')->nullable();

@@ -1,6 +1,25 @@
 # Keystone School Platform — Development Status
 
-Last verified: 2026-12-16
+## Release 0.1 — implemented locally; hosting access pending (2026-12-17)
+
+Branch `codex/release01-admissions`, release worktree `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\release00-public`, forked from approved `bb8541bc29ee8e33903c21b10975a6d4df366bd7`. Public enquiry, encrypted database storage, unique reference/idempotence, validation/abuse protection, receipt, independent notification outboxes, official direct WhatsApp contacts and verified staff follow-up are implemented. Existing Fortify is reused; ordinary portals, public registration and CBT remain closed. Approved page styling, photos, videos and animation are preserved; changes on existing public pages are admissions contact/copy/link corrections only. The hosted MySQL identifier patch is now in release source.
+
+Read `RELEASE_01_ADMISSIONS_RESULT.md` for final local checks and exact boundaries. Local browser QA uses only an isolated synthetic database at port 8181, never the normal Keystone database. Real email/automatic WhatsApp delivery and live Release 0.1 deployment are **not verified**. The previous cPanel session has expired to its login page; the owner has been asked to sign in privately. Production has not been changed during this increment. Release 0 remains the last verified live release.
+
+Next authorized task: resume hosting preflight after private sign-in, verify a real email transport, make private recovery copies, deploy the scoped delta/additive migration, run a synthetic HTTPS enquiry and verify recipient delivery and public/private boundaries. Staff access awaits an owner-identified authorized recipient; do not invent or broaden production accounts. Automatic WhatsApp remains disabled until official credentials/template/recipient opt-in and real delivery verification are available. No push.
+
+## Live Release 0 — verified 2026-12-17
+
+The approved public website is live at **https://keystonebritish.org/**. Cutover was 2026-12-16 23:12:22 Africa/Lagos. Source branch **codex/release00-public**, base commit **bb8541bc29ee8e33903c21b10975a6d4df366bd7**. The hosted tree includes a documented MySQL identifier-only compatibility patch: 17 explicit index/foreign-key names in 13 migrations, with no field, relationship or frontend changes. Read `docs/RELEASE_00_LIVE_DEPLOYMENT_RESULT.md`; do not describe the hosted tree as an unmodified checkout.
+
+Hosted verification: PHP web/CLI 8.5.13 and required extensions; **44 migrations applied / 0 pending** on a new dedicated database; zero users, students and attempts; production preflight and caches passed; all seven public pages returned 200; private Release 0 workflows returned 503. All **211 original media** matched the archive, **214 built assets** matched hosted bytes, all **21 archived MP4s** passed range/seeking checks, and **18 approved page video sources** actually played in Chromium. Seven pages passed desktop 1440px/mobile 390px inspection without horizontal overflow or broken loaded images. External checks verified seven versioned Inertia responses and six closed private routes. Final server inspection found zero post-cutover application errors.
+
+WordPress files, SQL and configuration recovery copies remain private at `/home/keysdhsd/keystone-release0-recovery-20261216T214616Z`, including the original renamed live root and guarded rollback helper. WordPress database, DNS, mail, certificates and vhost paths were preserved. The supplied archive was not rebuilt/re-uploaded. No commit, push or merge was performed; unapproved Sprint 01/theory-selection work was not deployed.
+
+Sign-in, registration, applicant submission, portals, finance, CBT and publishing management deliberately remain closed. Physical-phone acceptance and a live WordPress restoration drill are not claimed. The MySQL patch needs a separately reviewed source checkpoint before a future release. Earlier entries below are historical development snapshots, not the current hosting configuration.
+
+
+Last verified: 2026-12-17
 
 ## Latest verification — submission incident, 2026-12-16
 

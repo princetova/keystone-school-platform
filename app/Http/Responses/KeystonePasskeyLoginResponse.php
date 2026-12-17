@@ -12,6 +12,16 @@ class KeystonePasskeyLoginResponse implements PasskeyLoginResponse
 {
     public function toResponse($request)
     {
+        if (config('release.public_only') && config('admissions.enabled')) {
+            if (! $request->user()->can_manage_admission_enquiries) {
+                auth()->guard()->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+                abort(403);
+            }
+
+            return $request->wantsJson() ? response()->json(['redirect' => '/admin/admission-enquiries']) : redirect('/admin/admission-enquiries');
+        }
         $userId = $request->user()->getAuthIdentifier();
         $destination = match (true) {
             TeacherRecord::query()

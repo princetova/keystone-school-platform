@@ -283,7 +283,7 @@ onBeforeUnmount(() => revealObserver?.disconnect());
                 </div>
                 <div class="kp-ep__invitation-actions">
                     <Link
-                        href="/register"
+                        href="/admissions/enquiry"
                         class="kp-ep__button kp-ep__button--light"
                         >Begin an admissions enquiry
                         <span aria-hidden="true">↗</span></Link

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->json('context')->nullable();
             $table->timestamps();
 
-            $table->index(['student_record_id', 'event_type', 'created_at']);
+            $table->index(['student_record_id', 'event_type', 'created_at'], 'student_security_events_student_record_id_eve_f27758b34f');
         });
     }
 

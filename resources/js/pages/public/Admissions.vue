@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { admissionsEmail, admissionsWhatsApp } from '@/lib/admissionsContacts';
 import { mountReference } from './reference/admissions';
 const pageRoot = ref<HTMLElement | null>(null);
 let dispose: (() => void) | undefined;
@@ -26,18 +27,21 @@ onBeforeUnmount(() => dispose?.());
                     where learning, character and belonging grow together.
                 </p>
                 <div class="ad-hero__actions">
-                    <a class="ad-btn ad-btn--blue" href="/register" data-portal
-                        >Begin your journey <span aria-hidden="true">↗</span></a
-                    ><a class="ad-btn ad-btn--light" href="#the-journey"
-                        >Explore the process
-                        <span aria-hidden="true">↓</span></a
+                    <a class="ad-btn ad-btn--blue" href="/admissions/enquiry"
+                        >Make an Admission Enquiry
+                        <span aria-hidden="true">↗</span></a
+                    ><a
+                        class="ad-btn ad-btn--light"
+                        :href="admissionsWhatsApp('2348032200728')"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Contact Admissions via WhatsApp
+                        <span aria-hidden="true">↗</span></a
                     >
                 </div>
                 <p class="ad-hero__login">
-                    Already started?
-                    <a href="/login" data-portal
-                        >Sign in to your applicant account →</a
-                    >
+                    Apply Online — not yet available. Start with an admission
+                    enquiry.
                 </p>
             </div>
             <div
@@ -99,9 +103,8 @@ onBeforeUnmount(() => dispose?.());
                 </h2>
                 <p class="ad-intro__copy">
                     Admissions should feel like the beginning of a relationship,
-                    not a maze. Start by exploring Keystone, then use your
-                    private applicant account when you're ready to take the next
-                    step.
+                    not a maze. Start by exploring Keystone, then send an
+                    admission enquiry when you're ready to take the next step.
                 </p>
             </div>
             <ol class="ad-steps">
@@ -122,8 +125,8 @@ onBeforeUnmount(() => dispose?.());
                     <div>
                         <h3>Begin the conversation.</h3>
                         <p>
-                            Create your applicant account and verify your email
-                            to start your private admission journey.
+                            Send an admission enquiry or contact the admissions
+                            team directly on either school WhatsApp line.
                         </p>
                     </div>
                     <span class="ad-step__arrow">↗</span>
@@ -145,9 +148,8 @@ onBeforeUnmount(() => dispose?.());
                     <div>
                         <h3>Stay connected.</h3>
                         <p>
-                            Return to your secure account to continue the
-                            process and follow the information provided by the
-                            school.
+                            Keep your enquiry reference. The admissions team can
+                            respond using the contact details you provide.
                         </p>
                     </div>
                     <span class="ad-step__arrow">↗</span>
@@ -593,10 +595,10 @@ onBeforeUnmount(() => dispose?.());
                 <details>
                     <summary>How do I get started?</summary>
                     <p>
-                        Select “Begin your journey” to open the secure Applicant
-                        Portal, create an account and verify your email. You can
-                        then continue the admission process in your private
-                        space.
+                        Select “Make an Admission Enquiry” or contact the
+                        admissions team on WhatsApp. Online applications are not
+                        yet available; the team will guide you on the current
+                        process.
                     </p>
                 </details>
                 <details>
@@ -625,11 +627,12 @@ onBeforeUnmount(() => dispose?.());
                 </details>
                 <details>
                     <summary>
-                        Does creating an account guarantee admission?
+                        Does making an enquiry guarantee admission?
                     </summary>
                     <p>
-                        No. An applicant account starts the process; admission
-                        is subject to the school's requirements and decisions.
+                        An enquiry starts a conversation with the school. A
+                        place remains subject to the school's requirements and
+                        decisions.
                     </p>
                 </details>
             </div>
@@ -649,20 +652,34 @@ onBeforeUnmount(() => dispose?.());
                     </h2>
                 </div>
                 <div class="ad-final__actions ad-reveal">
-                    <a href="/register" data-portal class="ad-btn ad-btn--light"
-                        >Open Applicant Portal
+                    <a href="/admissions/enquiry" class="ad-btn ad-btn--light"
+                        >Make an Admission Enquiry
                         <span aria-hidden="true">↗</span></a
                     ><a
-                        href="/login"
-                        data-portal
+                        :href="admissionsWhatsApp('2348032200728')"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         class="ad-btn"
                         style="border: 1px solid #fff8; color: #fff"
-                        >Continue an application
+                        >WhatsApp Line 1 · 08032200728
+                        <span aria-hidden="true">↗</span></a
+                    >
+                    <a
+                        :href="admissionsWhatsApp('2347072055517')"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ad-btn"
+                        style="border: 1px solid #fff8; color: #fff"
+                        >WhatsApp Line 2 · 07072055517
                         <span aria-hidden="true">↗</span></a
                     >
                     <p class="ad-micro" style="color: #c8d6e8">
-                        Create an applicant account or sign in to continue your
-                        application.
+                        Apply Online — not yet available. You can also email
+                        <a
+                            :href="`mailto:${admissionsEmail}`"
+                            style="color: inherit; text-decoration: underline"
+                            >{{ admissionsEmail }}</a
+                        >.
                     </p>
                 </div>
             </div>

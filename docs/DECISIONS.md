@@ -1,5 +1,22 @@
 # Keystone School Platform — Decision Log
 
+## Public admissions and enquiry management — 2026-12-17 (KSP-046)
+
+**Accepted by explicit owner instruction:** implement, verify and deploy Release 0.1 to the existing live Namecheap application after successful checks. Preserve the approved public website, production records, DNS, mail and certificates. Scope includes a public admission enquiry, both official WhatsApp links, honest online-application availability, durable independent email/optional official WhatsApp notifications, and authorized staff follow-up. Create a scoped local checkpoint; do not push remotely.
+
+Use the existing Laravel authentication, verification, middleware and Gate architecture. The approved enquiry persistence requires three additive enquiry/outbox/audit tables and a default-false admissions-management capability. Public submission grants no account or school role. Records commit before notification attempts. Accepted-by-provider, delivered-to-recipient and enquiry-received remain distinct states. Missing WhatsApp credentials must not block working email/direct contact, but actual email delivery requires separate production evidence. No arbitrary admissions grade catalogue, automatic school-place decision, real testing records or staff identity is invented.
+
+Reconcile the documented seventeen MySQL identifier corrections from Release 0 with source, without changing their field/relationship semantics or re-running applied migrations. Develop on the isolated release branch, preserve canonical uncommitted Sprint 01/theory work, deploy a reversible delta without re-uploading original media, and retain captured enquiries during rollback. No broader portal/CBT release or visual redesign is authorized.
+
+## Authorized live Release 0 cutover — 2026-12-16 (KSP-045)
+
+**Accepted by explicit owner instruction:** deploy the approved public-only Release 0 directly to https://keystonebritish.org on the existing Namecheap Stellar account, skip a separate preview launch/review, perform engineering checks, and proceed to a reversible cutover when they pass. This supersedes KSP-044's preview-first approval gate for this specific deployment; the approved appearance, private-service boundary and preservation requirements remain in force.
+
+Reuse the verified uploaded archive and extracted application, use a separate new production Laravel database/user with private credentials, keep application/private files outside the web document root, configure production HTTPS/indexing, verify compatible PHP/extensions and run migrations only against that new database. Preserve WordPress files/database/configuration and restore it if critical cutover checks fail. Preserve DNS, school email, certificates and unrelated branches; do not push or deploy private portals/CBT.
+
+Implemented operational adaptations are recorded explicitly in `RELEASE_00_LIVE_DEPLOYMENT_RESULT.md`: private application/public-root separation, PHP 8.5 with required extensions while retaining WordPress's PHP 8.3 recovery handler, and an identifier-only MySQL migration compatibility patch. This authorization does not approve new domain schemas, a different authentication architecture, a private-portal rollout or frontend redesign.
+
+
 Only decisions marked **Accepted** authorize implementation. Proposed or deferred items require review.
 
 ## Public-only Release 0 preparation — 2026-12-16 (KSP-044)

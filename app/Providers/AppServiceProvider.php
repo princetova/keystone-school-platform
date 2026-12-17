@@ -47,6 +47,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::define('manage-admission-enquiries', fn (User $user): bool => $user->hasVerifiedEmail() && $user->can_manage_admission_enquiries);
         Gate::policy(GuardianRecord::class, GuardianRecordPolicy::class);
         Gate::policy(ExaminationDraft::class, ExaminationDraftPolicy::class);
         Gate::policy(ExaminationAttempt::class, ExaminationAttemptPolicy::class);

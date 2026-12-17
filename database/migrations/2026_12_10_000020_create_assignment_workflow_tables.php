@@ -72,7 +72,7 @@ return new class extends Migration
 
         Schema::create('assignment_submission_attachments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('assignment_submission_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('assignment_submission_id')->constrained(indexName: 'assignment_submission_attachments_assignment__ee865b1940')->cascadeOnDelete();
             $table->foreignId('student_record_id')->constrained()->restrictOnDelete();
             $table->string('original_name');
             $table->string('stored_path')->unique();

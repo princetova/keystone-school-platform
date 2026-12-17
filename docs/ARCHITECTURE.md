@@ -1,5 +1,11 @@
 # Keystone School Platform — Architecture
 
+## Release 0.1 public admissions increment — 17 December 2026
+
+The owner has authorized a public enquiry form and narrow, verified admissions-staff management in the existing Laravel/Vue/Inertia application (KSP-046). This extends the public-only release boundary for enquiry submission, receipt and existing Fortify staff authentication; all other portals, applicant registration and CBT remain closed. Three additive tables hold encrypted-contact enquiries, independently retried notification outboxes and audit history. A default-false, non-publicly-assignable user capability controls staff access through the existing authentication and Gate mechanisms. No new framework, authentication system, school-place decision or admissions requirements are introduced.
+
+The exact hosted Release 0 MySQL identifier compatibility fix is reconciled in source. Release 0.1 is implemented and locally verified on `codex/release01-admissions`; deployment, actual recipient email delivery and production WhatsApp configuration must be reported separately. See `RELEASE_01_ADMISSIONS_CONTRACT.md`, `RELEASE_01_ADMISSIONS_RESULT.md` and `RELEASE_01_DEPLOYMENT.md`.
+
 ## Status language and current state
 
 This document separates accepted decisions, implemented history, superseded requirements, and proposals. A proposal is not permission to implement it.

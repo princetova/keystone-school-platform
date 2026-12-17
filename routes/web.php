@@ -3,6 +3,8 @@
 use App\Http\Controllers\Academics\AcademicManagementController;
 use App\Http\Controllers\Admissions\AdmissionsInterestController;
 use App\Http\Controllers\Admissions\ApplicantAccountController;
+use App\Http\Controllers\Admissions\EnquiryManagementController;
+use App\Http\Controllers\Admissions\PublicEnquiryController;
 use App\Http\Controllers\Finance\FinanceController;
 use App\Http\Controllers\Guardian\GuardianActivationController;
 use App\Http\Controllers\Guardian\GuardianAdministrationController;
@@ -50,6 +52,15 @@ use App\Http\Controllers\Teacher\TeachingAssignmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicNewsEventsController::class, 'home'])->name('home');
+Route::get('/admissions/enquiry', [PublicEnquiryController::class, 'create'])->name('admissions.enquiry.create');
+Route::post('/admissions/enquiry', [PublicEnquiryController::class, 'store'])->middleware('throttle:admission-enquiries')->name('admissions.enquiry.store');
+Route::get('/admissions/enquiry/received', [PublicEnquiryController::class, 'received'])->name('admissions.enquiry.received');
+Route::prefix('/admin/admission-enquiries')->name('admissions.manage.')->middleware(['auth', 'verified', 'can:manage-admission-enquiries'])->group(function () {
+    Route::get('/', [EnquiryManagementController::class, 'index'])->name('index');
+    Route::get('/{enquiry}', [EnquiryManagementController::class, 'show'])->whereNumber('enquiry')->name('show');
+    Route::patch('/{enquiry}', [EnquiryManagementController::class, 'update'])->whereNumber('enquiry')->name('update');
+    Route::post('/{enquiry}/notifications/retry', [EnquiryManagementController::class, 'retry'])->whereNumber('enquiry')->middleware('throttle:6,1')->name('retry');
+});
 Route::inertia('/the-school', 'public/TheSchool')->name('public.school');
 Route::inertia('/academics', 'public/Academics')->name('public.academics');
 Route::inertia('/admissions', 'public/Admissions')->name('public.admissions');
