@@ -33,12 +33,13 @@ Use the existing PHP binary for Laravel commands:
 ```bash
 cd /home/keysdhsd/keystone-preview
 /opt/alt/php85/usr/bin/php artisan migrate:status
-# Review: exactly the single Release 0.1 migration should be pending.
+# Review: only the two additive Release 0.1 migrations should be pending.
 /opt/alt/php85/usr/bin/php artisan migrate --path=database/migrations/2026_12_17_000034_create_admission_enquiry_management.php --force
+/opt/alt/php85/usr/bin/php artisan migrate --path=database/migrations/2026_12_17_000035_add_parts_to_admission_enquiry_notifications.php --force
 /opt/alt/php85/usr/bin/php artisan migrate:status
 ```
 
-The new migration adds three enquiry/outbox/audit tables and a default-false staff capability. It performs no school-record backfill or role grant. Never run `migrate:fresh`, `db:wipe`, seeding or migration rollback in production.
+The migrations add three enquiry/outbox/audit tables, a default-false staff capability, and two notification-part metadata columns with a per-part unique index. They perform no school-record backfill or role grant. Never run `migrate:fresh`, `db:wipe`, seeding or migration rollback in production. Review `RELEASE_01_WHATSAPP_SETUP.md` for the full-detail template refinement; a reference-only template is no longer used.
 
 Privately merge the verified environment values: `ADMISSIONS_ENQUIRIES_ENABLED=true`, `ADMISSIONS_NOTIFICATION_EMAIL=keystonebritish@gmail.com`, the real mail transport/authorized From address, and WhatsApp disabled if unconfigured. Preserve APP_KEY, database credentials, APP_URL, production settings, HTTPS, secure cookies, `RELEASE_PUBLIC_ONLY=true`, `RELEASE_NOINDEX=false` and SSR disabled. No unrelated portal is released.
 
@@ -51,7 +52,7 @@ Privately merge the verified environment values: `ADMISSIONS_ENQUIRIES_ENABLED=t
 After validating the command and private logging, add this bounded outbox retry to the existing crontab without overwriting other jobs:
 
 ```cron
-*/5 * * * * cd /home/keysdhsd/keystone-preview && /opt/alt/php85/usr/bin/php artisan admissions:deliver-notifications --limit=10 >> storage/logs/admissions-delivery-cron.log 2>&1
+* * * * * cd /home/keysdhsd/keystone-preview && /opt/alt/php85/usr/bin/php artisan admissions:deliver-notifications --limit=10 >> storage/logs/admissions-delivery-cron.log 2>&1
 ```
 
 Run this once to verify the real command before installing its cron entry:

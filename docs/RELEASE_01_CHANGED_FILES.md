@@ -21,6 +21,7 @@ This list includes the feature, its tests, the exact hosted migration-identifier
 - `app/Services/AdmissionEnquiryDelivery.php`
 - `app/Services/AdmissionEnquiryFormToken.php`
 - `app/Services/AdmissionEnquiryService.php`
+- `app/Services/AdmissionEnquiryWhatsApp.php`
 - `bootstrap/app.php`
 - `config/admissions.php`
 - `database/migrations/2026_11_04_000003_create_student_activation_credentials_table.php`
@@ -37,6 +38,7 @@ This list includes the feature, its tests, the exact hosted migration-identifier
 - `database/migrations/2026_12_12_000032_create_finance_tables.php`
 - `database/migrations/2026_12_13_000033_add_hybrid_examination_mode.php`
 - `database/migrations/2026_12_17_000034_create_admission_enquiry_management.php`
+- `database/migrations/2026_12_17_000035_add_parts_to_admission_enquiry_notifications.php`
 - `docs/ARCHITECTURE.md`
 - `docs/CODEX_HANDOFF.md`
 - `docs/DECISIONS.md`
@@ -46,6 +48,9 @@ This list includes the feature, its tests, the exact hosted migration-identifier
 - `docs/RELEASE_01_ADMISSIONS_RESULT.md`
 - `docs/RELEASE_01_CHANGED_FILES.md`
 - `docs/RELEASE_01_DEPLOYMENT.md`
+- `docs/RELEASE_01_WHATSAPP_RESULT.md`
+- `docs/RELEASE_01_WHATSAPP_SETUP.md`
+- `docs/whatsapp/admission-enquiry-details.template.json`
 - `resources/css/keystone-enquiries.css`
 - `resources/js/lib/admissionsContacts.ts`
 - `resources/js/pages/public/Admissions.vue`

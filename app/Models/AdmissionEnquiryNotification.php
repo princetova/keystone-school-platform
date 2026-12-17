@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $recipient
  * @property string $status
  * @property int $attempts
+ * @property int $part_index
+ * @property int $part_count
  * @property CarbonInterface|null $available_at
  * @property CarbonInterface|null $leased_until
  * @property CarbonInterface|null $accepted_at
@@ -25,7 +27,7 @@ class AdmissionEnquiryNotification extends Model
 
     protected function casts(): array
     {
-        return ['available_at' => 'datetime', 'leased_until' => 'datetime', 'accepted_at' => 'datetime', 'attempts' => 'integer'];
+        return ['available_at' => 'datetime', 'leased_until' => 'datetime', 'accepted_at' => 'datetime', 'attempts' => 'integer', 'part_index' => 'integer', 'part_count' => 'integer'];
     }
 
     /** @return BelongsTo<AdmissionEnquiry, $this> */

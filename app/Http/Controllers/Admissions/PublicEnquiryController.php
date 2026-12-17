@@ -15,6 +15,8 @@ use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
+use function Illuminate\Support\defer;
+
 class PublicEnquiryController extends Controller
 {
     public function create(Request $request, AdmissionEnquiryFormToken $tokens): Response|JsonResponse
@@ -57,7 +59,7 @@ class PublicEnquiryController extends Controller
         $request->session()->put('admission_enquiry_reference', $enquiry->reference);
         // This runs only after the database transaction commits. Delivery errors
         // are isolated by the outbox service and never invalidate receipt.
-        $delivery->forEnquiry($enquiry);
+        defer(fn () => $delivery->forEnquiry($enquiry), 'admission-enquiry-'.$enquiry->id);
 
         return $request->wantsJson()
             ? response()->json(['received' => true, 'reference' => $enquiry->reference], $created ? 201 : 200)

@@ -213,10 +213,10 @@ function submit() {
                         <p>
                             We use these details to respond to your admission
                             enquiry. They are stored securely and shared with
-                            authorized admissions staff through the school’s
-                            enquiry and notification services. Submitting this
-                            form does not create an applicant account or
-                            guarantee a school place.
+                            authorized admissions staff by email and through the
+                            school’s two WhatsApp lines to handle your enquiry.
+                            Submitting this form does not create an applicant
+                            account or guarantee a school place.
                         </p>
                         <label
                             class="ke-enquiry__check"

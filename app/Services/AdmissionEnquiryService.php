@@ -23,9 +23,13 @@ class AdmissionEnquiryService
             abort_unless(hash_equals($enquiry->fingerprint, $fingerprint), 409, 'This form was already submitted with different details. Start a new enquiry.');
             if ($enquiry->wasRecentlyCreated) {
                 $enquiry->notifications()->create(['channel' => 'email', 'recipient' => config('admissions.notification_email')]);
+                $parts = app(AdmissionEnquiryWhatsApp::class)->parts($enquiry);
                 foreach (config('admissions.whatsapp_numbers') as $number) {
-                    $enquiry->notifications()->create(['channel' => 'whatsapp', 'recipient' => $number,
-                        'status' => app(AdmissionEnquiryDelivery::class)->whatsappConfigured() ? 'pending' : 'unconfigured']);
+                    foreach (array_keys($parts) as $index) {
+                        $enquiry->notifications()->create(['channel' => 'whatsapp', 'recipient' => $number,
+                            'part_index' => $index + 1, 'part_count' => count($parts),
+                            'status' => app(AdmissionEnquiryDelivery::class)->whatsappConfigured() ? 'pending' : 'unconfigured']);
+                    }
                 }
                 $enquiry->activities()->create(['event' => 'received', 'to_status' => 'new']);
             }

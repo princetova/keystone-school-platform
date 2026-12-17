@@ -22,6 +22,8 @@ type Delivery = {
     id: number;
     channel: string;
     recipient: string;
+    part_index: number;
+    part_count: number;
     status: string;
     attempts: number;
     accepted_at: string | null;
@@ -183,6 +185,10 @@ function save() {
                                     ? 'Email'
                                     : 'WhatsApp'
                             }}</strong
+                            ><span v-if="delivery.part_count > 1">
+                                · Part {{ delivery.part_index }}/{{
+                                    delivery.part_count
+                                }} </span
                             ><br /><span style="overflow-wrap: anywhere">{{
                                 delivery.recipient
                             }}</span

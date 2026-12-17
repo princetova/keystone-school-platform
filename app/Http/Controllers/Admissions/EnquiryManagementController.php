@@ -30,7 +30,7 @@ class EnquiryManagementController extends Controller
         abort_unless(config('admissions.enabled'), 404);
 
         return Inertia::render('public/admissions/EnquiryRecord', ['enquiry' => $enquiry->only(['id', 'reference', 'parent_name', 'phone', 'email', 'intended_grade', 'boarding_preference', 'message', 'status', 'created_at']),
-            'notifications' => $enquiry->notifications()->get(['id', 'channel', 'recipient', 'status', 'attempts', 'accepted_at', 'last_error']),
+            'notifications' => $enquiry->notifications()->orderBy('id')->get(['id', 'channel', 'recipient', 'part_index', 'part_count', 'status', 'attempts', 'accepted_at', 'last_error']),
             'activities' => $enquiry->activities()->latest('id')->get(), 'notice' => $request->session()->get('status')]);
     }
 

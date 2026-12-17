@@ -25,7 +25,7 @@ class AdmissionEnquiryDelivery
 
     public function forEnquiry(AdmissionEnquiry $enquiry): void
     {
-        foreach ($enquiry->notifications()->get() as $notification) {
+        foreach ($enquiry->notifications()->orderBy('id')->get() as $notification) {
             try {
                 $this->deliver($notification);
             } catch (Throwable $exception) {
@@ -78,7 +78,7 @@ class AdmissionEnquiryDelivery
                         'template' => [
                             'name' => config('admissions.whatsapp.template'),
                             'language' => ['code' => config('admissions.whatsapp.language')],
-                            'components' => [['type' => 'body', 'parameters' => [['type' => 'text', 'text' => $enquiry->reference]]]],
+                            'components' => [['type' => 'body', 'parameters' => app(AdmissionEnquiryWhatsApp::class)->parameters($enquiry, $claim->part_index, $claim->part_count)]],
                         ],
                     ]);
                 $providerId = data_get($response->json(), 'messages.0.id');

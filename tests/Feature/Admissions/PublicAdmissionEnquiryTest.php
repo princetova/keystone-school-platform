@@ -4,6 +4,8 @@ use App\Models\AdmissionEnquiry;
 use App\Models\AdmissionEnquiryActivity;
 use App\Models\AdmissionEnquiryNotification;
 use App\Models\User;
+use App\Services\AdmissionEnquiryWhatsApp;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -203,7 +205,14 @@ it('prepares official WhatsApp template notifications independently for both app
     expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->where('status', 'accepted')->count())->toBe(2);
     foreach (['2348032200728', '2347072055517'] as $number) {
         Http::assertSent(fn ($request) => $request['to'] === $number && $request['type'] === 'template'
-            && $request['template']['components'][0]['parameters'][0]['text'] === AdmissionEnquiry::firstOrFail()->reference);
+            && $request['template']['components'][0]['parameters'][0]['text'] === AdmissionEnquiry::firstOrFail()->reference
+            && $request['template']['components'][0]['parameters'][1]['text'] === '1/1'
+            && str_contains($request['template']['components'][0]['parameters'][2]['text'], 'Synthetic Enquiry Parent')
+            && str_contains($request['template']['components'][0]['parameters'][2]['text'], '08000000001')
+            && str_contains($request['template']['components'][0]['parameters'][2]['text'], 'synthetic-parent@example.test')
+            && str_contains($request['template']['components'][0]['parameters'][2]['text'], 'Owner-specified intended grade')
+            && str_contains($request['template']['components'][0]['parameters'][2]['text'], 'Not sure yet')
+            && str_contains($request['template']['components'][0]['parameters'][2]['text'], 'Synthetic verification enquiry. No real school records.'));
     }
     Http::assertSentCount(2);
 });
@@ -221,4 +230,79 @@ it('retains email and enquiry success when the WhatsApp provider fails and retri
     $this->artisan('admissions:deliver-notifications', ['--limit' => 1])->assertSuccessful();
     expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->where('status', 'accepted')->count())->toBe(1);
     expect(AdmissionEnquiryNotification::where('status', 'failed')->count())->toBe(1);
+});
+
+it('sends every long enquiry character in bounded numbered parts to both school phones', function (string $message) {
+    config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => 'keystone_admission_enquiry_details']);
+    Http::fake(['graph.facebook.com/*' => Http::response(['messages' => [['id' => 'wamid.synthetic-part']]])]);
+    $payload = [...release01Payload($this), 'message' => $message];
+    $this->post('/admissions/enquiry', $payload)->assertRedirect('/admissions/enquiry/received');
+    $enquiry = AdmissionEnquiry::firstOrFail();
+    $parts = app(AdmissionEnquiryWhatsApp::class)->parts($enquiry);
+    expect(count($parts))->toBeGreaterThan(1);
+    foreach (['2348032200728', '2347072055517'] as $number) {
+        $requests = Http::recorded(fn ($request) => $request['to'] === $number)->map(fn ($exchange) => $exchange[0]['template']['components'][0]['parameters'])->values();
+        expect($requests)->toHaveCount(count($parts));
+        expect($requests->map(fn ($parameters) => $parameters[2]['text'])->implode(''))->toBe(implode('', $parts));
+        foreach ($requests as $index => $parameters) {
+            expect($parameters[0]['text'])->toBe($enquiry->reference);
+            expect($parameters[1]['text'])->toBe(($index + 1).'/'.count($parts));
+            $body = str_replace(['{{1}}', '{{2}}', '{{3}}'], array_column($parameters, 'text'), AdmissionEnquiryWhatsApp::TEMPLATE_BODY);
+            expect(intdiv(strlen(mb_convert_encoding($body, 'UTF-16LE', 'UTF-8')), 2))->toBeLessThanOrEqual(1024);
+        }
+    }
+    expect(implode('', $parts))->toContain('Message: '.$message);
+    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->where('status', 'accepted')->count())->toBe(2 * count($parts));
+    Http::assertSentCount(2 * count($parts));
+    $this->postJson('/admissions/enquiry', $payload)->assertOk();
+    Http::assertSentCount(2 * count($parts));
+})->with([str_repeat('A', 4000), str_repeat('😀', 4000)]);
+
+it('retries only failed WhatsApp parts and preserves the received enquiry', function () {
+    config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => 'keystone_admission_enquiry_details']);
+    $calls = [];
+    Http::fake(function ($request) use (&$calls) {
+        $key = $request['to'].'-'.$request['template']['components'][0]['parameters'][1]['text'];
+        $calls[$key] = ($calls[$key] ?? 0) + 1;
+        if ($request['to'] === '2348032200728' && str_starts_with($request['template']['components'][0]['parameters'][1]['text'], '2/') && $calls[$key] === 1) {
+            return Http::response(['error' => 'Synthetic failure'], 503);
+        }
+
+        return Http::response(['messages' => [['id' => 'wamid.synthetic-'.$key]]]);
+    });
+    $payload = [...release01Payload($this), 'message' => str_repeat('X', 2000)];
+    $this->postJson('/admissions/enquiry', $payload)->assertCreated();
+    expect(AdmissionEnquiryNotification::where('status', 'failed')->count())->toBe(1);
+    $this->assertDatabaseCount('admission_enquiries', 1);
+    AdmissionEnquiryNotification::where('status', 'failed')->update(['available_at' => now()->subMinute()]);
+    $this->artisan('admissions:deliver-notifications', ['--limit' => 1])->assertSuccessful();
+    expect(AdmissionEnquiryNotification::where('status', 'failed')->count())->toBe(0);
+    foreach ($calls as $key => $count) {
+        expect($count)->toBe(str_starts_with($key, '2348032200728-2/') ? 2 : 1);
+    }
+    $before = count(Http::recorded());
+    $this->postJson('/admissions/enquiry', $payload)->assertOk();
+    Http::assertSentCount($before);
+});
+
+it('retains all enquiry text while making provider variables single line', function () {
+    $this->postJson('/admissions/enquiry', [...release01Payload($this), 'message' => "First line\nSecond line\tFinal line"])->assertCreated();
+    $parts = app(AdmissionEnquiryWhatsApp::class)->parts(AdmissionEnquiry::firstOrFail());
+    expect(implode('', $parts))->toContain('First line ↵ Second line ⇥ Final line');
+    foreach ($parts as $part) {
+        expect($part)->not->toContain("\n", "\r", "\t");
+    }
+});
+
+it('keeps automatic delivery pending configuration instead of requiring a parent WhatsApp redirect', function () {
+    config(['admissions.whatsapp.enabled' => true, 'admissions.whatsapp.access_token' => 'synthetic-test-token', 'admissions.whatsapp.phone_number_id' => '123456', 'admissions.whatsapp.template' => null]);
+    $this->post('/admissions/enquiry', release01Payload($this))->assertRedirect('/admissions/enquiry/received');
+    expect(AdmissionEnquiryNotification::where('channel', 'whatsapp')->where('status', 'unconfigured')->count())->toBe(2);
+    Http::assertNothingSent();
+});
+
+it('uniquely constrains each notification recipient and message part', function () {
+    $this->postJson('/admissions/enquiry', release01Payload($this))->assertCreated();
+    $notification = AdmissionEnquiryNotification::where('channel', 'whatsapp')->firstOrFail();
+    expect(fn () => $notification->replicate()->save())->toThrow(QueryException::class);
 });

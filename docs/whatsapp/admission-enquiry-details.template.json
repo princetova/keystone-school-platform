@@ -1,0 +1,21 @@
+{
+    "name": "keystone_admission_enquiry_details",
+    "language": "en_US",
+    "category": "UTILITY",
+    "parameter_format": "POSITIONAL",
+    "components": [
+        {
+            "type": "BODY",
+            "text": "New Keystone admission enquiry {{1}}. Part {{2}}.\nDetails: {{3}}\nConfidential school notification. Please follow up with the parent or guardian.",
+            "example": {
+                "body_text": [
+                    [
+                        "KSE-261217-SYNTHETIC1",
+                        "1/1",
+                        "Parent/guardian: Synthetic Parent | Phone: 08000000001 | Email: parent@example.test | Intended grade: Enquiry class | Preference: Day | Message: Synthetic admission enquiry."
+                    ]
+                ]
+            }
+        }
+    ]
+}

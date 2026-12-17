@@ -11,7 +11,7 @@ return [
         'access_token' => env('WHATSAPP_ACCESS_TOKEN'),
         'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
         'graph_version' => env('WHATSAPP_GRAPH_VERSION', 'v27.0'),
-        'template' => env('WHATSAPP_ENQUIRY_TEMPLATE'),
+        'template' => env('WHATSAPP_ENQUIRY_DETAILS_TEMPLATE'),
         'language' => env('WHATSAPP_TEMPLATE_LANGUAGE', 'en_US'),
     ],
 ];

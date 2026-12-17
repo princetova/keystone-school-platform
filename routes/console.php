@@ -13,5 +13,5 @@ if (! config('release.public_only')) {
 }
 
 if (config('admissions.enabled')) {
-    Schedule::command('admissions:deliver-notifications --limit=10')->everyFiveMinutes()->withoutOverlapping();
+    Schedule::command('admissions:deliver-notifications --limit=10')->everyMinute()->withoutOverlapping();
 }

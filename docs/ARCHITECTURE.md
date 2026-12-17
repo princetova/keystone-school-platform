@@ -2,6 +2,8 @@
 
 ## Release 0.1 public admissions increment — 17 December 2026
 
+The accepted WhatsApp refinement sends complete enquiry details to both fixed school recipients from the server after the normal receipt response, with independently retried numbered parts for long messages. Two additive notification metadata columns preserve per-part uniqueness and failure recovery; no new provider or authentication system is introduced. The old reference-only template contract is superseded. Meta setup/approval and live delivery remain unverified; see `RELEASE_01_WHATSAPP_SETUP.md`.
+
 The owner has authorized a public enquiry form and narrow, verified admissions-staff management in the existing Laravel/Vue/Inertia application (KSP-046). This extends the public-only release boundary for enquiry submission, receipt and existing Fortify staff authentication; all other portals, applicant registration and CBT remain closed. Three additive tables hold encrypted-contact enquiries, independently retried notification outboxes and audit history. A default-false, non-publicly-assignable user capability controls staff access through the existing authentication and Gate mechanisms. No new framework, authentication system, school-place decision or admissions requirements are introduced.
 
 The exact hosted Release 0 MySQL identifier compatibility fix is reconciled in source. Release 0.1 is implemented and locally verified on `codex/release01-admissions`; deployment, actual recipient email delivery and production WhatsApp configuration must be reported separately. See `RELEASE_01_ADMISSIONS_CONTRACT.md`, `RELEASE_01_ADMISSIONS_RESULT.md` and `RELEASE_01_DEPLOYMENT.md`.

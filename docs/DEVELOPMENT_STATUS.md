@@ -1,5 +1,11 @@
 # Keystone School Platform — Development Status
 
+## Full-detail automatic WhatsApp refinement — 2026-12-17
+
+Owner requirement: sending the admission enquiry must automatically send its complete details to both 07072055517 and 08032200728, without a WhatsApp redirect. The sender now uses full-detail approved-template parameters, independent recipient/part outboxes, no truncation of long/Unicode enquiries, partial retry without resending accepted parts, and provider work deferred until after the website receipt. Privacy wording and staff part labels are updated; public designs and unrelated portals are preserved. Two additive notification columns are included in migration `2026_12_17_000035_add_parts_to_admission_enquiry_notifications.php`.
+
+The owner confirmed no Meta Cloud API account/token exists and requested setup help. `RELEASE_01_WHATSAPP_SETUP.md` and the exact proposed provider template are prepared. **Automatic sending is not activated, deployed or phone-delivery verified.** Meta private onboarding/number verification, approved template/production token and cPanel private sign-in are the remaining setup prerequisites. Existing checkpoint `ae9a6ccf43f96e57ede51567ec7380c058b87021` is the inspected baseline, not evidence this refinement is live. Current refinement test results are recorded separately in the result report.
+
 ## Release 0.1 — implemented locally; hosting access pending (2026-12-17)
 
 Branch `codex/release01-admissions`, release worktree `C:\Users\HP\Documents\ChatGPT\KeystoneBritishSchools\release00-public`, forked from approved `bb8541bc29ee8e33903c21b10975a6d4df366bd7`. Public enquiry, encrypted database storage, unique reference/idempotence, validation/abuse protection, receipt, independent notification outboxes, official direct WhatsApp contacts and verified staff follow-up are implemented. Existing Fortify is reused; ordinary portals, public registration and CBT remain closed. Approved page styling, photos, videos and animation are preserved; changes on existing public pages are admissions contact/copy/link corrections only. The hosted MySQL identifier patch is now in release source.
