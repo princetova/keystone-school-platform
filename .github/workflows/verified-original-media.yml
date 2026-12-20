@@ -1,0 +1,59 @@
+name: One-time verified original media backup
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Check out isolated transfer branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          lfs: false
+      - name: Download public originals and verify full SHA-256 hashes
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import urllib.request, hashlib, os
+          from concurrent.futures import ThreadPoolExecutor
+          media = [
+              ('10-complete-presentation-part-1.mp4', 350413085, '5a4fa92e24e7f5020c143072dcbe2aad37291f861743a25aedc1502012dce196'),
+              ('11-complete-presentation-part-2.mp4', 325986914, '82e623152fe4a98b2771951be75ecff427f3b61317673baf1bcfeaa6d02c068a'),
+          ]
+          def transfer(item):
+              name, expected_size, oid = item
+              target = Path('.git/lfs/objects') / oid[:2] / oid[2:4] / oid
+              target.parent.mkdir(parents=True, exist_ok=True)
+              pending = target.with_suffix('.part')
+              url = 'https://keystonebritish.org/media/phase01w/school-life/videos/' + name
+              request = urllib.request.Request(url, headers={'User-Agent': 'Keystone-Verified-GitHub-Backup'})
+              digest = hashlib.sha256()
+              size = 0
+              with urllib.request.urlopen(request, timeout=180) as source, pending.open('wb') as dest:
+                  while chunk := source.read(4 * 1024 * 1024):
+                      digest.update(chunk)
+                      dest.write(chunk)
+                      size += len(chunk)
+              assert size == expected_size, 'Original video size mismatch'
+              assert digest.hexdigest() == oid, 'Original video SHA-256 mismatch'
+              os.replace(pending, target)
+              print('Verified original:', name, size, flush=True)
+          with ThreadPoolExecutor(max_workers=2) as pool:
+              list(pool.map(transfer, media))
+          PY
+      - name: Store verified originals in private Git LFS
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git lfs install --local
+          git config --local lfs.concurrenttransfers 2
+          git -c http.https://github.com/.extraheader= -c credential.helper= -c 'credential.helper=!f() { printf "%s\n" "username=x-access-token" "password=$GITHUB_TOKEN"; }; f' lfs push --object-id origin 5a4fa92e24e7f5020c143072dcbe2aad37291f861743a25aedc1502012dce196 82e623152fe4a98b2771951be75ecff427f3b61317673baf1bcfeaa6d02c068a
