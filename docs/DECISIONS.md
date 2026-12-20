@@ -1,5 +1,11 @@
 # Keystone School Platform — Decision Log
 
+## Private GitHub continuity and manual deployment — 2026-12-20 (KSP-049)
+
+**Accepted by the owner's repository-setup instruction and subsequent explicit completion approval:** publish the audited committed source to the private `princetova/keystone-school-platform` repository, preserving all original commit relationships and metadata. Use Git LFS for the two original public videos exceeding GitHub's normal-file limit; record the resulting ID mapping and retain the complete verified original-history bundle and untouched original local branches. Use `development` as the default working branch and `production` as the last deployed source equivalent, with annotated historical release tags. Deployment remains manual; repository publication does not authorize another live release.
+
+The owner explicitly approved the one-time manual GitHub repository-write media-backup job after automatic review initially rejected it pending additional authorization. Both original hashes were verified and media upload succeeded. The job is now inactive; preserve its isolated audit branch without adding a persistent write workflow or deployment secrets. No application, authentication, database, homepage, hosting or technology-stack change is part of this decision. Preserve unfinished local work and unrelated remote branches. The prior source-specific no-push instructions are superseded only for this explicitly authorized repository backup.
+
 ## Owner public-page refinement and performance - 2026-12-17 (KSP-048)
 
 Accepted by explicit owner request: remove the long 07 / Admissions and 08 / Alumni sections shown at the end of The School page, retaining both dedicated pages and public navigation. These screenshots identify The School overview, not the distinct Discovery landing experience. Refine selected flat blue public buttons and panels with restrained, readable glass treatments while preserving sharp edges, typography, photographs, original videos, section layouts and existing interaction design. No wholesale redesign or private portal release is authorized.
