@@ -1,0 +1,28 @@
+{
+  "original_commits": 114,
+  "published_history_commits": 114,
+  "authors_dates_messages_preserved": true,
+  "parent_graph_preserved": true,
+  "tree_differences_only_lfs_and_attributes": [
+    ".gitattributes",
+    "public/media/phase01w/school-life/videos/10-complete-presentation-part-1.mp4",
+    "public/media/phase01w/school-life/videos/11-complete-presentation-part-2.mp4"
+  ],
+  "signed_original_commits": 0,
+  "media": [
+    {
+      "path": "public/media/phase01w/school-life/videos/10-complete-presentation-part-1.mp4",
+      "bytes": 350413085,
+      "original_blob": "b19c93033b86e42c0b871377f269efd3c5964646",
+      "lfs_oid": "5a4fa92e24e7f5020c143072dcbe2aad37291f861743a25aedc1502012dce196"
+    },
+    {
+      "path": "public/media/phase01w/school-life/videos/11-complete-presentation-part-2.mp4",
+      "bytes": 325986914,
+      "original_blob": "20521d574c1464a2705500319fdc402e8da4e75a",
+      "lfs_oid": "82e623152fe4a98b2771951be75ecff427f3b61317673baf1bcfeaa6d02c068a"
+    }
+  ],
+  "original_deployed_commit": "bb1c9842a4a01fb01c4131f72961f8864837cd0a",
+  "github_equivalent_production_commit": "b538a2e428aa33ebe242bc534b6676adab2eacd3"
+}

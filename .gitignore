@@ -42,3 +42,40 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Private configuration and local credentials
+.env.*
+!.env.example
+!.env.*.example
+/.git-credentials
+/.npmrc
+**/auth.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Database contents, recovery copies and deployment packages
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.bundle
+
+# Local-only QA, staging and supplied integration packages
+/*-qa/
+/*-evidence/
+/*-deployment/
+/INTEGRATION_REVIEW/
+/KEYSTONE_*/
+/Keystone_*/
+*.log

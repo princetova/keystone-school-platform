@@ -1,0 +1,4 @@
+# Exact SHA-256 database-integrity checksum false positive in the historical test report.
+# No secret-scanning rule is disabled. Both original and LFS-compatible commit IDs are recorded.
+5fd27f3cc85b6af63f99f2cffede42284c7798a9:docs/PHASE_03H4_HANDS_ON_HYBRID_CBT_PREPARATION_RESULT.md:generic-api-key:76
+84b964c37d48bca4416e4ef73f73cd36a6895f4e:docs/PHASE_03H4_HANDS_ON_HYBRID_CBT_PREPARATION_RESULT.md:generic-api-key:76

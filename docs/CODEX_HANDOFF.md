@@ -1,5 +1,10 @@
 # Keystone School Platform — Codex Handoff
 
+## Private GitHub setup
+
+Owner authorized repository creation and publication at https://github.com/princetova/keystone-school-platform. Read GITHUB_REPOSITORY_SETUP_RESULT.md and docs/github/HISTORY_COMMIT_MAP.csv. All 114 committed revisions are retained in a separate LFS-compatible publishing history. Original deployed bb1c9842a4a01fb01c4131f72961f8864837cd0a maps to production b538a2e428aa33ebe242bc534b6676adab2eacd3. No application implementation or production change is introduced by that ID conversion. Original local refs, unreviewed authentication work, paused image/video loading edits and theory-selection work remain preserved. development is for reviewed integration; production reflects the deployed application. Deployment stays manual. Final remote verification is recorded in the setup result.
+
+
 ## SS3 JAMB announcement LIVE - 17 December 2026
 
 Deployed implementation **bb1c9842a4a01fb01c4131f72961f8864837cd0a**, branch codex/public-polish-performance. Live: https://keystonebritish.org/news#ss3-jamb-preparation. Read SS3_JAMB_NEWS_RESULT.md. Real keyboard activation opened the separate HTTPS JAMB website in a new tab and rendered its Keystone programme/account interface. No student account or external examination workflow was tested or changed.
