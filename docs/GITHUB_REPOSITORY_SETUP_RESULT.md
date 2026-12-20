@@ -1,5 +1,10 @@
 # GitHub repository setup and audit
 
+## Publication checkpoint: partial, additional permission required
+
+Private repository exists and development contains the verified 102-commit checkpoint c85330f6f3ee6db8c8adc0c6b9555f58f2b4ec18. GitHub API verified all 102 IDs and private/default-branch settings. The full current release, production ref and release tags are not yet published. All three local large-video transfer methods failed without a successful LFS receipt; native curl ended with exit 56 after HTTP 100 and about 60.8 MB sent. Automatic approval review rejected a proposed manual-only GitHub media-transfer job because its repository-write permission had not been explicitly authorized. That workflow was not published and its proposal ref is excluded. Await the owner's explicit additional approval; do not bypass the rejection. The live website and all original worktrees remain unchanged. Detailed evidence and the reviewable proposed YAML are in the external github-push-preparation folder.
+
+
 Private repository: https://github.com/princetova/keystone-school-platform
 
 ## Scope and source
